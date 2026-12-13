@@ -20,7 +20,7 @@ public:
 #ifndef _NOSTUDIO
 #ifdef WASABI_COMPILE_IMGLDR
 #ifdef _WIN32
-	SkinBitmap(HINSTANCE hInst, int _id, const wchar_t *colorgroup = NULL);  //NONPORTABLE
+	SkinBitmap(HINSTANCE hInst, int _id, const wchar_t *colorgroup = nullptr);  //NONPORTABLE
 #endif
 	SkinBitmap(const wchar_t *elementname, int cached = 1);
 #endif
@@ -29,7 +29,7 @@ public:
 	SkinBitmap(int w, int h, ARGB32 bgcolor = RGBA(255,255,255,255));  //untested --BU
 #ifdef _WIN32
 	SkinBitmap(HBITMAP bitmap);
-	SkinBitmap(HBITMAP bitmap, HDC dc, int has_alpha = 0, void *bits = NULL);
+	SkinBitmap(HBITMAP bitmap, HDC dc, int has_alpha = 0, void *bits = nullptr);
 #endif
 	SkinBitmap(ARGB32 *bits, int w, int h); // added by benski, use if you have raw image bits
 	~SkinBitmap();
@@ -64,7 +64,7 @@ int getY() const { return y_offset == -1 ? 0 : y_offset; };
 
 private:
 #ifdef _WIN32
-	void bmpToBits(HBITMAP hbmp, HDC defaultDC = NULL);
+	void bmpToBits(HBITMAP hbmp, HDC defaultDC = nullptr);
 #endif
 
 	int has_alpha;

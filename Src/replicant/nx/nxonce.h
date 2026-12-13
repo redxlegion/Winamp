@@ -5,10 +5,10 @@
 #include "android-armv5/nxonce.h"
 #elif defined(_WIN32)
 #include "win/nxonce.h"
-#elif defined(__APPLE__) && defined(__amd64__)
+#elif defined(__APPLE__) && (defined(__x86_64__) || defined(__amd64__) || defined(__arm64__) || defined(__aarch64__))
 #include "osx-amd64/nxonce.h"
-#elif defined(__APPLE__) && defined(__i386__)
-#include "osx-x86/nxonce.h"
+#elif defined(__APPLE__)
+#error 32 bit macOS is not supported - port me!
 #elif   defined(__linux__)
 #include "linux/nxonce.h"
 #endif

@@ -7,11 +7,10 @@
 
 
 RootWndHolder::RootWndHolder() {
-  privptr = NULL;
+  privptr = nullptr;
 }
 
-RootWndHolder::~RootWndHolder() {
-}
+RootWndHolder::~RootWndHolder() = default;
 
 void RootWndHolder::rootwndholder_getRect(RECT *r) {
   if (isInited())
@@ -32,7 +31,7 @@ int RootWndHolder::onInit() {
 
 void RootWndHolder::checkInit(ifc_window *w) {
   if (w && !w->isInited()) {
-    if (w->getParent() == NULL)
+    if (w->getParent() == nullptr)
       w->setParent(this);
 //    w->setStartHidden(getStartHidden());
     w->init(this);

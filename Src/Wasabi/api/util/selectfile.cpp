@@ -10,8 +10,8 @@ SelectFile::SelectFile(ifc_window *parent, const wchar_t *menu_prefix, const wch
 		prefix_str(menu_prefix),
 		suffix_str(menu_suffix)
 {
-	svc = NULL;
-	ASSERT(parent != NULL);
+	svc = nullptr;
+	ASSERT(parent != nullptr);
 	xpos = ypos = 0;
 	pos_set = 0;
 }
@@ -30,7 +30,7 @@ void SelectFile::setDefaultDir(const wchar_t *dir)
 const wchar_t *SelectFile::getDirectory()
 {
 	if (svc) return svc->getDirectory();
-	return NULL;
+	return nullptr;
 }
 
 void SelectFile::setIdent(const wchar_t *id)
@@ -47,18 +47,18 @@ void SelectFile::setPopPosition(int x, int y)
 
 int SelectFile::runSelector(const wchar_t *type, int allow_multiple, const wchar_t *extlist)
 {
-	if (svc) WASABI_API_SVC->service_release(svc); svc = NULL;
+	if (svc) WASABI_API_SVC->service_release(svc); svc = nullptr;
 	types.deleteAll();
-	if (type == NULL)
+	if (type == nullptr)
 	{
 		int pos = 0;
 		for (;;)
 		{
 			waServiceFactory *wasvc = WASABI_API_SVC->service_enumService(WaSvc::FILESELECTOR, pos++);
-			if (wasvc == NULL) break;
+			if (wasvc == nullptr) break;
 			svc_fileSelector *sfs = castService<svc_fileSelector>(wasvc);
 			const wchar_t *pref = sfs->getPrefix();
-			if (pref != NULL)
+			if (pref != nullptr)
 				types.addItem(new StringW(pref));
 			WASABI_API_SVC->service_release(sfs);
 		}
@@ -75,23 +75,23 @@ int SelectFile::runSelector(const wchar_t *type, int allow_multiple, const wchar
 		}
 		int cmd = pos_set ? pop->popAtXY(xpos, ypos) : pop->popAtMouse();
 		StringW *s = types[cmd];
-		if (s == NULL) return 0;
+		if (s == nullptr) return 0;
 		type = *s;
 	}
-	ASSERT(type != NULL);
+	ASSERT(type != nullptr);
 
 	saved_type = type;
 
 	svc = FileSelectorEnum(type).getFirst();
-	ASSERT(svc != NULL);	// we just enumed it
-	if (extlist != NULL) svc->setExtList(extlist);
+	ASSERT(svc != nullptr);	// we just enumed it
+	if (extlist != nullptr) svc->setExtList(extlist);
 	//FUCKO : need to set open vs. save as
 	WASABI_API_WND->pushModalWnd();
 	int r = svc->runSelector(parentWnd, FileSel::OPEN, allow_multiple,
 	                         ident.isempty() ? type : ident.getValue(),
 	                         default_dir);
 	WASABI_API_WND->popModalWnd();
-	ASSERT(svc != NULL);	// we just enumed it
+	ASSERT(svc != nullptr);	// we just enumed it
 	return r;
 }
 
@@ -107,5 +107,5 @@ int SelectFile::getNumFiles()
 
 const wchar_t *SelectFile::enumFilename(int n)
 {
-	return svc ? svc->enumFilename(n) : NULL;
+	return svc ? svc->enumFilename(n) : nullptr;
 }

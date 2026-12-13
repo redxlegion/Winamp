@@ -12,6 +12,7 @@
 #include "WinampPlaylist.h"
 #include "../nu/AutoChar.h"
 #include <strsafe.h>
+#include "api/util/filedialog.h"
 
 void saveplsfn(const wchar_t *_fn)
 {
@@ -66,44 +67,34 @@ int loadpls(HWND hwnd, int whattodo)
 	}
 	wchar_t filter[1024] = {0};
 	playlistManager->GetFilterList(filter, 1024);
-	wchar_t temp[FILENAME_SIZE] = {0}, oldCurPath[MAX_PATH] = {0}, titleStr[128] = {0};
+	wchar_t chosen[FILENAME_SIZE] = {0}, titleStr[128] = {0};
 
-	GetCurrentDirectoryW(MAX_PATH, oldCurPath);
-
-	OPENFILENAMEW l = {sizeof(OPENFILENAMEW),0};
 	static int q;
 	int retv = 0;
 	if (q) return 0;
 	q = 1;
-	l.hwndOwner = DIALOG_PARENT(hMainWindow); //hwnd;
-	l.hInstance = hMainInstance;
-	l.lpstrFilter = filter;
-	l.lpstrFile = temp;
-	temp[0] = 0;
-	l.nMaxFile = FILENAME_SIZE;
-	l.lpstrInitialDir = WASABI_API_APP->path_getWorkingPath();
-
-	if (whattodo == 0) l.lpstrTitle = getStringW(IDS_OPEN_PLAYLIST,titleStr,128);
-	else if (whattodo == 1) l.lpstrTitle = getStringW(IDS_ADD_PLAYLIST,titleStr,128);
-	else l.lpstrTitle = getStringW(IDS_OPEN_PLAYLIST,titleStr,128);
-	l.lpstrDefExt = L"pls";
-
-	l.Flags = OFN_FILEMUSTEXIST | OFN_HIDEREADONLY | OFN_EXPLORER;
 
 	UninitDragDrops();
-	if (GetOpenFileNameW(&l))
+	if (OpenFiles(DIALOG_PARENT(hMainWindow),
+	              getStringW(whattodo == 1 ? IDS_ADD_PLAYLIST : IDS_OPEN_PLAYLIST, titleStr, 128),
+	              WASABI_API_APP->path_getWorkingPath(), NULL, filter, false,
+	              chosen, FILENAME_SIZE, NULL))
 	{
-		wchar_t newCurPath[MAX_PATH] = {0};
-		GetCurrentDirectoryW(MAX_PATH, newCurPath);
-		WASABI_API_APP->path_setWorkingPath(newCurPath);
+		/* the folder that the list of the songs is in is the one that is worked in */
+		wchar_t folder[MAX_PATH] = {0};
+		StringCchCopyW(folder, MAX_PATH, chosen);
+		wchar_t *slash = wcsrchr(folder, L'\\');
+		if (slash)
+		{
+			*slash = 0;
+			WASABI_API_APP->path_setWorkingPath(folder);
+		}
 
-		q = 0;
-		if (LoadPlaylist(temp, whattodo, 0) != 0)
+		if (LoadPlaylist(chosen, whattodo, 0) != 0)
 			retv = 0;
-		//else // TODO: this wasn't there in the old code, so we'll leave it out for now
-		retv = 1;
+		else
+			retv = 1;
 	}
-	SetCurrentDirectoryW(oldCurPath);
 	q = 0;
 	InitDragDrops();
 	return retv;
@@ -122,49 +113,42 @@ static void checkplswritable(wchar_t *filename)
 
 int savepls(HWND hwnd)
 {
-	wchar_t oldCurPath[MAX_PATH] = {0};
-	GetCurrentDirectoryW(MAX_PATH, oldCurPath);
-
-	static wchar_t temp[MAX_PATH] = {0};
-	OPENFILENAMEW l = {sizeof(OPENFILENAMEW),0};
+	static wchar_t chosen[MAX_PATH] = {0};
 	static int q;
 	if (q) return 0;
 	int ret = 0;
 	q = 1;
-	l.hwndOwner = hwnd;
-	l.hInstance = hMainInstance;
-	l.lpstrFilter = (LPCWSTR)SendMessageW(hMainWindow, WM_WA_IPC, 3, IPC_GET_PLAYLIST_EXTLISTW);
-	l.nFilterIndex = _r_i("plsflt", 3);
-	l.lpstrFile = temp;
-	l.nMaxFile = MAX_PATH - 1;
-	l.lpstrTitle = getStringW(IDS_SAVE_PLAYLIST,NULL,0);
-	l.lpstrDefExt = L"m3u";
 
-	l.Flags = OFN_HIDEREADONLY | OFN_EXPLORER | OFN_OVERWRITEPROMPT;
+	const wchar_t *filter = (LPCWSTR)SendMessageW(hMainWindow, WM_WA_IPC, 3, IPC_GET_PLAYLIST_EXTLISTW);
 
-	if (GetSaveFileNameW(&l))
+	if (SaveFile(hwnd, getStringW(IDS_SAVE_PLAYLIST, NULL, 0),
+	             WASABI_API_APP->path_getWorkingPath(), NULL, L"m3u", filter,
+	             chosen, MAX_PATH, _r_i("plsflt", 3)))
 	{
-		wchar_t newCurPath[MAX_PATH] = {0};
-		GetCurrentDirectoryW(MAX_PATH, newCurPath);
-		WASABI_API_APP->path_setWorkingPath(newCurPath);
-		SetCurrentDirectoryW(oldCurPath);
+		/* the folder that the list of the songs is in is the one that is worked in */
+		wchar_t folder[MAX_PATH] = {0};
+		StringCchCopyW(folder, MAX_PATH, chosen);
+		wchar_t *slash = wcsrchr(folder, L'\\');
+		if (slash)
+		{
+			*slash = 0;
+			WASABI_API_APP->path_setWorkingPath(folder);
+		}
 
-		checkplswritable(temp);
+		checkplswritable(chosen);
 		q = 0;
 		ret = 1;
-		if (!_wcsicmp(extensionW(temp), L"pls"))
+		if (!_wcsicmp(extensionW(chosen), L"pls"))
 		{
-			DeleteFileW(temp);
-			saveplsfn(temp);
+			DeleteFileW(chosen);
+			saveplsfn(chosen);
 		}
 		else // if it's not PLS, then it's m3u or m3u8, both of which are handled by the same function
 		{
-			savem3ufn(temp, 0, 0);
+			savem3ufn(chosen, 0, 0);
 		}
 	}
 
-	_w_i("plsflt", l.nFilterIndex);
-	SetCurrentDirectoryW(oldCurPath);
 	q = 0;
 	return ret;
 }

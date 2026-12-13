@@ -67,7 +67,7 @@ class GuiObjectI;
 class GuiObjectTimer : public TimerClientDI
 {
 public:
-	GuiObjectTimer() { obj = NULL; }
+	GuiObjectTimer() { obj = nullptr; }
 	virtual ~GuiObjectTimer() { }
 
 public:

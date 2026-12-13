@@ -1,4 +1,4 @@
-#include "precomp_wasabi_bfc.h"
+#include "../precomp_wasabi_bfc.h"
 #include "paramparser.h"
 #include <bfc/nsguid.h>
 #include <bfc/wasabi_std.h>

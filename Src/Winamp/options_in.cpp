@@ -6,6 +6,7 @@
  ** Created:
  **/
 #include "main.h"
+#include <wchar.h>
 #include "resource.h"
 #include "Options.h"
 #include "main.hpp"
@@ -68,7 +69,7 @@ INT_PTR CALLBACK InputProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 
 					int ver = ((in_modules[x]->version & ~IN_UNICODE) & ~IN_INIT_RET);
 					LVITEMW lvi = {LVIF_TEXT | LVIF_PARAM, (int)x, 0};
-					lstrcpynW(buf, (ver == IN_VER ? (wchar_t*)in_modules[x]->description : AutoWide(in_modules[x]->description)), 512);
+					wcsncpy_s(buf, 512, (ver == IN_VER ? (wchar_t*)in_modules[x]->description : AutoWide(in_modules[x]->description)), _TRUNCATE);
 					lvi.pszText = buf;
 					lvi.lParam = x;
 					lvi.iItem = ListView_InsertItemW(listWindow, &lvi);

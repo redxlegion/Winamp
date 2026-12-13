@@ -7,7 +7,7 @@
 #include <api/api.h>
 #include <api/service/svcmgr.h>
 
-api_service *serviceApi = NULL;
+api_service *serviceApi = nullptr;
 
 api_serviceI::api_serviceI() {
 }

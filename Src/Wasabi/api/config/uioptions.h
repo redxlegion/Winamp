@@ -6,7 +6,7 @@
 #define UIOPTIONS_PARENT CfgItemI
 class UIOptions : public UIOPTIONS_PARENT {
 public:
-  UIOptions(const wchar_t *name=NULL);
+  UIOptions(const wchar_t *name=nullptr);
   static void onTimerRefreshRate(int rate);
 };
 

@@ -39,18 +39,18 @@ const wchar_t *PopupScriptController::getAncestorClassName() {
 
 ScriptObject *PopupScriptController::instantiate() {
 	SPopup *p = new SPopup;
-	ASSERT(p != NULL);
+	ASSERT(p != nullptr);
 	return p->getScriptObject();
 }
 
 void PopupScriptController::destroy(ScriptObject *o) { 
 	SPopup *p = static_cast<SPopup *>(o->vcpu_getInterface(popupGuid));
-	ASSERT(p != NULL);
+	ASSERT(p != nullptr);
 	delete p;
 }
 
 void *PopupScriptController::encapsulate(ScriptObject *o) {
-	return NULL; // no encapsulation for popups yet
+	return nullptr; // no encapsulation for popups yet
 }
 
 void PopupScriptController::deencapsulate(void *o) {

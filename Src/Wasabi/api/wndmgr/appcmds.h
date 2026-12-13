@@ -43,7 +43,7 @@ inline int AppCmds::appcmds_getNumCmds()
 
 inline const wchar_t *AppCmds::appcmds_enumCmd(int n, int *side, int *id)
 {
-	return _call(APPCMDS_ENUMCMD, (const wchar_t *)NULL, n, side, id);
+	return _call(APPCMDS_ENUMCMD, (const wchar_t *)nullptr, n, side, id);
 }
 
 inline void AppCmds::appcmds_onCommand(int id, const RECT *buttonRect, int which_button)

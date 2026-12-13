@@ -41,7 +41,7 @@ Grid::~Grid() {
 // -----------------------------------------------------------------------
 int Grid::onInit() {
 	GRID_PARENT::onInit();
-	doPaint(NULL, 1); // computes the region
+	doPaint(nullptr, 1); // computes the region
 	invalidateWindowRegion();
 	return 1;
 }
@@ -49,7 +49,7 @@ int Grid::onInit() {
 // -----------------------------------------------------------------------
 int Grid::onResize() {
 	GRID_PARENT::onResize();
-	doPaint(NULL, 1);
+	doPaint(nullptr, 1);
 	invalidateWindowRegion();
 	return 1;
 }

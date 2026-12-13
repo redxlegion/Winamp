@@ -7,23 +7,23 @@
 
 H_TabSheet::H_TabSheet(ScriptObject *o) : H_GuiObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_TabSheet::H_TabSheet() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_TabSheet::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, tabSheetGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &tabSheetGuid);
 
@@ -40,7 +40,7 @@ H_TabSheet::~H_TabSheet() {
 }
 
 ScriptObject *H_TabSheet::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_TABSHEET_PARENT::getHookedObject();
 }
 

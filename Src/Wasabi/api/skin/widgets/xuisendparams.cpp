@@ -27,7 +27,7 @@ int SendParams::setXmlParam(const wchar_t *param, const wchar_t *value)
 }
 
 // -----------------------------------------------------------------------
-void SendParams::actuator_onPerform(GuiObject *target) { // guaranteed non NULL
+void SendParams::actuator_onPerform(GuiObject *target) { // guaranteed non nullptr
   SENDPARAMS_PARENT::actuator_onPerform(target);
   XmlObject *xtarget = static_cast<XmlObject *>(target->guiobject_getScriptObject()->vcpu_getInterface(xmlObjectGuid));
   foreach(pastlist)

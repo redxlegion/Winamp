@@ -3,14 +3,13 @@
 
 #include <bfc/common.h>
 
-#if !defined(WIN32) && !defined(LINUX)
+#if !defined(WIN32) && !defined(LINUX) && !defined(__APPLE__)
 #error port me!
 #endif
 
 #ifdef WIN32
 #define THREADCALL DWORD WINAPI
-#endif
-#ifdef LINUX
+#else
 #define THREADCALL void *
 #endif
 

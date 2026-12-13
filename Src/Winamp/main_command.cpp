@@ -14,6 +14,7 @@
 #include "ExplorerFindFile.h"
 #include <assert.h>
 #include "vis.h"
+#include "api/util/filedialog.h"
 LRESULT sendMlIpc(int msg, WPARAM param);
 int g_open_ml_item_in_pe = 0;
 EXTERN_C BOOL eggTyping;
@@ -617,19 +618,13 @@ LRESULT Main_OnCommand(HWND hwnd, int wID, HWND hwndCtl, UINT codeNotify)
 		return 1;
 	case WINAMP_FILE_DIR:         // open directory
 		{
-			BROWSEINFOW bi = {0};
-			wchar_t name[MAX_PATH] = {0};
-			bi.hwndOwner = DIALOG_PARENT(hwnd);
-			bi.pszDisplayName = name;
-			bi.lpszTitle = L"__foo";
-			bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-			bi.lpfn = BrowseCallbackProc;
-			ITEMIDLIST *idlist = SHBrowseForFolderW(&bi);
-			if (idlist)
+			wchar_t path[MAX_PATH] = {0};
+			int recurse = (config_rofiob & 2) ? 0 : 1;
+			if (BrowseForFolder(DIALOG_PARENT(hwnd), getStringW(IDS_OPENDIR, NULL, 0),
+			                    config_cwd, path, MAX_PATH, &recurse))
 			{
-				wchar_t path[MAX_PATH] = {0};
-				SHGetPathFromIDListW( idlist, path );
-				Shell_Free(idlist);
+				if (recurse) config_rofiob &= ~2; else config_rofiob |= 2;
+				config_write(0);
 				WASABI_API_APP->path_setWorkingPath(path);
 				PlayList_delete();
 				PlayList_adddir(path, (config_rofiob&2) ? 0 : 1);

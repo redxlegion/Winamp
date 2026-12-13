@@ -4,6 +4,11 @@
 #include "StringW.h"
 #ifdef _WIN32
 #include <shlwapi.h>
+#else
+#include <locale.h>
+#ifdef __APPLE__
+#include <xlocale.h>
+#endif
 #endif
 
 StringW::StringW(const wchar_t *initial_val)
@@ -69,7 +74,7 @@ const wchar_t *StringW::setValue(const wchar_t *newval)
 {
 	if (newval != val)
 	{
-		if ((unsigned long long)newval == NULL || ((unsigned long long)newval <= 65535))
+		if (newval == NULL || (unsigned long long)newval <= 65535)
 		{
 			FREE(val);
 			val = NULL;
@@ -203,7 +208,7 @@ void StringW::swap(StringW *swapper)
 	val = tempChar;
 }
 
-void StringW::swap(StringW &swapper) // swaps buffers with another string
+void StringW::swap(StringW &swapper) noexcept // swaps buffers with another string
 {
 	wchar_t *tempChar = swapper.val;
 	swapper.val = val;
@@ -234,7 +239,8 @@ size_t StringW::va_sprintf(const wchar_t *format, va_list args)
 {
 	if (!format) return 0;
 
-	va_list saveargs = args;
+	va_list saveargs;
+	va_copy(saveargs, args);
 	// roughly evaluate size of dest string
 	const wchar_t *p = format;
 	size_t length = 0;
@@ -247,13 +253,10 @@ size_t StringW::va_sprintf(const wchar_t *format, va_list args)
 			for (;;)
 			{
 				const wchar_t f = *p++;
-				if (f == 'c') length++;
-				else if (f == 'i') length += 16;
-				else if (f == 'u') length += 16;
-				else if (f == 'f') length += 64;
-				else if (f == 'd' || f == 'f') length += 64;
-				else if (f == 'x') length += 32; // Hex with LC Alphas: 0x0009a64c
-				else if (f == 'X') length += 32; // Hex with UC Alphas: 0x0009A64C
+				if (f == 'c' || f == '%') length++;
+				else if (f == 'i' || f == 'u') length += 16;
+				else if (f == 'd' || f == 'f') length += 64; // f: double/float
+				else if (f == 'x' || f == 'X') length += 32; // Hex with LC Alphas: 0x0009a64c
 				else if (f == 's')
 				{ // ::vsrintf can properly handle null.
 					if (arg == NULL)
@@ -276,9 +279,7 @@ size_t StringW::va_sprintf(const wchar_t *format, va_list args)
 						length += STRLEN((const char *)arg);
 					}
 				}
-				else if (ISDIGIT(f)) continue;
-				else if (f == '.') continue;
-				else if (f == '%') length++;
+				else if (ISDIGIT(f) || f == '.') continue;
 				else ASSERTPR(0, "undefined format passed to stringprintf!");
 				break;
 			}
@@ -298,9 +299,9 @@ size_t StringW::va_sprintf(const wchar_t *format, va_list args)
 	StringCchVPrintfExW(val, length+1, 0, &remain, 0, format, saveargs);
 	return length-remain;
 #elif defined(__APPLE__)
-  int real_len = ::vswprintf(val, length+1, format, saveargs);
-  ASSERTPR(real_len <= (int)length, "String.printf overflow");
-  return real_len;
+int real_len = ::vswprintf(val, length+1, format, saveargs);
+ASSERTPR(real_len <= (int)length, "String.printf overflow");
+return real_len;
 #endif
 
 }
@@ -350,7 +351,7 @@ int StringW::replace(const wchar_t *find, const wchar_t *replace)
 	if ( size_diff == 0 )
 	{
 		p = val;
-		while ( p = wcsstr( p, find ) )
+		while ( (p = wcsstr( p, find )) != NULL )
 		{
 			wcsncpy( p, replace, rep_len );
 			p += find_len;
@@ -362,7 +363,7 @@ int StringW::replace(const wchar_t *find, const wchar_t *replace)
 		wchar_t *new_buf, *in;
 
 		p = val;
-		while ( p = wcsstr( p, find ) )
+		while ( (p = wcsstr( p, find )) != NULL )
 		{
 			find_count++;
 			p += find_len;
@@ -373,7 +374,7 @@ int StringW::replace(const wchar_t *find, const wchar_t *replace)
 
 		p = val;
 		in = new_buf;
-		while ( p2 = wcsstr( p, find ) )
+		while ( (p2 = wcsstr( p, find )) != NULL )
 		{
 			wcsncpy( in, p, p2 - p );
 			in += p2 - p;
@@ -411,9 +412,10 @@ void StringW::AppendPath(const wchar_t *path)
 		PathCombineW(temp, val, path);
 		setValue(temp);
 #else
-#warning find a better way
+	    /* the way of doing it here is not the way of the client of windows, but it does the same thing */
 	    wchar_t temp[PATH_MAX] = {0};
-		swprintf(temp, PATH_MAX, L"%s%s", val, path);
+		wcsncpy(temp, val, PATH_MAX - 1);
+		wcsncat(temp, path, PATH_MAX - 1 - wcslen(temp));
 		setValue(temp);
 #endif
 	}
@@ -434,9 +436,16 @@ void StringW::AppendFolder(const wchar_t *path)
 	PathAddBackslashW(temp);
 	setValue(temp);
 #else
-#warning find a better way
+	/* the way of doing it here is not the way of the client of windows, but it does the same thing */
 	wchar_t temp[PATH_MAX] = {0};
-	swprintf(temp, PATH_MAX, L"%s%s/", val, path);
+	if (val)
+	{
+		wcsncpy(temp, val, PATH_MAX - 2);
+		wcsncat(temp, path, PATH_MAX - 2 - wcslen(temp));
+	}
+	else
+		wcsncpy(temp, path, PATH_MAX - 2);
+	wcsncat(temp, L"/", 1);
 	setValue(temp);
 #endif
 }
@@ -454,7 +463,6 @@ void StringW::AddBackslash()
 		wchar_t temp[PATH_MAX] = {0};
 		WCSCPYN(temp, val, PATH_MAX);
 		wcscat(temp, L"/");
-#warning port me
 #endif
 		setValue(temp);
 	}
@@ -478,7 +486,6 @@ void StringW::RemovePath()
 	if (val)
 		PathRemoveFileSpecW(val);
 #else
-#warning port me
 #endif
 }
 
@@ -694,6 +701,7 @@ StringPrintfW::StringPrintfW(int value)
 
 StringPrintfW::StringPrintfW(double value)
 {
+#ifdef WIN32
 	// TODO: review to use locale variant...
 	wchar_t* locale = _wcsdup(_wsetlocale(LC_NUMERIC, NULL));
 	_wsetlocale(LC_NUMERIC, L"C");
@@ -703,6 +711,21 @@ StringPrintfW::StringPrintfW(double value)
 		_wsetlocale(LC_NUMERIC, locale);
 		free(locale);
 	}
+#else
+	/*
+	  The numbers are written the way the C locale writes them.  The
+	  locale of the thread is the one that is changed, for setlocale
+	  changes the locale of the whole process and the other threads would
+	  write their own numbers with it.  LC_NUMERIC is a single category,
+	  so the narrow and the wide entry points take the same locale.
+	*/
+	static locale_t cLocale = newlocale(LC_NUMERIC_MASK, "C", (locale_t)0);
+
+	locale_t previous = cLocale ? uselocale(cLocale) : (locale_t)0;
+	*this += StringPrintfW(L"%f", value);
+	if (previous)
+		uselocale(previous);
+#endif
 }
 
 StringPrintfW::StringPrintfW(GUID g)
@@ -739,7 +762,6 @@ void _DebugStringW::debugPrint()
 	OutputDebugStringW(getValue());
 	if (lastChar() != L'\n') OutputDebugStringW(L"\n");
 #else
-#warning port me
 #endif
 }
 

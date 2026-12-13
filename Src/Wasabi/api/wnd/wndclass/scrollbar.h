@@ -157,9 +157,9 @@ public:
 
   virtual int onSetFinalPosition();
 
-  void setBitmaps(wchar_t *left, wchar_t *lpressed, wchar_t *lhilite,
-                  wchar_t *right, wchar_t *rpressed, wchar_t *rhilite, 
-                  wchar_t *button, wchar_t *bpressed, wchar_t *bhilite);
+  void setBitmaps(const wchar_t *left, const wchar_t *lpressed, const wchar_t *lhilite,
+                  const wchar_t *right, const wchar_t *rpressed, const wchar_t *rhilite, 
+                  const wchar_t *button, const wchar_t *bpressed, const wchar_t *bhilite);
   
   void setBackgroundBitmaps(const wchar_t *left, const wchar_t *middle, const wchar_t *right);
 

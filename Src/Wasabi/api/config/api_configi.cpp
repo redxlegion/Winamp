@@ -9,7 +9,7 @@
 
 static CfgList cfglist;
 
-api_config *configApi = NULL;
+api_config *configApi = nullptr;
 
 api_configI::api_configI() 
 : public_config(StringPrintfW(INVALID_GUID), L"public data")

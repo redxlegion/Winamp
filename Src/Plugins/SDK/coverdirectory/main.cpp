@@ -7,7 +7,6 @@ class CoverDirectoryComponent : public ifc_wa5component
 public:
 	void RegisterServices(api_service *service);
 	void DeregisterServices(api_service *service);
-protected:
 	RECVS_DISPATCH;
 };
 
@@ -70,7 +69,7 @@ void CoverDirectoryComponent::DeregisterServices(api_service *service)
 
 static CoverDirectoryComponent coverDirectoryComponent;
 
-extern "C" __declspec(dllexport) ifc_wa5component *GetWinamp5SystemComponent()
+extern "C" WASABI_PLUGIN_EXPORT ifc_wa5component *GetWinamp5SystemComponent()
 {
 	return &coverDirectoryComponent;
 }

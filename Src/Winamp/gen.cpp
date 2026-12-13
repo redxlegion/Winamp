@@ -1,4 +1,5 @@
 #include "main.h"
+#include <string.h>
 #include "gen.h"
 #include <vector>
 #include "../nu/AutoWide.h"
@@ -81,7 +82,7 @@ void LoadGenPlugin(const wchar_t* filename)
 		if ( g_safeMode )
 		{
 			char desc[128] = { 0 };
-			lstrcpynA(desc, plugin->description, sizeof(desc));
+			strncpy_s(desc, sizeof(desc), plugin->description, _TRUNCATE);
 			if ( desc[0] && !memcmp(desc, "nullsoft(", 9) )
 			{
 				char* p = strrchr(desc, ')');

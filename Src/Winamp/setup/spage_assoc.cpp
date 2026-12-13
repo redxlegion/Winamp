@@ -1,5 +1,6 @@
 #define APSTUDIO_READONLY_SYMBOLS
 #include "main.h"
+#include <wchar.h>
 #include "api.h"
 #include "./spage_assoc.h"
 #include "./setup_resource.h"
@@ -287,7 +288,7 @@ static wchar_t *BuildExtensionString(WORD **ppMeta, BOOL bFirstSetup)
 			while (lPL > 0 && NULL != (playlistExt = playlistManager->EnumExtension(playlistEnum++)))
 			{
 				int c = lstrlenW(playlistExt) + 1;
-				lstrcpynW(p, playlistExt, c);
+				wcsncpy_s(p, c, playlistExt, _TRUNCATE);
 				if (c)
 				{
 					p += c;
@@ -540,7 +541,7 @@ void setup_page_assoc::UpdateUI(void)
 			else if (1 == sBranch[index])  sBranch[index] = 2;
 		}
 
-		lstrcpynW(szText, p, MAX_PATH);
+		wcsncpy_s(szText, MAX_PATH, p, _TRUNCATE);
 		INT count = lstrlenW(szText);
 		CharUpperW(szText);
 		wchar_t szName[MAX_PATH] = {0};

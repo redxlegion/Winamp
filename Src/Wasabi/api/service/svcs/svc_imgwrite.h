@@ -83,7 +83,7 @@ protected:
 
 class ImgWriterEnum : public SvcEnumT<svc_imageWriter> {
 public:
-  ImgWriterEnum(const char *_ext=NULL) : ext(_ext) { }
+  ImgWriterEnum(const char *_ext=nullptr) : ext(_ext) { }
 
 protected:
   virtual int testService(svc_imageWriter *svc) {

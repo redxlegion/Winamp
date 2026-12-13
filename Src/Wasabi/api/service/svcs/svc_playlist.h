@@ -47,7 +47,7 @@ int svc_playlistReader::testFilename(const char *filename) {
 
 inline
 const char *svc_playlistReader::getDescription() {
-  return _call(GETDESCRIPTION, (const char *)NULL);
+  return _call(GETDESCRIPTION, (const char *)nullptr);
 }
 
 inline
@@ -72,14 +72,14 @@ int svc_playlistReader::getNumEntries() {
 
 inline
 const char *svc_playlistReader::enumEntry(int n) {
-  return _call(ENUMENTRY, (const char *)NULL, n);
+  return _call(ENUMENTRY, (const char *)nullptr, n);
 }
 
 class NOVTABLE svc_playlistReaderI : public svc_playlistReader {
 public:
   virtual const char *getExtension()=0;
   virtual int testFilename(const char *filename) { return -1; }
-  virtual const char *getDescription() { return NULL; }
+  virtual const char *getDescription() { return nullptr; }
 
   virtual void enableDatabaseAdd(int enabled)=0;
 
@@ -159,7 +159,7 @@ void svc_playlistWriter::endWrite() {
 class NOVTABLE svc_playlistWriterI : public svc_playlistWriter {
 public:
   virtual const char *getExtension()=0;
-  virtual const char *getDescription() { return NULL; }
+  virtual const char *getDescription() { return nullptr; }
 
   virtual void enableMetadata(int enabled) { }
 

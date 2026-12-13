@@ -1,4 +1,4 @@
-#include "precomp_wasabi_bfc.h"
+#include "../precomp_wasabi_bfc.h"
 // someday, there will be a file here.
 #include <bfc/wasabi_std.h>
 #include "encodedstr.h"
@@ -142,15 +142,8 @@ int EncodedStr::convertFromUTF8(FOURCC encodingType, const String &inputStr) {
 
 // This is for debugging.
 int EncodedStr::operator ==(const EncodedStr &in_string) {
-  if (encoding_type == in_string.encoding_type) {
-    switch (encoding_type) {
-      case SvcStrCnv::OSNATIVE:
-        return (STRCMP(reinterpret_cast<char *>(encoded_buffer), reinterpret_cast<char *>(in_string.encoded_buffer)) == 0);
-      break;
-      default:
-        return 0;
-      break;
-    }
+  if (encoding_type == in_string.encoding_type && encoding_type == SvcStrCnv::OSNATIVE) {
+    return (STRCMP(reinterpret_cast<char *>(encoded_buffer), reinterpret_cast<char *>(in_string.encoded_buffer)) == 0);
   }
   return 0;
 }

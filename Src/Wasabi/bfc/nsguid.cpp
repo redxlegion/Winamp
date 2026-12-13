@@ -1,13 +1,15 @@
 #include "nsguid.h"
 #include <bfc/wasabi_std.h>
+#include <ctype.h>
+#include <stdlib.h>
 #ifdef LINUX
 #include <uuid/uuid.h>
 #endif
 
-char *nsGUID::toChar(const GUID &guid, char *target) 
+char *nsGUID::toChar(const GUID &guid, char *target, size_t size) 
 {
   // {1B3CA60C-DA98-4826-B4A9-D79748A5FD73}
-  SPRINTF( target, "{%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X}",
+  snprintf( target, size, "{%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X}",
     (int)guid.Data1, (int)guid.Data2, (int)guid.Data3,
     (int)guid.Data4[0], (int)guid.Data4[1],
     (int)guid.Data4[2], (int)guid.Data4[3],
@@ -17,10 +19,10 @@ char *nsGUID::toChar(const GUID &guid, char *target)
   return target;
 }
 
-char *nsGUID::toCode(const GUID &guid, char *target) 
+char *nsGUID::toCode(const GUID &guid, char *target, size_t size) 
 {
   //{ 0x1b3ca60c, 0xda98, 0x4826, { 0xb4, 0xa9, 0xd7, 0x97, 0x48, 0xa5, 0xfd, 0x73 } };
-  SPRINTF( target, "{ 0x%08x, 0x%04x, 0x%04x, { 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x } };",
+  snprintf( target, size, "{ 0x%08x, 0x%04x, 0x%04x, { 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x } };",
     (int)guid.Data1, (int)guid.Data2, (int)guid.Data3,
     (int)guid.Data4[0], (int)guid.Data4[1],
     (int)guid.Data4[2], (int)guid.Data4[3],
@@ -31,28 +33,37 @@ char *nsGUID::toCode(const GUID &guid, char *target)
 }
 
 GUID nsGUID::fromCode(const char *source) {
+  GUID guid = {};
 
-  GUID guid = GUID_NULL;
-  int Data1, Data2, Data3;
-  int Data4[8] = {0};
+  /*
+    The code of a guid is written as
+    { 0x1b3ca60c, 0xda98, 0x4826, { 0xb4, 0xa9, 0xd7, 0x97, 0x48, 0xa5, 0xfd, 0x73 } }
+    and the numbers of it are read one after the other.
+  */
+  unsigned int values[11] = {0};
+  const char *at = source;
+  for (int i = 0; i < 11; i++)
+  {
+    /* the numbers of the code are the ones of the hexadecimal text */
+    while (*at && !isxdigit((unsigned char)*at))
+      at++;
+    if (!*at)
+      return guid;
+    if (at[0] == '0' && (at[1] == 'x' || at[1] == 'X'))
+      at += 2;
+    char *end;
+    unsigned long value = strtoul(at, &end, 16);
+    if (end == at)
+      return guid;
+    values[i] = (unsigned int)value;
+    at = end;
+  }
 
-  //{ 0x1b3ca60c, 0xda98, 0x4826, { 0xb4, 0xa9, 0xd7, 0x97, 0x48, 0xa5, 0xfd, 0x73 } };
-  SSCANF( source, " { 0x%08x, 0x%04x, 0x%04x, { 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x } } ; ",
-    &Data1, &Data2, &Data3, Data4 + 0, Data4 + 1,
-    Data4 + 2, Data4 + 3, Data4 + 4, Data4 + 5, Data4 + 6, Data4 + 7 );
-
-  // Cross assign all the values
-  guid.Data1 = Data1;
-  guid.Data2 = Data2;
-  guid.Data3 = Data3;
-  guid.Data4[0] = Data4[0];
-  guid.Data4[1] = Data4[1];
-  guid.Data4[2] = Data4[2];
-  guid.Data4[3] = Data4[3];
-  guid.Data4[4] = Data4[4];
-  guid.Data4[5] = Data4[5];
-  guid.Data4[6] = Data4[6];
-  guid.Data4[7] = Data4[7];
+  guid.Data1 = values[0];
+  guid.Data2 = values[1];
+  guid.Data3 = values[2];
+  for (int i = 0; i < 8; i++)
+    guid.Data4[i] = (unsigned char)values[3 + i];
 
   return guid;
 }
@@ -143,10 +154,11 @@ GUID nsGUID::fromCharW(const wchar_t *source)
     return g;
   }
 
-  if (!wcschr(source, '{') || !wcschr(source, '}')) 
+  if (!wcschr(source, '{') || !wcschr(source, '}')) {
 		return INVALID_GUID;
+  }
 
-  GUID guid = GUID_NULL;
+  GUID guid = {};
   int Data1, Data2, Data3;
   int Data4[8] = {0};
 

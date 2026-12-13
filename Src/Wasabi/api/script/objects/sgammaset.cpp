@@ -39,18 +39,18 @@ ScriptObjectController *GammasetScriptController::getAncestorController() { retu
 
 ScriptObject *GammasetScriptController::instantiate() {
   SGammaset *xd = new SGammaset;
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   return xd->getScriptObject();
 }
 
 void GammasetScriptController::destroy(ScriptObject *o) {
   SGammaset *xd = static_cast<SGammaset *>(o->vcpu_getInterface(gammasetSoGuid));
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   delete xd;
 }
 
 void *GammasetScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for now
+  return nullptr; // no encapsulation for now
 }
 
 void GammasetScriptController::deencapsulate(void *o) {
@@ -73,7 +73,7 @@ void SGammaset::__construct()
   getScriptObject()->vcpu_setInterface(gammasetSoGuid, (void *)static_cast<SGammaset *>(this));
   getScriptObject()->vcpu_setClassName(L"Gammaset");
   getScriptObject()->vcpu_setController(gammasetController);
-  this->gammasetID = NULL;
+  this->gammasetID = nullptr;
 }
 
 SGammaset::SGammaset()
@@ -153,12 +153,12 @@ scriptVar SGammaset::script_vcpu_getID(SCRIPT_FUNCTION_PARAMS, ScriptObject *o) 
 
 scriptVar SGammaset::script_vcpu_getDefaultGammaGroup(SCRIPT_FUNCTION_PARAMS, ScriptObject *o) {
 	SCRIPT_FUNCTION_INIT;
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	SGammaset *m = static_cast<SGammaset *>(o->vcpu_getInterface(gammasetSoGuid));
 	if (m)
 	{	
 		SGammagroup *gg = new SGammagroup(m->gammasetID, -1);
-		if (gg != NULL && gg->grp != NULL) s = gg->getScriptObject();
+		if (gg != nullptr && gg->grp != nullptr) s = gg->getScriptObject();
 	}
 	return MAKE_SCRIPT_OBJECT(s);
 }
@@ -166,12 +166,12 @@ scriptVar SGammaset::script_vcpu_getDefaultGammaGroup(SCRIPT_FUNCTION_PARAMS, Sc
 scriptVar SGammaset::script_vcpu_getGammaGroup(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar name) {
 	SCRIPT_FUNCTION_INIT;
 	ASSERT(name.type == SCRIPT_STRING);
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	SGammaset *m = static_cast<SGammaset *>(o->vcpu_getInterface(gammasetSoGuid));
 	if (m)
 	{	
 		SGammagroup *gg = new SGammagroup(m->gammasetID, GET_SCRIPT_STRING(name));
-		if (gg != NULL) s = gg->getScriptObject();
+		if (gg != nullptr) s = gg->getScriptObject();
 	}
 	return MAKE_SCRIPT_OBJECT(s);
 }
@@ -179,12 +179,12 @@ scriptVar SGammaset::script_vcpu_getGammaGroup(SCRIPT_FUNCTION_PARAMS, ScriptObj
 scriptVar SGammaset::script_vcpu_enumGammaGroup(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar n) {
 	SCRIPT_FUNCTION_INIT;
 	ASSERT(n.type == SCRIPT_INT);
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	SGammaset *m = static_cast<SGammaset *>(o->vcpu_getInterface(gammasetSoGuid));
 	if (m)
 	{	
 		SGammagroup *gg = new SGammagroup(m->gammasetID, GET_SCRIPT_INT(n));
-		if (gg != NULL) s = gg->getScriptObject();
+		if (gg != nullptr) s = gg->getScriptObject();
 	}
 	return MAKE_SCRIPT_OBJECT(s);
 }

@@ -329,7 +329,7 @@ void ObjectTable::unloadExternalClasses() {
 }
 
 void ObjectTable::unlinkClass(class_entry *e) {
-  if (e->sf != NULL && !WASABI_API_SVC->service_isvalid(WaSvc::SCRIPTOBJECT, e->sf)) return;
+  if (e->sf != nullptr && !WASABI_API_SVC->service_isvalid(WaSvc::SCRIPTOBJECT, e->sf)) return;
   ScriptObjectController *c = e->controller;
   const function_descriptor_struct *ds = c->getExportedFunctions();
   for (int j=0;j<c->getNumFunctions();j++) {
@@ -360,7 +360,7 @@ void ObjectTable::loadExternalClasses() {
 
 // returns classid. ancestorclass = 0 = Object
 int ObjectTable::registerClass(ScriptObjectController *c, waServiceFactory *sf) {
-  ASSERT(c != NULL);
+  ASSERT(c != nullptr);
 
   c->onRegisterClass(rootScriptObjectController);
 
@@ -386,7 +386,7 @@ int ObjectTable::registerClass(ScriptObjectController *c, waServiceFactory *sf) 
   }
   
   int ancestorclassid = -1;
-  if (ancestorclassname != NULL)
+  if (ancestorclassname != nullptr)
      ancestorclassid = getClassFromName(ancestorclassname);
 
   class_entry * en = new class_entry;
@@ -399,10 +399,10 @@ int ObjectTable::registerClass(ScriptObjectController *c, waServiceFactory *sf) 
   en->ancestorclassid = ancestorclassid;
   en->instantiable = c->getInstantiable();
   en->referenceable = c->getReferenceable();
-  en->external = sf != NULL;
+  en->external = sf != nullptr;
   en->sf = sf;
   classes.addItem(en);
-  dlfAddClassRef(c, NULL); // FG> fucko
+  dlfAddClassRef(c, nullptr); // FG> fucko
   return classes.getNumItems()-1;
 }
 
@@ -499,7 +499,7 @@ int ObjectTable::getClassFromGuid(GUID g) {
 
 const wchar_t *ObjectTable::getClassName(int classid) {
   class_entry *e =getClassEntry(classid);
-  if (!e) return NULL;
+  if (!e) return nullptr;
   return e->classname;
 }
 
@@ -559,14 +559,14 @@ int ObjectTable::isClassReferenceable(int classid) {
 
 ScriptObject *ObjectTable::instantiate(int classid) {
   class_entry *e = getClassEntry(classid);
-  if (!e) return NULL;
+  if (!e) return nullptr;
   ScriptObject *o = e->controller->instantiate();
   return o;
 }
 
 void *ObjectTable::encapsulate(int classid, ScriptObject *o) {
   class_entry *e = getClassEntry(classid);
-  if (!e) return NULL;
+  if (!e) return nullptr;
   void *itf = e->controller->encapsulate(o);
   if (itf) 
     o->vcpu_setInterface(e->classGuid, itf);
@@ -630,7 +630,7 @@ int ObjectTable::dlfAddRef(ScriptObjectController *o, int i, void *host) {
     e.DLFid = id;
 //    DebugString("  s = %08X\n", s);
 //    DebugString("  s[i] = %08X\n", s[i]);
-    ASSERT(s != NULL);
+    ASSERT(s != nullptr);
     e.functionName = const_cast<wchar_t *>(s[i].function_name);
 //    DebugString("  %s\n", e.functionName);
     e.nparams = s[i].nparams;
@@ -639,7 +639,7 @@ int ObjectTable::dlfAddRef(ScriptObjectController *o, int i, void *host) {
     VCPU::setupDLFFunction(e.ptr, e.nparams, id, &e);
   } 
   VCPU::DLF_addref(s[i].physical_ptr, s[i].nparams);
-  if (host != NULL) {
+  if (host != nullptr) {
     hostrefstruct *r = new hostrefstruct;
     r->host = host;
     r->nargs = s[i].nparams;
@@ -678,9 +678,9 @@ int ObjectTable::checkScript(SystemObject *o) {
   for (int i=0;i<l->getNumItems();i++) {
     if (l->enumItem(i) == -1) {
 //#ifdef WASABI_COMPILE_WNDMGR
-//      WASABI_API_WNDMGR->messageBox("Error while loading a script, a component is missing", "Oops", 0, "", NULL);
+//      WASABI_API_WNDMGR->messageBox("Error while loading a script, a component is missing", "Oops", 0, "", nullptr);
 //#else
-//      MessageBox(NULL, "Error while loading a script, a component is missing", "Oops", 0);
+//      MessageBox(nullptr, "Error while loading a script, a component is missing", "Oops", 0);
 //#endif
 //      return 0;
     } else {
@@ -692,18 +692,18 @@ int ObjectTable::checkScript(SystemObject *o) {
 
 ScriptObjectController *ObjectTable::getController(GUID g) {
   int i = getClassFromGuid(g);
-  if (i == -1) return NULL;
+  if (i == -1) return nullptr;
   class_entry *e = getClassEntry(i);
   if (e)
     return e->controller;  
-  return NULL;
+  return nullptr;
 }
 
 class_entry *ObjectTable::getClassEntry(int classid) {
   for (int i=0;i<classes.getNumItems();i++)  
     if (classes[i]->classid == classid)
       return classes[i];
-  return NULL;
+  return nullptr;
 }
 
 #ifdef _NOSTUDIO
@@ -720,7 +720,7 @@ int ObjectTable::validateMember(int classid, char *member, ControlBlock *parms, 
             wrongParametersNumber(member, s->nparams);
           for (int k=0;k<s->nparams&&!r;k++) { 
             int b = s->param[k];
-            if (p == NULL) { 
+            if (p == nullptr) { 
               wrongParametersNumber(member, s->nparams);
             }
             if (!::isDescendant(p, b)) { 

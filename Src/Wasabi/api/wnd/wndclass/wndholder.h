@@ -60,7 +60,7 @@ class WindowHolder : public Dispatchable
 };
 
 inline ifc_window *WindowHolder::onInsertWindow(GUID g, const wchar_t *groupid) {  
-  return _call(WNDHOLDER_ONINSERTWINDOW, (ifc_window *)NULL, g, groupid);
+  return _call(WNDHOLDER_ONINSERTWINDOW, (ifc_window *)nullptr, g, groupid);
 }
 
 inline void WindowHolder::onRemoveWindow(int def) {  
@@ -76,7 +76,7 @@ inline int WindowHolder::wantGroup(const wchar_t *groupid) {
 }                                             
 
 inline ifc_window *WindowHolder::getRootWndPtr() {
-  return _call(WNDHOLDER_GETROOTWNDPTR, (ifc_window *)NULL);
+  return _call(WNDHOLDER_GETROOTWNDPTR, (ifc_window *)nullptr);
 }
 
 inline GUID WindowHolder::getCurGuid() {
@@ -84,15 +84,15 @@ inline GUID WindowHolder::getCurGuid() {
 }
 
 inline const wchar_t *WindowHolder::getCurGroupId() {
-  return _call(WNDHOLDER_GETCURGROUPID, (const wchar_t *)NULL);
+  return _call(WNDHOLDER_GETCURGROUPID, (const wchar_t *)nullptr);
 }
 
 inline ifc_window *WindowHolder::getCurRootWnd() {
-  return _call(WNDHOLDER_GETCURROOTWND, (ifc_window *)NULL);
+  return _call(WNDHOLDER_GETCURROOTWND, (ifc_window *)nullptr);
 }
 
 inline const wchar_t *WindowHolder::getCurId() {
-  return _call(WNDHOLDER_GETCURID, (const wchar_t *)NULL);
+  return _call(WNDHOLDER_GETCURID, (const wchar_t *)nullptr);
 }
 
 inline int WindowHolder::acceptsGenericGuid() {
@@ -273,7 +273,7 @@ class DeferredRemove : public TimerClientDI
     }
 
     virtual int timerclient_onDeferredCallback(intptr_t p1, intptr_t p2) {
-      if (p1 == 1 && whi != NULL) whi->onRemoveWindow(0);
+      if (p1 == 1 && whi != nullptr) whi->onRemoveWindow(0);
       else return TimerClientDI::timerclient_onDeferredCallback(p1, p2);
       return 0;
     }

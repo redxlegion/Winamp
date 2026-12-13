@@ -12,17 +12,17 @@ C_Button::C_Button(ScriptObject *object) : C_GuiObject(object) {
 
 C_Button::C_Button() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_Button::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, buttonGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -43,7 +43,7 @@ C_Button::~C_Button() {
 }
 
 ScriptObject *C_Button::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_BUTTON_PARENT::getScriptObject();
 }
 
@@ -56,12 +56,12 @@ void C_Button::onActivate(int activated) {
 
 void C_Button::onLeftClick() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onleftclick_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onleftclick_id, nullptr);
 }
 
 void C_Button::onRightClick() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onrightclick_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onrightclick_id, nullptr);
 }
 
 void C_Button::setActivated(int onoff) {
@@ -80,17 +80,17 @@ void C_Button::setActivatedNoCallback(int onoff) {
 
 int C_Button::getActivated() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getactivated_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getactivated_id, nullptr));
 }
 
 void C_Button::leftClick() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), leftclick_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), leftclick_id, nullptr);
 }
 
 void C_Button::rightClick() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), rightclick_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), rightclick_id, nullptr);
 }
 
 int C_Button::loaded=0;

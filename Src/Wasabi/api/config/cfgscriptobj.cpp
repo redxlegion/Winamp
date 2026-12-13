@@ -40,7 +40,7 @@ ScriptObjectController *ConfigScriptObjectSvc::getController(int n)
     case 2:
       return configAttributeController;
   }
-  return NULL;
+  return nullptr;
 }
 
 // -----------------------------------------------------------------------------------------------------
@@ -97,7 +97,7 @@ scriptVar ConfigObject::config_newItem(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, 
 
 ConfigItemObject *ConfigObject::getItem(const wchar_t *nameorguid, ConfigObject *co) {
   int i=0;
-  ConfigItemObject *ret=NULL;
+  ConfigItemObject *ret=nullptr;
   GUID g = nsGUID::fromCharW(nameorguid);
   for (i=0;;i++) {
     CfgItem *item = WASABI_API_CONFIG->config_enumCfgItem(i);
@@ -127,7 +127,7 @@ scriptVar ConfigObject::config_getItem(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, 
   SCRIPT_FUNCTION_INIT  
   ConfigObject *co = static_cast<ConfigObject*>(o->vcpu_getInterface(CONFIG_SCRIPTOBJECT_GUID));
   ConfigItemObject *ret=getItem(GET_SCRIPT_STRING(cfgitem_name), co);
-  return MAKE_SCRIPT_OBJECT(ret ? ret->getScriptObject() : NULL);
+  return MAKE_SCRIPT_OBJECT(ret ? ret->getScriptObject() : nullptr);
 }
 
 scriptVar ConfigObject::config_getItemByGuid(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar cfgitem_guid) 
@@ -136,11 +136,11 @@ scriptVar ConfigObject::config_getItemByGuid(SCRIPT_FUNCTION_PARAMS, ScriptObjec
 //  GUID g = nsGUID::fromChar(GET_SCRIPT_STRING(guid));
 //  api->
   int i=0;
-  ConfigItemObject *ret=NULL;
+  ConfigItemObject *ret=nullptr;
   ConfigObject *co = static_cast<ConfigObject*>(o->vcpu_getInterface(CONFIG_SCRIPTOBJECT_GUID));
 
   const wchar_t *p = GET_SCRIPT_STRING(cfgitem_guid);
-  if (p == NULL) {
+  if (p == nullptr) {
     RETURN_SCRIPT_ZERO;
   }
 
@@ -164,23 +164,23 @@ scriptVar ConfigObject::config_getItemByGuid(SCRIPT_FUNCTION_PARAMS, ScriptObjec
     }
 #endif
   }
-  return MAKE_SCRIPT_OBJECT(ret ? ret->getScriptObject() : NULL);
+  return MAKE_SCRIPT_OBJECT(ret ? ret->getScriptObject() : nullptr);
 }
 
 ScriptObject *ConfigScriptObjectController::instantiate() {
   ConfigObject *c = new ConfigObject;
-  if (!c) return NULL;
+  if (!c) return nullptr;
   return c->getScriptObject();
 }
 
 void ConfigScriptObjectController::destroy(ScriptObject *o) {
   ConfigObject *obj = static_cast<ConfigObject *>(o->vcpu_getInterface(CONFIG_SCRIPTOBJECT_GUID));
-  ASSERT(obj != NULL);
+  ASSERT(obj != nullptr);
   delete obj;
 }
 
 void *ConfigScriptObjectController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for config
+  return nullptr; // no encapsulation for config
 }
 
 void ConfigScriptObjectController::deencapsulate(void *) {
@@ -212,7 +212,7 @@ ConfigItemObject::ConfigItemObject(CfgItem *_item)
 
 ConfigAttributeObject *ConfigItemObject::getAttribute(const wchar_t *name) 
 {
-  if (!item) return NULL;
+  if (!item) return nullptr;
   for (int i=0;i<item->getNumAttributes();i++) 
 	{
     if (!WCSICMP(item->enumAttribute(i), name)) 
@@ -222,14 +222,14 @@ ConfigAttributeObject *ConfigItemObject::getAttribute(const wchar_t *name)
       return o;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 ConfigAttributeObject *ConfigItemObject::newAttribute(const wchar_t *name, const wchar_t *defaultvalue) 
 {
-  if (!item) return NULL;
+  if (!item) return nullptr;
   ConfigAttributeObject *o = getAttribute(name);
-  if (o != NULL) return o;
+  if (o != nullptr) return o;
   
   item->addAttribute(name, defaultvalue);
 
@@ -247,10 +247,10 @@ scriptVar ConfigItemObject::configItem_getAttribute(SCRIPT_FUNCTION_PARAMS, Scri
 {
   SCRIPT_FUNCTION_INIT  
   ConfigItemObject *cio = static_cast<ConfigItemObject *>(o->vcpu_getInterface(CONFIGITEM_SCRIPTOBJECT_GUID));
-  ConfigAttributeObject *cao = NULL;
+  ConfigAttributeObject *cao = nullptr;
   if (cio) 
 		cao = cio->getAttribute(GET_SCRIPT_STRING(name));
-  return MAKE_SCRIPT_OBJECT(cao ? cao->getScriptObject() : NULL);
+  return MAKE_SCRIPT_OBJECT(cao ? cao->getScriptObject() : nullptr);
 }
 
 scriptVar ConfigItemObject::configItem_getGuid(SCRIPT_FUNCTION_PARAMS, ScriptObject *o) 
@@ -264,10 +264,10 @@ scriptVar ConfigItemObject::configItem_getGuid(SCRIPT_FUNCTION_PARAMS, ScriptObj
 scriptVar ConfigItemObject::configItem_newAttribute(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar name, scriptVar defval) {
   SCRIPT_FUNCTION_INIT  
   ConfigItemObject *cio = static_cast<ConfigItemObject *>(o->vcpu_getInterface(CONFIGITEM_SCRIPTOBJECT_GUID));
-  ConfigAttributeObject *cao = NULL;
+  ConfigAttributeObject *cao = nullptr;
   if (cio)
 		cao = cio->newAttribute(GET_SCRIPT_STRING(name), GET_SCRIPT_STRING(defval));
-  return MAKE_SCRIPT_OBJECT(cao ? cao->getScriptObject() : NULL);
+  return MAKE_SCRIPT_OBJECT(cao ? cao->getScriptObject() : nullptr);
 }
 
 // -----------------------------------------------------------------------------------------------------
@@ -293,7 +293,7 @@ void ConfigAttributeObject::setData(const wchar_t *data)
 
 const wchar_t *ConfigAttributeObject::getData() 
 {
-  if (!item || !attr) return NULL;
+  if (!item || !attr) return nullptr;
   static wchar_t t[WA_MAX_PATH];
   item->getData(attr, t, WA_MAX_PATH);
   return t;
@@ -354,7 +354,7 @@ scriptVar ConfigAttributeObject::configAttr_getParentItem(SCRIPT_FUNCTION_PARAMS
   SCRIPT_FUNCTION_INIT  
   ConfigAttributeObject *cao = static_cast<ConfigAttributeObject *>(o->vcpu_getInterface(CONFIGATTRIBUTE_SCRIPTOBJECT_GUID));
   if (cao) return MAKE_SCRIPT_OBJECT(cao->getParentItem()->getScriptObject());
-  return MAKE_SCRIPT_OBJECT(NULL);
+  return MAKE_SCRIPT_OBJECT(nullptr);
 }
 
 scriptVar ConfigAttributeObject::configAttr_getAttributeName(SCRIPT_FUNCTION_PARAMS, ScriptObject *o) {

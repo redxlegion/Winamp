@@ -118,7 +118,7 @@ Text::Text()
 	forceupcase = 0;
 	forcelocase = 0;
 	lastautowidth = 32;
-	textfeed = NULL;
+	textfeed = nullptr;
 	wrapped = 0;
 	valign[0] = ALIGN_CENTER;
 	valign[1] = ALIGN_CENTER;
@@ -128,7 +128,7 @@ Text::Text()
 	const GUID uioptions_guid =
 	  { 0x9149c445, 0x3c30, 0x4e04, { 0x84, 0x33, 0x5a, 0x51, 0x8e, 0xd0, 0xfd, 0xde } };
 	CfgItem *item = WASABI_API_CONFIG->config_getCfgItemByGuid(uioptions_guid);
-	if (item != NULL)
+	if (item != nullptr)
 	{
 		float f = (float)item->getDataAsFloat(L"Text Ticker Speed", 1.0f / 2.0f);
 		skipn = (int)((1.0f / f) - 1 + 0.5f);
@@ -172,7 +172,7 @@ Text::~Text()
 	{
 		viewer_delViewItem(textfeed->getDependencyPtr());
 		SvcEnum::release(textfeed);
-		textfeed = NULL;
+		textfeed = nullptr;
 	}
 	mycbid.deleteAll();
 }
@@ -363,7 +363,7 @@ int Text::getPreferences(int what)
 	const GUID options_guid =
 	  { 0x280876cf, 0x48c0, 0x40bc, { 0x8e, 0x86, 0x73, 0xce, 0x6b, 0xb4, 0x62, 0xe5 } };
 	CfgItem *item = WASABI_API_CONFIG->config_getCfgItemByGuid(options_guid);
-	if (item != NULL)
+	if (item != nullptr)
 	{
 		alt = item->getDataAsInt(L"Alternate Fonts", 0);
 		if (alt < 0 || alt > 1) alt = 0;
@@ -638,7 +638,7 @@ int Text::onBufferPaint(BltCanvas *canvas, int _w, int _h)
 		const GUID options_guid =
 		  { 0x280876cf, 0x48c0, 0x40bc, { 0x8e, 0x86, 0x73, 0xce, 0x6b, 0xb4, 0x62, 0xe5 } };
 		CfgItem *item = WASABI_API_CONFIG->config_getCfgItemByGuid(options_guid);
-		if (item != NULL)
+		if (item != nullptr)
 		{
 			alt = item->getDataAsInt(L"Alternate Fonts", 0);
 			if (alt < 0 || alt > 1) alt = 0;
@@ -660,7 +660,7 @@ int Text::onBufferPaint(BltCanvas *canvas, int _w, int _h)
 
 		// canvas may have changed because of onTextChanged !
 		canvas = render_canvas;
-		canvas->getDim(&_w, &_h, NULL);
+		canvas->getDim(&_w, &_h, nullptr);
 
 		RECT r = {0, 0, _w, _h};
 
@@ -917,7 +917,7 @@ void Text::timerCallback(int id)
 		const GUID uioptions_guid =
 		  { 0x9149c445, 0x3c30, 0x4e04, { 0x84, 0x33, 0x5a, 0x51, 0x8e, 0xd0, 0xfd, 0xde } };
 		CfgItem *item = WASABI_API_CONFIG->config_getCfgItemByGuid(uioptions_guid);
-		if (item != NULL)
+		if (item != nullptr)
 		{
 			float f = (float)item->getDataAsFloat(L"Text Ticker Speed", 1.0f / 2.0f);
 			skipn = (int)((1.0f / f) - 1 + 0.5f);
@@ -928,10 +928,10 @@ void Text::timerCallback(int id)
 	if (id == TICKER_RESET_ALTNAME)
 	{
 		killTimer(id);
-		setAlternateName(NULL);
+		setAlternateName(nullptr);
 	}
 
-	if (getAlternateName() == NULL || !*getAlternateName())
+	if (getAlternateName() == nullptr || !*getAlternateName())
 	{
 
 		if (id == TICKER_TIMER_POS)
@@ -1145,7 +1145,7 @@ void Text::advanceTicker(int *upd)
 				}
 			}
 		}
-		if (textpos != oldpos && upd != NULL) *upd = 1;
+		if (textpos != oldpos && upd != nullptr) *upd = 1;
 	}
 }
 
@@ -1359,7 +1359,7 @@ void Text::setDisplay(int disp)
 		viewer_delViewItem(textfeed->getDependencyPtr());
 		feed_id = L"";
 		SvcEnum::release(textfeed);
-		textfeed = NULL;
+		textfeed = nullptr;
 	}
 	display = disp;
 	if (isPostOnInit()) initDisplay();
@@ -1389,7 +1389,7 @@ void Text::setText(const wchar_t *t)
 const wchar_t *Text::parseText(const wchar_t *s)
 {
 	static wchar_t t[4096];
-	if (!s) return NULL;
+	if (!s) return nullptr;
 	WCSCPYN(t, s, 4096);
 	wchar_t *p = t;
 	while (p && *p && *(p + 1))
@@ -1426,7 +1426,7 @@ const wchar_t *Text::getPrintedText()
 		name = deftext.getValue();
 	if (!name || !*name)
 		name = getName();
-	if (name == NULL)
+	if (name == nullptr)
 		return L"";
 
 #if defined(WASABI_STATICVARMGR) || !defined(WASABINOMAINAPI)
@@ -1434,7 +1434,7 @@ const wchar_t *Text::getPrintedText()
 	if (wantTranslation())
 	{
 		StringW *s = PublicVarManager::translate(name, getGuiObject());
-		if (s != NULL)
+		if (s != nullptr)
 		{
 			printedtxt.swap(s);
 			delete s;
@@ -1457,7 +1457,7 @@ void Text::onSetName()
 
 const wchar_t *Text::getAlternateName(void)
 {
-	if (alternatename.isempty()) return NULL;
+	if (alternatename.isempty()) return nullptr;
 	return alternatename;
 }
 
@@ -1535,7 +1535,7 @@ void Text::addCBSource(const wchar_t *cbsource)
 
 int Text::getTextWidth()
 {
-	const wchar_t *txt = getAlternateName() ? getAlternateName() : isInited() ? getName() : NULL;
+	const wchar_t *txt = getAlternateName() ? getAlternateName() : isInited() ? getName() : nullptr;
 	if (!txt) txt = deftext.getValue();
 	if (!txt) return 0;
 #ifdef WA3COMPATIBILITY
@@ -1552,7 +1552,7 @@ int Text::getTextWidth()
 	const GUID options_guid =
 	  { 0x280876cf, 0x48c0, 0x40bc, { 0x8e, 0x86, 0x73, 0xce, 0x6b, 0xb4, 0x62, 0xe5 } };
 	CfgItem *item = WASABI_API_CONFIG->config_getCfgItemByGuid(options_guid);
-	if (item != NULL)
+	if (item != nullptr)
 	{
 		alt = item->getDataAsInt(L"Alternate Fonts", 0);
 		if (alt < 0 || alt > 1) alt = 0;
@@ -1588,12 +1588,12 @@ void Text::registerToTextFeedService()
 		viewer_delViewItem(textfeed->getDependencyPtr());
 		feed_id = L"";
 		SvcEnum::release(textfeed);
-		textfeed = NULL;
+		textfeed = nullptr;
 	}
 
 	if (!displaystr.isempty()) textfeed = TextFeedEnum(displaystr).getFirst();
 
-	if (textfeed != NULL)
+	if (textfeed != nullptr)
 	{
 		feed_id = displaystr;
 		viewer_addViewItem(textfeed->getDependencyPtr());
@@ -1675,20 +1675,20 @@ const wchar_t *TextScriptController::getAncestorClassName()
 ScriptObject *TextScriptController::instantiate()
 {
 	Text *t = new Text;
-	ASSERT(t != NULL);
+	ASSERT(t != nullptr);
 	return t->getScriptObject();
 }
 
 void TextScriptController::destroy(ScriptObject *o)
 {
 	Text *t = static_cast<Text *>(o->vcpu_getInterface(textGuid));
-	ASSERT(t != NULL);
+	ASSERT(t != nullptr);
 	delete t;
 }
 
 void *TextScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for text yet
+	return nullptr; // no encapsulation for text yet
 }
 
 void TextScriptController::deencapsulate(void *o)
@@ -1740,8 +1740,8 @@ scriptVar Text::script_vcpu_getText(SCRIPT_FUNCTION_PARAMS, ScriptObject *o)
 	{
 		const wchar_t *from = t->getPrintedText();
 		// BU rewrote in response to talkback for 489
-		if (from == NULL || *from == '\0') from = t->getLastText();
-		if (from == NULL || *from == '\0') from = L"";
+		if (from == nullptr || *from == '\0') from = t->getLastText();
+		if (from == nullptr || *from == '\0') from = L"";
 		WCSCPYN(s_txt, from, 4096);
 		return MAKE_SCRIPT_STRING(s_txt);
 	}

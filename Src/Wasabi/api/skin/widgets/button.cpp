@@ -46,18 +46,18 @@ const wchar_t *ButtonScriptController::getAncestorClassName() {
 
 ScriptObject *ButtonScriptController::instantiate() {
   Wasabi::Button *b = new Wasabi::Button;
-  ASSERT(b != NULL);
+  ASSERT(b != nullptr);
   return b->getScriptObject();
 }
 
 void ButtonScriptController::destroy(ScriptObject *o) {
   Wasabi::Button *b = static_cast<Wasabi::Button *>(o->vcpu_getInterface(buttonGuid));
-  ASSERT(b != NULL);
+  ASSERT(b != nullptr);
   delete b;
 }
 
 void *ButtonScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for buttojn yet
+  return nullptr; // no encapsulation for buttojn yet
 }
 
 void ButtonScriptController::deencapsulate(void *o) {
@@ -107,7 +107,7 @@ Wasabi::Button::Button() {
   getScriptObject()->vcpu_setInterface(buttonGuid, (void *)static_cast<Button*>(this));
   getScriptObject()->vcpu_setClassName(L"Button");
   getScriptObject()->vcpu_setController(buttonController);
-  cbtarget = NULL;
+  cbtarget = nullptr;
   setBorders(FALSE);
   xuihandle = newXuiHandle();
 	CreateXMLParameters(xuihandle);	
@@ -322,7 +322,7 @@ void Wasabi::Button::onLeftPush(int x, int y) {
         if (!go) 
 				{
           ScriptObject *so = WASABI_API_MAKI->maki_findObject(action_target);
-          if (so != NULL)
+          if (so != nullptr)
             go = static_cast<GuiObject *>(so->vcpu_getInterface(guiObjectGuid));
         }
         if (go) {
@@ -340,7 +340,7 @@ void Wasabi::Button::onLeftPush(int x, int y) {
           int _x = x;
           int _y = y;
           clientToScreen(&_x, &_y);
-          act->onAction(actionstr, getParam(), _x, _y, NULL, 0, this);
+          act->onAction(actionstr, getParam(), _x, _y, nullptr, 0, this);
           SvcEnum::release(act);
         }
       }
@@ -364,7 +364,7 @@ void Wasabi::Button::onRightPush(int x, int y) {
         GuiObject *go = getGuiObject()->guiobject_findObject(action_target);
         if (!go) {
           ScriptObject *so = WASABI_API_MAKI->maki_findObject(action_target);
-          if (so != NULL)
+          if (so != nullptr)
             go = static_cast<GuiObject *>(so->vcpu_getInterface(guiObjectGuid));
         }
         if (go) {
@@ -381,11 +381,11 @@ void Wasabi::Button::onRightPush(int x, int y) {
         svc_action *act = ActionEnum(actionstr).getNext();
         if (act) {
           const wchar_t *par = getParam();
-          if (par == NULL || *par == 0) par = L"1";
+          if (par == nullptr || *par == 0) par = L"1";
           int _x = x;
           int _y = y;
           clientToScreen(&_x, &_y);
-          disablenextcontextmenu = act->onAction(actionstr, par, _x, _y, NULL, 0, this);
+          disablenextcontextmenu = act->onAction(actionstr, par, _x, _y, nullptr, 0, this);
           SvcEnum::release(act);
         }
       }
@@ -410,7 +410,7 @@ int Wasabi::Button::getPreferences(int what) {
 int Wasabi::Button::onShowWindow(Container *c, GUID guid, const wchar_t *groupid) 
 {
   if(!param) return 1;
-  if (groupid != NULL && !WCSICMP(groupid, param)) 
+  if (groupid != nullptr && !WCSICMP(groupid, param)) 
 	{
     setActivatedButton(1);
     return 1;
@@ -427,7 +427,7 @@ int Wasabi::Button::onShowWindow(Container *c, GUID guid, const wchar_t *groupid
 
 int Wasabi::Button::onHideWindow(Container *c, GUID guid, const wchar_t *groupid) {
   if(!param) return 1;
-  if (groupid != NULL && !WCSICMP(groupid, param)) {
+  if (groupid != nullptr && !WCSICMP(groupid, param)) {
     setActivatedButton(0);
     return 1;
   }

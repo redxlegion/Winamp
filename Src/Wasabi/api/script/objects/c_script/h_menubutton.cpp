@@ -7,23 +7,23 @@
 
 H_MenuButton::H_MenuButton(ScriptObject *o) : H_GuiObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_MenuButton::H_MenuButton() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_MenuButton::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, menuButtonGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &menuButtonGuid);
 
@@ -43,7 +43,7 @@ H_MenuButton::~H_MenuButton() {
 }
 
 ScriptObject *H_MenuButton::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_MENUBUTTON_PARENT::getHookedObject();
 }
 

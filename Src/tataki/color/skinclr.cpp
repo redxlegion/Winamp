@@ -4,8 +4,8 @@
 
 static const int *skin_iterator = 0;
 
-SkinColor::SkinColor(const wchar_t *_name, const wchar_t *colorgroup)
-: FilteredColor(0, (colorgroup == NULL || !*colorgroup) ? L"Text" : colorgroup)
+SkinColor::SkinColor(const wchar_t *_name, const wchar_t *colorgroup) noexcept
+: FilteredColor(0, (colorgroup == nullptr || !*colorgroup) ? L"Text" : colorgroup)
 {
 	name = 0;
 	latest_iteration = -1;
@@ -28,22 +28,22 @@ ARGB32 SkinColor::v(ARGB32 defaultColor)
 
 	if (!iteratorValid())
 	{
-		val = NULL;	// pointer now invalid, must re-get
+		val = nullptr;	// pointer now invalid, must re-get
 		latest_iteration = *skin_iterator;	// and then we'll be current
 		// new pointer please
 
-		const wchar_t *grp = NULL;
+		const wchar_t *grp = nullptr;
 		ARGB32 r;
 		if (dooverride)
 			r = color_override;
 		else
 			r = WASABI_API_PALETTE->getColorElement(name, &grp);
-		if (ovr_grp == NULL && grp != NULL) 
+		if (ovr_grp == nullptr && grp != nullptr) 
 			setColorGroup(grp);
 		FilteredColor::setColor(r);
 		val = getColorRef();
 	}
-	if (val == NULL) return defaultColor;
+	if (val == nullptr) return defaultColor;
 
 	return *val;
 }
@@ -52,10 +52,10 @@ void SkinColor::setElementName(const wchar_t *_name)
 {
 	if (name) free(name);
 	if (_name)
-		name = _wcsdup(_name);
+		name = WASABI_WCSDUP(_name);
 	else
 		name = 0;
-	val = NULL;
+	val = nullptr;
 	latest_iteration = 0;
 }
 
@@ -69,10 +69,10 @@ void SkinColor::setColor(ARGB32 c)
 int SkinColor::iteratorValid()
 {
 	// fetch iterator pointer if necessary
-	if (skin_iterator == NULL)
+	if (skin_iterator == nullptr)
 	{
 		skin_iterator = WASABI_API_PALETTE->getSkinPartIteratorPtr();
-		ASSERT(skin_iterator != NULL);
+		ASSERT(skin_iterator != nullptr);
 	}
 
 	// see if we're current
@@ -84,7 +84,7 @@ const wchar_t *SkinColor::getColorName() { return name; }
 
 ARGB32 SkinColor::GetColor(const wchar_t *name, const wchar_t *group, ARGB32 defaultColor)
 {
-		const wchar_t *colorGroup = NULL;
+		const wchar_t *colorGroup = nullptr;
 		const ARGB32 *color = WASABI_API_PALETTE->getColorElementRef(name, &colorGroup);
 
 		if (!color)
@@ -109,7 +109,7 @@ ARGB32 SkinColor::GetColor(const wchar_t *name, const wchar_t *group, ARGB32 def
 
 bool SkinColor::TryGetColor(ARGB32 *returned_color, const wchar_t *name, const wchar_t *group)
 {
-		const wchar_t *colorGroup = NULL;
+		const wchar_t *colorGroup = nullptr;
 		const ARGB32 *color = WASABI_API_PALETTE->getColorElementRef(name, &colorGroup);
 
 		if (!color)

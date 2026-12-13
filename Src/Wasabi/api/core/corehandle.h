@@ -136,7 +136,7 @@ public:
     @param playstring   Playstring of the next file to be played.
     @param destination  Output to be used for the next file.
   */
-  int setNextFile(const char *playstring, const char *destination=NULL);
+  int setNextFile(const char *playstring, const char *destination=nullptr);
 
   /**
     Get the playback status of the core.

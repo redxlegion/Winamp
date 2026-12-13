@@ -1,6 +1,7 @@
-#include <windows.h>
-#include <shlobj.h>
-#include "../winamp/out.h"
+#include <bfc/platform/platform.h>
+#include <bfc/wasabi_std.h>
+
+#include "../../winamp/out.h"
 
 #define PI_VER2 "v1.2"
 
@@ -10,43 +11,40 @@
 #define PI_VER PI_VER2 " (x86)"
 #endif */
 
-int getwrittentime();
-int getoutputtime();
+/*
+  The functions are prefixed, because the plain names clash with the ones
+  of the C library when the plugin is built as C++.
+*/
+
+int out_getwrittentime();
+int out_getoutputtime();
 
 int srate, numchan, bps, active;
 volatile int writtentime, w_offset;
 
-
-BOOL WINAPI _DllMainCRTStartup(HANDLE hInst, ULONG ul_reason_for_call, LPVOID lpReserved)
-{
-	return TRUE;
-}
-
-Out_Module out;
-
 static int last_pause=0;
 
-void config(HWND hwnd)
+void out_config(HWND hwnd)
 {
 }
 
-void about(HWND hwnd)
+void out_about(HWND hwnd)
 {
 }
 
-void init()
+void out_init()
 {
 }
 
-void quit()
+void out_quit()
 {
 }
 
 int start_t;
 
-int open(int samplerate, int numchannels, int bitspersamp, int bufferlenms, int prebufferms)
+int out_open(int samplerate, int numchannels, int bitspersamp, int bufferlenms, int prebufferms)
 {
-	start_t=GetTickCount();
+	start_t=Wasabi::Std::getTickCount();
  	w_offset = writtentime = 0;
 	active=1;
 	numchan = numchannels;
@@ -55,60 +53,60 @@ int open(int samplerate, int numchannels, int bitspersamp, int bufferlenms, int 
 	return 1;
 }
 
-void close()
+void out_close()
 {
 }
 
-int write(char *buf, int len)
+int out_write(char *buf, int len)
 {
 	writtentime += len;
 	return 0;
 }
 
-int canwrite()
+int out_canwrite()
 {
 	if (last_pause) return 0;
-	if (getwrittentime() < getoutputtime()+MulDiv(65536,1000,srate*bps*numchan/8)) return 65536;
+	if (out_getwrittentime() < out_getoutputtime()+MulDiv(65536,1000,srate*bps*numchan/8)) return 65536;
 	return 0;
 }
 
-int isplaying()
+int out_isplaying()
 {
 	return 0;
 }
 
-int pause(int pause)
+int out_pause(int pause)
 {
 	int t=last_pause;
-	if (!last_pause && pause) { w_offset+=GetTickCount()-start_t;  writtentime=0; }
-	if (last_pause && !pause) { start_t=GetTickCount(); }
+	if (!last_pause && pause) { w_offset+=Wasabi::Std::getTickCount()-start_t;  writtentime=0; }
+	if (last_pause && !pause) { start_t=Wasabi::Std::getTickCount(); }
 	last_pause=pause;
 	return t;
 }
 
-void setvolume(int volume)
+void out_setvolume(int volume)
 {
 }
 
-void setpan(int pan)
+void out_setpan(int pan)
 {
 }
 
-void flush(int t)
+void out_flush(int t)
 {
   w_offset=t;
-  start_t=GetTickCount();
+  start_t=Wasabi::Std::getTickCount();
   writtentime=0;
 }
-	
-int getoutputtime()
+
+int out_getoutputtime()
 {
 	if (last_pause)
 		return w_offset;
-	return GetTickCount()-start_t + w_offset;
+	return Wasabi::Std::getTickCount()-start_t + w_offset;
 }
 
-int getwrittentime()
+int out_getwrittentime()
 {
 	int t=srate*numchan,l;
 	int ms=writtentime;
@@ -130,30 +128,30 @@ int getwrittentime()
 
 Out_Module out = {
 	OUT_VER,
-	"Nullsoft NULL Output " PI_VER2
+	(char *)"Nullsoft NULL Output " PI_VER2
 	
 	,
 	65,
 	0, // hmainwindow
 	0, // hdllinstance
-	config,
-	about,
-	init,
-	quit,
-	open,
-	close,
-	write,
-	canwrite,
-	isplaying,
-	pause,
-	setvolume,
-	setpan,
-	flush,
-	getoutputtime,
-	getwrittentime
+	out_config,
+	out_about,
+	out_init,
+	out_quit,
+	out_open,
+	out_close,
+	out_write,
+	out_canwrite,
+	out_isplaying,
+	out_pause,
+	out_setvolume,
+	out_setpan,
+	out_flush,
+	out_getoutputtime,
+	out_getwrittentime
 };
 
-__declspec( dllexport ) Out_Module * winampGetOutModule()
+extern "C" WASABI_PLUGIN_EXPORT Out_Module * winampGetOutModule()
 {
 	return &out;
 }

@@ -9,4 +9,4 @@
 #include <precomp.h>
 #include "api_service.h"
 
-api_service *serviceApi = NULL;
+api_service *serviceApi = nullptr;

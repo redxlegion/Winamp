@@ -11,13 +11,13 @@ END_DISPATCH;
 
 SkinCursor::SkinCursor(const wchar_t *elementid) {
   name = elementid;
-  cursor = NULL;
+  cursor = nullptr;
   WASABI_API_SYSCB->syscb_registerCallback(static_cast<SkinCallbackI *>(this));
 }
 
 SkinCursor::SkinCursor() {
   WASABI_API_SYSCB->syscb_registerCallback(static_cast<SkinCallbackI *>(this));
-  cursor = NULL;
+  cursor = nullptr;
 }
 
 SkinCursor::~SkinCursor() {
@@ -25,7 +25,7 @@ SkinCursor::~SkinCursor() {
 }
 
 OSCURSORHANDLE SkinCursor::getOSHandle() {
-  if (cursor == NULL && !name.isempty()) {
+  if (cursor == nullptr && !name.isempty()) {
     cursor = WASABI_API_SKIN->cursor_request(name);
   }
   return cursor;
@@ -37,7 +37,7 @@ int SkinCursor::skincb_onReset() {
 }
 
 void SkinCursor::reset() {
-  cursor = NULL;
+  cursor = nullptr;
 }
 
 void SkinCursor::setCursorElementId(const wchar_t *id) {

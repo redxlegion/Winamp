@@ -7,6 +7,8 @@
 **/
 
 #include <locale.h>
+#include <wchar.h>
+#include <string.h>
 #include "main.h"
 #include "language.h"
 #include "../nu/AutoWide.h"
@@ -78,7 +80,7 @@ void ReadHashFileDetails(char* data, DWORD datalen)
 				id = atoi(s);
 				if(!id)
 				{
-					lstrcpyn(id_str, s, sizeof(id_str));
+					strncpy_s(id_str, sizeof(id_str), s, _TRUNCATE);
 				}
 			}
 			*CharPrev(p,u) = '\n';
@@ -139,11 +141,11 @@ void ReadHashFileDetails(char* data, DWORD datalen)
 					/*if(*t == 1) wsprintf(a,"%s %d (%s)\n", s, *t, t+1);
 					else wsprintf(a,"%s %s (%d)\n", s, t+1, *t);*/
 					if(*t == 1)	// int_id
-						lstrcpyn(tempList->str, t+1, sizeof(tempList->str));
+						strncpy_s(tempList->str, sizeof(tempList->str), t+1, _TRUNCATE);
 					else		// string_id
-						lstrcpyn(tempList->str, t+1, *t/*sizeof(tempList->str)*/);
+						strncpy_s(tempList->str, *t/*sizeof(tempList->str)*/, t+1, _TRUNCATE);
 
-					lstrcpyn(tempList->hash, s, sizeof(tempList->hash));
+					strncpy_s(tempList->hash, sizeof(tempList->hash), s, _TRUNCATE);
 					if(id) tempList->id = id;
 
 					switch(id)
@@ -167,7 +169,7 @@ void ReadHashFileDetails(char* data, DWORD datalen)
 							// only do if there's no id from atoi (indicates a custom resource id)
 							if(!id)
 							{
-								lstrcpyn(tempList->id_str, id_str, sizeof(tempList->id_str));
+								strncpy_s(tempList->id_str, sizeof(tempList->id_str), id_str, _TRUNCATE);
 								customList.push_back(tempList);
 							}
 							break;
@@ -252,7 +254,7 @@ char* Language::GetString(HINSTANCE hinst, HINSTANCE owner, UINT uID, char *str,
 	{
 		if (hinst == owner || !LoadStringA(owner, uID, str, (int)maxlen))
 		{
-			lstrcpynA(str, "Error loading string", (int)maxlen);
+			strncpy_s(str, (int)maxlen, "Error loading string", _TRUNCATE);
 		}
 	}
 	return str;
@@ -280,7 +282,7 @@ wchar_t* Language::GetStringW(HINSTANCE hinst, HINSTANCE owner, UINT uID, wchar_
 	{
 		if (hinst == owner || !LoadStringW(owner, uID, str, (int)maxlen))
 		{
-			lstrcpynW(str, L"Error loading string", (int)maxlen);
+			wcsncpy_s(str, (int)maxlen, L"Error loading string", _TRUNCATE);
 		}
 	}
 	return str;
@@ -306,7 +308,7 @@ char* Language::GetStringFromGUID(const GUID guid, HINSTANCE owner, UINT uID, ch
 	{
 		if (!LoadStringA(owner, uID, str, (int)maxlen))
 		{
-			lstrcpynA(str, "Error loading string", (int)maxlen);
+			strncpy_s(str, (int)maxlen, "Error loading string", _TRUNCATE);
 		}
 	}
 	return str;
@@ -332,7 +334,7 @@ wchar_t* Language::GetStringFromGUIDW(const GUID guid, HINSTANCE owner, UINT uID
 	{
 		if (!LoadStringW(owner, uID, str, (int) maxlen))
 		{
-			lstrcpynW(str, L"Error loading string", (int) maxlen);
+			wcsncpy_s(str, (int) maxlen, L"Error loading string", _TRUNCATE);
 		}
 	}
 	return str;
@@ -654,7 +656,7 @@ static int load_extra_lng(BOOL force)
 			if (!force)
 				PathCombineW(extra_lang_path, LANGDIR, lang_identifier);
 			else
-				lstrcpynW(extra_lang_path, lang_directory, MAX_PATH);
+				wcsncpy_s(extra_lang_path, MAX_PATH, lang_directory, _TRUNCATE);
 
 			PathCombineW(lng_file, extra_lang_path, L"*.lng");
 			WIN32_FIND_DATAW find_data = {0};
@@ -994,9 +996,9 @@ HINSTANCE Language::StartLanguageSupport(HINSTANCE hinstance, const GUID guid)
 			if(!h)	// possible fallback usage if things failed to work on guid look up
 			{		// though wouldn't be reliable if people change the lng file names
 				wchar_t tmpfile[MAX_PATH], *t = 0;
-				lstrcpynW(tmpfile,p,MAX_PATH);
+				wcsncpy_s(tmpfile, MAX_PATH, p, _TRUNCATE);
 				t = scanstr_backW(tmpfile, L".", NULL);
-				lstrcpynW(t,L".lng",MAX_PATH);
+				wcsncpy_s(t, MAX_PATH, L".lng", _TRUNCATE);
 				h = langManager->FindDllHandleByStringW(tmpfile);
 			}
 

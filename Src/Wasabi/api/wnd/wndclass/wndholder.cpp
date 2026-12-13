@@ -28,28 +28,28 @@ START_DISPATCH;
 END_DISPATCH;
 
 WindowHolderI::WindowHolderI() {
-  wnd = NULL; 
-  dr = NULL;
+  wnd = nullptr; 
+  dr = nullptr;
   generic_guid = 1;
   generic_group = 1;
   cur_guid = INVALID_GUID;
-  cur_groupid = NULL;
-  wc_svc = NULL;
+  cur_groupid = nullptr;
+  wc_svc = nullptr;
   WASABI_API_WNDMGR->wndholder_register(this);
 }
 
 WindowHolderI::~WindowHolderI() {
   delete dr;
-  if (wnd != NULL) {
+  if (wnd != nullptr) {
     if (wc_svc) {
       ifc_window *w = wnd;
-      wnd = NULL;
+      wnd = nullptr;
       wc_svc->destroyWindow(w);
       SvcEnum::release(wc_svc);
-      wc_svc = NULL;
+      wc_svc = nullptr;
     } else {
       ifc_window *w = wnd;
-      wnd = NULL;
+      wnd = nullptr;
       WASABI_API_SKIN->group_destroy(w);
     }
   }
@@ -63,7 +63,7 @@ ifc_window *WindowHolderI::onInsertWindow(GUID g, const wchar_t *groupid)
   cancelDeferredRemove();
 
   defered_guid = INVALID_GUID;
-  if (wnd != NULL) return NULL;
+  if (wnd != nullptr) return nullptr;
 
   cur_groupid = groupid;
   if (g != INVALID_GUID) 
@@ -75,7 +75,7 @@ ifc_window *WindowHolderI::onInsertWindow(GUID g, const wchar_t *groupid)
   } else
     cur_id = groupid;
 
-  wnd = createWindow(g == INVALID_GUID ? NULL : &g, groupid);
+  wnd = createWindow(g == INVALID_GUID ? nullptr : &g, groupid);
   if (!wnd) {
     cur_guid = INVALID_GUID;
     cur_id = L"";
@@ -98,26 +98,26 @@ void WindowHolderI::onRemoveWindow(int deferred) {
     dr->post();
     return;
   }
-  if (wnd != NULL) {
+  if (wnd != nullptr) {
     ifc_window *w = getCurRootWnd();
     onRemove(w, cur_id);
     destroyWindow();
     cur_guid = INVALID_GUID;
-    cur_groupid = NULL;
+    cur_groupid = nullptr;
     defered_guid = INVALID_GUID;
   }
 }
 
 void WindowHolderI::cancelDeferredRemove() {
   delete dr;
-  dr = NULL;
+  dr = nullptr;
 }
 
 void WindowHolderI::wndholder_onNeedReloadGroup(const wchar_t *id) 
 {
   if (cur_groupid.isempty()) return;
   ifc_window *w = getCurRootWnd();
-  if (w == NULL) return;
+  if (w == nullptr) return;
   if (w->isInited() && !WCSICMP(cur_groupid, id)) 
 	{
     onRemove(w, cur_id);
@@ -129,15 +129,15 @@ void WindowHolderI::wndholder_onNeedReloadGroup(const wchar_t *id)
 
 ifc_window *WindowHolderI::createWindow(const GUID *g, const wchar_t *groupid) 
 {
-	ASSERT(wnd == NULL);
-	if (g != NULL && *g != INVALID_GUID) {
+	ASSERT(wnd == nullptr);
+	if (g != nullptr && *g != INVALID_GUID) {
 		wc_svc = WindowCreateByGuidEnum(*g).getFirst();
 		if (wc_svc)
 		wnd = wc_svc->createWindowByGuid(*g, getRootWndPtr());
 	}
-	else if (groupid != NULL) 
+	else if (groupid != nullptr) 
 	{
-		wc_svc = NULL;
+		wc_svc = nullptr;
 		wnd = WASABI_API_SKIN->group_create(groupid);
 	}
 	if (wnd) {
@@ -150,23 +150,23 @@ ifc_window *WindowHolderI::createWindow(const GUID *g, const wchar_t *groupid)
 }
 
 void WindowHolderI::destroyWindow() {
-  ASSERT(wnd != NULL);
+  ASSERT(wnd != nullptr);
 
   ifc_window *w = wnd->getDesktopParent();
 
   if (wc_svc) {
     ifc_window *w = wnd;
-    wnd = NULL;
+    wnd = nullptr;
     wc_svc->destroyWindow(w);
     SvcEnum::release(wc_svc);
-    wc_svc = NULL;
+    wc_svc = nullptr;
   } else {
     ifc_window *w = wnd;
-    wnd = NULL;
+    wnd = nullptr;
     WASABI_API_SKIN->group_destroy(w);
   }
 
-  if (w != NULL) {
+  if (w != nullptr) {
     if (w->getInterface(layoutGuid)) {
       static_cast<Layout *>(w)->updateTransparency();
     }
@@ -210,14 +210,14 @@ int WindowHolderI::wantGroup(const wchar_t *groupid)
 }
 
 GUID *WindowHolderI::getFirstAcceptedGuid() {
-  if (accepted_guids.getNumItems() == 0) return NULL;
+  if (accepted_guids.getNumItems() == 0) return nullptr;
   return accepted_guids.enumItem(0);
 }
 
 const wchar_t *WindowHolderI::getFirstAcceptedGroup() 
 {
   if (accepted_guids.getNumItems() == 0) 
-		return NULL;
+		return nullptr;
   return 
 		accepted_groups.enumItem(0)->getValue();
 }
@@ -273,7 +273,7 @@ int WindowHolderWnd::handleTransparency() {
 int WindowHolderWnd::onInit() {
   WINDOWHOLDER_PARENT::onInit();
   if (isVisible() && autoopen && getFirstAcceptedGuid()) {
-    onInsertWindow(*getFirstAcceptedGuid(), NULL);
+    onInsertWindow(*getFirstAcceptedGuid(), nullptr);
   } else if (isVisible() && autoopen && getFirstAcceptedGroup()) {
     onInsertWindow(INVALID_GUID, getFirstAcceptedGroup());
   }
@@ -314,9 +314,9 @@ int WindowHolderWnd::getPreferences(int what) {
 void WindowHolderWnd::notifyOnRemove() {
   has_wnd = 0;
    Layout *l = getGuiObject()->guiobject_getParentLayout();
-  if (l != NULL) {
+  if (l != nullptr) {
     Container *c = l->getParentContainer();
-    if (c != NULL) {
+    if (c != nullptr) {
       c->notifyRemoveContent(this);
     }
   }
@@ -325,9 +325,9 @@ void WindowHolderWnd::notifyOnRemove() {
 void WindowHolderWnd::notifyOnInsert() {
   has_wnd = 1;
    Layout *l = getGuiObject()->guiobject_getParentLayout();
-  if (l != NULL) {
+  if (l != nullptr) {
     Container *c = l->getParentContainer();
-    if (c != NULL) 
+    if (c != nullptr) 
 		{
       c->notifyAddContent(this, getCurGroupId(), getCurGuid());
     }
@@ -342,13 +342,13 @@ int WindowHolderWnd::onGroupChange(const wchar_t *grpid)
 }
 
 void WindowHolderWnd::onSetVisible(int show) {
-  if (show && getCurRootWnd() == NULL) {
+  if (show && getCurRootWnd() == nullptr) {
     if (autoopen && getFirstAcceptedGuid()) {
-      onInsertWindow(*getFirstAcceptedGuid(), NULL);
+      onInsertWindow(*getFirstAcceptedGuid(), nullptr);
     } else if (autoopen && getFirstAcceptedGroup()) {
       onInsertWindow(INVALID_GUID, getFirstAcceptedGroup());
     }
-  } else if (!show && getCurRootWnd() != NULL) {
+  } else if (!show && getCurRootWnd() != nullptr) {
     if (autoclose && WASABI_API_SKIN->skin_getVersion() >= 1.0)
       onRemoveWindow(0);
   }

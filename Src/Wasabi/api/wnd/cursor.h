@@ -1,6 +1,5 @@
 #ifndef __CURSOR_H
 #define __CURSOR_H
-#ifdef _WIN32 // PORT ME
 #include <bfc/dispatch.h>
 #include <api/syscb/callbacks/skincb.h>
 #include <bfc/string/bfcstring.h>
@@ -18,7 +17,7 @@ class Cursor : public Dispatchable
 };
 
 inline OSCURSORHANDLE Cursor::getOSHandle() {
-  return _call(CURSOR_GETOSHANDLE, (OSCURSORHANDLE)NULL);
+  return _call(CURSOR_GETOSHANDLE, (OSCURSORHANDLE)nullptr);
 }
 
 class CursorI : public Cursor {
@@ -57,6 +56,5 @@ class SkinCursor : public CursorI, public SkinCallbackI {
     OSCURSORHANDLE cursor;
 };
 
-#endif
 #endif
 #endif

@@ -1,7 +1,8 @@
-#include "precomp_wasabi_bfc.h"
+#include "../precomp_wasabi_bfc.h"
 #include "url.h"
 
 #include <bfc/wasabi_std.h>
+#include <bfc/string/utf8.h>
 
 void Url::encode(StringW &dest, int use_plus_for_space, int encoding, int style)
 {
@@ -56,6 +57,8 @@ void Url::encode(StringW &dest, int use_plus_for_space, int encoding, int style)
 					break;
 				case URLENCODE_STYLE_ANDPOUNDX:
 					dest += StringPrintfW(L"&#x%02X;", (int) * src);
+					break;
+				default:
 					break;
 			}
 		}
@@ -117,6 +120,8 @@ void Url::encode(String &dest, int use_plus_for_space, int encoding, int style)
 				case URLENCODE_STYLE_ANDPOUNDX:
 					dest += StringPrintf("&#x%02X;", (unsigned char)*src);
 					break;
+				default:
+					break;
 			}
 		}
 		src++;
@@ -152,11 +157,11 @@ static uint8_t DecodeEscape(const wchar_t *&str)
 
 static void DecodeEscapedUTF8(wchar_t *&output, const wchar_t *&input)
 {
-	uint8_t utf8_data[1024] = {0}; // hopefully big enough!!
+	uint8_t utf8_data[1025] = {0}; // hopefully big enough!!
 	int num_utf8_words=0;
 	bool error=false;
 
-	while (input && *input && *input == '%' && num_utf8_words < sizeof(utf8_data))
+	while (input && *input && *input == '%' && num_utf8_words < sizeof(utf8_data) - 1)
 	{
 		if (iswxdigit(input[1]) && iswxdigit(input[2]))
 		{
@@ -174,9 +179,16 @@ static void DecodeEscapedUTF8(wchar_t *&output, const wchar_t *&input)
 		}
 	}
 
-	int len = MultiByteToWideChar(CP_UTF8, 0, (LPCSTR)utf8_data, num_utf8_words, 0, 0);
-	MultiByteToWideChar(CP_UTF8, 0, (LPCSTR)utf8_data, num_utf8_words, output, len);
-	output += len;
+	// convert the decoded UTF-8 bytes into wide characters
+	utf8_data[num_utf8_words] = 0;
+	wchar_t *converted = UTF8_to_WCHAR((const char *)utf8_data);
+	if (converted)
+	{
+		size_t converted_len = wcslen(converted);
+		for (size_t i = 0; i < converted_len; i++)
+			*output++ = converted[i];
+		free(converted);
+	}
 
 	if (error)
 	{
@@ -188,17 +200,19 @@ static void DecodeEscapedUTF8(wchar_t *&output, const wchar_t *&input)
 // so we can do it in-place
 void Url::decode(wchar_t *str)
 {
+	if (!str)
+		return;
+
 	const wchar_t *itr = str;
 	while (itr && *itr)
 	{
-		switch (*itr)
+		if (*itr == '%')
 		{
-			case '%':
-				DecodeEscapedUTF8(str, itr);
-				break;
-			default:
-				*str++ = *itr++;
-				break;
+			DecodeEscapedUTF8(str, itr);
+		}
+		else
+		{
+			*str++ = *itr++;
 		}
 	}
 	*str = 0;

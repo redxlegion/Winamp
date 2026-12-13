@@ -41,18 +41,18 @@ ScriptObjectController *colorScriptController::getAncestorController() { return 
 
 ScriptObject *colorScriptController::instantiate() {
   SColor *xd = new SColor;
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   return xd->getScriptObject();
 }
 
 void colorScriptController::destroy(ScriptObject *o) {
   SColor *xd = static_cast<SColor *>(o->vcpu_getInterface(colorSoGuid));
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   delete xd;
 }
 
 void *colorScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for now
+  return nullptr; // no encapsulation for now
 }
 
 void colorScriptController::deencapsulate(void *o) {
@@ -75,8 +75,8 @@ void SColor::__construct()
   getScriptObject()->vcpu_setInterface(colorSoGuid, (void *)static_cast<SColor *>(this));
   getScriptObject()->vcpu_setClassName(L"Color");
   getScriptObject()->vcpu_setController(colorController);
-  gammagroup = NULL;
-  colorID = NULL;
+  gammagroup = nullptr;
+  colorID = nullptr;
   color = 0;
 }
 
@@ -126,7 +126,7 @@ int SColor::getARGBValue(int whichCol)
 
 int SColor::getARGBValueWithGamma(int whichCol)
 {
-	ARGB32 c = imageLoader::filterSkinColor(this->color, this->colorID, NULL);
+	ARGB32 c = imageLoader::filterSkinColor(this->color, this->colorID, nullptr);
 	whichCol %= 4;
 
 	/**

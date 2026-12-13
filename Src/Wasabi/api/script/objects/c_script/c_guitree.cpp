@@ -7,23 +7,23 @@
 
 C_GuiTree::C_GuiTree(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_GuiTree::C_GuiTree() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_GuiTree::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, guiTreeGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -87,13 +87,13 @@ C_GuiTree::~C_GuiTree() {
 }
 
 ScriptObject *C_GuiTree::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_GUITREE_PARENT::getScriptObject();
 }
 
 int C_GuiTree::onWantAutoContextMenu() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), onwantautocontextmenu_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), onwantautocontextmenu_id, nullptr));
 }
 
 int C_GuiTree::onMouseWheelUp(int clicked, int lines) {
@@ -157,7 +157,7 @@ void C_GuiTree::onItemDeselected(ScriptObject *item) {
 
 int C_GuiTree::getNumRootItems() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumrootitems_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumrootitems_id, nullptr));
 }
 
 ScriptObject *C_GuiTree::enumRootItem(int which) {
@@ -183,12 +183,12 @@ void C_GuiTree::ensureItemVisible(ScriptObject *item) {
 
 int C_GuiTree::getContentsWidth() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcontentswidth_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcontentswidth_id, nullptr));
 }
 
 int C_GuiTree::getContentsHeight() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcontentsheight_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcontentsheight_id, nullptr));
 }
 
 ScriptObject *C_GuiTree::addTreeItem(ScriptObject *item, ScriptObject *par, int sorted, int haschildtab) {
@@ -218,7 +218,7 @@ void C_GuiTree::moveTreeItem(ScriptObject *item, ScriptObject *newparent) {
 
 void C_GuiTree::deleteAllItems() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), deleteallitems_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), deleteallitems_id, nullptr);
 }
 
 int C_GuiTree::expandItem(ScriptObject *item) {
@@ -286,7 +286,7 @@ void C_GuiTree::unhiliteItem(ScriptObject *item) {
 
 ScriptObject *C_GuiTree::getCurItem() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcuritem_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcuritem_id, nullptr));
 }
 
 ScriptObject *C_GuiTree::hitTest(int x, int y) {
@@ -320,7 +320,7 @@ void C_GuiTree::setAutoEdit(int ae) {
 
 int C_GuiTree::getAutoEdit() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getautoedit_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getautoedit_id, nullptr));
 }
 
 ScriptObject *C_GuiTree::getByLabel(ScriptObject *item, const wchar_t *name) 
@@ -341,12 +341,12 @@ void C_GuiTree::setSorted(int dosort) {
 
 int C_GuiTree::getSorted() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsorted_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsorted_id, nullptr));
 }
 
 void C_GuiTree::sortTreeItems() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), sorttreeitems_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), sorttreeitems_id, nullptr);
 }
 
 ScriptObject *C_GuiTree::getSibling(ScriptObject *item) {
@@ -372,7 +372,7 @@ int C_GuiTree::setFontSize(int newsize) {
 
 int C_GuiTree::getFontSize() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getfontsize_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getfontsize_id, nullptr));
 }
 
 int C_GuiTree::getNumVisibleChildItems(ScriptObject *c) {
@@ -384,7 +384,7 @@ int C_GuiTree::getNumVisibleChildItems(ScriptObject *c) {
 
 int C_GuiTree::getNumVisibleItems() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumvisibleitems_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumvisibleitems_id, nullptr));
 }
 
 ScriptObject *C_GuiTree::enumVisibleItems(int n) {

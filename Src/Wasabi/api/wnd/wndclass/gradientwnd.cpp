@@ -29,7 +29,7 @@ int GradientWnd::onInit ()
 
 int GradientWnd::onPaint(Canvas *canvas) 
 {
-	ASSERT(canvas != NULL);
+	ASSERT(canvas != nullptr);
 	RECT cr = clientRect();
 
 	int w = cr.right - cr.left, h = cr.bottom - cr.top;

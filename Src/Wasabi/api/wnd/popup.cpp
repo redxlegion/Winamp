@@ -5,25 +5,28 @@
 #ifndef WASABI_WANT_FF_POPUP
 
 #include "popup.h"
+#ifdef __APPLE__
+#include <api/wnd/platform/osx/menu.h>
+#endif
 #ifdef _WIN32
 #include "../../../Plugins/General/gen_ff/wa2frontend.h"
 extern HINSTANCE hInstance;
 #endif
 PopupMenu::PopupMenu()
 {
-	hmenu = NULL;
-	parent = NULL;
+	hmenu = nullptr;
+	parent = nullptr;
 }
 
 PopupMenu::PopupMenu(ifc_window *_parent)
 {
-	hmenu = NULL;
+	hmenu = nullptr;
 	parent = _parent;
 }
 
 PopupMenu::PopupMenu(PopupMenu *_parent)
 {
-	hmenu = NULL;
+	hmenu = nullptr;
 	parent = _parent->getParent();
 }
 
@@ -45,7 +48,7 @@ void PopupMenu::addSubMenu(PopupMenu *menu, const wchar_t *text, int disabled)
 void PopupMenu::addSubMenuCallback(const wchar_t *text, PopupMenuCallback *cb, int param)
 {
 	invalidateMenu();
-	PopupMenuEntry *e = new PopupMenuEntry(text, -1, NULL, 0, 0, cb, param);
+	PopupMenuEntry *e = new PopupMenuEntry(text, -1, nullptr, 0, 0, cb, param);
 	entries.addItem(e);
 	sortedentries.addItem(e);
 }
@@ -53,7 +56,7 @@ void PopupMenu::addSubMenuCallback(const wchar_t *text, PopupMenuCallback *cb, i
 void PopupMenu::addCommand(const wchar_t *text, int command, int checked, int disabled, int addpos)
 {
 	invalidateMenu();
-	PopupMenuEntry *e = new PopupMenuEntry(text, command, NULL, checked, disabled);
+	PopupMenuEntry *e = new PopupMenuEntry(text, command, nullptr, checked, disabled);
 	entries.addItem(e);
 	sortedentries.addItem(e, addpos);
 }
@@ -61,7 +64,7 @@ void PopupMenu::addCommand(const wchar_t *text, int command, int checked, int di
 void PopupMenu::addSeparator(int addpos)
 {
 	invalidateMenu();
-	PopupMenuEntry *e = new PopupMenuEntry(NULL, -1, NULL, 0, 0);
+	PopupMenuEntry *e = new PopupMenuEntry(nullptr, -1, nullptr, 0, 0);
 	entries.addItem(e);
 	sortedentries.addItem(e, addpos);
 };
@@ -87,9 +90,9 @@ int PopupMenu::popAtXY(int x, int y, int native)
 	if (!native)
 		return DoTrackPopup(getOSMenuHandle(), TPM_LEFTALIGN | TPM_TOPALIGN | TPM_NONOTIFY | TPM_RETURNCMD | TPM_LEFTBUTTON | TPM_RIGHTBUTTON, x, y, (parent ? parent->gethWnd() : WASABI_API_WND->main_getRootWnd()->gethWnd())) - 1;
 	else
-		return TrackPopupMenuEx(getOSMenuHandle(), TPM_LEFTALIGN | TPM_TOPALIGN | TPM_NONOTIFY | TPM_RETURNCMD | TPM_LEFTBUTTON | TPM_RIGHTBUTTON, x, y, (parent ? parent->gethWnd() : WASABI_API_WND->main_getRootWnd()->gethWnd()), NULL) - 1;
+		return TrackPopupMenuEx(getOSMenuHandle(), TPM_LEFTALIGN | TPM_TOPALIGN | TPM_NONOTIFY | TPM_RETURNCMD | TPM_LEFTBUTTON | TPM_RIGHTBUTTON, x, y, (parent ? parent->gethWnd() : WASABI_API_WND->main_getRootWnd()->gethWnd()), nullptr) - 1;
 #elif defined(__APPLE__)
-  return PopUpMenuSelect(getOSMenuHandle(), x, y, 0);
+  return PopUpMenuSelect(getOSMenuHandle(), x, y, 0, getParentWindowHandle());
 #endif
 }
 
@@ -111,7 +114,7 @@ int PopupMenu::popAnchored(int type)
   #ifdef _WIN32
 	return DoTrackPopup(getOSMenuHandle(), flag | TPM_NONOTIFY | TPM_RETURNCMD | TPM_LEFTBUTTON | TPM_RIGHTBUTTON, x, y, (parent ? parent->gethWnd() : WASABI_API_WND->main_getRootWnd()->gethWnd())) - 1;
 #elif defined(__APPLE__)
-  return PopUpMenuSelect(getOSMenuHandle(), x, y, 0);
+  return PopUpMenuSelect(getOSMenuHandle(), x, y, 0, getParentWindowHandle());
 #endif
 }
 
@@ -123,7 +126,7 @@ int PopupMenu::popAtMouse()
 #ifdef _WIN32
 	return DoTrackPopup(getOSMenuHandle(), TPM_LEFTALIGN | TPM_TOPALIGN | TPM_NONOTIFY | TPM_RETURNCMD | TPM_LEFTBUTTON | TPM_RIGHTBUTTON, x, y, (parent ? parent->gethWnd() : WASABI_API_WND->main_getRootWnd()->gethWnd())) - 1;
 #elif defined(__APPLE__)
-  return PopUpMenuSelect(getOSMenuHandle(), x, y, 0);
+  return PopUpMenuSelect(getOSMenuHandle(), x, y, 0, getParentWindowHandle());
 #endif
 }
 
@@ -136,7 +139,13 @@ const wchar_t *PopupMenu::getCommandText(int command)
 {
 	PopupMenuEntry *e = sortedentries.findItem((const wchar_t *) &command);
 	if (e) return e->getText();
-	return NULL;
+	return nullptr;
+}
+
+HWND PopupMenu::getParentWindowHandle()
+{
+	return parent ? parent->gethWnd()
+	              : (WASABI_API_WND ? WASABI_API_WND->main_getRootWnd()->gethWnd() : nullptr);
 }
 
 OSMENUHANDLE PopupMenu::getOSMenuHandle()
@@ -148,12 +157,12 @@ OSMENUHANDLE PopupMenu::getOSMenuHandle()
 void PopupMenu::rebuildMenu()
 {
 #ifdef WIN32
-	if (hmenu != NULL) return ;
+	if (hmenu != nullptr) return ;
 	hmenu = CreatePopupMenu();
 	int i = 0;
 	foreach(entries)
 	PopupMenuEntry *e = entries.getfor();
-	OSMENUHANDLE submenu = NULL;
+	OSMENUHANDLE submenu = nullptr;
 	if (e->getCallback())
 	{
 		PopupMenu *m = e->getCallback()->popupMenuCallback(this, e->getCallbackParam());
@@ -166,12 +175,12 @@ void PopupMenu::rebuildMenu()
 	InsertMenuW(hmenu, i++, MF_BYPOSITION | (e->getChecked() ? MF_CHECKED : MF_UNCHECKED) | (e->getDisabled() ? MF_GRAYED : 0) | (e->isSeparator() ? MF_SEPARATOR : (e->isSubmenu() ? MF_POPUP : 0) | (e->getText() ? MF_STRING : 0)), e->isSubmenu() ? (UINT_PTR)submenu : e->getCommand() + 1, e->getText());
 	endfor;
 #else
-  if (hmenu != NULL) return ;
+  if (hmenu != nullptr) return ;
   CreateNewMenu(0, 0, &hmenu);
 
   foreach(entries)
   PopupMenuEntry *e = entries.getfor();
-	OSMENUHANDLE submenu = NULL;
+	OSMENUHANDLE submenu = nullptr;
 	if (e->getCallback())
 	{
 		PopupMenu *m = e->getCallback()->popupMenuCallback(this, e->getCallbackParam());
@@ -183,7 +192,7 @@ void PopupMenu::rebuildMenu()
 	}
   
   const wchar_t *name = e->getText();
-  CFStringRef menuStr = CFStringCreateWithBytes(kCFAllocatorDefault, (UInt8 *)name, wcslen(name)*sizeof(wchar_t), kCFStringEncodingUTF32, false);
+  CFStringRef menuStr = CFStringCreateWithBytes(kCFAllocatorDefault, (UInt8 *)name, wcslen(name)*sizeof(wchar_t), kCFStringEncodingUTF32LE, false);
   MenuItemIndex newMenuItem;
   MenuItemAttributes menuAttr = kMenuItemAttrIgnoreMeta;
   if (e->getDisabled())
@@ -210,7 +219,7 @@ void PopupMenu::invalidateMenu()
 #elif defined(__APPLE__)
   if (hmenu) DisposeMenu(hmenu);
 #endif
-	hmenu = NULL;
+	hmenu = nullptr;
 }
 
 void PopupMenu::abort()
@@ -231,6 +240,9 @@ void PopupMenu::abort()
 #include <bfc/api/api_wnd.h>
 #include <bfc/api/api_syscb.h>
 #include "popup.h"
+#ifdef __APPLE__
+#include <api/wnd/platform/osx/menu.h>
+#endif
 #include <bfc/notifmsg.h>
 
 #include <studio/assert.h>
@@ -257,7 +269,7 @@ void PopupMenu::abort()
 
 PopupMenu::PopupMenu(ifc_window *sourceWnd)
 {
-	ASSERT(sourceWnd != NULL);
+	ASSERT(sourceWnd != nullptr);
 	setStartHidden(1);
 	setRenderRatio(1.0);
 	parentRootWnd = sourceWnd;
@@ -266,7 +278,7 @@ PopupMenu::PopupMenu(ifc_window *sourceWnd)
 	kbdhooked = 0;
 	keyctrl = 0;
 	toplevelmenu = 0;
-	chainmenu = NULL;
+	chainmenu = nullptr;
 	lastxy.x = lastxy.y = -1;
 	WASABI_API_WND->appdeactivation_push_disallow(this);
 	init(sourceWnd->getOsModuleHandle(), parentWnd, TRUE);
@@ -277,9 +289,9 @@ PopupMenu::PopupMenu()
 {
 	setStartHidden(1);
 	setRenderRatio(1.0);
-	parentRootWnd = NULL;
+	parentRootWnd = nullptr;
 	parentWnd = INVALIDOSWINDOWHANDLE;
-	chainmenu = NULL;
+	chainmenu = nullptr;
 	reverse_side = 0;
 	kbdhooked = 0;
 	toplevelmenu = 0;
@@ -292,7 +304,7 @@ PopupMenu::PopupMenu()
 
 PopupMenu::PopupMenu(HWND sourceWnd)
 {
-	parentRootWnd = NULL;
+	parentRootWnd = nullptr;
 	parentWnd = sourceWnd;
 	setStartHidden(1);
 	setRenderRatio(1.0);
@@ -300,7 +312,7 @@ PopupMenu::PopupMenu(HWND sourceWnd)
 	kbdhooked = 0;
 	toplevelmenu = 0;
 	keyctrl = 0;
-	chainmenu = NULL;
+	chainmenu = nullptr;
 	lastxy.x = lastxy.y = -1;
 	WASABI_API_WND->appdeactivation_push_disallow(this);
 	init(hInstance, sourceWnd, TRUE);
@@ -316,7 +328,7 @@ PopupMenu::PopupMenu(PopupMenu *sourceWnd)
 	reverse_side = 0;
 	kbdhooked = 0;
 	toplevelmenu = 0;
-	chainmenu = NULL;
+	chainmenu = nullptr;
 	keyctrl = 0;
 	lastxy.x = lastxy.y = -1;
 	WASABI_API_WND->appdeactivation_push_disallow(this);
@@ -384,7 +396,7 @@ PopupMenu::~PopupMenu()
 
 void PopupMenu::addSubMenu(PopupMenu *menu, const wchar_t *text, int disabled)
 {
-	ASSERT(text != NULL);
+	ASSERT(text != nullptr);
 	ButtonWnd *b = new ButtonWnd();
 	b->init(this);
 	b->setParent(this);
@@ -399,7 +411,7 @@ void PopupMenu::addSubMenu(PopupMenu *menu, const wchar_t *text, int disabled)
 	t->butt = b;
 	t->menu = menu;
 	t->cmd = -1;
-	t->cb = NULL;
+	t->cb = nullptr;
 	items.addItem(t);
 }
 
@@ -417,15 +429,15 @@ void PopupMenu::addSubMenuImage(PopupMenu *menu, const char *bitmap, const char 
 	t->issep = 0;
 	t->butt = b;
 	t->menu = menu;
-	t->cb = NULL;
+	t->cb = nullptr;
 	t->cmd = -1;
 	items.addItem(t);
 }
 
 void PopupMenu::addSubMenuCallback(const wchar_t *text, PopupMenuCallback *cb, int param)
 {
-	ASSERT(text != NULL);
-	ASSERT(cb != NULL);
+	ASSERT(text != nullptr);
+	ASSERT(cb != nullptr);
 	ButtonWnd *b = new ButtonWnd();
 	b->init(this);
 	b->setParent(this);
@@ -458,7 +470,7 @@ void PopupMenu::addSeparator(int addpos)
 	t->issep = 1;
 	t->butt = b;
 	t->menu = 0;
-	t->cb = NULL;
+	t->cb = nullptr;
 	t->cmd = -1;
 	items.addItem(t, addpos);
 }
@@ -479,7 +491,7 @@ void PopupMenu::addCommandImage(const char *bitmap, const char *pushedbitmap, co
 	t->issep = 0;
 	t->butt = b;
 	t->menu = 0;
-	t->cb = NULL;
+	t->cb = nullptr;
 	t->cmd = -1;
 	items.addItem(t);
 }
@@ -498,7 +510,7 @@ void PopupMenu::addCommand(const wchar_t *_txt, int command, int checked, int di
 	b->setNotifyId(disabled ? -1 : command);
 
 #ifdef WASABI_COMPILE_LOCALES
-	const wchar_t *bind = (command != 0) ? WASABI_API_LOCALE->locales_getBindFromAction(command) : NULL;
+	const wchar_t *bind = (command != 0) ? WASABI_API_LOCALE->locales_getBindFromAction(command) : nullptr;
 	if (bind) txt += StringPrintfW(L"\t%s", bind);
 #endif
 
@@ -515,7 +527,7 @@ void PopupMenu::addCommand(const wchar_t *_txt, int command, int checked, int di
 	t->butt = b;
 	t->menu = 0;
 	t->cmd = command;
-	t->cb = NULL;
+	t->cb = nullptr;
 	ASSERT(PTRLIST_POS_LAST == -1); //BU
 	items.addItem(t, addpos);
 }
@@ -547,7 +559,7 @@ const wchar_t *PopupMenu::getCommandText(int command)
 	for (int i = 0;i < items.getNumItems();i++)
 		if (items.enumItem(i)->cmd == command && items.enumItem(i)->butt)
 			return items.enumItem(i)->butt->getName();
-	return NULL;
+	return nullptr;
 }
 
 int PopupMenu::popAtXY(int x, int y)
@@ -561,7 +573,7 @@ int PopupMenu::popAtXY(int x, int y)
 #ifdef WIN32
 		HWND oldcw = GetCapture(); // nonportable
 		ifc_window *oldcrw = (ifc_window*)GetWindowLong(oldcw, GWL_USERDATA);
-		if (oldcrw != NULL) oldcrw->cancelCapture();
+		if (oldcrw != nullptr) oldcrw->cancelCapture();
 #endif
 
 		WASABI_API_SYSCB->syscb_registerCallback(static_cast<SkinCallbackI*>(this));
@@ -572,7 +584,7 @@ int PopupMenu::popAtXY(int x, int y)
 		MSG msg;
 
 #ifdef WIN32
-		SetCursor(LoadCursor(NULL, IDC_ARROW)); // NONPORTABLE
+		SetCursor(LoadCursor(nullptr, IDC_ARROW)); // NONPORTABLE
 #endif
 		while (rcode == -1 && GetMessage( &msg, INVALIDOSWINDOWHANDLE, 0, 0 ))
 		{
@@ -723,7 +735,7 @@ void PopupMenu::hide()
 int PopupMenu::popAnchored(int type)
 {
 	RECT wr;
-	if (parentRootWnd != NULL)
+	if (parentRootWnd != nullptr)
 	{
 		parentRootWnd->getWindowRect(&wr);
 	}
@@ -808,14 +820,14 @@ int PopupMenu::childNotify(ifc_window *child, int msg, intptr_t p1, intptr_t p2)
 
 void PopupMenu::selectFirst()
 {
-	ButtonWnd *b = NULL;
+	ButtonWnd *b = nullptr;
 	int i;
 	for (i = 0; i < items.getNumItems(); i++)
 	{
 		b = items.enumItem(i)->butt;
-		if (b != NULL) break;
+		if (b != nullptr) break;
 	}
-	if (b == NULL) return ;
+	if (b == nullptr) return ;
 	lastitem = i;
 	b->setHilite(1);
 	invalidate();
@@ -952,10 +964,10 @@ int PopupMenu::onMouseMove(int x, int y)
 		if (!friendid.isempty())
 		{
 			ifc_window *w = WASABI_API_WND->rootWndFromPoint(&pnt);
-			if (w != NULL)
+			if (w != nullptr)
 			{
 				MenuButtonSurface *s = static_cast<MenuButtonSurface *>(w->getInterface(menuButtonSurfaceGuid));
-				if (s != NULL)
+				if (s != nullptr)
 				{
 					if (s->getParentWnd() != parentRootWnd)
 					{
@@ -1033,7 +1045,7 @@ void PopupMenu::initMenuCallback(int item)
 	rcode = a;
 	if (p)
 	{
-		items[item]->cb = NULL;
+		items[item]->cb = nullptr;
 		items[item]->menu = p;
 	}
 }
@@ -1129,7 +1141,7 @@ String PopupMenu::translateButtonText(const wchar_t *text)
 int PopupMenu::onPaint(Canvas *canvas)
 {
 	PaintBltCanvas paintcanvas;
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (!paintcanvas.beginPaint(this)) return 0;
 		canvas = &paintcanvas;
@@ -1296,7 +1308,7 @@ void PopupMenu::navigate(int p, int f)
 	keyctrl = 1;
 	int i = lastitem;
 
-	ItemT *t = NULL;
+	ItemT *t = nullptr;
 
 	if (p == 0)
 	{
@@ -1360,7 +1372,7 @@ void PopupMenu::navigate(int p, int f)
 
 PopupMenu::PopupMenu(ifc_window *sourceWnd)
 {
-	ASSERT(sourceWnd != NULL);
+	ASSERT(sourceWnd != nullptr);
 	myInit();
 	setParent(sourceWnd);
 	sourceWnd->setAllowDeactivation(0);
@@ -1382,7 +1394,7 @@ PopupMenu::PopupMenu(PopupMenu *sourceWnd)
 	myInit();
 	setParent(sourceWnd);
 	sourceWnd->setAllowDeactivation(0);
-	init(GetModuleHandle(NULL), sourceWnd->gethWnd(), TRUE);
+	init(GetModuleHandle(nullptr), sourceWnd->gethWnd(), TRUE);
 	sourceWnd->setAllowDeactivation(1);
 }
 
@@ -1394,7 +1406,7 @@ void PopupMenu::myInit()
 	reverse_side = 0;
 	rcode = 0;
 	submenus = 0;
-	c_grouplist = NULL;
+	c_grouplist = nullptr;
 	WASABI_API_WND->popupexit_register(this, this);
 }
 
@@ -1436,12 +1448,12 @@ int PopupMenu::popAtXY(int x, int y)
 		showAtXY(x, y, &rcode);
 
 		//MSG msg;
-		/*while (rcode == -1 && GetMessage( &msg, NULL, 0, 0 )) {
+		/*while (rcode == -1 && GetMessage( &msg, nullptr, 0, 0 )) {
 		TranslateMessage(&msg);
 		DispatchMessage(&msg);
 		}*/
 
-		SetCursor(LoadCursor(NULL, IDC_ARROW)); // NONPORTABLE
+		SetCursor(LoadCursor(nullptr, IDC_ARROW)); // NONPORTABLE
 
 		int quit = 0;
 		while (!quit)
@@ -1451,12 +1463,12 @@ int PopupMenu::popAtXY(int x, int y)
 			{
 				int submenuentry = rcode & ~0x40000000;
 				ItemT *t = items.enumItem(submenuentry);
-				if (t->cb != NULL)
+				if (t->cb != nullptr)
 					initMenuCallback(submenuentry);
-				if (t->menu != NULL)
+				if (t->menu != nullptr)
 				{
 					setAllowDeactivation(0);
-					t->menu->showAtXY(0, 0, NULL, 0, 0);
+					t->menu->showAtXY(0, 0, nullptr, 0, 0);
 					setAllowDeactivation(1);
 				}
 			}
@@ -1552,7 +1564,7 @@ void PopupMenu::onNewContent()
 void PopupMenu::fillContent()
 {
 	GuiObject *grouplist = findObject("popup.content");
-	if (grouplist != NULL)
+	if (grouplist != nullptr)
 	{
 
 		delete c_grouplist;
@@ -1572,7 +1584,7 @@ void PopupMenu::fillContent()
 
 void PopupMenu::addItem(ItemT *i)
 {
-	if (c_grouplist == NULL) return ;
+	if (c_grouplist == nullptr) return ;
 	switch (i->type)
 	{
 
@@ -1580,7 +1592,7 @@ void PopupMenu::addItem(ItemT *i)
 		{
 			c_grouplist->instantiate("wasabi.popup.text.item", 1);
 			ScriptObject *o = c_grouplist->enumItem(c_grouplist->getNumItems() - 1);
-			if (o != NULL)
+			if (o != nullptr)
 			{
 				C_Group grp(o);
 
@@ -1590,21 +1602,21 @@ void PopupMenu::addItem(ItemT *i)
 				g.notify("id", StringPrintfW(L"%d", i->cmd), 0, 0);
 
 				ScriptObject *check = grp.getObject("popup.item.checkmark");
-				if (check != NULL)
+				if (check != nullptr)
 				{
 					C_Button toggle(check);
 					toggle.setActivated(i->checked);
 				}
 
 				ScriptObject *arrow = grp.getObject("popup.item.submenuarrow");
-				if (check != NULL)
+				if (check != nullptr)
 				{
 					C_Button sub(arrow);
-					sub.setActivated((i->menu != NULL || i->cb != NULL));
+					sub.setActivated((i->menu != nullptr || i->cb != nullptr));
 				}
 
 				ScriptObject *txt = grp.getObject("popup.item.text");
-				if (txt != NULL)
+				if (txt != nullptr)
 				{
 					C_Text itemtxt(txt);
 					itemtxt.setText(i->txt);
@@ -1655,8 +1667,8 @@ void PopupMenu::addCommand(const wchar_t *_txt, int command, int checked, int di
 	t->cmd = command;
 	t->txt = txt;
 	t->checked = checked;
-	t->menu = NULL;
-	t->cb = NULL;
+	t->menu = nullptr;
+	t->cb = nullptr;
 	t->cmd = -1;
 	ASSERT(PTRLIST_POS_LAST == -1); //BU
 	items.addItem(t, addpos);
@@ -1670,7 +1682,7 @@ int PopupMenu::popupexitcb_onExitPopup()
 
 void PopupMenu::addSubMenu(PopupMenu *menu, const wchar_t *text)
 {
-	ASSERT(text != NULL);
+	ASSERT(text != nullptr);
 	submenus = 1;
 	ItemT *t = new ItemT;
 	t->type = POPUPITEM_TYPE_TEXT;
@@ -1678,7 +1690,7 @@ void PopupMenu::addSubMenu(PopupMenu *menu, const wchar_t *text)
 	t->txt = translateButtonText(text);
 	t->checked = 0;
 	t->menu = menu;
-	t->cb = NULL;
+	t->cb = nullptr;
 	t->cmd = -1;
 	t->cmd = -1;
 	items.addItem(t);
@@ -1686,14 +1698,14 @@ void PopupMenu::addSubMenu(PopupMenu *menu, const wchar_t *text)
 
 void PopupMenu::addSubMenuCallback(const wchar_t *text, PopupMenuCallback *cb, int param)
 {
-	ASSERT(text != NULL);
-	ASSERT(cb != NULL);
+	ASSERT(text != nullptr);
+	ASSERT(cb != nullptr);
 	ItemT *t = new ItemT;
 	submenus = 1;
 	t->type = POPUPITEM_TYPE_TEXT;
 	t->checked = 0;
 	t->cmd = items.getNumItems() | 0x40000000;
-	t->menu = NULL;
+	t->menu = nullptr;
 	t->cb = cb;
 	t->cbparam = param;
 	t->txt = translateButtonText(text);
@@ -1709,7 +1721,7 @@ void PopupMenu::initMenuCallback(int item)
 	rcode = a;
 	if (p)
 	{
-		items[item]->cb = NULL;
+		items[item]->cb = nullptr;
 		items[item]->menu = p;
 	}
 }

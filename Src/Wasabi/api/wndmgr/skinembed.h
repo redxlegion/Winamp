@@ -36,11 +36,11 @@ class SkinEmbedder : public DependentViewerI, public TimerClientDI {
     SkinEmbedder();
     virtual ~SkinEmbedder();
 
-    int toggle(GUID g, const wchar_t *prefered_container=NULL, int container_flag=0, RECT *r=NULL, int transcient=0);
-    int toggle(const wchar_t *groupid, const wchar_t *prefered_container=NULL, int container_flag=0, RECT *r=NULL, int transcient=0);
-    ifc_window *create(GUID g, const wchar_t *prefered_container=NULL, int container_flag=0, RECT *r=NULL, int transcient=0, int starthidden=0, int *isnew=NULL);
-    ifc_window *create(const wchar_t *groupid, const wchar_t *prefered_container=NULL, int container_flag=0, RECT *r=NULL, int transcient=0, int starthidden=0, int *isnew=NULL);
-    void destroy(ifc_window *w, RECT *r=NULL);
+    int toggle(GUID g, const wchar_t *prefered_container=nullptr, int container_flag=0, RECT *r=nullptr, int transcient=0);
+    int toggle(const wchar_t *groupid, const wchar_t *prefered_container=nullptr, int container_flag=0, RECT *r=nullptr, int transcient=0);
+    ifc_window *create(GUID g, const wchar_t *prefered_container=nullptr, int container_flag=0, RECT *r=nullptr, int transcient=0, int starthidden=0, int *isnew=nullptr);
+    ifc_window *create(const wchar_t *groupid, const wchar_t *prefered_container=nullptr, int container_flag=0, RECT *r=nullptr, int transcient=0, int starthidden=0, int *isnew=nullptr);
+    void destroy(ifc_window *w, RECT *r=nullptr);
     int getNumItems(GUID g);
     int getNumItems(const wchar_t *groupid);
     ifc_window *enumItem(GUID g, int n);
@@ -61,7 +61,7 @@ class SkinEmbedder : public DependentViewerI, public TimerClientDI {
     static void cancelDestroyContainer(Container *c);
 
   private:
-    ifc_window *create(GUID g, const wchar_t *groupid, const wchar_t *prefered_container=NULL, int container_flag=0, RECT *r=NULL, int transcient=0, int starthidden=0, int *isnew=NULL);
+    ifc_window *create(GUID g, const wchar_t *groupid, const wchar_t *prefered_container=nullptr, int container_flag=0, RECT *r=nullptr, int transcient=0, int starthidden=0, int *isnew=nullptr);
 
     PtrList<WindowHolder> wndholders;
     PtrList<SkinEmbedEntry> inserted;

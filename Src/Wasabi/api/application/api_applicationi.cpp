@@ -20,7 +20,7 @@ StringW g_resourcepath;
 static const GUID _baseGUID =
     { 0x3cbd4483, 0xdc44, 0x11d3, { 0xb6, 0x8, 0x0, 0x0, 0x86, 0x34, 0x8, 0x85 } };
 
-api_application *applicationApi = NULL;
+api_application *applicationApi = nullptr;
 api_applicationI::api_applicationI(HINSTANCE instance, const wchar_t *_userPath) 
 : appInstance(instance), mainthread(0), shuttingdown(0)
 {
@@ -64,7 +64,7 @@ api_applicationI::api_applicationI(HINSTANCE instance, const wchar_t *_userPath)
 #endif
 
 #ifdef WIN32
-	HANDLE h = NULL;
+	HANDLE h = nullptr;
 	DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &h, 0, FALSE, DUPLICATE_SAME_ACCESS);
 	mainthread = h;  // 32-bit writes assumed atomic
 #endif
@@ -190,9 +190,9 @@ int api_applicationI::app_messageLoopStep()
 {
 #if defined(WASABI_COMPILE_TIMERS) || defined(WASABI_COMPILE_WND)
 	MSG msg;
-	if (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE))
+	if (PeekMessage(&msg, nullptr, 0, 0, PM_NOREMOVE))
 	{
-		if (!GetMessage( &msg, NULL, 0, 0 )) return 0;
+		if (!GetMessage( &msg, nullptr, 0, 0 )) return 0;
 #ifdef WASABI_COMPILE_WND
 		TranslateMessage( &msg );
 #endif

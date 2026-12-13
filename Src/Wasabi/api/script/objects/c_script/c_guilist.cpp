@@ -7,23 +7,23 @@
 
 C_GuiList::C_GuiList(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_GuiList::C_GuiList() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_GuiList::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, guiListGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -116,18 +116,18 @@ C_GuiList::~C_GuiList() {
 }
 
 ScriptObject *C_GuiList::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_GUILIST_PARENT::getScriptObject();
 }
 
 int C_GuiList::getNumItems() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumitems_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumitems_id, nullptr));
 }
 
 int C_GuiList::getWantAutoDeselect() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getwantautodeselect_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getwantautodeselect_id, nullptr));
 }
 
 void C_GuiList::setWantAutoDeselect(int want) {
@@ -153,47 +153,47 @@ void C_GuiList::setAutoSort(int dosort) {
 
 void C_GuiList::next() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), next_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), next_id, nullptr);
 }
 
 void C_GuiList::selectCurrent() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), selectcurrent_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), selectcurrent_id, nullptr);
 }
 
 void C_GuiList::selectFirstEntry() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), selectfirstentry_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), selectfirstentry_id, nullptr);
 }
 
 void C_GuiList::previous() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), previous_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), previous_id, nullptr);
 }
 
 void C_GuiList::pagedown() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), pagedown_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), pagedown_id, nullptr);
 }
 
 void C_GuiList::pageup() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), pageup_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), pageup_id, nullptr);
 }
 
 void C_GuiList::home() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), home_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), home_id, nullptr);
 }
 
 void C_GuiList::end() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), end_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), end_id, nullptr);
 }
 
 void C_GuiList::reset() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), reset_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), reset_id, nullptr);
 }
 
 int C_GuiList::addColumn(const wchar_t *name, int width, int numeric) 
@@ -208,7 +208,7 @@ int C_GuiList::addColumn(const wchar_t *name, int width, int numeric)
 
 int C_GuiList::getNumColumns() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumcolumns_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumcolumns_id, nullptr));
 }
 
 int C_GuiList::getColumnWidth(int column) {
@@ -288,7 +288,7 @@ int C_GuiList::insertItem(int pos, const wchar_t *label) {
 
 int C_GuiList::getLastAddedItemPos() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getlastaddeditempos_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getlastaddeditempos_id, nullptr));
 }
 
 void C_GuiList::setSubItem(int pos, int subpos, const wchar_t *txt) {
@@ -302,7 +302,7 @@ void C_GuiList::setSubItem(int pos, int subpos, const wchar_t *txt) {
 
 void C_GuiList::deleteAllItems() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), deleteallitems_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), deleteallitems_id, nullptr);
 }
 
 int C_GuiList::deleteByPos(int pos) {
@@ -344,7 +344,7 @@ int C_GuiList::isItemFocused(int pos) {
 
 int C_GuiList::getItemFocused() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getitemfocused_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getitemfocused_id, nullptr));
 }
 
 void C_GuiList::setItemFocused(int pos) {
@@ -363,7 +363,7 @@ void C_GuiList::ensureItemVisible(int pos) {
 
 void C_GuiList::invalidateColumns() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), invalidatecolumns_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), invalidatecolumns_id, nullptr);
 }
 
 int C_GuiList::scrollAbsolute(int x) {
@@ -418,7 +418,7 @@ const wchar_t *C_GuiList::getSubitemText(int pos, int subpos) {
 
 int C_GuiList::getFirstItemSelected() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getfirstitemselected_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getfirstitemselected_id, nullptr));
 }
 
 int C_GuiList::getNextItemSelected(int lastpos) {
@@ -430,17 +430,17 @@ int C_GuiList::getNextItemSelected(int lastpos) {
 
 int C_GuiList::selectAll() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), selectall_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), selectall_id, nullptr));
 }
 
 int C_GuiList::deselectAll() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), deselectall_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), deselectall_id, nullptr));
 }
 
 int C_GuiList::invertSelection() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), invertselection_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), invertselection_id, nullptr));
 }
 
 int C_GuiList::invalidateItem(int pos) {
@@ -452,12 +452,12 @@ int C_GuiList::invalidateItem(int pos) {
 
 int C_GuiList::getFirstItemVisible() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getfirstitemvisible_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getfirstitemvisible_id, nullptr));
 }
 
 int C_GuiList::getLastItemVisible() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getlastitemvisible_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getlastitemvisible_id, nullptr));
 }
 
 int C_GuiList::setFontSize(int size) {
@@ -469,7 +469,7 @@ int C_GuiList::setFontSize(int size) {
 
 int C_GuiList::getFontSize() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getfontsize_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getfontsize_id, nullptr));
 }
 
 void C_GuiList::jumpToNext(int c) {
@@ -488,17 +488,17 @@ void C_GuiList::scrollToItem(int pos) {
 
 void C_GuiList::resort() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), resort_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), resort_id, nullptr);
 }
 
 int C_GuiList::getSortDirection() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsortdirection_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsortdirection_id, nullptr));
 }
 
 int C_GuiList::getSortColumn() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsortcolumn_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsortcolumn_id, nullptr));
 }
 
 void C_GuiList::setSortColumn(int col) {
@@ -517,7 +517,7 @@ void C_GuiList::setSortDirection(int dir) {
 
 int C_GuiList::getItemCount() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getitemcount_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getitemcount_id, nullptr));
 }
 
 void C_GuiList::setSelectionStart(int pos) {
@@ -552,12 +552,12 @@ void C_GuiList::toggleSelection(int pos, int setfocus) {
 
 int C_GuiList::getHeaderHeight() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getheaderheight_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getheaderheight_id, nullptr));
 }
 
 int C_GuiList::getPreventMultipleSelection() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getpreventmultipleselection_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getpreventmultipleselection_id, nullptr));
 }
 
 int C_GuiList::setPreventMultipleSelection(int val) {
@@ -577,12 +577,12 @@ void C_GuiList::moveItem(int from, int to) {
 
 void C_GuiList::onSelectAll() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onselectall_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onselectall_id, nullptr);
 }
 
 void C_GuiList::onDelete() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ondelete_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ondelete_id, nullptr);
 }
 
 void C_GuiList::onDoubleClick(int itemnum) {

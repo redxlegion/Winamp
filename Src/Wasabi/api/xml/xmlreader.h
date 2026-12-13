@@ -6,7 +6,7 @@
 #include <bfc/stack.h>
 #include <bfc/dispatch.h>
 #include <api/xml/xmlparams.h>
-#include "../xml/ifc_xmlreadercallbackI.h"
+#include "../xml/ifc_xmlreadercallbacki.h"
 #include <api/xml/XMLAutoInclude.h>
 class svc_xmlProvider;
 
@@ -19,7 +19,7 @@ typedef enum {
 class XmlReaderCallbackI 
 {
 public:
-	XmlReaderCallbackI() : handle(NULL) {}
+	XmlReaderCallbackI() : handle(nullptr) {}
 
 	virtual void xmlReaderOnStartElementCallback(const wchar_t *xmltag, skin_xmlreaderparams *params) { }
 	virtual void xmlReaderOnEndElementCallback(const wchar_t *xmltag) { }
@@ -54,7 +54,7 @@ public:
 
 	// if only_this_class param is specified, only this class will be called back
 	// returns 1 on success, 0 on error
-	 int loadFile(const wchar_t *filename, const wchar_t *incpath = NULL, int isinclude = 0);
+	 int loadFile(const wchar_t *filename, const wchar_t *incpath = nullptr, int isinclude = 0);
 	 const wchar_t *getIncludePath();
 
 	 int getNumCallbacks() { return callback_list.getNumItems(); }

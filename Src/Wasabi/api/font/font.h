@@ -27,7 +27,7 @@ class Font {
   static void uninstallAll(int isttfreload=0);
   static void uninstallByScriptId(int scriptid);
   
-  static svc_font *requestSkinFont(const wchar_t *id, int *size=NULL, int *gotdefault=NULL);  // call this to get a Font pointer to a font id, pass your size if you have one, so that the mapper can do its job. 
+  static svc_font *requestSkinFont(const wchar_t *id, int *size=nullptr, int *gotdefault=nullptr);  // call this to get a Font pointer to a font id, pass your size if you have one, so that the mapper can do its job. 
   static void dispatchTextOut(ifc_canvas *c, int style, int x, int y, int w, int h, const wchar_t *txt);
   static int dispatchGetInfo(ifc_canvas *c, const wchar_t *font, int infoid, const wchar_t *txt, int *w, int *h);
 

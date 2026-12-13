@@ -3,8 +3,8 @@
 
 #ifdef _WIN32
 #include <windows.h>
-#elif defined(__APPLE__)
-#include <CoreServices/CoreServices.h>
+#else
+#include <pthread.h>
 #endif
 
 #include <bfc/common.h>
@@ -58,8 +58,8 @@ private:
 #endif
 #ifdef _WIN32
   CRITICAL_SECTION cs;
-#elif defined(__APPLE__)
-  MPCriticalRegionID cr;
+#else
+  pthread_mutex_t cs;
 #endif
   
 };

@@ -6,6 +6,7 @@
  ** Created:
  **/
 #include "main.h"
+#include <wchar.h>
 #include "tagz.h"
 #include "../tagz/ifc_tagprovider.h"
 #include "../tagz/ifc_tagparams.h"
@@ -141,7 +142,7 @@ void FormatTitleExtended(waFormatTitleExtended *format)
 		}
 		else
 		{
-			lstrcpynW(format->out, format->filename, format->out_len);
+			wcsncpy_s(format->out, format->out_len, format->filename, _TRUNCATE);
 			PathStripPathW(format->out);
 		}
 	}
@@ -190,7 +191,7 @@ namespace Winamp
 			wchar_t *folder = (wchar_t *)calloc(MAX_PATH, sizeof(wchar_t));
 			if (folder)
 			{
-				lstrcpynW(folder, filename, MAX_PATH);
+				wcsncpy_s(folder, MAX_PATH, filename, _TRUNCATE);
 				PathRemoveFileSpecW(folder);
 				PathRemoveBackslashW(folder);
 				PathStripPathW(folder);

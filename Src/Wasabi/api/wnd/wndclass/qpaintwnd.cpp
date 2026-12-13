@@ -13,7 +13,7 @@ public:
 	{
 		killswitch = 0;
 		wnd = _wnd;
-		death = CreateEvent(NULL, FALSE, FALSE, NULL);
+		death = CreateEvent(nullptr, FALSE, FALSE, nullptr);
 		timer_ms = timeout;
 		WASABI_API_THREADPOOL->AddHandle(0, timer_handle, QPThreadPoolFunc, (void *)this, 0, 0/*api_threadpool::FLAG_LONG_EXECUTION*/);
 		timer_handle.Wait(timer_ms);
@@ -80,9 +80,9 @@ QuickPaintWnd::QuickPaintWnd()
 	timerset = 0;
 	speed = 25;
 	enabled = 0;
-	render_canvas1 = NULL;
-	render_canvas2 = NULL;
-	paint_canvas = NULL;
+	render_canvas1 = nullptr;
+	render_canvas2 = nullptr;
+	paint_canvas = nullptr;
 	thread_context = 0;
 
 	while (1)
@@ -267,7 +267,7 @@ void QuickPaintWnd::getQuickPaintSize(int *w, int *h)
 // -----------------------------------------------------------------------
 void QuickPaintWnd::getQuickPaintSource(RECT *r)
 {
-	ASSERT(r != NULL);
+	ASSERT(r != nullptr);
 	r->left = 0;
 	r->right = canvas_w;
 	r->top = 0;
@@ -277,7 +277,7 @@ void QuickPaintWnd::getQuickPaintSource(RECT *r)
 // -----------------------------------------------------------------------
 void QuickPaintWnd::getQuickPaintDest(RECT *r)
 {
-	ASSERT(r != NULL);
+	ASSERT(r != nullptr);
 	getClientRect(r);
 }
 
@@ -323,7 +323,7 @@ int QuickPaintWnd::onPaint(Canvas *canvas)
 	if (invalidated && wantFilters())
 	{
 		foreach(filters)
-			filters.getfor()->filterBitmap((unsigned char *)render_canvas->getBits(), canvas_w, canvas_h, 32, NULL, getFiltersGroup());
+			filters.getfor()->filterBitmap((unsigned char *)render_canvas->getBits(), canvas_w, canvas_h, 32, nullptr, getFiltersGroup());
 		endfor;
 		invalidated = 0;
 	}

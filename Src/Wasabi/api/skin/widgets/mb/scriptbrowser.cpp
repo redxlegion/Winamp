@@ -37,18 +37,18 @@ const wchar_t *BrowserScriptController::getAncestorClassName() {
 
 ScriptObject *BrowserScriptController::instantiate() {
   ScriptBrowserWnd *sb = new ScriptBrowserWnd;
-  ASSERT(sb != NULL);
+  ASSERT(sb != nullptr);
   return sb->getScriptObject();
 }
 
 void BrowserScriptController::destroy(ScriptObject *o) {
   ScriptBrowserWnd *sb = static_cast<ScriptBrowserWnd *>(o->vcpu_getInterface(browserGuid));
-  ASSERT(sb != NULL);
+  ASSERT(sb != nullptr);
   delete sb;
 }
 
 void *BrowserScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for browsers yet
+  return nullptr; // no encapsulation for browsers yet
 }
 
 void BrowserScriptController::deencapsulate(void *o) {
@@ -95,7 +95,7 @@ void ScriptBrowserWnd::setMainMB(int m) {
     MBManager::setMainMB(this);
   else
     if (MBManager::getMainMB() == this)
-      MBManager::setMainMB(NULL);
+      MBManager::setMainMB(nullptr);
 }
 
 int ScriptBrowserWnd::onBeforeNavigate(const char *url, int flags, const char *frame) {

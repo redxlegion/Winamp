@@ -12,7 +12,7 @@ class RootScriptObjectController : public ScriptObjectControllerI
   public:
     virtual const wchar_t *getClassName();
     virtual const wchar_t *getAncestorClassName();
-    virtual ScriptObjectController *getAncestorController() { return NULL; }
+    virtual ScriptObjectController *getAncestorController() { return nullptr; }
     virtual int getNumFunctions();
     virtual const function_descriptor_struct *getExportedFunctions();
     virtual GUID getClassGuid();

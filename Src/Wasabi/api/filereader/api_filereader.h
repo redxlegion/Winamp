@@ -34,7 +34,7 @@ class NOVTABLE api_fileReader : public Dispatchable
 };
 
 inline void *api_fileReader::fileOpen(const wchar_t *filename, OSFNCSTR mode) {
-  return _call(API_FILEREADER_FILEOPEN, (void *)NULL, filename, mode);
+  return _call(API_FILEREADER_FILEOPEN, (void *)nullptr, filename, mode);
 }
 
 inline void api_fileReader::fileClose(void *fileHandle) {

@@ -6,14 +6,14 @@
 class TATAKIAPI FilteredColor 
 {
 public:
-  FilteredColor(ARGB32 _color=0, const wchar_t *colorgroupname=L"");
+  FilteredColor(ARGB32 _color=0, const wchar_t *colorgroupname=L"") noexcept;
   virtual ~FilteredColor();
 
   virtual void setColor(ARGB32 _color);
   virtual void setColorGroup(const wchar_t *group);
   ARGB32 getColor();
   ARGB32 *getColorRef();
-  virtual const wchar_t *getColorName() { return NULL; }
+  virtual const wchar_t *getColorName() { return nullptr; }
 
 private:
   void ensureFiltered();

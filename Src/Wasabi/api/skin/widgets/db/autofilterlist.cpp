@@ -28,18 +28,18 @@ FilterListItem::FilterListItem(void *_data, int _datalen, int _datatype) {
 
 AutoFilterList::AutoFilterList() {
   showColumnsHeaders = FALSE;
-  local_scanner = NULL;
+  local_scanner = nullptr;
   order = -1;
   viscount = 0;
   grab_playstrings = 0;
   linked = 1;
-  hooker = NULL;
+  hooker = nullptr;
   needrestart = 0;
   querydirection = SetQuery::FORWARD;
   last_populate_flag = -1;
   setContent("wasabi.buttonbar.stack");
-  fn = NULL;
-  data_type = NULL;
+  fn = nullptr;
+  data_type = nullptr;
 }
 
 AutoFilterList::~AutoFilterList() {
@@ -65,9 +65,9 @@ void AutoFilterList::mqc_onNewMultiQuery(SubQueryServer *modifier, int flag) {
   AUTOFILTERLIST_DBPARENTCLIENT::mqc_onNewMultiQuery(modifier);
   if (!isInited()) return;
   if (modifier == this && !needrestart) return;
-  if (local_scanner == NULL) return;
+  if (local_scanner == nullptr) return;
   int id = sqs_getCooperativeId();
-  int need_reset = (modifier == NULL || needrestart);
+  int need_reset = (modifier == nullptr || needrestart);
   if (!need_reset) switch (flag) {//glag!
     default:
     case SetQuery::FORWARD:
@@ -93,16 +93,16 @@ void AutoFilterList::mqc_onNewMultiQuery(SubQueryServer *modifier, int flag) {
 
     const char *allstr = getAllString();
     FilterListItem *fli = new FilterListItem((void *)allstr, STRLEN(allstr)+1, MDT_STRINGZ);
-    insertItem(0, NULL, reinterpret_cast<LPARAM>(fli));
+    insertItem(0, nullptr, reinterpret_cast<LPARAM>(fli));
     setSelected(0, 1);
 
     SharedDbScannerI *shs = scannerserver_getScanner();
-    if (shs != NULL) {
+    if (shs != nullptr) {
       dbSvcScanner *sc = shs->getScanner();
-      if (sc != NULL) sc->cancelQuery();
+      if (sc != nullptr) sc->cancelQuery();
     }
     dbSvcScanner *lc= local_scanner->getScanner();
-    if (lc != NULL) lc->cancelQuery();
+    if (lc != nullptr) lc->cancelQuery();
     
     if (optimized) {
       grab_playstrings = 0;
@@ -230,7 +230,7 @@ int AutoFilterList::ownerDraw(Canvas *canvas, int pos, RECT *r, LPARAM lParam, i
 
 void AutoFilterList::filterEntry(const char *playstring, dbScanner *scanner, const char *field) {
   dbSvcScanner *sp = scanner->getScanner();
-  if (sp != NULL) sp->push();
+  if (sp != nullptr) sp->push();
   scanner->setIndexName(MT_PLAYSTRING);
   scanner->setIndexValue(playstring);
   scanner->first();
@@ -267,7 +267,7 @@ void AutoFilterList::insertData(void *data, int len, int type) {
   FilterListItem *fli = new FilterListItem(data, len, type);
   uniques.addItem(fli);
   pos = uniques.searchItem(fli);
-  insertItem(pos+1/*+1 for item ALL at the top*/, NULL, reinterpret_cast<LPARAM>(fli));
+  insertItem(pos+1/*+1 for item ALL at the top*/, nullptr, reinterpret_cast<LPARAM>(fli));
 }
 
 void AutoFilterList::filterString(const char *data) {
@@ -308,7 +308,7 @@ void AutoFilterList::onLeftClick(int itemnum) {
     }
   }
   sqs_setQuery(query, querydirection);
-  if (local_scanner != NULL) local_scanner->setQuery(query);
+  if (local_scanner != nullptr) local_scanner->setQuery(query);
 }
 
 void AutoFilterList::onDoubleClick(int itemnum) {
@@ -345,7 +345,7 @@ int AutoFilterList::onDeferredCallback(intptr_t p1, intptr_t p2) {
 
 void AutoFilterList::setLabelName() {
   ScriptObject *tx = findScriptObject("buttonbar.text");
-  if (tx == NULL) return;
+  if (tx == nullptr) return;
   C_Text(tx).setText(field);
 }
 
@@ -356,7 +356,7 @@ void AutoFilterList::setQueryDirection(int glag) {
 void AutoFilterList::doFieldPopup() {
   PopupMenu popup;
   dbSvcScanner *scanner = api->metadb_newScanner(sqs_getTable());
-  if (scanner == NULL) return;
+  if (scanner == nullptr) return;
   int n = scanner->getNumCols();
   PtrListQuickSorted<String, StringComparator> fields;
   for (int i = 0; i < n; i++) {
@@ -391,7 +391,7 @@ void AutoFilterList::onVScrollToggle(BOOL set) {
 int AutoFilterList::onBeginDrag(int iItem) {
   String query;
   FilterListItem *fli = reinterpret_cast<FilterListItem *>(getItemData(iItem));
-  if (fli == NULL) return 0;	// BU added in response to talkback data we'll see if it helps
+  if (fli == nullptr) return 0;	// BU added in response to talkback data we'll see if it helps
   String val = (fli->getDatatype() == MDT_STRINGZ) ? fli->getData() : StringPrintf(*(int *)fli->getData()).getValue();
   fn = new FilenameI(StringPrintf("query://%s;\"%s\" == \"%s\"", StringPrintf(scannerserver_getTable()).getValue(), field.getValue(), val.getValue()));
   addDragItem(Filename::dragitem_getDatatype(), static_cast<Filename*>(fn));
@@ -400,7 +400,7 @@ int AutoFilterList::onBeginDrag(int iItem) {
 }
 
 int AutoFilterList::dragComplete(int success) {
-  delete fn; fn = NULL;
+  delete fn; fn = nullptr;
   return 1;
 }
 

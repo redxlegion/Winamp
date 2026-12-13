@@ -40,9 +40,9 @@ int HideObject::setXuiParam(int xuihandle, int xmlattributeid, const wchar_t *xm
 }
 
 // -----------------------------------------------------------------------
-void HideObject::actuator_onPerform(GuiObject *target) { // guaranteed non NULL
+void HideObject::actuator_onPerform(GuiObject *target) { // guaranteed non nullptr
   ifc_window *w = target->guiobject_getRootWnd();
-  if (w != NULL) {
+  if (w != nullptr) {
     w->setVisible(0);
   }
 }

@@ -23,13 +23,6 @@ DependentViewerI::~DependentViewerI()
 		foreach(viewed_items)
 		viewed_items->getfor()->dependent_regViewer(this, FALSE);
 		endfor
-#if 0
-		for (int i = 0; i < viewed_items->getNumItems(); i++)
-		{
-			ifc_dependent *item = viewed_items->enumItem(i);
-			item->dependent_regViewer(this, FALSE);
-		}
-#endif
 		viewed_items->removeAll();
 		delete viewed_items;
 	}
@@ -87,8 +80,14 @@ void DependentViewerI::viewer_delAllOfClass(const GUID *guid)
 {
 	if (viewed_items == NULL) return ;
 	foreach(viewed_items)
-	if (viewed_items->getfor()->dependent_getInterface(guid))
-		viewer_delViewItem(viewed_items->getfor());
+	{
+		ifc_dependent *item = viewed_items->getfor();
+		if (item && item->dependent_getInterface(guid))
+			viewer_delViewItem(item);
+		/* the list of the items may be gone when the last one of it goes */
+		if (viewed_items == NULL)
+			break;
+	}
 	endfor
 }
 
@@ -124,6 +123,8 @@ int DependentViewerI::dependentViewer_callback(ifc_dependent *item, const GUID *
 	case DependentCB::DEPCB_EVENT:
 		return viewer_onEvent(item, classguid, (int)param1, param2, ptr, ptrlen);
 		break;
+		default:
+			break;
 	}
 	return 0;
 }

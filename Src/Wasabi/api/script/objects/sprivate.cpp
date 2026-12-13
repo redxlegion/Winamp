@@ -42,13 +42,13 @@ const wchar_t *SPrivateScriptObjectController::getAncestorClassName()
 
 ScriptObjectController *SPrivateScriptObjectController::getAncestorController()
 {
-	return NULL;
+	return nullptr;
 }
 
 ScriptObject *SPrivateScriptObjectController::instantiate()
 {
 	SPrivate *c = new SPrivate;
-	if (!c) return NULL;
+	if (!c) return nullptr;
 	return c->getScriptObject();
 }
 
@@ -60,14 +60,14 @@ int SPrivateScriptObjectController::getInstantiable()
 void SPrivateScriptObjectController::destroy(ScriptObject *o)
 {
 	SPrivate *obj = static_cast<SPrivate *>(o->vcpu_getInterface(SPrivate_script_object_guid));
-	ASSERT(obj != NULL);
+	ASSERT(obj != nullptr);
 	obj->dlcb = false;
 	delete obj;
 }
 
 void *SPrivateScriptObjectController::encapsulate(ScriptObject *o)
 {
-	return NULL;
+	return nullptr;
 }
 
 void SPrivateScriptObjectController::deencapsulate(void *o)
@@ -146,7 +146,7 @@ public:
 				succeeded = FALSE;
 
 				hDest = CreateFileW(downloadDest, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 
-									NULL, OPEN_EXISTING, 0, NULL);
+									nullptr, OPEN_EXISTING, 0, nullptr);
 				if (INVALID_HANDLE_VALUE != hDest)
 				{
 					LARGE_INTEGER fileSize;
@@ -161,12 +161,12 @@ public:
 					if (FALSE == succeeded)
 					{
 						DeleteFileW(downloadDest);
-						downloadDest = NULL;
+						downloadDest = nullptr;
 					}
 				}
 									
 				if (FALSE != succeeded &&
-					NULL != (PathCombineW(finalFileName, WASABI_API_APP->path_getUserSettingsPath(), L"links.xml")))
+					nullptr != (PathCombineW(finalFileName, WASABI_API_APP->path_getUserSettingsPath(), L"links.xml")))
 				{					
 					// then move the file there
 					succeeded = MoveFileW(downloadDest, finalFileName);

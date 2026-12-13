@@ -1,6 +1,6 @@
 #include "blending.h"
 
-#if !defined(WIN32) && !defined(LINUX)
+#if !defined(WIN32) && !defined(LINUX) && !defined(__APPLE__)
 #error port me!
 #endif
 

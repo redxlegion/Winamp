@@ -5,7 +5,11 @@
 #include <bfc/platform/types.h>
 #include <tataki/export.h>
 
-#ifdef _WIN64
+/*
+  MMX is only available on 32 bit x86.  Every 64 bit target (Windows x64,
+  macOS on both x86_64 and arm64) has to use the portable C blends.
+*/
+#if defined(_WIN64) || defined(__APPLE__) || defined(__aarch64__) || defined(__arm64__)
 #define NO_MMX
 #endif
 

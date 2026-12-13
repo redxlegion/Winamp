@@ -25,7 +25,7 @@ class CfgGroupEntry
 class GroupMgr 
 {
   public:
-    static Group *instantiate(const wchar_t *groupid, int grouptype=GROUP_GROUP, SkinItem *specific_item=NULL, int scripts_enabled=1); 
+    static Group *instantiate(const wchar_t *groupid, int grouptype=GROUP_GROUP, SkinItem *specific_item=nullptr, int scripts_enabled=1); 
 #ifdef WASABI_COMPILE_CONFIG
     static Group *instantiate(const wchar_t *groupid, CfgItem *i, const wchar_t *name, int scripts_enabled);
 #endif

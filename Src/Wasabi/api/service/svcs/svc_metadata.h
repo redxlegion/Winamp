@@ -45,7 +45,7 @@ inline GUID svc_metaData::getGUID() {
 }
 
 inline const char *svc_metaData::getMetaTableName() {
-  return _call(GETMETANAME, (const char *)NULL);
+  return _call(GETMETANAME, (const char *)nullptr);
 }
 
 // see helper class in common/metadatasvc.h to implement this
@@ -72,7 +72,7 @@ class MetaDataSvcCreator : public waServiceFactoryTSingle<svc_metaData, T> {};
 
 class MetaDataSvcEnum : public SvcEnumT<svc_metaData> {
 public:
-  MetaDataSvcEnum(const char *metadata=NULL, int mdtype=MDT_NONE) : md(metadata), type(mdtype) {}
+  MetaDataSvcEnum(const char *metadata=nullptr, int mdtype=MDT_NONE) : md(metadata), type(mdtype) {}
 protected:
   virtual int testService(svc_metaData *svc) {
     if (md.isempty() || type == MDT_NONE) return TRUE;

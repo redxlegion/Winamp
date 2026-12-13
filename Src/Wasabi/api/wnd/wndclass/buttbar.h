@@ -105,7 +105,7 @@ public:
     Get a pointer to a child (button) in the button bar, by button index number.
     The first button added is at index 0.
     
-    @ret !NULL, a pointer the requested button; NULL, The button does not exist;
+    @ret !nullptr, a pointer the requested button; nullptr, The button does not exist;
   */
   ButtonWnd *enumChild(int n);
   

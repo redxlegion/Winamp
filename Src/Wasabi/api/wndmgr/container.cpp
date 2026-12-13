@@ -66,7 +66,7 @@ void Container::setName(const wchar_t *name)
 	containerName = name ? name : CONTAINER_UNDEFINED_NAME;
 	foreach(layouts)
 	Layout *l = layouts.getfor();
-	if (l->getRootWndName() == NULL)
+	if (l->getRootWndName() == nullptr)
 	{
 		l->setOSWndName(name);
 	}
@@ -275,7 +275,7 @@ void Container::onChildSetLayoutVisible(Layout *l, int v)
 			{
 				if (currentLayout != i)
 				{
-					Layout *l = NULL;
+					Layout *l = nullptr;
 					if (currentLayout >= 0)
 						l = layouts[currentLayout];
 					if (l) l->setVisible(0);
@@ -367,7 +367,7 @@ void Container::containerCallback(int msg)
 void Container::close()
 {
 	int norefocs = !wantRefocusApp();
-	if (norefocs) WASABI_API_WND->appdeactivation_push_disallow(NULL);
+	if (norefocs) WASABI_API_WND->appdeactivation_push_disallow(nullptr);
 	if (!canclose) return ;
 	if (isDynamic())
 	{
@@ -376,7 +376,7 @@ void Container::close()
 	}
 	else
 		setVisible(0);
-	if (norefocs) WASABI_API_WND->appdeactivation_pop_disallow(NULL);
+	if (norefocs) WASABI_API_WND->appdeactivation_pop_disallow(nullptr);
 }
 
 void Container::toggle()
@@ -402,7 +402,7 @@ void Container::switchToLayout(const wchar_t *name, int moveit)
 	{
 		int old = currentLayout;
 		RECT r = {0};
-		Layout *oldlayout = old >= 0 ? layouts[old] : NULL;
+		Layout *oldlayout = old >= 0 ? layouts[old] : nullptr;
 		Layout *newlayout = layouts[l];
 		onBeforeSwitchToLayout(oldlayout, newlayout);
 		if (oldlayout)
@@ -482,13 +482,13 @@ Layout *Container::getLayout(const wchar_t *name, int *pos)
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 Layout *Container::getCurrentLayout()
 {
 	if (currentLayout < 0)
-		return NULL;
+		return nullptr;
 
 	return layouts.enumItem(currentLayout);
 }
@@ -537,14 +537,14 @@ int Container::isDynamic()
 
 void Container::onSwitchToLayout(Layout *l)
 {
-	ScriptObject *ls = l ? l->getGuiObject()->guiobject_getScriptObject() : NULL;
+	ScriptObject *ls = l ? l->getGuiObject()->guiobject_getScriptObject() : nullptr;
 	script_onSwitchToLayout(SCRIPT_CALL, getScriptObject(), MAKE_SCRIPT_OBJECT(ls));
 }
 
 void Container::onBeforeSwitchToLayout(Layout *oldl, Layout *newl)
 {
-	ScriptObject *olds = oldl ? oldl->getGuiObject()->guiobject_getScriptObject() : NULL;
-	ScriptObject *news = newl ? newl->getGuiObject()->guiobject_getScriptObject() : NULL;
+	ScriptObject *olds = oldl ? oldl->getGuiObject()->guiobject_getScriptObject() : nullptr;
+	ScriptObject *news = newl ? newl->getGuiObject()->guiobject_getScriptObject() : nullptr;
 	script_onBeforeSwitchToLayout(SCRIPT_CALL, getScriptObject(), MAKE_SCRIPT_OBJECT(olds), MAKE_SCRIPT_OBJECT(news));
 }
 
@@ -577,7 +577,7 @@ const wchar_t *Container::getDescriptor()
 	int untweak = 0;
 	wchar_t tweaked[96] = {0};
 	// Martin> We need to check the containerName against null - dunno why some skins cause this string to be null
-	if(containerName.v() != NULL && !_wcsicmp(containerName.v(), WASABI_API_LNGSTRINGW_BUF(IDS_MEDIA_LIBRARY,tweaked,96))){
+	if(containerName.v() != nullptr && !_wcsicmp(containerName.v(), WASABI_API_LNGSTRINGW_BUF(IDS_MEDIA_LIBRARY,tweaked,96))){
 		untweak = 1;
 	}
 	WCSNPRINTF(d, 256,L"%s/%s", getId(), (!untweak ? containerName.v() : L"Media Library"));
@@ -606,7 +606,7 @@ int Container::getScriptId()
 void Container::notifyAddContent(ifc_window *w, const wchar_t *id, GUID g)
 {
 	contents.addItem(new ContentEntry(id, g, w));
-	ScriptObject *_w = w ? w->getGuiObject()->guiobject_getScriptObject() : NULL;
+	ScriptObject *_w = w ? w->getGuiObject()->guiobject_getScriptObject() : nullptr;
 	wchar_t guidstr[256] = {0};
 	nsGUID::toCharW(g, guidstr);
 	script_onAddContent(SCRIPT_CALL, getScriptObject(), MAKE_SCRIPT_OBJECT(_w), MAKE_SCRIPT_STRING(id), MAKE_SCRIPT_STRING(guidstr));
@@ -711,7 +711,7 @@ void ContainerScriptController::destroy(ScriptObject *o)
 
 void *ContainerScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL;
+	return nullptr;
 }
 
 void ContainerScriptController::deencapsulate(void *o)
@@ -838,9 +838,9 @@ scriptVar Container::script_enumLayout(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, 
 	SCRIPT_FUNCTION_INIT
 	ASSERT(SOM::isNumeric(&n)); // compiler discarded
 	Container *c = static_cast<Container *>(o->vcpu_getInterface(containerGuid));
-	Layout *l = NULL;
+	Layout *l = nullptr;
 	if (c) l = c->enumLayout(SOM::makeInt(&n));
-	return MAKE_SCRIPT_OBJECT(l ? l->getScriptObject() : NULL);
+	return MAKE_SCRIPT_OBJECT(l ? l->getScriptObject() : nullptr);
 }
 
 scriptVar Container::script_getCurrentLayout(SCRIPT_FUNCTION_PARAMS, ScriptObject *o)
@@ -848,7 +848,7 @@ scriptVar Container::script_getCurrentLayout(SCRIPT_FUNCTION_PARAMS, ScriptObjec
 	SCRIPT_FUNCTION_INIT
 	Container *c = static_cast<Container *>(o->vcpu_getInterface(containerGuid));
 	Layout *l = c->getCurrentLayout();
-	return MAKE_SCRIPT_OBJECT(l ? l->getScriptObject() : NULL);
+	return MAKE_SCRIPT_OBJECT(l ? l->getScriptObject() : nullptr);
 }
 
 // Switch to another layout

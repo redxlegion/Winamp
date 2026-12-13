@@ -398,7 +398,11 @@ static DWORD CALLBACK BrowserThread(LPVOID param)
 
 	SetEvent(((THREAD_START_PARAM*)param)->hEvent);
 		
-	hr = OleInitialize(NULL);//hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+	/*
+	  The apartment of the objects of the browser is made with the way of
+	  the system that has taken the old one away.
+	*/
+	hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
 	if (SUCCEEDED(hr))
 	{
 		uState |= THREAD_COMINIT;
@@ -486,7 +490,7 @@ static DWORD CALLBACK BrowserThread(LPVOID param)
 		}
 	}
 	
-	if (THREAD_COMINIT & uState) OleUninitialize();//CoUninitialize();
+	if (THREAD_COMINIT & uState) CoUninitialize();
 	POSTNOTIFY(cbParam.hwndNotify, cbParam.uMsgNotify, MTBC_DESTROYED, (LPARAM)pInstance);
 	
 	return 0;

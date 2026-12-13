@@ -16,10 +16,10 @@
 
 class TATAKIAPI AutoSkinBitmap : public SysCallback DROP_BITMAP_ANCESTOR {
 public:
-	AutoSkinBitmap(const wchar_t *_name=NULL);
+	AutoSkinBitmap(const wchar_t *_name=nullptr);
 	virtual ~AutoSkinBitmap();
 
-	const wchar_t *setBitmap(const wchar_t *_name=NULL);
+	const wchar_t *setBitmap(const wchar_t *_name=nullptr);
 	int setBitmap(int _id=0);
 
 	// call this when you get freeResources called on you

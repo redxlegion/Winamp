@@ -139,7 +139,7 @@ public:
   GuiObject *guiobject_findObjectXY(int x, int y);
   GuiObject *guiobject_findObjectByInterface(GUID interface_guid);
   GuiObject *guiobject_findObjectByCallback(FindObjectCallback *cb);
-  GuiObject *guiobject_findObjectChain(FindObjectCallback *cb, GuiObject *caller=NULL);
+  GuiObject *guiobject_findObjectChain(FindObjectCallback *cb, GuiObject *caller=nullptr);
   const wchar_t *guiobject_getName();
 
 #ifdef WASABI_COMPILE_CONFIG
@@ -314,8 +314,9 @@ public:
 		GUI_DRAGLEAVE = 2450,
   };
     
-  operator ScriptObject *() { return (this == NULL) ? NULL : guiobject_getScriptObject(); }
-  operator ifc_window *() { return (this == NULL) ? NULL : guiobject_getRootWnd(); }
+  /* the pointer of the object is never null, so the check of it is not made */
+  operator ScriptObject *() { return guiobject_getScriptObject(); }
+  operator ifc_window *() { return guiobject_getRootWnd(); }
 };
 
 inline void GuiObject::guiobject_getGuiPosition(int *x, int *y, int *w, int *h, int *rx, int *ry, int *rw, int *rh) {
@@ -343,23 +344,23 @@ inline void GuiObject::guiobject_setParentGroup(Group *g) {
 }
 
 inline Group *GuiObject::guiobject_getParentGroup() {
-  return _call(GUI_GETPARENTGROUP, (Group *)NULL);
+  return _call(GUI_GETPARENTGROUP, (Group *)nullptr);
 }
 
 inline GuiObject *GuiObject::guiobject_getParent() {
-  return _call(GUI_GETPARENT, (GuiObject *)NULL);
+  return _call(GUI_GETPARENT, (GuiObject *)nullptr);
 }
 
 inline Layout *GuiObject::guiobject_getParentLayout() {
-  return _call(GUI_GETPARENTLAYOUT, (Layout*)NULL);
+  return _call(GUI_GETPARENTLAYOUT, (Layout*)nullptr);
 }
 
 inline GuiObject *GuiObject::guiobject_getTopParent() {
-  return _call(GUI_GETTOPPARENT, (GuiObject *)NULL);
+  return _call(GUI_GETTOPPARENT, (GuiObject *)nullptr);
 }
 
 inline ifc_window *GuiObject::guiobject_getRootWnd() {
-  return _call(GUI_GETROOTWND, (ifc_window *)NULL);
+  return _call(GUI_GETROOTWND, (ifc_window *)nullptr);
 }
 
 inline void GuiObject::guiobject_setRootWnd(ifc_window *r) {
@@ -375,7 +376,7 @@ inline void GuiObject::guiobject_setId(const wchar_t *id) {
 }
  
 inline const wchar_t *GuiObject::guiobject_getId() {
-  return _call(GUI_GETID, (const wchar_t *)NULL);
+  return _call(GUI_GETID, (const wchar_t *)nullptr);
 }
 
 inline void GuiObject::guiobject_setTargetX(int tx) {
@@ -597,15 +598,15 @@ inline int GuiObject::guiobject_setXmlParamById(int id, const wchar_t *value) {
 }
 
 inline const wchar_t *GuiObject::guiobject_getXmlParam(const wchar_t *param) {
-  return _call(GUI_GETXMLPARAM, (const wchar_t *)NULL, param);
+  return _call(GUI_GETXMLPARAM, (const wchar_t *)nullptr, param);
 }
 
 inline ScriptObject *GuiObject::guiobject_getScriptObject() {
-  return _call(GUI_GETSCRIPTOBJECT, (ScriptObject *)NULL);  
+  return _call(GUI_GETSCRIPTOBJECT, (ScriptObject *)nullptr);  
 }
 
 inline RootObject *GuiObject::guiobject_getRootObject() {
-  return _call(GUI_GETROOTOBJECT, (RootObject *)NULL);  
+  return _call(GUI_GETROOTOBJECT, (RootObject *)nullptr);  
 }
 
 #ifdef WASABI_COMPILE_WNDMGR
@@ -619,7 +620,7 @@ inline void GuiObject::guiobject_endModal(int retcode) {
 #endif
 
 inline svc_xuiObject *GuiObject::guiobject_getXuiService() {
-  return _call(GUI_GETXUISVC, (svc_xuiObject *)NULL);  
+  return _call(GUI_GETXUISVC, (svc_xuiObject *)nullptr);  
 }
 
 inline void GuiObject::guiobject_setXuiService(svc_xuiObject *svc) {
@@ -627,7 +628,7 @@ inline void GuiObject::guiobject_setXuiService(svc_xuiObject *svc) {
 }
 
 inline waServiceFactory *GuiObject::guiobject_getXuiServiceFactory() {
-  return _call(GUI_GETXUIFAC, (waServiceFactory*)NULL);
+  return _call(GUI_GETXUIFAC, (waServiceFactory*)nullptr);
 }
 
 inline void GuiObject::guiobject_setXuiServiceFactory(waServiceFactory *fac) {
@@ -675,27 +676,27 @@ inline void GuiObject::guiobject_registerStatusCB(GuiStatusCallback *callback) {
 #endif
 
 inline GuiObject *GuiObject::guiobject_findObject(const wchar_t *id) {
-  return _call(GUI_FINDOBJECT, (GuiObject *)NULL, id);
+  return _call(GUI_FINDOBJECT, (GuiObject *)nullptr, id);
 }
 
 inline GuiObject *GuiObject::guiobject_findObjectXY(int x, int y) {
-  return _call(GUI_FINDOBJECTXY, (GuiObject *)NULL, x, y);
+  return _call(GUI_FINDOBJECTXY, (GuiObject *)nullptr, x, y);
 }
 
 inline GuiObject *GuiObject::guiobject_findObjectByInterface(GUID interface_guid) {
-  return _call(GUI_FINDOBJECTBYGUID, (GuiObject *)NULL, interface_guid);
+  return _call(GUI_FINDOBJECTBYGUID, (GuiObject *)nullptr, interface_guid);
 }
 
 inline GuiObject *GuiObject::guiobject_findObjectByCallback(FindObjectCallback *cb) {
-  return _call(GUI_FINDOBJECTBYCB, (GuiObject *)NULL, cb);
+  return _call(GUI_FINDOBJECTBYCB, (GuiObject *)nullptr, cb);
 }
 
 inline GuiObject *GuiObject::guiobject_findObjectChain(FindObjectCallback *cb, GuiObject *caller) {
-  return _call(GUI_FINDOBJECTCHAIN, (GuiObject *)NULL, cb, caller);
+  return _call(GUI_FINDOBJECTCHAIN, (GuiObject *)nullptr, cb, caller);
 }
 
 inline const wchar_t *GuiObject::guiobject_getName() {
-  return _call(GUI_GETNAME, (const wchar_t *)NULL);
+  return _call(GUI_GETNAME, (const wchar_t *)nullptr);
 }
 
 inline int GuiObject::guiobject_getMover() {
@@ -724,11 +725,11 @@ inline void GuiObject::guiobject_setCfgAttrib(CfgItem *item, const wchar_t *attr
 }
 
 inline CfgItem *GuiObject::guiobject_getCfgItem() {
-  return _call(GUI_GETCFGITEM, (CfgItem *)NULL);
+  return _call(GUI_GETCFGITEM, (CfgItem *)nullptr);
 }
 
 inline const wchar_t *GuiObject::guiobject_getCfgAttrib() {
-  return _call(GUI_GETCFGATTRIB, (const wchar_t *)NULL);
+  return _call(GUI_GETCFGATTRIB, (const wchar_t *)nullptr);
 }
 
 inline int GuiObject::guiobject_getCfgInt() {
@@ -748,7 +749,7 @@ inline void GuiObject::guiobject_setCfgFloat(float v) {
 }
 
 inline const wchar_t *GuiObject::guiobject_getCfgString() {
-  return _call(GUI_GETCFGSTRING, (const wchar_t *)NULL);
+  return _call(GUI_GETCFGSTRING, (const wchar_t *)nullptr);
 }
 
 inline void GuiObject::guiobject_setCfgString(const wchar_t *s) {

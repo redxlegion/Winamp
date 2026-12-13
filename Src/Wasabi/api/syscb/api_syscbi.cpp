@@ -7,7 +7,7 @@
 #include <api/api.h>
 //#include <api/syscb/cbmgr.h>
 
-api_syscb *sysCallbackApi = NULL;
+api_syscb *sysCallbackApi = nullptr;
 
 int api_syscbI::syscb_registerCallback(SysCallback *cb, void *param) {
 #ifdef WASABI_COMPILE_COMPONENTS

@@ -44,7 +44,7 @@ public:
 	int core_getEqAuto(CoreToken core);
 	void core_setEqAuto(CoreToken core, int enable);
 	void core_setCustomMsg(CoreToken core, const wchar_t *text);
-	void core_registerExtension(const wchar_t *extensions, const wchar_t *extension_name, const wchar_t *family = NULL);
+	void core_registerExtension(const wchar_t *extensions, const wchar_t *extension_name, const wchar_t *family = nullptr);
 	const wchar_t *core_getExtensionFamily(const wchar_t *extension);
 	void core_unregisterExtension(const wchar_t *extensions);
 	const wchar_t *core_getTitle(CoreToken core);
@@ -113,7 +113,7 @@ inline const wchar_t *api_core::core_getExtSupportedExtensions()
 
 inline CoreToken api_core::core_create()
 {
-	return _call(API_CORE_CREATE, (CoreToken)NULL);
+	return _call(API_CORE_CREATE, (CoreToken)0);
 }
 
 inline int api_core::core_free(CoreToken core)
@@ -348,7 +348,7 @@ public:
 	virtual int core_getEqAuto(CoreToken core) = 0;
 	virtual void core_setEqAuto(CoreToken core, int enable) = 0;
 	virtual void core_setCustomMsg(CoreToken core, const wchar_t *text) = 0;
-	virtual void core_registerExtension(const wchar_t *extensions, const wchar_t *extension_name, const wchar_t *family = NULL) = 0;
+	virtual void core_registerExtension(const wchar_t *extensions, const wchar_t *extension_name, const wchar_t *family = nullptr) = 0;
 	virtual const wchar_t *core_getExtensionFamily(const wchar_t *extension) = 0;
 	virtual void core_unregisterExtension(const wchar_t *extensions) = 0;
 	virtual const wchar_t *core_getTitle(CoreToken core) = 0;

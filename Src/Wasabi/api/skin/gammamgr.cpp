@@ -40,7 +40,7 @@ void GammaMgr::loadDefault()
 #endif
 	WASABI_API_COLORTHEMES->EndTransaction();
 
-	if (WASABI_API_COLORTHEMES->getGammaSet() == NULL)
+	if (WASABI_API_COLORTHEMES->getGammaSet() == nullptr)
 	{
 		wchar_t txt[256] = {0};
 		WASABI_API_CONFIG->getStringPrivate(StringPrintfW(L"Color Themes/%s", WASABI_API_SKIN->getSkinName()), txt, 256, L"Default");

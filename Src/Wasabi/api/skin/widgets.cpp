@@ -386,7 +386,7 @@ Widgets::~Widgets() {
   delete statswnd;
 #endif
   WASABI_API_SYSCB->syscb_deregisterCallback(static_cast<SysCallbackI *>(this));
-  if (WASABI_API_SVC != NULL) 
+  if (WASABI_API_SVC != nullptr) 
 	{
 		int i=factories.getNumItems();
 		while (i--)

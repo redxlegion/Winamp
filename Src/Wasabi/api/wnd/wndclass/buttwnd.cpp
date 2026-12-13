@@ -14,14 +14,15 @@
 
 ButtonWnd::ButtonWnd(const wchar_t *button_text)
 {
-  if (button_text != NULL) 
+  if (button_text != nullptr) {
 		setName(button_text);
-  currgn = NULL;
-  hirgn = NULL;
-  normalrgn = NULL;
-  pushedrgn = NULL;
-  activatedrgn = NULL;
-  base_texture = NULL;
+  }
+  currgn = nullptr;
+  hirgn = nullptr;
+  normalrgn = nullptr;
+  pushedrgn = nullptr;
+  activatedrgn = nullptr;
+  base_texture = nullptr;
   xShift=0;
   yShift=0;
   textsize = DEFAULT_BUTTON_TEXT_SIZE;
@@ -58,7 +59,7 @@ ButtonWnd::~ButtonWnd() {
 
 void ButtonWnd::checkState(POINT *pt) {
   POINT pt2;
-  if (pt == NULL) {
+  if (pt == nullptr) {
     pt = &pt2;
     Wasabi::Std::getMousePos(pt);
   }
@@ -92,7 +93,7 @@ int ButtonWnd::onMouseMove(int x, int y) {
 }
 
 api_region *ButtonWnd::getRegion() {
-  if (borders) return NULL;
+  if (borders) return nullptr;
   return currgn;
 }
 
@@ -123,10 +124,10 @@ void ButtonWnd::onEnterArea() {
 
 int ButtonWnd::setBitmaps(const wchar_t *_normal, const wchar_t *_pushed, const wchar_t *_hilited, const wchar_t *_activated) {
 
-  if (_normal) { delete normalrgn; normalrgn = NULL; }
-  if (_pushed) { delete pushedrgn; pushedrgn = NULL; }
-  if (_hilited) { delete hirgn; hirgn = NULL; }
-  if (_activated) { delete activatedrgn; activatedrgn = NULL; }
+  if (_normal) { delete normalrgn; normalrgn = nullptr; }
+  if (_pushed) { delete pushedrgn; pushedrgn = nullptr; }
+  if (_hilited) { delete hirgn; hirgn = nullptr; }
+  if (_activated) { delete activatedrgn; activatedrgn = nullptr; }
 
   if (_normal) {
     normalbmp = _normal;
@@ -165,11 +166,11 @@ void ButtonWnd::freeResources() {
   delete pushedrgn;
   delete hirgn;
   delete activatedrgn;
-  pushedrgn=NULL;
-  normalrgn=NULL;
-  hirgn=NULL;
-  activatedrgn=NULL;
-  currgn=NULL;
+  pushedrgn=nullptr;
+  normalrgn=nullptr;
+  hirgn=nullptr;
+  activatedrgn=nullptr;
+  currgn=nullptr;
 }
 
 void ButtonWnd::reloadResources() {
@@ -191,12 +192,12 @@ int ButtonWnd::setBitmapCenter(int centerit) {
 
 int ButtonWnd::setBitmaps(OSMODULEHANDLE hInst, int _normal, int _pushed, int _hilited, int _activated, const wchar_t *_colorgroup)
 {
-  if (_normal) { delete normalrgn; normalrgn = NULL; }
-  if (_pushed) { delete pushedrgn; pushedrgn = NULL; }
-  if (_hilited) { delete hirgn; hirgn = NULL; }
-	if (_activated) { delete activatedrgn; activatedrgn = NULL; }
+  if (_normal) { delete normalrgn; normalrgn = nullptr; }
+  if (_pushed) { delete pushedrgn; pushedrgn = nullptr; }
+  if (_hilited) { delete hirgn; hirgn = nullptr; }
+	if (_activated) { delete activatedrgn; activatedrgn = nullptr; }
 
-  if (_colorgroup == NULL)
+  if (_colorgroup == nullptr)
     _colorgroup = colorgroup;
 
   if (_normal) 
@@ -205,7 +206,6 @@ int ButtonWnd::setBitmaps(OSMODULEHANDLE hInst, int _normal, int _pushed, int _h
 #ifdef _WIN32
     normalbmp.setHInstance(hInst);
 #else
-#warning port me?
 #endif
     normalbmp = _normal;
     normalrgn = new RegionI(normalbmp.getBitmap());
@@ -216,7 +216,6 @@ int ButtonWnd::setBitmaps(OSMODULEHANDLE hInst, int _normal, int _pushed, int _h
 #ifdef _WIN32
     pushedbmp.setHInstance(hInst);
 #else
-#warning port me?
 #endif
     pushedbmp = _pushed;
     pushedrgn = new RegionI(pushedbmp.getBitmap());
@@ -227,7 +226,6 @@ int ButtonWnd::setBitmaps(OSMODULEHANDLE hInst, int _normal, int _pushed, int _h
 #ifdef _WIN32
     hilitebmp.setHInstance(hInst);
 #else
-#warning port me?
 #endif
     hilitebmp = _hilited;
     hirgn = new RegionI(hilitebmp.getBitmap());
@@ -238,7 +236,6 @@ int ButtonWnd::setBitmaps(OSMODULEHANDLE hInst, int _normal, int _pushed, int _h
     #ifdef _WIN32
     activatedbmp.setHInstance(hInst);
 #else
-#warning port me?
 #endif
     activatedbmp = _activated;
     activatedrgn = new RegionI(activatedbmp.getBitmap());
@@ -292,7 +289,7 @@ int ButtonWnd::getWidth()
   }
   if (rightbmp.getBitmap())
     addl+=rightbmp.getWidth()+3;
-  if (normalbmp == NULL) 
+  if (normalbmp == nullptr) 
 	{
     TextInfoCanvas blt(this);
     Wasabi::FontInfo fontInfo;
@@ -312,7 +309,7 @@ int ButtonWnd::getHeight()
     minh=checkbmp.getHeight();
   if (rightbmp.getBitmap())
     minh=MAX(rightbmp.getHeight(),minh);
-  if (normalbmp == NULL) 
+  if (normalbmp == nullptr) 
 	{
     TextInfoCanvas blt(this);
     Wasabi::FontInfo fontInfo;
@@ -344,7 +341,7 @@ int ButtonWnd::onPaint(Canvas *canvas)
 
   if (checked) labelxoffs+=3+checkbmp.getWidth();
 
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (!paintcanvas.beginPaint(this)) return 0;
     canvas = &paintcanvas;
   }
@@ -409,7 +406,7 @@ int ButtonWnd::onPaint(Canvas *canvas)
     rightbmp.getBitmap()->stretchToRectAlpha(canvas, &ar, alpha);
   }
   
-  if (bmp != NULL) {
+  if (bmp != nullptr) {
     RECT br = r;
     if (center_bitmap) {
       int w = (r.right - r.left) - getWidth() - labelxoffs;
@@ -430,7 +427,7 @@ int ButtonWnd::onPaint(Canvas *canvas)
     bmp->stretchToRectAlpha(canvas, &br,autodim ? (getPaintingAlpha()+alpha2)>>1 : getPaintingAlpha());
   }
 
-  if (getName() != NULL) 
+  if (getName() != nullptr) 
   {
     Wasabi::FontInfo fontInfo;
     fontInfo.opaque = false;
@@ -459,6 +456,7 @@ int ButtonWnd::onPaint(Canvas *canvas)
         canvas->textOutCentered(&r, getName(), &fontInfo);
       break;
 
+
       case TEXTALIGN_RIGHT:
         canvas->textOut(r.right-textw, r.top, textw, texth, getName(), &fontInfo);
       break;
@@ -473,7 +471,7 @@ int ButtonWnd::onPaint(Canvas *canvas)
           StringW lstr(getName());
           wchar_t *p=wcsstr(lstr.getNonConstVal(),L"\t");
           if (p) *p++=0;
-          else p=L"";
+          else p=(wchar_t *)L"";
           int tw=canvas->getTextWidth(p, &fontInfo);
           canvas->textOut(r.left, r.top, r.right-r.left-tw, r.bottom-r.top, lstr, &fontInfo);
           canvas->textOut(r.right-tw, r.top, tw, r.bottom-r.top, p, &fontInfo);
@@ -490,11 +488,16 @@ int ButtonWnd::onPaint(Canvas *canvas)
           StringW lstr(getName());
           wchar_t *p=wcsstr(lstr.getNonConstVal(),L"\t");
           if (p) *p++=0;
-          else p=L"";
+          else p=(wchar_t *)L"";
           int tw=canvas->getTextWidth(p, &fontInfo);
           canvas->textOutEllipsed(r.left, r.top, r.right-r.left-tw, r.bottom-r.top, lstr, &fontInfo);
           canvas->textOutEllipsed(r.right-tw, r.top, tw, r.bottom-r.top, p, &fontInfo);
         }
+      break;
+
+      default:
+        /* the kinds of the text that are not made are the ones of the left */
+        canvas->textOut(r.left, r.top, r.right-r.left, r.bottom-r.top, getName(), &fontInfo);
       break;
     }
 /*
@@ -619,7 +622,7 @@ void ButtonWnd::setBorders(int b) {
 }
 
 void ButtonWnd::setBorderStyle(const wchar_t *style) {
-  if (style == NULL) style = L"";
+  if (style == nullptr) style = L"";
   if (borderstyle && !WCSICMP(borderstyle, style)) return;
 
 //  borderstyle = style;
@@ -634,11 +637,11 @@ void ButtonWnd::setBorderStyle(const wchar_t *style) {
     { L"osbutton_close", OSBUTTON_CLOSE, OSBUTTON_CLOSE_PUSHED, OSBUTTON_CLOSE_DISABLED },
     { L"osbutton_minimize", OSBUTTON_MINIMIZE, OSBUTTON_MINIMIZE_PUSHED, OSBUTTON_MINIMIZE_DISABLED },
     { L"osbutton_maximize", OSBUTTON_MAXIMIZE, OSBUTTON_MAXIMIZE_PUSHED, OSBUTTON_MAXIMIZE_DISABLED },
-    { NULL, BUTTON, BUTTON_PUSHED, BUTTON_DISABLED },
+    { nullptr, BUTTON, BUTTON_PUSHED, BUTTON_DISABLED },
   };
   dsoNormal = dsoPushed = dsoDisabled = -1;
   for (int i = 0; ; i++) {
-    if (chart[i].style == NULL) return;
+    if (chart[i].style == nullptr) return;
     if (!WCSICMP(chart[i].style, style)) {
       borderstyle = chart[i].style;
       dsoNormal = chart[i].normal;
@@ -710,6 +713,8 @@ int ButtonWnd::getPreferences(int what) {
       if (!normalBmpStr.isempty()) return normalbmp.getHeight();
       return getHeight();
     }
+    	default:
+    		break;
   }
   return BUTTONWND_PARENT::getPreferences(what);
 }
@@ -722,21 +727,15 @@ int ButtonWnd::onInit() {
 
 int ButtonWnd::onChar(unsigned int c) 
 {
-  switch (c) {
 #ifdef _WIN32
-    case VK_RETURN:
-    case VK_SPACE:
-      postDeferredCallback(DEFEREDCB_DOWN, 0, 0);
-      postDeferredCallback(DEFEREDCB_UP, 0, 250);
-      //return BUTTONWND_PARENT::onChar(c);
-      break;
-#else
-#warning port me
+  if (c == VK_RETURN || c == VK_SPACE) {
+    postDeferredCallback(DEFEREDCB_DOWN, 0, 0);
+    postDeferredCallback(DEFEREDCB_UP, 0, 250);
+    //return BUTTONWND_PARENT::onChar(c);
+    return 1;
+  }
 #endif
-    default:
-      return BUTTONWND_PARENT::onChar(c);
-  }  
-  return 1;
+  return BUTTONWND_PARENT::onChar(c);
 }
 
 

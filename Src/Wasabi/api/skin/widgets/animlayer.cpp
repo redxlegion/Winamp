@@ -52,20 +52,20 @@ const wchar_t *AnimLayerScriptController::getAncestorClassName()
 ScriptObject *AnimLayerScriptController::instantiate()
 {
 	AnimatedLayer *a = new AnimatedLayer;
-	ASSERT(a != NULL);
+	ASSERT(a != nullptr);
 	return a->getScriptObject();
 }
 
 void AnimLayerScriptController::destroy(ScriptObject *o)
 {
 	AnimatedLayer *a = static_cast<AnimatedLayer *>(o->vcpu_getInterface(animLayerGuid));
-	ASSERT(a != NULL);
+	ASSERT(a != nullptr);
 	delete a;
 }
 
 void *AnimLayerScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for animatedlayer yet
+	return nullptr; // no encapsulation for animatedlayer yet
 }
 
 void AnimLayerScriptController::deencapsulate(void *o)
@@ -144,7 +144,7 @@ int AnimatedLayer::onInit()
 	ANIMLAYER_PARENT::onInit();
 
 	int w, h;
-	getGuiObject()->guiobject_getGuiPosition(NULL, NULL, &w, &h, NULL, NULL, NULL, NULL);
+	getGuiObject()->guiobject_getGuiPosition(nullptr, nullptr, &w, &h, nullptr, nullptr, nullptr, nullptr);
 	if (frameWidth == AUTOWH && w != AUTOWH) setWidth(w, 1);
 	if (frameHeight == AUTOWH && h != AUTOWH) setHeight(h, 1);
 	if (style == 0)
@@ -233,7 +233,7 @@ int AnimatedLayer::getHeight()
 	if (style == ANIM_MULTI)
 	{
 		SkinBitmap *bm0 = getElementBitmap(0);
-		if (bm0 == NULL) return AUTOWH;
+		if (bm0 == nullptr) return AUTOWH;
 		return bm0->getHeight();
 	}
 	if (style == ANIM_HORZ)
@@ -253,7 +253,7 @@ int AnimatedLayer::getWidth()
 	if (style == ANIM_MULTI)
 	{
 		SkinBitmap *bm0 = getElementBitmap(0);
-		if (bm0 == NULL) return AUTOWH;
+		if (bm0 == nullptr) return AUTOWH;
 		return bm0->getWidth();
 	}
 	if (style == ANIM_VERT)
@@ -270,7 +270,7 @@ int AnimatedLayer::getLength()
 {
 	if (style == ANIM_VERT && frameHeight < 0) return 0;
 	if (style == ANIM_HORZ && frameWidth < 0) return 0;
-	ASSERT(getBitmap() != NULL);
+	ASSERT(getBitmap() != nullptr);
 	if (style == ANIM_VERT)
 		return ANIMLAYER_PARENT::getHeight() / frameHeight;
 	else if (style == ANIM_HORZ)
@@ -473,7 +473,7 @@ void AnimatedLayer::gotoFrame(int n)
 
 api_region *AnimatedLayer::getBitmapRegion()
 {
-	if (curframe > getLength() - 1) return NULL;
+	if (curframe > getLength() - 1) return nullptr;
 	return regionlist.enumItem(getCurFrame());
 }
 
@@ -870,7 +870,7 @@ scriptVar AnimatedLayer::script_vcpu_setRealtime(SCRIPT_FUNCTION_PARAMS, ScriptO
 int AnimatedLayer::onPaint(Canvas *canvas)
 {
 	int r = ANIMLAYER_PARENT::onPaint(canvas);
-	if (debug && canvas != NULL)
+	if (debug && canvas != nullptr)
 	{
 		Wasabi::FontInfo fontInfo;
 		fontInfo.pointSize = 14;

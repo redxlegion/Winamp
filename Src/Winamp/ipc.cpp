@@ -7,6 +7,8 @@
  **/
 
 #include "Main.h"
+#include <wchar.h>
+#include <string.h>
 #include "language.h"
 #define APSTUDIO_INVOKED
 #include "resource.h"
@@ -38,6 +40,7 @@
 #include "stats.h"
 
 #include "..\WAT\WAT.h"
+#include "api/util/filedialog.h"
 
 extern std::vector<prefsDlgRec*> g_piprefsdlgs;
 int unique_loword_command = _APS_NEXT_COMMAND_VALUE;
@@ -226,14 +229,14 @@ LRESULT Main_OnIPC(HWND hwnd, int which, WPARAM data)
 					if(config_langpack[0])
 					{
 						// strip off the lng/wlz from the file so it matches with the config display
-						lstrcpynW(lngfilename, config_langpack, MAX_PATH);
+						wcsncpy_s(lngfilename, MAX_PATH, config_langpack, _TRUNCATE);
 						wchar_t* p = extensionW(lngfilename);
 						if(p) *CharPrevW(lngfilename, p) = 0;
 					}
 					else
 					{
 						// otherwise set it to the default
-						lstrcpynW(lngfilename, L"English (US)", MAX_PATH);
+						wcsncpy_s(lngfilename, MAX_PATH, L"English (US)", _TRUNCATE);
 					}
 				}
 				return reinterpret_cast<LRESULT>(lngfilename);
@@ -881,19 +884,13 @@ LRESULT Main_OnIPC(HWND hwnd, int which, WPARAM data)
 		//FG> 5/19/03 -- added an ipc call similar to WINAMP_FILE_DIR but with a parent HWND param, like OPENURLBOX
 		case IPC_OPENDIRBOX:
 			{
-				BROWSEINFOW bi = {0};
-				wchar_t name[MAX_PATH] = {0};
-				bi.hwndOwner = (HWND)data;
-				bi.pszDisplayName = name;
-				bi.lpszTitle = L"__foo";
-				bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-				bi.lpfn = BrowseCallbackProc;
-				ITEMIDLIST *idlist = SHBrowseForFolderW(&bi);
-				if (idlist)
+				wchar_t path[MAX_PATH] = {0};
+				int recurse = (config_rofiob & 2) ? 0 : 1;
+				if (BrowseForFolder((HWND)data, getStringW(IDS_OPENDIR, NULL, 0),
+				                    config_cwd, path, MAX_PATH, &recurse))
 				{
-					wchar_t path[MAX_PATH] = {0};
-					SHGetPathFromIDListW(idlist, path);
-					Shell_Free(idlist);
+					if (recurse) config_rofiob &= ~2; else config_rofiob |= 2;
+					config_write(0);
 					WASABI_API_APP->path_setWorkingPath(path);
 					PlayList_delete();
 					PlayList_adddir(path, (config_rofiob&2) ? 0 : 1);
@@ -1327,12 +1324,12 @@ LRESULT Main_OnIPC(HWND hwnd, int which, WPARAM data)
 					const wchar_t *cachedTitle = PlayList_GetCachedTitle(wfn);
 					if (cachedTitle && cachedTitle[0])
 					{
-						lstrcpynA(bfis->title, AutoChar(cachedTitle), bfis->titlelen);
+						strncpy_s(bfis->title, bfis->titlelen, AutoChar(cachedTitle), _TRUNCATE);
 						bfis->length = PlayList_get_lastlen();
 						return 0;
 					}
 				}
-				lstrcpynA(bfis->title, AutoChar(remove_urlcodesW(PlayList_gettitle(wfn, !bfis->quickCheck))), bfis->titlelen);
+				strncpy_s(bfis->title, bfis->titlelen, AutoChar(remove_urlcodesW(PlayList_gettitle(wfn, !bfis->quickCheck))), _TRUNCATE);
 				bfis->length = PlayList_get_lastlen();
 				return 0;
 			}
@@ -1345,13 +1342,13 @@ LRESULT Main_OnIPC(HWND hwnd, int which, WPARAM data)
 				const wchar_t *cachedTitle = PlayList_GetCachedTitle( bfis->filename );
 				if ( cachedTitle && cachedTitle[ 0 ] )
 				{
-					lstrcpynW( bfis->title, cachedTitle, bfis->titlelen );
+					wcsncpy_s(bfis->title, bfis->titlelen, cachedTitle, _TRUNCATE);
 					bfis->length = PlayList_get_lastlen();
 					return 0;
 				}
 			}
 
-			lstrcpynW( bfis->title, remove_urlcodesW( PlayList_gettitle( bfis->filename, !bfis->quickCheck ) ), bfis->titlelen );
+			wcsncpy_s(bfis->title, bfis->titlelen, remove_urlcodesW( PlayList_gettitle( bfis->filename, !bfis->quickCheck ) ), _TRUNCATE);
 			bfis->length = PlayList_get_lastlen();
 
 			return 0;

@@ -31,7 +31,7 @@ WindowTracker *windowTracker;
 
 WindowTracker::WindowTracker()
 		: coopcache(0),
-		  coopcachewnd(NULL)
+		  coopcachewnd(nullptr)
 {
 	wascoop = 0;
 	disabledock = 0;
@@ -68,8 +68,8 @@ ifc_window *WindowTracker::enumWindows(int n)
 
 ifc_window *WindowTracker::getNextDesktopWindow(ifc_window *w, int next)
 {
-	ifc_window *nw = NULL;
-	if (w == NULL) nw = desktopwnds.getFirst();
+	ifc_window *nw = nullptr;
+	if (w == nullptr) nw = desktopwnds.getFirst();
 	else
 	{
 		w = w->getDesktopParent();
@@ -118,7 +118,7 @@ void WindowTracker::invalidateAllWindows()
 RECT WindowTracker::findOpenRect(const RECT &prev, ifc_window *exclude)
 {
 	POINT pp = { 0, 0 };
-	//CUT  if (prev != NULL) {
+	//CUT  if (prev != nullptr) {
 	pp.x = prev.left;
 	pp.y = prev.top;
 	//CUT  }
@@ -130,7 +130,7 @@ RECT WindowTracker::findOpenRect(const RECT &prev, ifc_window *exclude)
 	for (int i = 0; ; i++)
 	{
 		ifc_window *wnd = enumWindows(i);
-		if (wnd == NULL) break;
+		if (wnd == nullptr) break;
 		if (wnd == exclude) continue;
 		if (!wnd->isPostOnInit() && !wnd->isVisible()) continue;
 		RECT *r = new RECT;
@@ -180,7 +180,7 @@ void WindowTracker::endCooperativeMove()
 {
 	wascoop = 1;
 	flushCoopWnds();
-	coopWnd = NULL;
+	coopWnd = nullptr;
 	recursList.removeAll();
 }
 
@@ -262,7 +262,7 @@ void WindowTracker::addCooperative(ifc_window *thiswnd)
 		snapAdjustWindowRect(wnd, &r);
 
 #ifdef WASABI_COMPILE_WNDMGR
-		int snap = SnapPoint::match(thiswnd, NULL, wnd, KEEPSIZE, NULL, NULL, 0, 0);
+		int snap = SnapPoint::match(thiswnd, nullptr, wnd, KEEPSIZE, nullptr, nullptr, 0, 0);
 		if (forceall || snap || (touches(r, thisr) && !Wasabi::Std::rectIntersect(r, thisr)))
 		{
 #else
@@ -277,7 +277,7 @@ void WindowTracker::addCooperative(ifc_window *thiswnd)
 
 bool WindowTracker::autoDock(ifc_window *thishWnd, RECT *newPosition, int mask)
 {
-	return autoDock(thishWnd, newPosition, NULL, mask);
+	return autoDock(thishWnd, newPosition, nullptr, mask);
 }
 
 bool WindowTracker::autoDock(ifc_window *thiswnd, RECT *z, RECT *_oldPosition, int mask)
@@ -324,7 +324,7 @@ bool WindowTracker::autoDock(ifc_window *thiswnd, RECT *z, RECT *_oldPosition, i
 			{
 				delete e;
 				coopList.removeByPos(i);
-				coopcachewnd = NULL;
+				coopcachewnd = nullptr;
 				i--;
 			}
 		}
@@ -339,7 +339,7 @@ bool WindowTracker::autoDock(ifc_window *thiswnd, RECT *z, RECT *_oldPosition, i
 
 	if (!disabledock)
 	{
-		ifc_window *wnd = NULL;
+		ifc_window *wnd = nullptr;
 		for (i = desktopwnds.getNumItems(); i > -1; i--)
 		{
 			if (i == desktopwnds.getNumItems())
@@ -349,12 +349,12 @@ bool WindowTracker::autoDock(ifc_window *thiswnd, RECT *z, RECT *_oldPosition, i
 				if (l->appbar_isDocked()) continue;
 #endif
 				Wasabi::Std::getViewport(&r, thiswnd->gethWnd());
-				wnd = NULL;
+				wnd = nullptr;
 			}
 			else
 			{
 				wnd = desktopwnds.enumItem(i);
-				if (coopWnd != NULL && hasCoopWnd(wnd)) continue;
+				if (coopWnd != nullptr && hasCoopWnd(wnd)) continue;
 				Layout *l = (Layout*)wnd->getInterface(layoutGuid);
 				if (l && (l->getNoDock()
 #ifdef USEAPPBAR
@@ -370,7 +370,7 @@ bool WindowTracker::autoDock(ifc_window *thiswnd, RECT *z, RECT *_oldPosition, i
 				else continue;
 			}
 
-			if (coopWnd != NULL && coopWnd == wnd || (i >= 0 && hasCoopWnd(desktopwnds.enumItem(i)))) continue;
+			if (coopWnd != nullptr && coopWnd == wnd || (i >= 0 && hasCoopWnd(desktopwnds.enumItem(i)))) continue;
 
 			if (thiswnd == wnd) continue;
 
@@ -439,7 +439,7 @@ bool WindowTracker::autoDock(ifc_window *thiswnd, RECT *z, RECT *_oldPosition, i
 				f++;
 			}
 
-			if (((wnd != NULL && (mask & NOINTERSECT) && Wasabi::Std::rectIntersect(*z, r)) || !touches(*z, r)) && !s)
+			if (((wnd != nullptr && (mask & NOINTERSECT) && Wasabi::Std::rectIntersect(*z, r)) || !touches(*z, r)) && !s)
 			{
 				*z = oz;
 				thisdone.x = 0;
@@ -491,7 +491,7 @@ bool WindowTracker::autoDock(ifc_window *thiswnd, RECT *z, RECT *_oldPosition, i
 			f++;
 		}
 #ifdef WIN32
-		HDWP hd = NULL;
+		HDWP hd = nullptr;
 		if (coopList.getNumItems() > 0) hd = BeginDeferWindowPos(coopList.getNumItems());
 #endif
 		for (i = 0;i < coopList.getNumItems();i++)
@@ -504,9 +504,9 @@ bool WindowTracker::autoDock(ifc_window *thiswnd, RECT *z, RECT *_oldPosition, i
 #ifdef WIN32
 			W->notifyDeferredMove(r.left, r.top);
 			//if (GetWindow(W->gethWnd(), GW_OWNER))
-//				SetWindowPos(W->gethWnd(), NULL, r.left, r.top, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOZORDER);
+//				SetWindowPos(W->gethWnd(), nullptr, r.left, r.top, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOZORDER);
 //			else
-				hd = DeferWindowPos(hd, W->gethWnd(), NULL, r.left, r.top, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOZORDER);
+				hd = DeferWindowPos(hd, W->gethWnd(), nullptr, r.left, r.top, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOZORDER);
 #else
 			W->move( r.left, r.top );
 #endif
@@ -565,13 +565,13 @@ int WindowTracker::hasCoopWnd(ifc_window *w)
 void WindowTracker::addCoopWnd(ifc_window *w, int forced)
 {
 	coopList.addItem(new coopEntry(w, forced));
-	coopcachewnd = NULL;
+	coopcachewnd = nullptr;
 }
 
 void WindowTracker::flushCoopWnds()
 {
 	coopList.deleteAll();
-	coopcachewnd = NULL;
+	coopcachewnd = nullptr;
 }
 
 void WindowTracker::addRootWnd(ifc_window *wnd)
@@ -595,8 +595,8 @@ void WindowTracker::removeRootWnd(ifc_window *wnd)
 
 ifc_window *WindowTracker::rootWndFromPoint(POINT *pt)
 {
-	/*  api_window *last = NULL;
-	  api_window *last_parent = NULL;
+	/*  api_window *last = nullptr;
+	  api_window *last_parent = nullptr;
 	  for (int i=0;i<allWnd.getNumItems();i++) {
 	    api_window *w = allWnd[i];
 	    if (last && w->getRootWndParent() != last_parent)
@@ -607,14 +607,14 @@ ifc_window *WindowTracker::rootWndFromPoint(POINT *pt)
 	      last_parent = w->getRootWndParent();
 	    }
 	  }
-	  return NULL;*/
+	  return nullptr;*/
 
 	// Get window's top level window for pt
 #ifdef _WIN32
 	OSWINDOWHANDLE t = WindowFromPoint(*pt);
-	if (!t) return NULL;
+	if (!t) return nullptr;
 
-	//CHECK IF SAFE ! if (!rootWndFromHwnd(t)) return NULL;
+	//CHECK IF SAFE ! if (!rootWndFromHwnd(t)) return nullptr;
 
 	// Find its rootWnd
 	for (int i = nonvirtuals.getNumItems() - 1;i >= 0;i--)
@@ -630,19 +630,19 @@ ifc_window *WindowTracker::rootWndFromPoint(POINT *pt)
 #else
 #warning port me!
 #endif
-	return NULL;
+	return nullptr;
 }
 
 ifc_window *WindowTracker::rootWndFromHwnd(OSWINDOWHANDLE h)
 {
-	if (!h) return NULL;
+	if (!h) return nullptr;
 	// Find its rootWnd
 	for (int i = 0;i < allWnd.getNumItems();i++)
 	{
 		ifc_window *r = allWnd[i];
 		if (r->gethWnd() == h) return r;
 	}
-	return NULL;
+	return nullptr;
 }
 
 int WindowTracker::wasCooperativeMove()
@@ -672,7 +672,7 @@ void WindowTracker::snapAdjustWindowRect(ifc_window *w, RECT *r, RECT *adjustval
 		r->bottom -= snapAdjust.bottom;
 		if (adjustvals) *adjustvals = snapAdjust;
 	}
-	else { adjustvals = NULL; }
+	else { adjustvals = nullptr; }
 #else
 	if (adjustvals) MEMSET(adjustvals, 0, sizeof(RECT));
 #endif
@@ -699,7 +699,7 @@ void WindowTracker::unsnapAdjustWindowRect(ifc_window *w, RECT *r, RECT *adjustv
 		r->bottom += snapAdjust.bottom;
 		if (adjustvals) *adjustvals = snapAdjust;
 	}
-	else { adjustvals = NULL; }
+	else { adjustvals = nullptr; }
 #else
 	if (adjustvals) MEMSET(adjustvals, 0, sizeof(RECT));
 #endif
@@ -709,7 +709,7 @@ void WindowTracker::recursAddToMoveWindows(ifc_window *wnd, redock_struct *rs, i
 {
 	if (!rs) return ;
 	RECT r1;
-	if (wnd != NULL)
+	if (wnd != nullptr)
 	{
 		wnd->getWindowRect(&r1);
 		snapAdjustWindowRect(wnd, &r1);
@@ -799,7 +799,7 @@ void WindowTracker::afterRedock(Layout *l, redock_struct *rs)
 
 	if (!WASABI_API_WND->rootwndIsValid(l)) return ;
 	if (!WASABI_API_WND->rootwndIsValid(rs->l)) return ;
-	recursAddToMoveWindows(NULL, rs);
+	recursAddToMoveWindows(nullptr, rs);
 
 	l->getWindowRect(&nr);
 	snapAdjustWindowRect(l, &nr);
@@ -827,7 +827,7 @@ void WindowTracker::afterRedock(Layout *l, redock_struct *rs)
 			r.bottom -= diff;
 #ifdef WIN32
 			w->notifyDeferredMove(r.left, r.top);
-			DeferWindowPos(hdwp, w->gethWnd(), NULL, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
+			DeferWindowPos(hdwp, w->gethWnd(), nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
 #else
 			w->move( r.left, r.top );
 #endif
@@ -851,7 +851,7 @@ void WindowTracker::afterRedock(Layout *l, redock_struct *rs)
 			r.bottom -= diff;
 #ifdef WIN32
 			w->notifyDeferredMove(r.left, r.top);
-			DeferWindowPos(hdwp, w->gethWnd(), NULL, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
+			DeferWindowPos(hdwp, w->gethWnd(), nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
 #else
 			w->move( r.left, r.top );
 #endif
@@ -877,7 +877,7 @@ void WindowTracker::afterRedock(Layout *l, redock_struct *rs)
 			if (l) l->beginMove();
 #ifdef WIN32
 			w->notifyDeferredMove(r.left, r.top);
-			DeferWindowPos(hdwp, w->gethWnd(), NULL, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
+			DeferWindowPos(hdwp, w->gethWnd(), nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
 #else
 			w->move( r.left, r.top );
 #endif
@@ -902,7 +902,7 @@ void WindowTracker::afterRedock(Layout *l, redock_struct *rs)
 			if (l) l->beginMove();
 #ifdef WIN32
 			w->notifyDeferredMove(r.left, r.top);
-			DeferWindowPos(hdwp, w->gethWnd(), NULL, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
+			DeferWindowPos(hdwp, w->gethWnd(), nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
 #else
 			w->move( r.left, r.top );
 #endif
@@ -917,7 +917,7 @@ void WindowTracker::afterRedock(Layout *l, redock_struct *rs)
 	tomoveWindows_top.removeAll();
 	tomoveWindows_right.removeAll();
 	tomoveWindows_bottom.removeAll();
-	rs->l = NULL;
+	rs->l = nullptr;
 	foreach(toendmove)
 	toendmove.getfor()->onMove();
 	toendmove.getfor()->endMove();
@@ -931,7 +931,7 @@ void WindowTracker::layoutChanged(Layout *previouswnd, Layout *newwnd)
 	afterRedock(newwnd, &rs);
 }
 
-ifc_window *WindowTracker::coopWnd = NULL;
+ifc_window *WindowTracker::coopWnd = nullptr;
 PtrList<ifc_window> WindowTracker::desktopwnds;
 PtrList<ifc_window> WindowTracker::nonvirtuals;
 PtrList<coopEntry> WindowTracker::coopList;

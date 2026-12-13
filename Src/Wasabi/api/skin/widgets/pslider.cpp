@@ -210,20 +210,20 @@ const wchar_t *SliderScriptController::getAncestorClassName()
 ScriptObject *SliderScriptController::instantiate()
 {
 	PSliderWnd *s = new PSliderWnd;
-	ASSERT(s != NULL);
+	ASSERT(s != nullptr);
 	return s->getScriptObject();
 }
 
 void SliderScriptController::destroy(ScriptObject *o)
 {
 	PSliderWnd *s = static_cast<PSliderWnd *>(o->vcpu_getInterface(sliderGuid));
-	ASSERT(s != NULL);
+	ASSERT(s != nullptr);
 	delete s;
 }
 
 void *SliderScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for sliders yet
+	return nullptr; // no encapsulation for sliders yet
 }
 
 void SliderScriptController::deencapsulate(void *o)
@@ -327,7 +327,7 @@ GuiObject *SliderXuiSvc::instantiate(const wchar_t *xmltag, ifc_xmlreaderparams 
 	const wchar_t *param = params->getItemValue(L"param");
 	if (!action)
 		action=L"";
-	PSliderWnd *r = NULL;
+	PSliderWnd *r = nullptr;
 #ifdef WASABI_WIDGETS_MEDIASLIDERS
 	if (!_wcsicmp(action, L"seek"))
 		r = new SSeeker;

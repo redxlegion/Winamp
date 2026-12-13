@@ -43,13 +43,13 @@ const wchar_t *ApplicationScriptObjectController::getAncestorClassName()
 
 ScriptObjectController *ApplicationScriptObjectController::getAncestorController()
 {
-	return NULL;
+	return nullptr;
 }
 
 ScriptObject *ApplicationScriptObjectController::instantiate()
 {
 	SApplication *c = new SApplication;
-	if (!c) return NULL;
+	if (!c) return nullptr;
 	return c->getScriptObject();
 }
 
@@ -61,13 +61,13 @@ int ApplicationScriptObjectController::getInstantiable()
 void ApplicationScriptObjectController::destroy(ScriptObject *o)
 {
 	SApplication *obj = static_cast<SApplication *>(o->vcpu_getInterface(application_script_object_guid));
-	ASSERT(obj != NULL);
+	ASSERT(obj != nullptr);
 	delete obj;
 }
 
 void *ApplicationScriptObjectController::encapsulate(ScriptObject *o)
 {
-	return NULL;
+	return nullptr;
 }
 
 void ApplicationScriptObjectController::deencapsulate(void *o)

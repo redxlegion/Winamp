@@ -1,4 +1,5 @@
 #include "Main.h"
+#include <wchar.h>
 #include <assert.h>
 #include "MoreItems.h"
 #include "AdData.h"
@@ -395,7 +396,7 @@ extern "C"
 		CHECK_STUFF();
 
 		if ( filename )
-			lstrcpynW( filename, list[ x ].strFile, FILENAME_SIZE );
+			wcsncpy_s(filename, FILENAME_SIZE, list[ x ].strFile, _TRUNCATE);
 
 		return list[ x ].selected;
 	}
@@ -729,7 +730,7 @@ extern "C"
 		CHECK_STUFF();
 
 		if ( filetitle )
-			lstrcpynW( filetitle, list[ position ].strTitle, 256 );
+			wcsncpy_s(filetitle, 256, list[ position ].strTitle, _TRUNCATE);
 
 		if ( filelength && list[ position ].length >= 0 )
 			StringCchPrintfW( filelength, 16, L"%d:%02d", list[ position ].length / 60, list[ position ].length % 60 );

@@ -12,6 +12,7 @@
 #include "Options.h"
 #include "main.hpp"
 #include "language.h"
+#include "api/util/filedialog.h"
 
 static WNDPROC list_oldWndProc;
 static wchar_t rename_skin[MAX_PATH];
@@ -108,20 +109,6 @@ int EnumerateSkins(ENUMSKINPROC fnEnumSkin, void *user)
 	es.bActive = !bActiveFound;
 	bTerminated = !fnEnumSkin(&es, user);
 	return !bTerminated;
-}
-
-static int CALLBACK BrowseSkinCallbackProc(HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)
-{
-	switch (uMsg)
-	{
-		case BFFM_INITIALIZED:
-		{
-			SetWindowTextW(hwnd, getStringW(IDS_P_SELECT_SKINDIR,NULL,0));
-			SendMessageW(hwnd, BFFM_SETSELECTIONW, 1, (LPARAM)SKINDIR);
-		}
-		return 0;
-	}
-	return 0;
 }
 
 void SetDialogBoxFromFile(FILE *fp, HWND hwndDlg, int id)
@@ -568,16 +555,10 @@ INT_PTR CALLBACK SkinProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 				}
 				case IDC_CHDIR:
 				{
-					BROWSEINFOW bi = {0};
-					bi.hwndOwner = hwndDlg;
-					bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-					bi.lpfn = BrowseSkinCallbackProc;
-					ITEMIDLIST *idlist = SHBrowseForFolderW(&bi);
-					if (idlist) {
-						wchar_t path[MAX_PATH] = {0};
-						SHGetPathFromIDListW(idlist, path);
-						Shell_Free(idlist);
-
+					wchar_t path[MAX_PATH] = {0};
+					if (BrowseForFolder(hwndDlg, getStringW(IDS_P_SELECT_SKINDIR, NULL, 0),
+					                    SKINDIR, path, MAX_PATH))
+					{
 						if(!PathIsRootW(path)) {
 							wchar_t orig[MAX_PATH] = {0};
 							StringCchCopyW(orig, MAX_PATH, SKINDIR);

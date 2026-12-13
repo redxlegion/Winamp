@@ -78,7 +78,7 @@ int DownloadsList::onInit()
 	// Load all previous downloads - we must begin from the end of our list
 	for (int i = activeDownloads.getNumItems()-1; i != -1; i--)
 	{
-		if (activeDownloads.enumItem(i) == NULL)
+		if (activeDownloads.enumItem(i) == nullptr)
 		{
 			activeDownloads.removeByPos(i);
 			continue;	// Next loop
@@ -119,7 +119,7 @@ int DownloadsList::onResize() {
 // -----------------------------------------------------------------------
 void DownloadsList::onDoubleClick(int itemnum) 
 {
-	if (getItemData(itemnum) != NULL) wa2.playFile(this->getSubitemText(itemnum, 2));
+	if (getItemData(itemnum) != nullptr) wa2.playFile(this->getSubitemText(itemnum, 2));
 }
 
 // -----------------------------------------------------------------------
@@ -128,7 +128,7 @@ int DownloadsList::onRightClick(int itemnum)
 	DOWNLOADSLIST_PARENT::onRightClick(itemnum);
 
 	PopupMenu p;
-	if (this->getItemData(itemnum) == NULL)
+	if (this->getItemData(itemnum) == nullptr)
 		p.addCommand(L"Wait for file to be transferred", 666, 0 , 1);
 	else
 	{
@@ -155,14 +155,14 @@ int DownloadsList::onAction(const wchar_t *action, const wchar_t *param, int x, 
 		
 		if (sel > -1)
 		{
-			if (getItemData(sel) != NULL) wa2.playFile(this->getSubitemText(sel, 2));
+			if (getItemData(sel) != nullptr) wa2.playFile(this->getSubitemText(sel, 2));
 		}
 		else
 		{
 			boolean enq = false;
 			for (int i = 0; i != getNumItems(); i++)
 			{
-				if (getItemData(i) != NULL)
+				if (getItemData(i) != nullptr)
 				{
 					if (!enq)
 					{
@@ -218,7 +218,7 @@ void DownloadsList::newItem(int status,  DownloadToken token)
 	if (http)
 	{
 		total = http->content_length();
-		if (url == NULL)
+		if (url == nullptr)
 		{
 			url = http->get_url();//WAC_API_DOWNLOADMANAGER->GetUrl(token);
 			if (!url)
@@ -328,7 +328,7 @@ void DownloadsList::onDownloadEnd (DownloadToken token, const wchar_t * filename
 	int n = activeDownloads.searchItem(token);
 	if (n < 0) return;
 
-	activeDownloads.setItem(NULL, n);	// So we know the download is done!
+	activeDownloads.setItem(nullptr, n);	// So we know the download is done!
 
 	wchar_t artist[256] = {0};
 	wchar_t title[256] = {0};
@@ -373,7 +373,7 @@ void DownloadsList::onDownloadCancel(DownloadToken token)
 	int n = activeDownloads.searchItem(token);
 	if (n < 0) return;
 
-	activeDownloads.setItem(NULL, n);	// So we know the download is done/cancelled!
+	activeDownloads.setItem(nullptr, n);	// So we know the download is done/cancelled!
 	const wchar_t * url = 0;
 
 	for(int i=0; i!=skinObjects.getNumItems(); i++)
@@ -391,7 +391,7 @@ void DownloadsList::onDownloadError(DownloadToken token, int code)
 	int n = activeDownloads.searchItem(token);
 	if (n < 0) return;
 
-	activeDownloads.setItem(NULL, n);	// So we know the download is done/cancelled!
+	activeDownloads.setItem(nullptr, n);	// So we know the download is done/cancelled!
 
 	const wchar_t * url = 0;
 

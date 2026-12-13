@@ -1,5 +1,6 @@
 #include <tataki/api__tataki.h>
 #include "autobitmap.h"
+#include <bfc/wasabi_std.h>
 #include <bfc/assert.h>
 #define TIMER_ID_RESET 0x1664
 
@@ -19,7 +20,7 @@ extern HINSTANCE hInstance;
 
 AutoSkinBitmap::AutoSkinBitmap(const wchar_t *_name)
 {
-	bitmap = NULL;
+	bitmap = nullptr;
 	use = 0;
 	id = 0;
 	colorgroup = 0;
@@ -40,7 +41,7 @@ AutoSkinBitmap::~AutoSkinBitmap()
 	timerclient_killTimer(TIMER_ID_RESET);
 #endif
 	if (bitmap) bitmap->Release();
-	ASSERT(WASABI_API_SYSCB != NULL);
+	ASSERT(WASABI_API_SYSCB != nullptr);
 	WASABI_API_SYSCB->syscb_deregisterCallback(this);
 	free(colorgroup);
 	free(name);
@@ -48,12 +49,12 @@ AutoSkinBitmap::~AutoSkinBitmap()
 
 const wchar_t *AutoSkinBitmap::setBitmap(const wchar_t *_name)
 {
-	if (_name == NULL) return NULL;
-	if (name == NULL || wcscmp(name, _name))
+	if (_name == nullptr) return nullptr;
+	if (name == nullptr || wcscmp(name, _name))
 	{
 		reset();
 		free(name);
-		name = _wcsdup(_name);
+		name = WASABI_WCSDUP(_name);
 	}
 	return name;
 }
@@ -78,7 +79,7 @@ void AutoSkinBitmap::setHInstance(HINSTANCE hinstance)
 
 void AutoSkinBitmap::reset()
 {
-	if (bitmap) bitmap->Release(); bitmap = NULL;
+	if (bitmap) bitmap->Release(); bitmap = nullptr;
 #ifdef DROP_BITMAP_ON_IDLE
 	timerclient_killTimer(TIMER_ID_RESET);
 #endif
@@ -92,8 +93,9 @@ static int modrandom(int max)
 SkinBitmap *AutoSkinBitmap::getBitmap()
 {
 	//FG  ASSERT(name != NULL);
-	if ((name == NULL || (name != NULL && *name == NULL)) && id == NULL) return NULL;
-	if (bitmap == NULL)
+	/* the name of the picture is empty when there is none of it */
+	if (((name == nullptr || *name == L'\0') && id == 0)) return nullptr;
+	if (bitmap == nullptr)
 	{
 		if (name)
 		{
@@ -123,7 +125,7 @@ SkinBitmap *AutoSkinBitmap::getBitmap()
 			}
 #endif
 		}
-		ASSERT(WASABI_API_SYSCB != NULL);
+		ASSERT(WASABI_API_SYSCB != nullptr);
 		if (bitmap)
 			WASABI_API_SYSCB->syscb_registerCallback(this);
 #ifdef DROP_BITMAP_ON_IDLE
@@ -157,7 +159,7 @@ void AutoSkinBitmap::setHInstanceBitmapColorGroup(const wchar_t *_colorgroup)
 { 
 	free(colorgroup);
 	if (_colorgroup)
-		colorgroup = _wcsdup(_colorgroup);
+		colorgroup = WASABI_WCSDUP(_colorgroup);
 	else
 		colorgroup=0;
 }

@@ -85,18 +85,18 @@ ScriptObjectController *TimerScriptController::getAncestorController() {
 
 ScriptObject *TimerScriptController::instantiate() {
   STimer *s = new STimer;
-  ASSERT(s != NULL);
+  ASSERT(s != nullptr);
   return s->getScriptObject();
 }
 
 void TimerScriptController::destroy(ScriptObject *o) {
   STimer *s = static_cast<STimer *>(o->vcpu_getInterface(timerGuid));
-  ASSERT(s != NULL);
+  ASSERT(s != nullptr);
   delete s;
 }
 
 void *TimerScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for timer yet
+  return nullptr; // no encapsulation for timer yet
 }
 
 void TimerScriptController::deencapsulate(void *o) {

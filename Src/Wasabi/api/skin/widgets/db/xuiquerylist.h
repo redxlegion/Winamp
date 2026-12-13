@@ -27,7 +27,7 @@ class ScriptQueryList : public QUERYLIST_PARENT {
 
 #ifdef WASABI_COMPILE_METADB
     void onResetSubqueries();
-    virtual int onAction(const wchar_t *action, const wchar_t *param=NULL, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, api_window *source=NULL);
+    virtual int onAction(const wchar_t *action, const wchar_t *param=nullptr, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, api_window *source=nullptr);
 #endif
 
   private:

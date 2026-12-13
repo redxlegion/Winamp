@@ -19,7 +19,7 @@ static SkinColor focus("wasabi.itemlist.outline.focus");
 
 ItemListColumn_MetaTag::ItemListColumn_MetaTag(const char *newtag, int centered, const char *label)
  : ItemListColumn() {
-  if (label == NULL) label = newtag;
+  if (label == nullptr) label = newtag;
   setLabel(label);
   tag = newtag;
   center = centered;
@@ -66,7 +66,7 @@ void ItemListColumn_Numbered::columnToText(int pos, const char *playstring, char
 }
 
 ItemListWnd::ItemListWnd() {
-  keep = NULL;
+  keep = nullptr;
   item_invalidate_border++;
 }
 
@@ -97,7 +97,7 @@ int ItemListWnd::onBeginDrag(int iItem) {
   n = getNumItems();
   if (n == 0) return 0;			// empty list
 
-  ASSERT(keep == NULL);
+  ASSERT(keep == nullptr);
   keep = new PtrList<FilenameNC>();
 
   // count up the items
@@ -113,7 +113,7 @@ int ItemListWnd::onBeginDrag(int iItem) {
   }
 
   if (keep->getNumItems() == 0 || c <= 0) {
-    delete keep; keep = NULL;
+    delete keep; keep = nullptr;
     return 0;
   }
 
@@ -123,17 +123,17 @@ int ItemListWnd::onBeginDrag(int iItem) {
 }
 
 int ItemListWnd::dragComplete(int success) {
-  ASSERT(keep != NULL);
+  ASSERT(keep != nullptr);
 
   keep->deleteAll();
-  delete keep; keep = NULL;
+  delete keep; keep = nullptr;
 
   return 1;
 }
 
 int ItemListWnd::ownerDraw(Canvas *canvas, int pos, RECT *r, LPARAM lParam, int isselected, int isfocused) {
   const char *playstring = convertlParam(lParam);
-  if (playstring == NULL) return 0;
+  if (playstring == nullptr) return 0;
   COLORREF bgcolor = isfocused ? getFocusColor(lParam) : getSelBgColor(lParam);
   COLORREF fgcolor = getTextColor(lParam);
   int iscur = getSelected(lParam);
@@ -200,7 +200,7 @@ fries */
 }
 
 void ItemListWnd::convertlParamColumn(int col, int pos, LPARAM param, char *str, int maxlen) {
-  ASSERT(str != NULL);
+  ASSERT(str != nullptr);
   ItemListColumn *cl = (ItemListColumn *)enumListColumn(col);
   const char *playstring = convertlParam(param);
   cl->columnToText(pos, playstring, str, maxlen);
@@ -209,9 +209,9 @@ void ItemListWnd::convertlParamColumn(int col, int pos, LPARAM param, char *str,
 
 int ItemListWnd::onContextMenu(int x, int y) {
   PtrList<FilenameNC> filenames;
-  DragItemI *dragitem = NULL;
+  DragItemI *dragitem = nullptr;
 
-  if ((dragitem = itemlistwnd_getDragItem(x, y)) == NULL) {
+  if ((dragitem = itemlistwnd_getDragItem(x, y)) == nullptr) {
     DragItemT<Filename> *di = new DragItemT<Filename>;
     int n = getNumItems();
     for (int i = 0; i < n; i++) {
@@ -224,12 +224,12 @@ int ItemListWnd::onContextMenu(int x, int y) {
     dragitem = di;
   }
 
-  ContextMenu cm(this, filenames.getNumItems() ? dragitem : NULL, false);
+  ContextMenu cm(this, filenames.getNumItems() ? dragitem : nullptr, false);
 
   PtrList<DragItemI> drags;
   for (int i = 0; ; i++) {
     DragItemI *aitem = itemlistwnd_getSecondDragItem(i);
-    if (aitem == NULL) break;
+    if (aitem == nullptr) break;
     drags.addItem(aitem);
     if (cm.getNumCommands()) cm.addSeparator();
     cm.addDragItem(aitem);
@@ -267,7 +267,7 @@ void ItemListWnd::metacb_onItemChange(const char *playstring, const char *tag) {
   int n = getNumItems();
   for (int i = 0; i < n; i++) {
     const char *ps = convertlParam(getItemData(i));
-    if (ps != NULL && STREQL(ps, playstring)) {
+    if (ps != nullptr && STREQL(ps, playstring)) {
       onItemChange(i, ps);
       invalidateItem(i);
     }
@@ -278,7 +278,7 @@ void ItemListWnd::metacb_onItemDel(const char *playstring) {
   int n = getNumItems();
   for (int i = 0; i < n; i++) {
     const char *ps = convertlParam(getItemData(i));
-    if (ps != NULL && STREQL(ps, playstring)) {
+    if (ps != nullptr && STREQL(ps, playstring)) {
       onItemDel(i, ps);
       invalidateItem(i);
     }

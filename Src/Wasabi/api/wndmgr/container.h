@@ -97,7 +97,7 @@ public:
 	virtual void sysMenu();
 	virtual int getNumLayouts();
 	virtual Layout *enumLayout(int n);
-	virtual Layout *getLayout(const wchar_t *name, int *pos = NULL);
+	virtual Layout *getLayout(const wchar_t *name, int *pos = nullptr);
 	virtual int getScriptId();
 	virtual void savePositions();
 	void setDefaultLayout(const wchar_t *name);

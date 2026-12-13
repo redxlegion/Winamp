@@ -9,14 +9,14 @@
 #include <api/wnd/wndclass/blankwnd.h>
 
 ServiceWndHolder::ServiceWndHolder(ifc_window *_child, svc_windowCreate *_svc) :
- child(NULL), svc(NULL) 
+ child(nullptr), svc(nullptr) 
  {
   setChild(_child, _svc);
 }
 
 ServiceWndHolder::~ServiceWndHolder() 
 {
-  if (svc != NULL) 
+  if (svc != nullptr) 
 	{
     svc->destroyWindow(child);
     if (!svc->refcount()) 
@@ -30,16 +30,16 @@ int ServiceWndHolder::setChild(ifc_window *_child, svc_windowCreate *_svc)
 {
   if (child == _child && svc == _svc) return 0;
 
-  if (child != NULL) {
-    if (svc != NULL) {
+  if (child != nullptr) {
+    if (svc != nullptr) {
       svc->destroyWindow(child);
       if (!svc->refcount()) 
         WASABI_API_SVC->service_release(svc);
-      svc = NULL;
+      svc = nullptr;
     } else {
       delete static_cast<BaseWnd*>(child);
     }
-  child = NULL;
+  child = nullptr;
   } 
   
   child = _child;

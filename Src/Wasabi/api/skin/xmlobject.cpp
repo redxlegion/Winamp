@@ -126,7 +126,7 @@ int XmlObjectI::setXmlParam(const wchar_t *param, const wchar_t *value)
 	if (pos >= 0)
 	{
 		XmlObjectParam *xuop = params.enumItem(pos);
-		ASSERT(xuop != NULL);
+		ASSERT(xuop != nullptr);
 		r = setXmlParamById(xuop->getXmlHandle(), xuop->getXmlAttributeId(), param, value);
 		xuop->setLastValue(value);
 	}
@@ -152,7 +152,7 @@ int XmlObjectI::getXmlParam(const wchar_t *param)
 const wchar_t *XmlObjectI::getXmlParamByName(const wchar_t *paramname)
 {
 	int pos = getXmlParam(paramname);
-	if (pos < 0) return NULL;
+	if (pos < 0) return nullptr;
 	return getXmlParamValue(pos);
 }
 

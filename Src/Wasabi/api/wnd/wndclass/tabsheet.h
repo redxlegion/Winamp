@@ -93,7 +93,7 @@ public:
     @param newchild A pointer to the new child window to add.
     @param tip The tooltip for the button associated with this child.
   */
-  int addChild(BaseWnd *newchild, const wchar_t *tooltip=NULL);
+  int addChild(BaseWnd *newchild, const wchar_t *tooltip=nullptr);
   
   /**
     TabSheet method activateChild
@@ -129,7 +129,7 @@ public:
   
   /**
     TabSheet method enumChild
-    @ret The base window of the specified tab button, or NULL if there is none.
+    @ret The base window of the specified tab button, or nullptr if there is none.
   */
   BaseWnd *enumChild(int child);
   
@@ -150,7 +150,7 @@ public:
 
 protected:
   /**    TabSheet method enumButton
-    @ret The specified tab, or NULL if there is none.  */
+    @ret The specified tab, or nullptr if there is none.  */
   TabButtonBase *enumButton(int button);
 
 public:
@@ -188,7 +188,7 @@ private:
 class TabButtonBase 
 {
   public:
-    TabButtonBase(BaseWnd *linkWnd, TabSheet *par, const wchar_t *tip=NULL);
+    TabButtonBase(BaseWnd *linkWnd, TabSheet *par, const wchar_t *tip=nullptr);
     virtual ~TabButtonBase();
 
     BaseWnd *getBaseWnd() const { return linked; }
@@ -224,9 +224,9 @@ public:
     @param par A pointer to the parent tabsheet.
     @param tip The tooltip for the window associated with this button.
   */
-  TabButton(BaseWnd *linkWnd, TabSheet *par, const wchar_t *tip=NULL) : TabButtonBase(linkWnd, par, tip) 
+  TabButton(BaseWnd *linkWnd, TabSheet *par, const wchar_t *tip=nullptr) : TabButtonBase(linkWnd, par, tip) 
 	{
-    if (tip != NULL) 
+    if (tip != nullptr) 
 			setTip(tip);
   }
   
@@ -253,7 +253,7 @@ public:
 #define GROUPTABBUTTON_PARENT GroupToggleButton
 class GroupTabButton : public GROUPTABBUTTON_PARENT, public TabButtonBase {
 public:
-  GroupTabButton(BaseWnd *linkWnd, TabSheet *par, const wchar_t *tip=NULL) : TabButtonBase(linkWnd, par, tip) 
+  GroupTabButton(BaseWnd *linkWnd, TabSheet *par, const wchar_t *tip=nullptr) : TabButtonBase(linkWnd, par, tip) 
 	{   
     setGroups(L"wasabi.tabsheet.button.selected.group", L"wasabi.tabsheet.button.unselected.group");
   }

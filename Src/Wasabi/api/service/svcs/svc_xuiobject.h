@@ -16,7 +16,7 @@ public:
         return WaSvc::XUIOBJECT;
     }
     int testTag( const wchar_t *xmltag );
-    GuiObject *instantiate( const wchar_t *xmltag, ifc_xmlreaderparams *params = NULL );
+    GuiObject *instantiate( const wchar_t *xmltag, ifc_xmlreaderparams *params = nullptr);
     void destroy( GuiObject *g );
 
     enum
@@ -33,7 +33,7 @@ inline int svc_xuiObject::testTag(const wchar_t *xmltag) {
 }
 
 inline GuiObject *svc_xuiObject::instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params) {
-  return _call(XUI_INSTANTIATEWITHPARAMS, (GuiObject *)NULL, xmltag, params);
+  return _call(XUI_INSTANTIATEWITHPARAMS, (GuiObject *)nullptr, xmltag, params);
 }
 
 inline void svc_xuiObject::destroy(GuiObject *o) {
@@ -45,7 +45,7 @@ class svc_xuiObjectI : public svc_xuiObject
 {
 public:
   virtual int testTag(const wchar_t *xmltag)=0;
-  virtual GuiObject *instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params=NULL)=0;
+  virtual GuiObject *instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params=nullptr)=0;
   virtual void destroy(GuiObject *o)=0;
 
 protected:

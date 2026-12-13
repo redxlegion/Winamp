@@ -24,7 +24,7 @@ XMLParamPair ScriptRect::params[] = {
                                     };
 
 ScriptRect::ScriptRect()
-		: pixel(BLTSIZE, BLTSIZE, NULL)
+		: pixel(BLTSIZE, BLTSIZE, nullptr)
 {
 	filled = 0;
 	myxuihandle = newXuiHandle();
@@ -59,7 +59,7 @@ int ScriptRect::onInit()
 
 int ScriptRect::onPaint(Canvas *c)
 {
-	if (c == NULL)
+	if (c == nullptr)
 	{
 		PaintCanvas pc;
 		if (!pc.beginPaint(this)) return 0;
@@ -130,7 +130,7 @@ int ScriptRect::setXuiParam(int xuihandle, int xmlattributeid, const wchar_t *xm
 			//CUT      color = WASABI_API_SKIN->skin_getColorElement((char*)value);
 			if (color.v() != prev_color)
 			{
-				//CUT?        ApplySkinFilters::apply(NULL, getXmlParamByName("gammagroup"), &color, BLTSIZE, BLTSIZE);
+				//CUT?        ApplySkinFilters::apply(nullptr, getXmlParamByName("gammagroup"), &color, BLTSIZE, BLTSIZE);
 				resetPixel();
 				invalidate();
 			}

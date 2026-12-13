@@ -50,7 +50,7 @@ MakiJITD *VCPUDebugger::getJITD(int vcpuid) {
     if (jitd->getVCPUId() == vcpuid)
       return jitd;
   }
-  return NULL;
+  return nullptr;
 }
 
 // if this returns 1, you should not call eventComplete!

@@ -21,7 +21,7 @@ const wchar_t *RootScriptObjectController::getClassName() {
 }
 
 const wchar_t *RootScriptObjectController::getAncestorClassName() {
-  return NULL;
+  return nullptr;
 }
 
 int RootScriptObjectController::getNumFunctions() {
@@ -38,13 +38,13 @@ GUID RootScriptObjectController::getClassGuid() {
 
 ScriptObject *RootScriptObjectController::instantiate() {
   RootObjectInstance *o = new RootObjectInstance;
-  ASSERT(o != NULL);
+  ASSERT(o != nullptr);
   return o->getScriptObject();
 }
 
 void RootScriptObjectController::destroy(ScriptObject *o) {
   RootObjectInstance *obj = static_cast<RootObjectInstance *>(o->vcpu_getInterface(rootObjectGuid)); 
-  ASSERT(obj != NULL);
+  ASSERT(obj != nullptr);
   delete obj;
 }
 

@@ -11,13 +11,13 @@
 
 StringW *PublicVarManager::translate_nocontext(const wchar_t *str) 
 {
-  return translate(str, NULL, NULL);
+  return translate(str, nullptr, nullptr);
 }
 
 //Martin> TODO: Split this method for <include/>, <bitmap/>,... and <text/> objects
 StringW *PublicVarManager::translate(const wchar_t *str, GuiObject *o, Container *c) 
 {
-  if (str == NULL) return NULL;
+  if (str == nullptr) return nullptr;
   //test if @ or : is present
   {
     const wchar_t *p=str;
@@ -27,23 +27,23 @@ StringW *PublicVarManager::translate(const wchar_t *str, GuiObject *o, Container
       if(a==':' || a=='@') found=1;
     }
     if(!found) 
-			return NULL;
+			return nullptr;
   }
 
   // lone> this needs to be a service, but it may slow shit down if we enum too often since this is called for all xml values, so carfull when you add this, lone
   #ifdef CUSTOM_VARS
-  const wchar_t *rpl=NULL;
+  const wchar_t *rpl=nullptr;
   CUSTOM_VARS(str, rpl);
-  if (rpl != NULL) return new StringW(rpl);
+  if (rpl != nullptr) return new StringW(rpl);
   #endif
 
-  const wchar_t *skinname = NULL;
-  if (WASABI_API_SKIN != NULL) 
+  const wchar_t *skinname = nullptr;
+  if (WASABI_API_SKIN != nullptr) 
     skinname=WASABI_API_SKIN->getSkinName();
 
   static int in=0;
   if (in)
-		return NULL;
+		return nullptr;
   in = 1;
 
   StringW *ret = new StringW(str);
@@ -67,11 +67,11 @@ StringW *PublicVarManager::translate(const wchar_t *str, GuiObject *o, Container
 
   if (!o && !c) { in = 0; return ret; }
 
-//CUT wtf?  if (!str) return NULL;
+//CUT wtf?  if (!str) return nullptr;
 
-  const wchar_t *containerid = NULL;
-  const wchar_t *groupid = NULL;
-  const wchar_t *componentName = NULL;
+  const wchar_t *containerid = nullptr;
+  const wchar_t *groupid = nullptr;
+  const wchar_t *componentName = nullptr;
 
   if (o && o->guiobject_getParentGroup()) 
 	{
@@ -89,19 +89,19 @@ StringW *PublicVarManager::translate(const wchar_t *str, GuiObject *o, Container
       componentName = /*c->hasComponent() ? api->getComponentName(c->getGUID()) : */c->getName();
     } else {
       containerid = SkinParser::getCurrentContainerId();
-      componentName = NULL;
+      componentName = nullptr;
     }
   }
 
-  if (componentName != NULL) {
+  if (componentName != nullptr) {
     ret->replace(L":componentname", componentName);  // DEPRECATED
     ret->replace(L"@COMPONENTNAME@", componentName);
   }
-  if (containerid != NULL) {
+  if (containerid != nullptr) {
     ret->replace(L":containerid", containerid);      // DEPRECATED
     ret->replace(L"@CONTAINERID@", containerid);
   }
-  if (groupid != NULL) {
+  if (groupid != nullptr) {
     ret->replace(L":groupid", groupid);              // DEPRECATED
     ret->replace(L"@GROUPID@",groupid);
   }

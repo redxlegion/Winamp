@@ -7,6 +7,7 @@
 */
 
 #include "netinc.h"
+#include <string.h>
 #include "util.h"
 
 #include "wac_network_dns.h"
@@ -140,7 +141,7 @@ unsigned int WAC_Network_AsyncDNS::_threadfunc( void *_d )
 					// TODO: replace with getnameinfo for IPv6
 					ent=gethostbyaddr((const char *)&_this->m_cache[x].addr,4,AF_INET);
 					if (ent)
-						lstrcpyn(_this->m_cache[x].hostname, ent->h_name, 256);
+						strncpy_s(_this->m_cache[x].hostname, 256, ent->h_name, _TRUNCATE);
 					else
 						_this->m_cache[x].hostname[0]=0;
 					*/

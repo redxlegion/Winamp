@@ -44,7 +44,7 @@ const wchar_t *CfgItemI::cfgitem_enumAttribute(int n)
 {
 	Attribute *attr = attributes[n];
 	if (attr) return attr->getAttributeName();
-	return NULL;
+	return nullptr;
 }
 
 const wchar_t *CfgItemI::cfgitem_getConfigXML()
@@ -87,41 +87,41 @@ Attribute *CfgItemI::getAttributeByName(const wchar_t *name)
 	attr = attributes.getfor();
 	if (!WCSICMP(name, attr->getAttributeName())) return attr;
 	endfor
-	return NULL;
+	return nullptr;
 }
 
 int CfgItemI::cfgitem_getAttributeType(const wchar_t *name)
 {
 	Attribute *attr = getAttributeByName(name);
-	if (attr == NULL) return AttributeType::NONE;
+	if (attr == nullptr) return AttributeType::NONE;
 	return attr->getAttributeType();
 }
 
 const wchar_t *CfgItemI::cfgitem_getAttributeConfigGroup(const wchar_t *name)
 {
 	Attribute *attr = getAttributeByName(name);
-	if (attr == NULL) return NULL;
+	if (attr == nullptr) return nullptr;
 	return attr->getConfigGroup();
 }
 
 int CfgItemI::cfgitem_getDataLen(const wchar_t *name)
 {
 	Attribute *attr = getAttributeByName(name);
-	if (attr == NULL) return -1;
+	if (attr == nullptr) return -1;
 	return attr->getDataLen();
 }
 
 int CfgItemI::cfgitem_getData(const wchar_t *name, wchar_t *data, int data_len)
 {
 	Attribute *attr = getAttributeByName(name);
-	if (attr == NULL) return -1;
+	if (attr == nullptr) return -1;
 	return attr->getData(data, data_len);
 }
 
 int CfgItemI::cfgitem_setData(const wchar_t *name, const wchar_t *data)
 {
 	Attribute *attr = getAttributeByName(name);
-	if (attr == NULL) return -1;
+	if (attr == nullptr) return -1;
 	int ret = attr->setDataNoCB(data);
 	if (ret) cfgitem_onAttribSetValue(attr);
 	return ret;
@@ -169,13 +169,13 @@ int CfgItemI::setName(const wchar_t *name)
 int CfgItemI::registerAttribute(Attribute *attr, AttrCallback *acb)
 {
 	if (attributes.haveItem(attr)) return 0;
-	int ret = attributes.addItem(attr) != NULL;
+	int ret = attributes.addItem(attr) != nullptr;
 	if (!ret) return ret;
 
 	attr->setCfgItem(this);
 
 	// set optional callback
-	if (acb != NULL)
+	if (acb != nullptr)
 	{
 		addCallback(attr, acb);
 	}
@@ -199,10 +199,7 @@ int CfgItemI::deregisterAttribute(Attribute *attr)
 	for (auto& it = elements.first; it != elements.second; ++it)
 	{
 		AttrCallback* acb = it->second;
-		if (acb)
-		{
-			delete acb;
-		}
+		delete acb;
 	}
 	callbacks.erase(attr);
 
@@ -214,8 +211,8 @@ int CfgItemI::deregisterAttribute(Attribute *attr)
 
 void CfgItemI::addCallback(Attribute *attr, AttrCallback *acb)
 {
-	ASSERT(attr != NULL);
-	ASSERT(acb != NULL);
+	ASSERT(attr != nullptr);
+	ASSERT(acb != nullptr);
 	//callbacks.multiAddItem(attr, acb);
 	callbacks.insert({ attr, acb });
 }
@@ -230,7 +227,7 @@ void CfgItemI::deregisterAll()
 
 void CfgItemI::addChildItem(CfgItemI *child)
 {
-	ASSERT(child != NULL);
+	ASSERT(child != nullptr);
 	if (!children.haveItem(child))
 	{
 		children.addItem(child);
@@ -251,7 +248,7 @@ void CfgItemI::setParentGuid(GUID guid)
 void *CfgItemI::dependent_getInterface(const GUID *classguid)
 {
 	HANDLEGETINTERFACE(CfgItem);
-	return NULL;
+	return nullptr;
 }
 
 int CfgItemI::cfgitem_addAttribute(const wchar_t *name, const wchar_t *defval)

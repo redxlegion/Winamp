@@ -97,7 +97,7 @@ void GuiObjectWnd::CreateXMLParameters(int master_handle)
 GuiObjectWnd::~GuiObjectWnd()
 {
 	WASABI_API_MAKI->maki_deencapsulate(guiObjectGuid, my_gui_object);
-	my_gui_object = NULL;
+	my_gui_object = nullptr;
 }
 
 const wchar_t *GuiObjectWnd::getTip()
@@ -251,10 +251,10 @@ int GuiObjectWnd::dragDrop(ifc_window *sourceWnd, int x, int y)
 	if (r == 0)
 	{
 		ifc_window *p = getParent();
-		if (p != NULL)
+		if (p != nullptr)
 		{
 			DragInterface *d = p->getDragInterface();
-			if (d != NULL)
+			if (d != nullptr)
 				return d->dragDrop(sourceWnd, x, y);
 		}
 	}
@@ -306,14 +306,13 @@ int GuiObjectWnd::setXuiParam(int _xuihandle, int attrid, const wchar_t *name, c
 {
 	if (_xuihandle == xuihandle)
 	{
-		switch (attrid)
+		if (attrid == GUIOBJECT_FOCUSONCLICK)
 		{
-		case GUIOBJECT_FOCUSONCLICK:
 			setFocusOnClick(WTOI(value));
-			break;
-		default:
+		}
+		else
+		{
 			getGuiObject()->guiobject_setXmlParamById(attrid, value);
-			break;
 		}
 	}
 	return 0;
@@ -339,7 +338,7 @@ void *GuiObjectWnd::getInterface(GUID interface_guid)
 int GuiObjectWnd::onAction(const wchar_t *action, const wchar_t *param, int x, int y, intptr_t p1, intptr_t p2, void *data, size_t datalen, ifc_window *source)
 {
 #ifdef WASABI_COMPILE_CONFIG
-	if (!_wcsicmp(action, L"reload_config") && isInited())
+	if (!WCSICMP(action, L"reload_config") && isInited())
 	{
 		if (cfg_reentry) return 1;
 		cfg_reentry = 1;
@@ -392,8 +391,8 @@ GuiObject *GuiObjectWnd::findObject(const wchar_t *object_id)
 ScriptObject *GuiObjectWnd::findScriptObject(const wchar_t *object_id)
 {
 	GuiObject *fo = getGuiObject()->guiobject_findObject(object_id);
-	if (fo != NULL) return fo->guiobject_getScriptObject();
-	return NULL;
+	if (fo != nullptr) return fo->guiobject_getScriptObject();
+	return nullptr;
 }
 #endif
 const wchar_t *GuiObjectWnd::getId()

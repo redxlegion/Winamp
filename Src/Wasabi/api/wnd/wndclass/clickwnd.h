@@ -63,11 +63,11 @@ private:
   void _onLeaveArea();
 
   int button;	// 0 == left, 1 == right, which button was pushed
-  int handleRight:1;
-  int mousedown:1;
-  int mcaptured:1;	// we are capturing the mouse
-  int hilite:1;	// mouse is over but not down
-  int down:1;
+  unsigned handleRight:1;
+  unsigned mousedown:1;
+  unsigned mcaptured:1;	// we are capturing the mouse
+  unsigned hilite:1;	// mouse is over but not down
+  unsigned down:1;
   int areacheck;
 };
 

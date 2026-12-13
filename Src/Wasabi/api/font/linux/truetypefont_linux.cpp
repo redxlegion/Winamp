@@ -15,9 +15,9 @@
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 TrueTypeFont_Linux::TrueTypeFont_Linux() {
-  font = NULL;
-  antialias_canvas = NULL;
-  DColdstate = NULL;
+  font = nullptr;
+  antialias_canvas = nullptr;
+  DColdstate = nullptr;
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -32,7 +32,7 @@ int TrueTypeFont_Linux::isBitmap() {
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 void TrueTypeFont_Linux::addFontResource(FILE *in){
-  ASSERT(in != NULL);
+  ASSERT(in != nullptr);
   OutputDebugString( "portme -- TrueTypeFont_Linux::addFontResource\n" );
 }
 
@@ -53,35 +53,35 @@ void TrueTypeFont_Linux::prepareCanvas(ifc_canvas *c, int size, int bold, int op
 				  bold?"bold":"medium",
 				  italic?"i":"r", size * 3/4 );
   font = XLoadQueryFont( Linux::getDisplay(), (const char *)fontname );
-  if ( font == NULL ) {
+  if ( font == nullptr) {
     fontname = StringPrintf( "-*-arial-%s-%s-*--%d-*-*-*-*-*-*-*", 
 			     bold?"bold":"medium",
 			     italic?"i":"r", size * 3/4 );
     font = XLoadQueryFont( Linux::getDisplay(), (const char *)fontname );
 
-    if ( font == NULL ) {
+    if ( font == nullptr) {
       fontname = StringPrintf( "-*-courier-%s-%s-*--%d-*-*-*-*-*-*-*", 
 			       bold?"bold":"medium",
 			       italic?"i":"r", size * 3/4 );
       font = XLoadQueryFont( Linux::getDisplay(), (const char *)fontname );
     } 
   } 
-  ASSERTPR( font != NULL, fontname );
+  ASSERTPR( font != nullptr, fontname );
   XSetFont( Linux::getDisplay(), c->getHDC()->gc, font->fid );
   XSetForeground( Linux::getDisplay(), c->getHDC()->gc, color );
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 void TrueTypeFont_Linux::restoreCanvas(ifc_canvas *c) { 
-  if ( font != NULL ) {
+  if ( font != nullptr) {
     XFreeFont( Linux::getDisplay(), font );
-    font = NULL;
+    font = nullptr;
   }
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 ifc_canvas *TrueTypeFont_Linux::prepareAntialias(ifc_canvas *c, int x, int y, const char *txt, int size, int bold, int opaque, int underline, int italic, COLORREF color, COLORREF bkcolor, int xoffset, int yoffset, int w, int h) {
-  ASSERT(antialias_canvas == NULL);
+  ASSERT(antialias_canvas == nullptr);
   BaseCloneCanvas canvas(c);
   prepareCanvas(&canvas, size, bold, opaque, underline, italic, color, bkcolor);
   al_w = MAX(2,canvas.getTextWidth(txt) * 2 + xoffset*2);
@@ -118,7 +118,7 @@ void TrueTypeFont_Linux::completeAntialias(ifc_canvas *c) {
   delete ac;
   restoreCanvas(antialias_canvas);
   delete antialias_canvas;
-  antialias_canvas = NULL;
+  antialias_canvas = nullptr;
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -201,7 +201,7 @@ void TrueTypeFont_Linux::textOutEllipsed(ifc_canvas *c, int x, int y, int w, int
     r.bottom = r.top + h;
     prepareCanvas(c, size, bold, opaque, underline, italic, color, bkcolor);
 
-    if ( txt == NULL )
+    if ( txt == nullptr)
       return;
 
     int dir, ascent, descent;
@@ -361,8 +361,8 @@ void TrueTypeFont_Linux::textOutWrappedPathed(ifc_canvas *c, int x, int y, int w
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 void TrueTypeFont_Linux::textOutCentered(ifc_canvas *c, RECT *r, const char *txt, int size, int bold, int opaque, int underline, int italic, int align, COLORREF color, COLORREF bkcolor, int xoffset, int yoffset, int antialiased) {
-  ASSERT(r != NULL);
-  ASSERT(txt != NULL);
+  ASSERT(r != nullptr);
+  ASSERT(txt != nullptr);
   RECT rr=*r;
   rr.left += xoffset;
   rr.right += xoffset;
@@ -394,14 +394,14 @@ void TrueTypeFont_Linux::textOutCentered(ifc_canvas *c, RECT *r, const char *txt
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 int TrueTypeFont_Linux::getTextWidth(ifc_canvas *c, const char *text, int size, int bold, int underline, int italic, int antialiased) {
   int w;
-  getTextExtent(c, text, &w, NULL, size, bold, underline, italic, antialiased);
+  getTextExtent(c, text, &w, nullptr, size, bold, underline, italic, antialiased);
   return w;
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 int TrueTypeFont_Linux::getTextHeight(ifc_canvas *c, const char *text, int size, int bold, int underline, int italic, int antialiased) {
   int h;
-  getTextExtent(c, text, NULL, &h, size, bold, underline, italic, antialiased);
+  getTextExtent(c, text, nullptr, &h, size, bold, underline, italic, antialiased);
   {
     // calcul for multiline text
     const char *p=text;
@@ -415,10 +415,10 @@ int TrueTypeFont_Linux::getTextHeight(ifc_canvas *c, const char *text, int size,
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 void TrueTypeFont_Linux::getTextExtent(ifc_canvas *c, const char *txt, int *w, int *h, int size, int bold, int underline, int italic, int antialiased) {
   SIZE rsize={0,0};
-  ASSERT(txt != NULL);
+  ASSERT(txt != nullptr);
   if (*txt == 0) {
-    if (w != NULL) *w = 0;
-    if (h != NULL) *h = 0;
+    if (w != nullptr) *w = 0;
+    if (h != nullptr) *h = 0;
     return;
   }
 
@@ -433,12 +433,12 @@ void TrueTypeFont_Linux::getTextExtent(ifc_canvas *c, const char *txt, int *w, i
   rsize.cy = ascent + descent;
   rsize.cx = XTextWidth( font, txt, STRLEN( txt ) );
   
-  if (w != NULL) *w = rsize.cx;
-  if (h != NULL) *h = rsize.cy;
+  if (w != nullptr) *w = rsize.cx;
+  if (h != nullptr) *h = rsize.cy;
 
   if (antialiased) {
-    if (w != NULL) *w /= 2;
-    if (h != NULL) *h /= 2;
+    if (w != nullptr) *w /= 2;
+    if (h != nullptr) *h /= 2;
   }
 
   restoreCanvas(c);

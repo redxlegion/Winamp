@@ -15,11 +15,11 @@ public:
     waServiceFactoryBase<SERVICETYPE, SERVICE>(myGuid) {}
   virtual SERVICETYPE *newService() {
     SERVICE *ret = new SERVICE;
-    ASSERT(ret != NULL);
+    ASSERT(ret != nullptr);
     return ret;
   }
   virtual int delService(SERVICETYPE *service) {
-    ASSERT(service != NULL);
+    ASSERT(service != nullptr);
     delete static_cast<SERVICE*>(service);
     return 1;
   }

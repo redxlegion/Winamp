@@ -6,14 +6,14 @@
 #include "../bfc/region.h"
 
 DDrawWnd::DDrawWnd() {
-  m_lpDD = NULL;
-  lpClipper = NULL;
-  m_lpRenderSurf = NULL;
-  m_lpPrimSurf = NULL;
+  m_lpDD = nullptr;
+  lpClipper = nullptr;
+  m_lpRenderSurf = nullptr;
+  m_lpPrimSurf = nullptr;
 }
 
 DDrawWnd::~DDrawWnd() {
-  deleteFrameBuffer(NULL);
+  deleteFrameBuffer(nullptr);
 }
 
 void DDrawWnd::deleteFrameBuffer(Canvas *canvas) {
@@ -21,10 +21,10 @@ void DDrawWnd::deleteFrameBuffer(Canvas *canvas) {
   if (m_lpPrimSurf) m_lpPrimSurf->Release();
   if (lpClipper) lpClipper->Release();
   if (m_lpDD) m_lpDD->Release();
-  m_lpRenderSurf = NULL;
-  m_lpPrimSurf = NULL;
-  m_lpDD = NULL;
-  lpClipper = NULL;
+  m_lpRenderSurf = nullptr;
+  m_lpPrimSurf = nullptr;
+  m_lpDD = nullptr;
+  lpClipper = nullptr;
   ddlist.removeItem(this);
 }
 
@@ -41,7 +41,7 @@ Canvas *DDrawWnd::createFrameBuffer(int _w, int _h) {
   if (virtualCanvas && !m_lpPrimSurf)
     DDRAWWND_PARENT::deleteFrameBuffer(virtualCanvas);
 
-  deleteFrameBuffer(NULL);
+  deleteFrameBuffer(nullptr);
 
   int resize_h = 8;
   int resize_w = 8;
@@ -49,10 +49,10 @@ Canvas *DDrawWnd::createFrameBuffer(int _w, int _h) {
   w = _w;
   h = _h;
 
-  if (DirectDrawCreate(NULL,&m_lpDD,NULL) != DD_OK) {
-    m_lpDD=NULL;
+  if (DirectDrawCreate(nullptr,&m_lpDD,nullptr) != DD_OK) {
+    m_lpDD=nullptr;
 		MessageBox(gethWnd(),"Error creating ddraw object","DDraw",0);
-		return NULL;
+		return nullptr;
 	}
 
   int dbl=0;
@@ -66,15 +66,15 @@ Canvas *DDrawWnd::createFrameBuffer(int _w, int _h) {
 
 	DDsd.dwFlags = DDSD_CAPS;
 	DDsd.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
-	if (m_lpDD->CreateSurface(&DDsd, &m_lpPrimSurf, NULL) != DD_OK) {
+	if (m_lpDD->CreateSurface(&DDsd, &m_lpPrimSurf, nullptr) != DD_OK) {
     m_lpPrimSurf=0;
-		return NULL;
+		return nullptr;
 	}
 
-  if (m_lpDD->CreateClipper(0, &lpClipper, NULL) != DD_OK ) {
+  if (m_lpDD->CreateClipper(0, &lpClipper, nullptr) != DD_OK ) {
     m_lpPrimSurf->Release();
     m_lpPrimSurf=0;
-	  return NULL;
+	  return nullptr;
   }
     
   lpClipper->SetHWnd(0, gethWnd());
@@ -91,14 +91,14 @@ Canvas *DDrawWnd::createFrameBuffer(int _w, int _h) {
 	DDsd.ddpfPixelFormat.dwRBitMask=0xff0000;
 	DDsd.ddpfPixelFormat.dwGBitMask=0x00ff00;
 	DDsd.ddpfPixelFormat.dwBBitMask=0x0000ff;
-	if (m_lpDD->CreateSurface(&DDsd, &m_lpRenderSurf, NULL) != DD_OK) {
+	if (m_lpDD->CreateSurface(&DDsd, &m_lpRenderSurf, nullptr) != DD_OK) {
     m_lpRenderSurf->Release();
     m_lpPrimSurf->Release();
     lpClipper->Release();
     m_lpRenderSurf=0;
     m_lpPrimSurf=0;
     lpClipper=0;
-		return NULL;
+		return nullptr;
 	}
   fb_canvas = new DDSurfaceCanvas(m_lpRenderSurf, w, h);
 
@@ -142,7 +142,7 @@ void DDrawWnd::virtualCanvasCommit(Canvas *canvas, RECT *internalrect, double ra
   screenrect.bottom += wr.top;
 
   if (ra == 1.0) {
-      if (m_lpPrimSurf->Blt(&screenrect,m_lpRenderSurf,internalrect,DDBLT_WAIT,NULL) == DDERR_SURFACELOST) {
+      if (m_lpPrimSurf->Blt(&screenrect,m_lpRenderSurf,internalrect,DDBLT_WAIT,nullptr) == DDERR_SURFACELOST) {
         m_lpPrimSurf->Restore();
       }
   } else {
@@ -152,7 +152,7 @@ void DDrawWnd::virtualCanvasCommit(Canvas *canvas, RECT *internalrect, double ra
       rcr.right = rcr.left + (int)((double)(internalrect->right-internalrect->left)*ra);
       rcr.bottom = rcr.top + (int)((double)(internalrect->bottom-internalrect->top)*ra);
 
-      if (m_lpPrimSurf->Blt(&rcr,m_lpRenderSurf,internalrect,DDBLT_WAIT,NULL) == DDERR_SURFACELOST) 
+      if (m_lpPrimSurf->Blt(&rcr,m_lpRenderSurf,internalrect,DDBLT_WAIT,nullptr) == DDERR_SURFACELOST) 
         m_lpPrimSurf->Restore();
 	}
 }
@@ -161,7 +161,7 @@ void DDrawWnd::startThread() {
   DWORD id;
   quitthread=0;
   InitializeCriticalSection(&cs);
-  thread =	(HANDLE)_beginthreadex(NULL,0,renderThread,0,0,(unsigned int *)&id);  
+  thread =	(HANDLE)_beginthreadex(nullptr,0,renderThread,0,0,(unsigned int *)&id);  
 }
 
 void DDrawWnd::stopThread() {
@@ -210,7 +210,7 @@ void DDrawWnd::validateRgn(api_region *rgn) {
 
 
 CRITICAL_SECTION DDrawWnd::cs;
-HANDLE DDrawWnd::thread=NULL;
+HANDLE DDrawWnd::thread=nullptr;
 int DDrawWnd::quitthread=0;
 PtrList<DDrawWnd> DDrawWnd::ddlist;
 int DDrawWnd::allow_dd = 1;

@@ -74,26 +74,26 @@ ScriptObjectController *PlaylistScriptObjectSvc::getController(int n)
     case 0:
       return playlistController;
   }
-  return NULL;
+  return nullptr;
 }
 
 ScriptObject *PlaylistScriptController::instantiate()
 {
 	SPlaylist *c = new SPlaylist;
-	if (!c) return NULL;
+	if (!c) return nullptr;
 	return c->getScriptObject();
 }
 
 void PlaylistScriptController::destroy(ScriptObject *o)
 {
 	SPlaylist *obj = static_cast<SPlaylist *>(o->vcpu_getInterface(playlistScriptObjectGUID));
-	ASSERT(obj != NULL);
+	ASSERT(obj != nullptr);
 	delete obj;
 }
 
 void *PlaylistScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL;
+	return nullptr;
 }
 
 void PlaylistScriptController::deencapsulate(void *o)
@@ -331,7 +331,7 @@ scriptVar SPlaylist::script_vcpu_moveTo(SCRIPT_FUNCTION_PARAMS, ScriptObject *o,
 	static COPYDATASTRUCT cds;
 	cds.dwData = IPC_PE_INSERTFILENAMEW;
 	cds.lpData = fi;
-	SendMessageW(hPeWindow, WM_COPYDATA, NULL, (LPARAM)&cds);
+	SendMessageW(hPeWindow, WM_COPYDATA, nullptr, (LPARAM)&cds);
 	
 	RETURN_SCRIPT_VOID;  
 }

@@ -7,6 +7,7 @@
  **/
 
 #include "main.h"
+#include <string.h>
 
 
 
@@ -16,7 +17,7 @@ void ll_update(HWND hwndDlg)
 	char TEMPFILE2[MAX_PATH] = {0};
 	char buf[1024] = {0};
 	int success=0;
-	lstrcpyn(TEMPFILE2,TEMP_FILE, MAX_PATH-1); // -1 because we strcat a "0"
+	strncpy_s(TEMPFILE2, MAX_PATH-1, TEMP_FILE, _TRUNCATE); // -1 because we strcat a "0"
 	
 	lstrcat(TEMPFILE2,"0");
 	{
@@ -54,7 +55,7 @@ void ll_update(HWND hwndDlg)
 					if (!strncmp(buf,"EndFile",7)) st|=2;
           if (!_strnicmp(buf,d_bloc,lstrlen(d_bloc)))
           {
-            lstrcpyn(bnav, buf+lstrlen(d_bloc), 1024);
+            strncpy_s(bnav, 1024, buf+lstrlen(d_bloc), _TRUNCATE);
           }
 				}
 				fclose(fp);

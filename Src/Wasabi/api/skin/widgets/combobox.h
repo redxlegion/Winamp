@@ -39,14 +39,14 @@ class ComboBox : public COMBOBOX_PARENT {
     virtual void setText(const wchar_t *text, int hover=0); // use this to set the content of the edit box
     virtual const wchar_t *getText(int fromcontrol=0); // use this one to ask for the currently displayed entry
 
-    virtual const wchar_t *getCustomText() { return NULL; }
+    virtual const wchar_t *getCustomText() { return nullptr; }
 
     virtual void dropdownlist_onConfigureList(GuiObject *o);
     virtual void onSelect(int id, int hover);
     virtual void enter();
 
     void selectEditor();
-    virtual int onAction(const wchar_t *action, const wchar_t *param=NULL, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL);
+    virtual int onAction(const wchar_t *action, const wchar_t *param=nullptr, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr);
 
     virtual void onEditKeyDown(int vk);
     virtual void onEditKeyUp(int vk);

@@ -92,7 +92,7 @@ const wchar_t *FeedWatcherScriptController::getAncestorClassName() {
 // This method returns the controller object for the parent class.
 ScriptObjectController *FeedWatcherScriptController::getAncestorController() {
   /* XML-Template-TODO : Support inheritance */
-  return NULL;
+  return nullptr;
 }
 
 // This method returns the number of methods this class publishes.
@@ -113,21 +113,21 @@ GUID FeedWatcherScriptController::getClassGuid() {
 // This method creates and returns a new script class instance.
 ScriptObject *FeedWatcherScriptController::instantiate() {
   FeedWatcher*_pObj = new FeedWatcher();
-  ASSERT(_pObj != NULL);
+  ASSERT(_pObj != nullptr);
   return _pObj->getScriptObject();
 }
 
 // This method deletes a given script class instance.
 void FeedWatcherScriptController::destroy(ScriptObject *o) {
   FeedWatcher*_pObj = static_cast<FeedWatcher*>(o->vcpu_getInterface(FeedWatcherGuid));
-  ASSERT(_pObj != NULL);
+  ASSERT(_pObj != nullptr);
   delete _pObj;
 }
 
 // This method returns an encapsulated interface for the given instance.
 void *FeedWatcherScriptController::encapsulate(ScriptObject *o) {
   // No automatic encapsulation
-  return NULL;
+  return nullptr;
 }
 
 // This method frees a previously encapsulated interface.

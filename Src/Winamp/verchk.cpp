@@ -7,6 +7,7 @@
  **/
 
 #include "Main.h"
+#include <string.h>
 #if 0
 static int (__stdcall *p_recv)(SOCKET s, char FAR* buf, int len, int flags);
 
@@ -104,11 +105,11 @@ static DWORD WINAPI _Thread(void *p666)
 
 	if (*proxy) 
 	{
-		lstrcpyn(connect_host,proxy,sizeof(connect_host)/sizeof(*connect_host));
+		strncpy_s(connect_host, sizeof(connect_host)/sizeof(*connect_host), proxy, _TRUNCATE);
 	}
 	else
 	{
-		lstrcpyn(connect_host,"www.winamp.com",sizeof(connect_host)/sizeof(*connect_host));
+		strncpy_s(connect_host, sizeof(connect_host)/sizeof(*connect_host), "www.winamp.com", _TRUNCATE);
 	}
 	connect_port=80;
 	

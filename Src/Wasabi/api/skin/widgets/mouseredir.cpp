@@ -16,8 +16,8 @@ MouseRedir::MouseRedir()
 	getScriptObject()->vcpu_setInterface(mouseredirGuid, (void *)static_cast<MouseRedir *>(this));
 	getScriptObject()->vcpu_setClassName(L"MouseRedir");
 	getScriptObject()->vcpu_setController(mouseredirController);
-	rgn = NULL;
-	redirobject = NULL;
+	rgn = nullptr;
+	redirobject = nullptr;
 	getGuiObject()->guiobject_setClickThrough(0);
 	xuihandle = newXuiHandle();
 	CreateXMLParameters(xuihandle);
@@ -122,20 +122,20 @@ const wchar_t *MouseRedirScriptController::getAncestorClassName()
 ScriptObject *MouseRedirScriptController::instantiate()
 {
 	MouseRedir *m = new MouseRedir;
-	if (!m) return NULL;
+	if (!m) return nullptr;
 	return m->getScriptObject();
 }
 
 void MouseRedirScriptController::destroy(ScriptObject *o)
 {
 	MouseRedir *obj = static_cast<MouseRedir*>(o->vcpu_getInterface(mouseredirGuid));
-	ASSERT(obj != NULL);
+	ASSERT(obj != nullptr);
 	delete obj;
 }
 
 void *MouseRedirScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for mouseredir yet
+	return nullptr; // no encapsulation for mouseredir yet
 }
 
 void MouseRedirScriptController::deencapsulate(void *)
@@ -165,14 +165,14 @@ void MouseRedir::setRegionFromMap(SMap *map, int byte, int inversed)
 	if (rgn)
 	{
 		delete rgn;
-		rgn = NULL;
+		rgn = nullptr;
 	}
-	rgn = new RegionI(map->getBitmap(), NULL, 0, 0, FALSE, 1, (unsigned char)byte, inversed);
+	rgn = new RegionI(map->getBitmap(), nullptr, 0, 0, FALSE, 1, (unsigned char)byte, inversed);
 }
 
 void MouseRedir::setRegion(SRegion *reg)
 {
-	if (rgn) { delete rgn; rgn = NULL; }
+	if (rgn) { delete rgn; rgn = nullptr; }
 	if (!reg) { invalidate(); return ; }
 	rgn = new RegionI();
 	rgn->addRegion(reg->getRegion());
@@ -196,7 +196,7 @@ scriptVar MouseRedir::script_vcpu_getRedirection(SCRIPT_FUNCTION_PARAMS, ScriptO
 {
 	SCRIPT_FUNCTION_INIT;
 	MouseRedir *mr = static_cast<MouseRedir *>(o->vcpu_getInterface(mouseredirGuid));
-	return MAKE_SCRIPT_OBJECT(mr ? mr ->getRedirection()->guiobject_getScriptObject() : NULL);
+	return MAKE_SCRIPT_OBJECT(mr ? mr ->getRedirection()->guiobject_getScriptObject() : nullptr);
 }
 
 scriptVar MouseRedir::script_vcpu_setRegionFromMap(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar map, scriptVar byte, scriptVar inv)

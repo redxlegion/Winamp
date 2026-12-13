@@ -84,7 +84,7 @@ int ServiceManager::getNumServices() {
 }
 
 waServiceFactory *ServiceManager::enumService(int n) {
-  return services_by_guid.enumItemByPos(n, NULL);
+  return services_by_guid.enumItemByPos(n, nullptr);
 }
 
 int ServiceManager::getNumOwners() {
@@ -101,15 +101,15 @@ int ServiceManager::getNumLocks() {
 
 waServiceFactory *ServiceManager::enumService(FOURCC svc_type, int n) {
   INCRITICALSECTION(cs);
-  waServiceFactory *ret = NULL;
+  waServiceFactory *ret = nullptr;
   services.multiGetItem(svc_type, n, &ret);
   return ret;
 }
 
 waServiceFactory *ServiceManager::getServiceByGuid(GUID guid) {
   INCRITICALSECTION(cs);
-  if (guid == INVALID_GUID) return NULL;
-  waServiceFactory *ret=NULL;
+  if (guid == INVALID_GUID) return nullptr;
+  waServiceFactory *ret=nullptr;
   services_by_guid.getItem(guid, &ret);
   return ret;
 }
@@ -130,7 +130,7 @@ void ServiceManager::sendNotification(int msg, int param1, int param2) {
   // also notify components
   for (int i = 0; ; i++) {
     WaComponent *wac = ComponentManager::enumComponent(i);
-    if (wac == NULL) break;
+    if (wac == nullptr) break;
     wac->onNotify(WAC_NOTIFY_SERVICE_NOTIFY, msg, param1, param2);
   }
 #endif
@@ -142,16 +142,16 @@ void ServiceManager::sendNotification(int msg, int param1, int param2) {
 
 int ServiceManager::lock(waServiceFactory *owner, void *svcptr) {
   INCRITICALSECTION(cs);
-  if (owner == NULL || svcptr == NULL) return 0;
+  if (owner == nullptr || svcptr == nullptr) return 0;
   // we allow multiple entries for same service
   lockmap.addItem(svcptr, owner);
   return 1;
 }
 
 int ServiceManager::unlock(void *svcptr) {
-  if (svcptr == NULL) return 0;
+  if (svcptr == nullptr) return 0;
 
-  waServiceFactory *wsvc = NULL;
+  waServiceFactory *wsvc = nullptr;
   cs.enter();
   if (!lockmap.getItem(svcptr, &wsvc)) {
     cs.leave();
@@ -172,8 +172,8 @@ int ServiceManager::unlock(void *svcptr) {
 
 int ServiceManager::clientLock(void *svcptr, GUID lockedby) {
 //CUT  INCRITICALSECTION(cs);
-//CUT  ASSERT(svcptr != NULL);
-//CUT  if (svcptr == NULL) return 0;
+//CUT  ASSERT(svcptr != nullptr);
+//CUT  if (svcptr == nullptr) return 0;
 //CUT  ASSERT(lockedby != INVALID_GUID);
 //CUT  if (lockedby == INVALID_GUID) return 0;
 //CUT  clientmap.addItem(svcptr, lockedby);
@@ -181,9 +181,9 @@ int ServiceManager::clientLock(void *svcptr, GUID lockedby) {
 }
 
 int ServiceManager::release(void *svcptr) {
-  if (svcptr == NULL) return 0;
+  if (svcptr == nullptr) return 0;
 
-  waServiceFactory *wsvc = NULL;
+  waServiceFactory *wsvc = nullptr;
   cs.enter();	// note cs getting locked twice via release+unlock
   if (!lockmap.getItem(svcptr, &wsvc)) {
     cs.leave();
@@ -193,7 +193,7 @@ int ServiceManager::release(void *svcptr) {
   unlock(svcptr);
   cs.leave();
   
-  ASSERT(wsvc != NULL);
+  ASSERT(wsvc != nullptr);
   return wsvc->releaseInterface(svcptr);
 }
 
@@ -201,7 +201,7 @@ int ServiceManager::release(void *svcptr) {
 GUID ServiceManager::getOwningComponent(void *svcptr) {
   INCRITICALSECTION(cs);
   GUID ret = INVALID_GUID;
-  waServiceFactory *svc=NULL;
+  waServiceFactory *svc=nullptr;
   if (lockmap.getItem(svcptr, &svc)) ownermap.getItem(svc, &ret);
   return ret;
 }
@@ -235,15 +235,15 @@ static struct {
   { DB,                 "Database" },
   { EVALUATOR,		"Evaluator" },
   { COREADMIN,    "Core Administrator" },
-  { NONE, NULL },	// this one has to be last
+  { NONE, nullptr },	// this one has to be last
 };
 
 const char *ServiceManager::getServiceTypeName(FOURCC svc_type) {
   for (int i = 0; ; i++) {
-    if (svc_names[i].name == NULL) break;
+    if (svc_names[i].name == nullptr) break;
     if (svc_names[i].type == svc_type) return svc_names[i].name;
   }
-  return NULL;
+  return nullptr;
 }
 
 FOURCC ServiceManager::safe_getServiceType(waServiceFactory *was) {
@@ -266,7 +266,7 @@ const char *ServiceManager::safe_getServiceName(waServiceFactory *was) {
 #ifndef _DEBUG
   return 0;
 #endif
-  const char *name = NULL;
+  const char *name = nullptr;
   _TRY
   {
     name = was->getServiceName();
@@ -301,19 +301,19 @@ void ServiceManager::onShutdown() {
 #ifndef _DEBUG
   DebugString("-----------------\n");
   for (int i = 0; i < nlocks; i++) {
-    void *ptr = lockmap.enumIndexByPos(i, NULL); ASSERT(ptr != NULL);
+    void *ptr = lockmap.enumIndexByPos(i, nullptr); ASSERT(ptr != nullptr);
     StringPrintf s("lock: %d type:'", (int)ptr);
 
 //    GUID g = lockermap.enumItemByPos(i, INVALID_GUID);ASSERT(g != INVALID_GUID);
 //    s += g;
 //    WaComponent *wac = ComponentManager::getComponentFromGuid(g);
 
-    waServiceFactory *was=NULL;
-    was = lockmap.enumItemByPos(i, NULL);
-    ASSERT(was != NULL);
+    waServiceFactory *was=nullptr;
+    was = lockmap.enumItemByPos(i, nullptr);
+    ASSERT(was != nullptr);
     FOURCC type = safe_getServiceType(was);
     const char *tname = ServiceManager::getServiceTypeName(type);
-    if (tname != NULL) {
+    if (tname != nullptr) {
       s += tname;
     } else {
       FOURCC v = BSWAP(type);

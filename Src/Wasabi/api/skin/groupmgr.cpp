@@ -10,7 +10,7 @@ Group *GroupMgr::instantiate(const wchar_t *groupid, int grouptype, SkinItem *sp
   InCriticalSection in_cs(&cs_grp);
   GuiObject *go = SkinParser::newDynamicGroup(groupid, grouptype, specific_item, 0, scripts_enabled);
   Group *g = static_cast<Group *>(go->guiobject_getScriptObject()->vcpu_getInterface(groupGuid));
-  if (!g) return NULL;
+  if (!g) return nullptr;
   grouplist.addItem(g);
   return g;
 }
@@ -19,8 +19,8 @@ Group *GroupMgr::instantiate(const wchar_t *groupid, int grouptype, SkinItem *sp
 
 Group *GroupMgr::instantiate(const wchar_t *groupid, CfgItem *i, const wchar_t *name, int scripts_enabled) {
   InCriticalSection in_cs(&cs_grp);
-  CfgGroup *g = static_cast<CfgGroup *>(instantiate(groupid, GROUP_CFGGROUP, NULL, scripts_enabled));
-  ASSERTPR(g != NULL, StringPrintf("couldn't load groupid '%S'", groupid));
+  CfgGroup *g = static_cast<CfgGroup *>(instantiate(groupid, GROUP_CFGGROUP, nullptr, scripts_enabled));
+  ASSERTPR(g != nullptr, StringPrintf("couldn't load groupid '%S'", groupid));
   g->setAttr(i, name);
   grouplist.addItem(g);
   return g;

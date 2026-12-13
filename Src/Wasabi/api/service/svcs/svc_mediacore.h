@@ -12,7 +12,7 @@ public:
   void setCallback(CoreCallback *callback) { _voidcall(SETCALLBACK,callback); }
   void setCoreToken(CoreToken t) { _voidcall(SETCORETOKEN,t); }
 
-  void setNextFile(const char *file, const char *to=NULL, int uniqueid=0) { _voidcall(SETNEXTFILE,file,to,uniqueid); }
+  void setNextFile(const char *file, const char *to=nullptr, int uniqueid=0) { _voidcall(SETNEXTFILE,file,to,uniqueid); }
 
   void start(void) { _voidcall(START); }
   void pause(int pause) { _voidcall(PAUSE,pause); }
@@ -109,7 +109,7 @@ public:
   virtual void setCallback(CoreCallback *callback)=0;
   virtual void setCoreToken(CoreToken t) { m_coretoken=t; }
 
-  virtual void setNextFile(const char *file, const char *to=NULL, int uniqueid=0)=0; 
+  virtual void setNextFile(const char *file, const char *to=nullptr, int uniqueid=0)=0; 
   /* call to specify next file from WCM_NEEDNEXTFILE, or before calling start() */
 
   virtual void start(void)=0; /* start playback */

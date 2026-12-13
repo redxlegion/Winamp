@@ -28,7 +28,7 @@ enum { IDLETIMER = 8, DELETETIMER = 10 };
 static LRESULT CALLBACK static_editWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	EditWnd *editwnd = (EditWnd *)GetWindowLongPtrW(hWnd, GWLP_USERDATA);
-	if (editwnd == NULL) return DefWindowProcW(hWnd, uMsg, wParam, lParam);
+	if (editwnd == nullptr) return DefWindowProcW(hWnd, uMsg, wParam, lParam);
 	return editwnd->editWndProc(hWnd, uMsg, wParam, lParam);
 }
 #endif
@@ -39,15 +39,15 @@ EditWnd::EditWnd(wchar_t *buffer, int buflen)
 	nextenterfaked = 0;
 	idleenabled = 1;
 	beforefirstresize = 1;
-	editWnd = NULL;
-	prevWndProc = NULL;
+	editWnd = nullptr;
+	prevWndProc = nullptr;
 	setBuffer(buffer, buflen);
 	maxlen = 0;
 	retcode = EDITWND_RETURN_NOTHING;
 	modal = 0;
 	autoenter = 0;
 	autoselect = 0;
-	outbuf = NULL;
+	outbuf = nullptr;
 	//  bordered = 0;
 	idletimelen = IDLETIME;
 	multiline = 0;
@@ -57,7 +57,7 @@ EditWnd::EditWnd(wchar_t *buffer, int buflen)
 	autovscroll = 1;
 	vscroll = 0;
 #ifdef WIN32
-	oldbrush = NULL;
+	oldbrush = nullptr;
 #endif
 #ifdef LINUX
 	selstart = selend = 0;
@@ -86,10 +86,10 @@ EditWnd::~EditWnd()
 {
 	killTimer(IDLETIMER);
 #ifdef WIN32
-	if (oldbrush != NULL)
+	if (oldbrush != nullptr)
 		DeleteObject(oldbrush);
-	oldbrush = NULL;
-	if (editWnd != NULL)
+	oldbrush = nullptr;
+	if (editWnd != nullptr)
 	{
 		SetWindowLong(editWnd, GWLP_USERDATA, (LONG_PTR)0);
 		SetWindowLongPtrW(editWnd, GWLP_WNDPROC, (LONG_PTR)prevWndProc);
@@ -106,7 +106,7 @@ int EditWnd::onInit()
 #ifdef WIN32
 	RECT r = clientRect();
 
-		editWnd = CreateWindowW(L"EDIT", NULL,
+		editWnd = CreateWindowW(L"EDIT", nullptr,
 		                       WS_CHILD
 		                       | (autohscroll ? ES_AUTOHSCROLL : 0)
 		                       | (readonly ? ES_READONLY : 0)
@@ -116,10 +116,10 @@ int EditWnd::onInit()
 		                       | (vscroll ? WS_VSCROLL : 0),
 		                       r.left, r.top, r.right - r.left, r.bottom - r.top,
 		                       gethWnd(), (HMENU)ID_EDITCHILD,
-		                       getOsModuleHandle(), NULL);
-		ASSERT(editWnd != NULL);
+		                       getOsModuleHandle(), nullptr);
+		ASSERT(editWnd != nullptr);
 
-	if ((maxlen != 0) && (outbuf != NULL))
+	if ((maxlen != 0) && (outbuf != nullptr))
 	{
 		setBuffer(outbuf, maxlen);
 	}
@@ -141,7 +141,7 @@ int EditWnd::onInit()
 void EditWnd::onSetVisible(int show)
 {
 	EDITWND_PARENT::onSetVisible(show);
-	if (editWnd == NULL) return ;
+	if (editWnd == nullptr) return ;
 #ifdef WIN32
 	ShowWindow(editWnd, show ? SW_NORMAL : SW_HIDE);
 #endif
@@ -152,7 +152,7 @@ int EditWnd::onPaint(Canvas *canvas)
 	//  if (!bordered) return EDITWND_PARENT::onPaint(canvas);
 
 	PaintCanvas paintcanvas;
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (!paintcanvas.beginPaint(this)) return 0;
 		canvas = &paintcanvas;
@@ -242,10 +242,10 @@ LRESULT EditWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			HDC hdc = (HDC)wParam;
 			SetTextColor(hdc, textcolor);
 			SetBkColor(hdc, backgroundcolor);
-			if (oldbrush != NULL)
+			if (oldbrush != nullptr)
 			{
 				DeleteObject(oldbrush);
-				oldbrush = NULL;
+				oldbrush = nullptr;
 			}
 			oldbrush = CreateSolidBrush(backgroundcolor);
 			return (LRESULT)oldbrush;
@@ -287,13 +287,13 @@ LRESULT EditWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 void EditWnd::setBuffer(wchar_t *buffer, int len)
 {
 #ifdef LINUX
-	if (buffer == NULL || len <= 1)
+	if (buffer == nullptr || len <= 1)
 	{
 		inbuf = "";
 		return ;
 	}
 #endif
-	if (buffer == NULL || len <= 1) return ;
+	if (buffer == nullptr || len <= 1) return ;
 	ASSERT(len > 1);
 	ASSERT(len < 0x7ffe);
 	ASSERT((int)wcslen(buffer) <= len);
@@ -313,7 +313,7 @@ void EditWnd::setBuffer(wchar_t *buffer, int len)
 	outbuf = buffer;
 #endif
 
-	if (editWnd != NULL)
+	if (editWnd != nullptr)
 	{
 				SetWindowTextW(editWnd, buffer);
 
@@ -556,9 +556,9 @@ int EditWnd::getTextLength()
 #ifdef WIN32
 	HFONT font = (HFONT)SendMessageW(editWnd, WM_GETFONT, 0, 0);
 
-	HDC sdc = GetDC(NULL);
+	HDC sdc = GetDC(nullptr);
 	HDC dc = CreateCompatibleDC(sdc);
-	ReleaseDC(NULL, sdc);
+	ReleaseDC(nullptr, sdc);
 
 	HFONT oldfont = (HFONT)SelectObject(dc, font);
 
@@ -650,7 +650,7 @@ int EditWnd::onGetFocus()
 {
 	int r = EDITWND_PARENT::onGetFocus();
 #ifdef WIN32
-	if (editWnd != NULL)
+	if (editWnd != nullptr)
 		SetFocus(editWnd);
 #endif
 	return r;
@@ -679,7 +679,7 @@ void EditWnd::setTextColor(COLORREF c)
 void EditWnd::invalidate()
 {
 	EDITWND_PARENT::invalidate();
-	InvalidateRect(editWnd, NULL, TRUE);
+	InvalidateRect(editWnd, nullptr, TRUE);
 }
 
 #ifdef LINUX

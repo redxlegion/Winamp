@@ -152,18 +152,18 @@ function_descriptor_struct ScriptTabSheetController::exportedFunction[] = {
 
 ScriptObject *ScriptTabSheetController::instantiate() {
   ScriptTabSheet *sts = new ScriptTabSheet;
-  ASSERT(sts != NULL);
+  ASSERT(sts != nullptr);
   return sts->getScriptObject();
 }
 
 void ScriptTabSheetController::destroy(ScriptObject *o) {
   ScriptTabSheet *sts = static_cast<ScriptTabSheet *>(o->vcpu_getInterface(tabsheetGuid));
-  ASSERT(sts != NULL);
+  ASSERT(sts != nullptr);
   delete sts;
 }
 
 void *ScriptTabSheetController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for tabsheet yet
+  return nullptr; // no encapsulation for tabsheet yet
 }
 
 void ScriptTabSheetController::deencapsulate(void *o) {

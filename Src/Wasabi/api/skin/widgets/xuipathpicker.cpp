@@ -30,18 +30,18 @@ function_descriptor_struct PathPickerScriptController::exportedFunction[] = {
                                       
 ScriptObject *PathPickerScriptController::instantiate() {
   ScriptPathPicker *sddl = new ScriptPathPicker;
-  ASSERT(sddl != NULL);
+  ASSERT(sddl != nullptr);
   return sddl->getScriptObject();
 }
 
 void PathPickerScriptController::destroy(ScriptObject *o) {
   ScriptPathPicker *sddl= static_cast<ScriptPathPicker *>(o->vcpu_getInterface(pathPickerGuid));
-  ASSERT(sddl != NULL);
+  ASSERT(sddl != nullptr);
   delete sddl;
 }
 
 void *PathPickerScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation 
+  return nullptr; // no encapsulation 
 }
 
 void PathPickerScriptController::deencapsulate(void *o) {

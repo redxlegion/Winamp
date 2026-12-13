@@ -21,7 +21,7 @@ RootObjectI::~RootObjectI() {
 
 const wchar_t *RootObjectI::rootobject_getClassName() 
 {
-  if (!my_script_object) return NULL;
+  if (!my_script_object) return nullptr;
   return my_script_object->vcpu_getClassName();
 }
 

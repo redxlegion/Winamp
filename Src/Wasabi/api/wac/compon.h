@@ -33,9 +33,9 @@ public:
 
   static void broadcastNotify(int cmd, int param1=0, int param2=0);
   static void sendNotify(GUID guid, int cmd, int param1=0, int param2=0);
-  static int sendCommand(GUID guid, const wchar_t *command, int p1=0, int p2=0, void *ptr=NULL, int ptrlen=0);
+  static int sendCommand(GUID guid, const wchar_t *command, int p1=0, int p2=0, void *ptr=nullptr, int ptrlen=0);
   static int postCommand(GUID guid, const wchar_t *command, int p1, int p2, void *ptr, int ptrlen, int waitforanswer);
-  static void broadcastCommand(const wchar_t *command, int p1=0, int p2=0, void *ptr=NULL, int ptrlen=0);
+  static void broadcastCommand(const wchar_t *command, int p1=0, int p2=0, void *ptr=nullptr, int ptrlen=0);
   static int getNumComponents();
   static GUID getComponentGUID(int c);
   static const wchar_t *getComponentName(GUID g);

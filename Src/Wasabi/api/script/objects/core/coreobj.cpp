@@ -90,7 +90,7 @@ int CoreScriptObjectController::getNumFunctions() {
 // Only called by us and our friend the admin.
 ScriptObject *CoreScriptObjectController::instantiate(CoreToken token) {
   ScriptCoreObject *gvo = new ScriptCoreObject(token);
-  ASSERT(gvo != NULL);
+  ASSERT(gvo != nullptr);
   ScriptCoreObject::objects.addItem(gvo);
   return gvo->getScriptObject();
 }
@@ -102,13 +102,13 @@ ScriptObject *CoreScriptObjectController::instantiate() {
 
 void CoreScriptObjectController::destroy(ScriptObject *o) {
   ScriptCoreObject *gvo = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
-  ASSERT(gvo != NULL);
+  ASSERT(gvo != nullptr);
   ScriptCoreObject::objects.removeItem(gvo);
   delete gvo;
 }
 
 void *CoreScriptObjectController::encapsulate(ScriptObject *o) {
-  return NULL;
+  return nullptr;
 }
 
 void CoreScriptObjectController::deencapsulate(void *o) {
@@ -794,7 +794,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_setNextFile(SCRIPT_FUNCTION_PARAMS, Scr
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->setNextFile(sco->core_handle, GET_SCRIPT_STRING(playstr)));
   }
 #endif
@@ -806,7 +806,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getStatus(SCRIPT_FUNCTION_PARAMS, Scrip
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getStatus(sco->core_handle));
   }
 #endif
@@ -818,7 +818,7 @@ scriptVar /*String*/ ScriptCoreObject::maki_getCurrent(SCRIPT_FUNCTION_PARAMS, S
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_STRING(sco->svc->getCurrent(sco->core_handle));
   }
 #endif
@@ -830,7 +830,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getCurPlaybackNumber(SCRIPT_FUNCTION_PA
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getCurPlaybackNumber(sco->core_handle));
   }
 #endif
@@ -842,7 +842,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getNumTracks(SCRIPT_FUNCTION_PARAMS, Sc
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getNumTracks(sco->core_handle));
   }
 #endif
@@ -854,7 +854,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getPosition(SCRIPT_FUNCTION_PARAMS, Scr
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getPosition(sco->core_handle));
   }
 #endif
@@ -866,7 +866,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getWritePosition(SCRIPT_FUNCTION_PARAMS
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getWritePosition(sco->core_handle));
   }
 #endif
@@ -878,7 +878,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_setPosition(SCRIPT_FUNCTION_PARAMS, Scr
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->setPosition(sco->core_handle, GET_SCRIPT_INT(ms)));
   }
 #endif
@@ -890,7 +890,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getLength(SCRIPT_FUNCTION_PARAMS, Scrip
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getLength(sco->core_handle));
   }
 #endif
@@ -902,7 +902,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getVolume(SCRIPT_FUNCTION_PARAMS, Scrip
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getVolume(sco->core_handle));
   }
 #endif
@@ -914,7 +914,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setVolume(SCRIPT_FUNCTION_PARAMS, Scri
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setVolume(sco->core_handle, GET_SCRIPT_INT(vol));
   }
 #endif
@@ -926,7 +926,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getPan(SCRIPT_FUNCTION_PARAMS, ScriptOb
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getPan(sco->core_handle));
   }
 #endif
@@ -938,7 +938,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setPan(SCRIPT_FUNCTION_PARAMS, ScriptO
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setPan(sco->core_handle, GET_SCRIPT_INT(bal));
   }
 #endif
@@ -950,7 +950,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setMute(SCRIPT_FUNCTION_PARAMS, Script
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setMute(sco->core_handle, GET_SCRIPT_INT(mute));
   }
 #endif
@@ -962,7 +962,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getMute(SCRIPT_FUNCTION_PARAMS, ScriptO
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getMute(sco->core_handle));
   }
 #endif
@@ -974,7 +974,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getLeftVuMeter(SCRIPT_FUNCTION_PARAMS, 
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getLeftVuMeter(sco->core_handle));
   }
 #endif
@@ -986,7 +986,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getRightVuMeter(SCRIPT_FUNCTION_PARAMS,
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getRightVuMeter(sco->core_handle));
   }
 #endif
@@ -998,7 +998,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_userButton(SCRIPT_FUNCTION_PARAMS, Scr
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->userButton(sco->core_handle, GET_SCRIPT_INT(button));
   }
 #endif
@@ -1010,7 +1010,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getEqStatus(SCRIPT_FUNCTION_PARAMS, Scr
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getEqStatus(sco->core_handle));
   }
 #endif
@@ -1022,7 +1022,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setEqStatus(SCRIPT_FUNCTION_PARAMS, Sc
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setEqStatus(sco->core_handle, GET_SCRIPT_INT(enable));
   }
 #endif
@@ -1034,7 +1034,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getEqPreamp(SCRIPT_FUNCTION_PARAMS, Scr
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getEqPreamp(sco->core_handle));
   }
 #endif
@@ -1046,7 +1046,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setEqPreamp(SCRIPT_FUNCTION_PARAMS, Sc
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setEqPreamp(sco->core_handle, GET_SCRIPT_INT(pre));
   }
 #endif
@@ -1058,7 +1058,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getEqBand(SCRIPT_FUNCTION_PARAMS, Scrip
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getEqBand(sco->core_handle, GET_SCRIPT_INT(band)));
   }
 #endif
@@ -1070,7 +1070,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setEqBand(SCRIPT_FUNCTION_PARAMS, Scri
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setEqBand(sco->core_handle, GET_SCRIPT_INT(band), GET_SCRIPT_INT(val));
   }
 #endif
@@ -1082,7 +1082,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getEqAuto(SCRIPT_FUNCTION_PARAMS, Scrip
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getEqAuto(sco->core_handle));
   }
 #endif
@@ -1094,7 +1094,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setEqAuto(SCRIPT_FUNCTION_PARAMS, Scri
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setEqAuto(sco->core_handle, GET_SCRIPT_INT(enable));
   }
 #endif
@@ -1106,7 +1106,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setCustomMsg(SCRIPT_FUNCTION_PARAMS, S
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setCustomMsg(sco->core_handle, GET_SCRIPT_STRING(text));
   }
 #endif
@@ -1118,7 +1118,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_setPriority(SCRIPT_FUNCTION_PARAMS, Sc
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->setPriority(sco->core_handle, GET_SCRIPT_INT(priority));
   }
 #endif
@@ -1130,7 +1130,7 @@ scriptVar /*int*/ ScriptCoreObject::maki_getPriority(SCRIPT_FUNCTION_PARAMS, Scr
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     return MAKE_SCRIPT_INT(sco->svc->getPriority(sco->core_handle));
   }
 #endif
@@ -1142,7 +1142,7 @@ scriptVar /*void*/ ScriptCoreObject::maki_rebuildConvertersChain(SCRIPT_FUNCTION
 #ifndef FAKE_SCRIPTCORE
   ScriptCoreObject *sco = static_cast<ScriptCoreObject *>(o->vcpu_getInterface(CORE_SCRIPTOBJECT_GUID));
   if (sco) {
-    ASSERT(sco->svc != NULL);
+    ASSERT(sco->svc != nullptr);
     sco->svc->rebuildConvertersChain(sco->core_handle);
   }
 #endif

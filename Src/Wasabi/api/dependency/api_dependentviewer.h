@@ -12,7 +12,7 @@ protected:
 	~ifc_dependentviewer() {}
 public:
 	// item calls when it changes or disappears, or whatever
-	int dependentViewer_callback(ifc_dependent *item, const GUID *classguid, int cb, intptr_t param1 = 0, intptr_t param2 = 0, void *ptr = NULL, size_t ptrlen = 0);
+	int dependentViewer_callback(ifc_dependent *item, const GUID *classguid, int cb, intptr_t param1 = 0, intptr_t param2 = 0, void *ptr = nullptr, size_t ptrlen = 0);
 
 	DISPATCH_CODES
 	{

@@ -25,7 +25,7 @@ public:
     @param _child A pointer to the child we want to set.
     @param _svc A pointer to the window creation service associated with the window we want to set as a child.
   */
-  ServiceWndHolder(ifc_window *child=NULL, svc_windowCreate *svc=NULL);
+  ServiceWndHolder(ifc_window *child=nullptr, svc_windowCreate *svc=nullptr);
   
   /**
     ServiceWndHolder destructor

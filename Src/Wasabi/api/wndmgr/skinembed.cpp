@@ -15,11 +15,11 @@
 
 CriticalSection skinembed_cs;
 
-SkinEmbedder *skinEmbedder = NULL;
+SkinEmbedder *skinEmbedder = nullptr;
 
 SkinEmbedder::SkinEmbedder()
 {
-	ASSERTPR(skinEmbedder == NULL, "only one skin embedder please!");
+	ASSERTPR(skinEmbedder == nullptr, "only one skin embedder please!");
 	skinEmbedder = this;
 }
 
@@ -32,13 +32,13 @@ SkinEmbedder::~SkinEmbedder()
 int SkinEmbedder::toggle(GUID g, const wchar_t *prefered_container, int container_flag, RECT *r, int transcient)
 {
 	ifc_window *w = enumItem(g, 0);
-	if (w != NULL)
+	if (w != nullptr)
 	{
 		destroy(w, r);
 		return 0;
 	}
-	ifc_window *wnd = create(g, NULL, prefered_container, container_flag, r, transcient);
-	if (wnd == NULL)
+	ifc_window *wnd = create(g, nullptr, prefered_container, container_flag, r, transcient);
+	if (wnd == nullptr)
 	{
 #ifdef ON_CREATE_EXTERNAL_WINDOW_GUID
 		int y;
@@ -52,7 +52,7 @@ int SkinEmbedder::toggle(GUID g, const wchar_t *prefered_container, int containe
 int SkinEmbedder::toggle(const wchar_t *groupid, const wchar_t *prefered_container, int container_flag, RECT *r, int transcient)
 {
 	ifc_window *w = enumItem(groupid, 0);
-	if (w != NULL)
+	if (w != nullptr)
 	{
 		destroy(w, r);
 		return 0;
@@ -63,7 +63,7 @@ int SkinEmbedder::toggle(const wchar_t *groupid, const wchar_t *prefered_contain
 
 ifc_window *SkinEmbedder::create(GUID g, const wchar_t *prefered_container, int container_flag, RECT *r, int transcient, int starthidden, int *isnew)
 {
-	return create(g, NULL, prefered_container, container_flag, r, transcient, starthidden, isnew);
+	return create(g, nullptr, prefered_container, container_flag, r, transcient, starthidden, isnew);
 }
 
 ifc_window *SkinEmbedder::create(const wchar_t *groupid, const wchar_t *prefered_container, int container_flag, RECT *r, int transcient, int starthidden, int *isnew)
@@ -83,8 +83,8 @@ WindowHolder *SkinEmbedder::getSuitableWindowHolder(GUID g, const wchar_t *group
 	int empty = 0;
 	int autoavail = h->wndholder_isAutoAvailable();
 
-	Layout *l = (NULL != w) ? static_cast<Layout *>(w->getInterface(layoutGuid)) : NULL;
-	Container *c = NULL;
+	Layout *l = (nullptr != w) ? static_cast<Layout *>(w->getInterface(layoutGuid)) : nullptr;
+	Container *c = nullptr;
 
 	if (l)
 	{
@@ -95,7 +95,7 @@ WindowHolder *SkinEmbedder::getSuitableWindowHolder(GUID g, const wchar_t *group
 		}
 	}
 
-	if (NULL == w || !w->isInited()) visible = -1;
+	if (nullptr == w || !w->isInited()) visible = -1;
 	else
 	{
 		if (_visible == 1)
@@ -141,12 +141,12 @@ WindowHolder *SkinEmbedder::getSuitableWindowHolder(GUID g, const wchar_t *group
 		if (autoavail != _autoavail) continue;
 	}
 
-	if (cont != NULL)
+	if (cont != nullptr)
 	{
 		if (c != cont) continue;
 	}
 
-	if (lay != NULL)
+	if (lay != nullptr)
 	{
 		if (l != lay) continue;
 	}
@@ -161,7 +161,7 @@ WindowHolder *SkinEmbedder::getSuitableWindowHolder(GUID g, const wchar_t *group
 	}
 	endfor;
 
-	return NULL;
+	return nullptr;
 }
 
 ifc_window *SkinEmbedder::create(GUID g, const wchar_t *groupid, const wchar_t *prefered_container, int container_flag, RECT *r, int transcient, int starthidden, int *isnew)
@@ -176,7 +176,7 @@ ifc_window *SkinEmbedder::create(GUID g, const wchar_t *groupid, const wchar_t *
 		DebugStringW(L"trying to show a window that is being destroyed, hm, try again later\n");
 #endif
 		// too soon! try later dude
-		return NULL;
+		return nullptr;
 	}
 	endfor;
 
@@ -184,33 +184,33 @@ ifc_window *SkinEmbedder::create(GUID g, const wchar_t *groupid, const wchar_t *
 
 	if (isnew) *isnew = 0;
 
-	WindowHolder *wh = NULL;
+	WindowHolder *wh = nullptr;
 	// todo: get from c++ callback
 
 	if (SOM::checkAbortShowHideWindow(g, 1))
-		return NULL;
+		return nullptr;
 
 	if (g != INVALID_GUID)
 		wh = SOM::getSuitableWindowHolderFromScript(g);
 
-	if (!wh) wh = getSuitableWindowHolder(g, groupid, NULL, NULL, 1 /*visible*/, 0 /*static*/, 1 /*empty*/, -1 /*donttest*/, -1 /*donttest*/);
-	if (!wh) wh = getSuitableWindowHolder(g, groupid, NULL, NULL, 0 /*hidden*/, 0 /*static*/, 0 /*notempty*/, 1 /*hasself*/, -1 /*donttest*/);
-	if (!wh) wh = getSuitableWindowHolder(g, groupid, NULL, NULL, 0 /*hidden*/, 0 /*static*/, 1 /*empty*/, -1 /*donttest*/, 1 /*autoavail*/);
-	if (!wh) wh = getSuitableWindowHolder(g, groupid, NULL, NULL, 1 /*visible*/, 1 /*dynamic*/, 1 /*empty*/, -1 /*donttest*/, -1 /*donttest*/);
-	ifc_window *whrw = wh ? wh->getRootWndPtr() : NULL;
-	Container *cont = NULL;
-	Layout *lay = NULL;
-	ifc_window *wnd = NULL;
+	if (!wh) wh = getSuitableWindowHolder(g, groupid, nullptr, nullptr, 1 /*visible*/, 0 /*static*/, 1 /*empty*/, -1 /*donttest*/, -1 /*donttest*/);
+	if (!wh) wh = getSuitableWindowHolder(g, groupid, nullptr, nullptr, 0 /*hidden*/, 0 /*static*/, 0 /*notempty*/, 1 /*hasself*/, -1 /*donttest*/);
+	if (!wh) wh = getSuitableWindowHolder(g, groupid, nullptr, nullptr, 0 /*hidden*/, 0 /*static*/, 1 /*empty*/, -1 /*donttest*/, 1 /*autoavail*/);
+	if (!wh) wh = getSuitableWindowHolder(g, groupid, nullptr, nullptr, 1 /*visible*/, 1 /*dynamic*/, 1 /*empty*/, -1 /*donttest*/, -1 /*donttest*/);
+	ifc_window *whrw = wh ? wh->getRootWndPtr() : nullptr;
+	Container *cont = nullptr;
+	Layout *lay = nullptr;
+	ifc_window *wnd = nullptr;
 	int newcont = 0;
 
 	if (!wh)
 	{ // no hidden static container, so lets create a dynamic one
 		if (isnew) *isnew = 1;
-		if (container_flag == 0 && (prefered_container == NULL || !*prefered_container))
+		if (container_flag == 0 && (prefered_container == nullptr || !*prefered_container))
 		{
 			prefered_container = AutoPopup::getDefaultContainerParams(groupid, g, &container_flag);
 		}
-		if (container_flag == 0 && (prefered_container == NULL || !*prefered_container))
+		if (container_flag == 0 && (prefered_container == nullptr || !*prefered_container))
 		{
 			prefered_container = WASABI_DEFAULT_STDCONTAINER;
 		}
@@ -229,7 +229,7 @@ ifc_window *SkinEmbedder::create(GUID g, const wchar_t *groupid, const wchar_t *
 			          else {
 			            destroyContainer(cont); // deferred
 			            api->console_outputString(9, StringPrintf("could not find the requested layout (%s) to host the window", prefered_container));
-			            return NULL;
+			            return nullptr;
 			          }
 			        }*/
 		}
@@ -239,13 +239,13 @@ ifc_window *SkinEmbedder::create(GUID g, const wchar_t *groupid, const wchar_t *
 		}
 		wh = getSuitableWindowHolder(g, groupid, cont, lay, -1 /*donttest*/, -1 /*donttest*/, 0 /*notempty*/, 1 /*hasself*/, -1 /*donttest*/);
 		if (!wh) wh = getSuitableWindowHolder(g, groupid, cont, lay, -1 /*donttest*/, -1 /*donttest*/, 1 /*empty*/, -1 /*donttest*/, -1 /*donttest*/);
-		whrw = wh ? wh->getRootWndPtr() : NULL;
+		whrw = wh ? wh->getRootWndPtr() : nullptr;
 	}
 
 	if (wh)
 	{
 		GuiObject *o = static_cast<GuiObject *>(whrw->getInterface(guiObjectGuid));
-		ASSERT(o != NULL);
+		ASSERT(o != nullptr);
 		if (o)
 		{
 			lay = o->guiobject_getParentLayout();
@@ -269,7 +269,7 @@ ifc_window *SkinEmbedder::create(GUID g, const wchar_t *groupid, const wchar_t *
 			if (!WCSCASEEQLSAFE(cont->getId(), L"main"))
 				cont->close();
 		}
-		return NULL;
+		return nullptr;
 	}
 
 	//int anim = 1;
@@ -284,7 +284,7 @@ ifc_window *SkinEmbedder::create(GUID g, const wchar_t *groupid, const wchar_t *
 	{
 		const wchar_t *text = wnd->getRootWndName();
 		cont->setTranscient(transcient);
-		if (text != NULL)
+		if (text != nullptr)
 			if (cont->isDynamic()) cont->setName(text);
 		if (cont->isDynamic() && !transcient) cont->resetLayouts();
 		if (newcont) cont->onInit(1);
@@ -360,7 +360,7 @@ ifc_window *SkinEmbedder::create(GUID g, const wchar_t *groupid, const wchar_t *
 void SkinEmbedder::destroy(ifc_window *w, RECT *r)
 {
 	int donecheck = 0;
-	SkinEmbedEntry *e = NULL;
+	SkinEmbedEntry *e = nullptr;
 	for (int i = 0; i < allofthem.getNumItems();i++)
 	{
 		e = allofthem.enumItem(i);
@@ -414,10 +414,10 @@ void SkinEmbedder::destroy(ifc_window *w, RECT *r)
 					{
 					softclose:
 						ifc_window *wnd = w->findWindowByInterface(windowHolderGuid);
-						if (wnd != NULL)
+						if (wnd != nullptr)
 						{
 							WindowHolder *wh = static_cast<WindowHolder *>(wnd->getInterface(windowHolderGuid));
-							if (wh != NULL)
+							if (wh != nullptr)
 							{
 								wh->onRemoveWindow(1);
 							}
@@ -460,7 +460,7 @@ ifc_window *SkinEmbedder::enumItem(GUID g, int n)
 		if (wh->getCurGuid() == g)
 		{
 			ifc_window *w = wh->getRootWndPtr();
-			Container *c = NULL;
+			Container *c = nullptr;
 			if (w)
 			{
 				w = w->getDesktopParent();
@@ -481,7 +481,7 @@ ifc_window *SkinEmbedder::enumItem(GUID g, int n)
 			}
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 ifc_window *SkinEmbedder::enumItem(const wchar_t *groupid, int n)
@@ -494,7 +494,7 @@ ifc_window *SkinEmbedder::enumItem(const wchar_t *groupid, int n)
 		if (WCSCASEEQLSAFE(curgroupid, groupid))
 		{
 			ifc_window *w = wh->getRootWndPtr();
-			Container *c = NULL;
+			Container *c = nullptr;
 			if (w)
 			{
 				w = w->getDesktopParent();
@@ -515,7 +515,7 @@ ifc_window *SkinEmbedder::enumItem(const wchar_t *groupid, int n)
 			}
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 void SkinEmbedder::registerWindowHolder(WindowHolder *wh)
@@ -569,7 +569,7 @@ void SkinEmbedder::destroyContainer(Container *o)
 	//fg>disabled as of 11/4/2003, side effect of cancelling fullscreen video (ie, notifier while playing video fullscreen)
 	//delt with the problem in basewnd directly
 	//#ifdef WIN32
-	//SetFocus(NULL); // FG> this avoids Win32 calling directly WM_KILLFOCUS into a child's wndproc (couldn't they just have posted the damn msg ?), who would then call some of his parent's virtual functions while it is being deleted
+	//SetFocus(nullptr); // FG> this avoids Win32 calling directly WM_KILLFOCUS into a child's wndproc (couldn't they just have posted the damn msg ?), who would then call some of his parent's virtual functions while it is being deleted
 	// perhaps it would be good to add a generic way to disable most child wnd messages while the parent is being deleted
 	//#endif
 
@@ -660,12 +660,12 @@ void SkinEmbedder::restoreSavedState()
 		WASABI_API_CONFIG->getStringPrivate(StringPrintfW(L"wndstatus/layout/%d", i), l, 256, L"");
 		int flag = WASABI_API_CONFIG->getIntPrivate(StringPrintfW(L"wndstatus/flag/%d", i), 0);
 		GUID g = nsGUID::fromCharW(t);
-		//ifc_window *created = NULL;
+		//ifc_window *created = nullptr;
 		//int tried = 0;
 		if (g != INVALID_GUID)
 		{
 			ifc_window *w = enumItem(g, 0);
-			if (w == NULL)
+			if (w == nullptr)
 			{
 				//tried = 1;
 				/*created = */create(g, l, flag);
@@ -674,7 +674,7 @@ void SkinEmbedder::restoreSavedState()
 		else
 		{
 			ifc_window *w = enumItem(t, 0);
-			if (w == NULL)
+			if (w == nullptr)
 			{
 				//tried = 1;
 				/*created = */create(t, l, flag);
@@ -706,9 +706,9 @@ void SkinEmbedder::restoreSavedState()
 void SkinEmbedder::attachToSkin(ifc_window *w, int side, int size)
 {
 	RECT r;
-	if (w == NULL) return ;
+	if (w == nullptr) return ;
 	ifc_window *_w = w->getDesktopParent();
-	if (_w == NULL) _w = w;
+	if (_w == nullptr) _w = w;
 	SkinParser::getSkinRect(&r, _w);
 
 	switch (side)

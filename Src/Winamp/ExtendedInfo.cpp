@@ -1,4 +1,5 @@
 #include "main.h"
+#include <string.h>
 #include "api.h"
 #include "../nu/AutoWide.h"
 #include "../nu/AutoWideFn.h"
@@ -96,7 +97,7 @@ int in_get_extended_fileinfo(const char *fn, const char *metadata, char *dest, s
 
 		if (a >= 0) a++;
 
-		lstrcpynA(cachedExt, ext, sizeof(cachedExt)/sizeof(*cachedExt));
+		strncpy_s(cachedExt, sizeof(cachedExt)/sizeof(*cachedExt), ext, _TRUNCATE);
 
 		gefi = (GetANSIInfo)GetProcAddress(i->hDllInstance, "winampGetExtendedFileInfo");
 		gefiW = (GetUnicodeInfo)GetProcAddress(i->hDllInstance, "winampGetExtendedFileInfoW");
@@ -170,7 +171,7 @@ int in_get_extended_fileinfoW(const wchar_t *fn, const wchar_t *metadata, wchar_
 
 		if (a >= 0) a++;
 
-		lstrcpynA(cachedExt, ext, sizeof(cachedExt)/sizeof(*cachedExt));
+		strncpy_s(cachedExt, sizeof(cachedExt)/sizeof(*cachedExt), ext, _TRUNCATE);
 
 		gefi = (GetANSIInfo)GetProcAddress(i->hDllInstance, "winampGetExtendedFileInfo");
 		gefiW = (GetUnicodeInfo)GetProcAddress(i->hDllInstance, "winampGetExtendedFileInfoW");
@@ -248,7 +249,7 @@ int in_set_extended_fileinfo(const char *fn, const char *metadata, char *data)
 		if (a >= 0) a++;
 		cachedExtSet[0] = 0;
 		if (!i) return 0;
-		lstrcpynA(cachedExtSet, ext, 16);
+		strncpy_s(cachedExtSet, 16, ext, _TRUNCATE);
 
 		sefi = (SetANSIInfo)GetProcAddress(i->hDllInstance, "winampSetExtendedFileInfo");
 		sefiW = (SetUnicodeInfo)GetProcAddress(i->hDllInstance, "winampSetExtendedFileInfoW");
@@ -292,7 +293,7 @@ int in_set_extended_fileinfoW(const wchar_t *fn, const wchar_t *metadata, wchar_
 		if (a >= 0) a++;
 		cachedExtSet[0] = 0;
 		if (!i) return 0;
-		lstrcpynA(cachedExtSet, ext, 16);
+		strncpy_s(cachedExtSet, 16, ext, _TRUNCATE);
 
 		sefi = (SetANSIInfo)GetProcAddress(i->hDllInstance, "winampSetExtendedFileInfo");
 		sefiW = (SetUnicodeInfo)GetProcAddress(i->hDllInstance, "winampSetExtendedFileInfoW");

@@ -29,7 +29,7 @@ const wchar_t *XmlReaderParamsI::getItemValue(const wchar_t *name)
   for(int i=0;i<getNbItems();i++)
     if(!WCSICMP(parms_list[i]->parm, name))
       return parms_list[i]->value;
-  return NULL;
+  return nullptr;
 }
 
 const wchar_t *XmlReaderParamsI::enumItemValues(const wchar_t *name, int nb)
@@ -40,7 +40,7 @@ const wchar_t *XmlReaderParamsI::enumItemValues(const wchar_t *name, int nb)
       if(f==nb)
         return parms_list[i]->value;
       else f++;
-  return NULL;
+  return nullptr;
 }
 
 int XmlReaderParamsI::getItemValueInt(const wchar_t *name, int def) 
@@ -94,7 +94,7 @@ void XmlReaderParamsI::replaceItem(const wchar_t *parm, const wchar_t *value)
   StringW s = value; // if we were passed our current value's pointer ... 
 
   const wchar_t *curval = getItemValue(parm);
-  if (s.isequal(value) && curval) return; // (hey, if we're replacing with same value, forget about it, but only if we did have that value, because isequal will return true if curval is NULL and we pass it ("") )
+  if (s.isequal(value) && curval) return; // (hey, if we're replacing with same value, forget about it, but only if we did have that value, because isequal will return true if curval is nullptr and we pass it ("") )
 
   removeItem(parm); // ... then this call would make the value param invalid ...
 

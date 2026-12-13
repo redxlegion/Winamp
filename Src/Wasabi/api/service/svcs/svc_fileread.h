@@ -162,7 +162,7 @@ inline int svc_fileReader::hasHeaders()
 
 inline const char *svc_fileReader::getHeader(const char *header)
 {
-	return _call(GETHEADER, (const char *)NULL, header);
+	return _call(GETHEADER, (const char *)nullptr, header);
 }
 
 inline int svc_fileReader::exists(const wchar_t *filename)

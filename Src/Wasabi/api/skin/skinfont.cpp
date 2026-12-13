@@ -34,7 +34,7 @@ void SkinFont::installFont(const wchar_t *filename, const wchar_t *path)
 	int len = (int)FGETSIZE(in);
 	MemBlock<char> m(len);
 	FREAD(m.getMemory(), len, 1, in);
-	tempFn = TMPNAM(NULL);
+	tempFn = TMPNAM(nullptr);
 	out = WFOPEN(tempFn, WF_WRITE_BINARY);
 	ASSERT(out != OPEN_FAILED);
 	FWRITE(m.getMemory(), len, 1, out);

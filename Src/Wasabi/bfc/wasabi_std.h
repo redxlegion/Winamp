@@ -39,10 +39,34 @@
 #include "std_keyboard.h"
 #include <stdlib.h>
 #include <locale.h>
+#ifdef _WIN32
+#define WASABI_STRDUP(s) _strdup(s)
+#define WASABI_WCSDUP(s) _wcsdup(s)
+#else
+#define WASABI_STRDUP(s) strdup(s)
+#define WASABI_WCSDUP(s) wcsdup(s)
+#endif
+
 #define WASABI_DEFAULT_FONTNAME "Arial"
 #define WASABI_DEFAULT_FONTNAMEW L"Arial"
 extern const wchar_t wasabi_default_fontnameW[];
+
+#ifdef _WIN32
 static _locale_t C_locale;
+#define WASABI_C_LOCALE_INIT() do { if (!C_locale) C_locale = _create_locale(LC_NUMERIC, "C"); } while (0)
+#define WASABI_WTOI(str) _wtoi_l((str), C_locale)
+#define WASABI_WTOF(str) _wtof_l((str), C_locale)
+#define WASABI_STRTOL(str, stopstr, base) _strtol_l((str), (stopstr), (base), C_locale)
+#else
+/*
+  A C program starts out in the "C" locale, so the POSIX builds do not need
+  an explicit locale object for numeric conversions.
+*/
+#define WASABI_C_LOCALE_INIT() do { } while (0)
+#define WASABI_WTOI(str) ((int)wcstol((str), NULL, 10))
+#define WASABI_WTOF(str) wcstod((str), NULL)
+#define WASABI_STRTOL(str, stopstr, base) ((int)strtol((str), (stopstr), (base)))
+#endif
 
 #include <wchar.h>
 static __inline char TOUPPER(char c)
@@ -73,8 +97,8 @@ __inline bool WTOB(const wchar_t *str) {
 	if (!str || (unsigned long)str < WCHAR_MAX) return 0;
 #endif
 		
-	if(!C_locale) C_locale = _create_locale(LC_NUMERIC,"C");
-	return !!_wtoi_l(str,C_locale);
+	WASABI_C_LOCALE_INIT();
+	return !!WASABI_WTOI(str);
 }
 
  __inline int WTOI(const wchar_t *str) {
@@ -83,8 +107,8 @@ __inline bool WTOB(const wchar_t *str) {
 #else
 	 if (!str || (unsigned long)str < WCHAR_MAX) return 0;
 #endif
-	if(!C_locale) C_locale = _create_locale(LC_NUMERIC,"C");
-	return _wtoi_l(str,C_locale);
+	WASABI_C_LOCALE_INIT();
+	return WASABI_WTOI(str);
  }
 
  //__inline int ATOI(const char *str) { if (!str) return 0; return atoi(str); }
@@ -97,14 +121,14 @@ __inline bool WTOB(const wchar_t *str) {
 	 if (!str || (unsigned long)str < WCHAR_MAX) return 0.0;
 #endif
 
-	if(!C_locale) C_locale = _create_locale(LC_NUMERIC,"C");
-	return _wtof_l(str,C_locale);
+	WASABI_C_LOCALE_INIT();
+	return WASABI_WTOF(str);
  }
 
 __inline int STRTOL(const char *str, char **stopstr, int base)
 {
-	if(!C_locale) C_locale = _create_locale(LC_NUMERIC,"C");
-	return _strtol_l(str, stopstr, base, C_locale);
+	WASABI_C_LOCALE_INIT();
+	return WASABI_STRTOL(str, stopstr, base);
 }
 
 wchar_t *WCSDUP(const wchar_t *ptr);
@@ -193,7 +217,7 @@ namespace Wasabi
 		void setMousePos(int x, int y);
 
 		void srandom(unsigned int key = 0); //if key==0, uses time()
-		int random(int max = RAND_MAX + 1); // from 0 to max-1 (RAND_MAX = 0x7fff)
+		int random(int max = (int)(0x80000000u)); // from 0 to max-1 (the whole of the 32 bits)
 		unsigned int random32(unsigned int max = 0xffffffff);  // full 32-bits of randomness
 
 		// time functions
@@ -217,9 +241,7 @@ namespace Wasabi
 		// attempts to adjust thread priority compared to main thread
 		// normal range is from -2 .. +2, and -32767 for idle, 32767 for time critical
 		// use the constants from bfc/thread.h
-#ifdef _WIN32
 		void setThreadPriority(int delta, HANDLE thread_handle = NULL);
-#endif
 
 		String getLastErrorString(int force_errno = -1);
 
@@ -235,7 +257,7 @@ namespace Wasabi
 		int osparam_getSmoothScroll();
 
 
-		const wchar_t dirChar();  // \ for win32, / for all else
+		wchar_t dirChar();  // \ for win32, / for all else
 #define DIRCHAR (Wasabi::Std::dirChar())
 		const char* dirCharStr(); // "\\" for win32, "/" for all else
 #define DIRCHARSTR (Wasabi::Std::dirCharStr())

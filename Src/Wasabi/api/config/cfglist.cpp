@@ -5,7 +5,7 @@
 
 void CfgList::addItem(CfgItem *cfgitem) 
 {
-  if (cfgitem == NULL ||
+  if (cfgitem == nullptr ||
       cfgitem->getGuid() == INVALID_GUID ||
       list.haveItem(cfgitem)) return;
   viewer_addViewItem(cfgitem);
@@ -16,7 +16,7 @@ void CfgList::addItem(CfgItem *cfgitem)
 
 void CfgList::delItem(CfgItem *cfgitem) 
 {
-  if (cfgitem == NULL || !list.haveItem(cfgitem)) return;
+  if (cfgitem == nullptr || !list.haveItem(cfgitem)) return;
 
   list.removeItem(cfgitem);
   viewer_delViewItem(cfgitem);
@@ -36,11 +36,11 @@ CfgItem *CfgList::enumItem(int n)
 
 CfgItem *CfgList::getByGuid(GUID g)
 {
-  if (g == INVALID_GUID) return NULL;
+  if (g == INVALID_GUID) return nullptr;
   foreach(list)
     if (list.getfor()->getGuid() == g) return list.getfor();
   endfor
-  return NULL;
+  return nullptr;
 }
 
 int CfgList::viewer_onItemDeleted(CfgItem *item) 

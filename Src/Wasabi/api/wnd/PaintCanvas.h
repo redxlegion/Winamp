@@ -1,3 +1,3 @@
 #ifdef __APPLE__
-#include <api/wnd/platform/osx/PaintCanvas.h>
+#include <api/wnd/platform/osx/paintcanvas.h>
 #endif

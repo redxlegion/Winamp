@@ -7,23 +7,23 @@
 
 C_ToggleButton::C_ToggleButton(ScriptObject *object) : C_Button(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_ToggleButton::C_ToggleButton() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_ToggleButton::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, toggleButtonGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -38,7 +38,7 @@ C_ToggleButton::~C_ToggleButton() {
 }
 
 ScriptObject *C_ToggleButton::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_TOGGLEBUTTON_PARENT::getScriptObject();
 }
 
@@ -51,7 +51,7 @@ void C_ToggleButton::onToggle(int (null)) {
 
 int C_ToggleButton::getCurCfgVal() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcurcfgval_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcurcfgval_id, nullptr));
 }
 
 int C_ToggleButton::loaded=0;

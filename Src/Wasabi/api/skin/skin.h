@@ -36,7 +36,7 @@ public:
 	virtual ~Skin();
 
 	static const wchar_t *getSkinName();
-	static void setSkinName(const wchar_t *newskinname, const wchar_t *skinpath = NULL);
+	static void setSkinName(const wchar_t *newskinname, const wchar_t *skinpath = nullptr);
 	static const wchar_t *getSkinPath();
 	static const wchar_t *getDefaultSkinPath();
 	static Skin *getCurSkin();
@@ -64,7 +64,7 @@ public:
 	static wchar_t *enumLoadableSkins(int refresh = FALSE);
 
 	static int checkSkin(const wchar_t *name);
-	static void toggleSkin(const wchar_t *name, const wchar_t *skin_path = NULL, int deferred = 0);
+	static void toggleSkin(const wchar_t *name, const wchar_t *skin_path = nullptr, int deferred = 0);
 	static void unloadSkin();
 	static void parseSkinFilename(const wchar_t *filename, const wchar_t *incpath);
 	static int isDefaultSkin;

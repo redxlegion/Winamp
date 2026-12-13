@@ -167,7 +167,7 @@ class AutoFilterList : public AUTOFILTERLIST_PARENT,
   public:
 
     /**
-      Creates an empty filter list with a NULL local scanner.
+      Creates an empty filter list with a nullptr local scanner.
     
       @see ~AutoFilterList()
     */
@@ -181,7 +181,7 @@ class AutoFilterList : public AUTOFILTERLIST_PARENT,
     virtual ~AutoFilterList();
 
     /**
-      Sets the field name and sets the scanner to NULL.
+      Sets the field name and sets the scanner to nullptr.
     
       @param field The name of the field.
     */

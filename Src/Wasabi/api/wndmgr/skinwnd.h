@@ -21,10 +21,10 @@ class GuiObject;
 class SkinWnd 
 {
   public:
-    SkinWnd(GUID svc_or_group_guid, const wchar_t *prefered_container=NULL, int container_flag=0, RECT *animated_rect_source=NULL, int transcient=0, int starthidden=0);
-    SkinWnd(const wchar_t *group_id, const wchar_t *prefered_container=NULL, int container_flag=0, RECT *animated_rect_source=NULL, int transcient=0, int starthidden=0);
+    SkinWnd(GUID svc_or_group_guid, const wchar_t *prefered_container=nullptr, int container_flag=0, RECT *animated_rect_source=nullptr, int transcient=0, int starthidden=0);
+    SkinWnd(const wchar_t *group_id, const wchar_t *prefered_container=nullptr, int container_flag=0, RECT *animated_rect_source=nullptr, int transcient=0, int starthidden=0);
     virtual ~SkinWnd();
-    void destroy(RECT *animated_rect_dest=NULL);
+    void destroy(RECT *animated_rect_dest=nullptr);
     ifc_window *getWindow() { return wnd; }
     ScriptObject *getContainer();
     ScriptObject *getLayout();

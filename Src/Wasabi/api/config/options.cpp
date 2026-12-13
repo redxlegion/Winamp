@@ -205,7 +205,7 @@ void LanguageCB::onValueChange(Attribute *attr) {
       return;
     }
   }
-  WASABI_API_WNDMGR->messageBox(StringPrintf("Internal problem switching to language %s, the language name couldn't be found in the list of loaded resources", bufero), "Error", 0, NULL, NULL);
+  WASABI_API_WNDMGR->messageBox(StringPrintf("Internal problem switching to language %s, the language name couldn't be found in the list of loaded resources", bufero), "Error", 0, nullptr, nullptr);
 }
 
 #endif

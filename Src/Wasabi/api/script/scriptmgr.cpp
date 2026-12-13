@@ -59,19 +59,19 @@ scriptVar ScriptObjectManager::makeVar(int type, ScriptObject *o)
 // Assigns a char* to a String variable. Frees old value if necessary
 void ScriptObjectManager::assign(scriptVar *v, const wchar_t *str) 
 {
-	ASSERT(v != NULL);
+	ASSERT(v != nullptr);
 	ASSERT(v->type == SCRIPT_STRING); // Compiler discarded
 	if (v->data.sdata) FREE((wchar_t *)v->data.sdata);
 	if ((int)str > 65536) {
 	    v->data.sdata = WCSDUP(str);
 		VCPU::addStatementString(const_cast<wchar_t *>(v->data.sdata));
 	} else
-		v->data.sdata = NULL;
+		v->data.sdata = nullptr;
 }
 
 // Assigns an int to an int, float or double variable. 
 void ScriptObjectManager::assign(scriptVar *v, int i) {
-	ASSERT(v != NULL);
+	ASSERT(v != nullptr);
 	switch (v->type) {
 		case SCRIPT_FLOAT:
 			assign(v, (float)i);
@@ -87,14 +87,14 @@ void ScriptObjectManager::assign(scriptVar *v, int i) {
 			assign(v, StringPrintfW(L"%d", i));
 			return;
 		default:
-			assign(v, (ScriptObject*)NULL);
+			assign(v, (ScriptObject*)nullptr);
 			return;
 	}
 }
 
 // Assigns a float to an int, float or double variable. 
 void ScriptObjectManager::assign(scriptVar *v, float f) {
-	ASSERT(v != NULL);
+	ASSERT(v != nullptr);
 	switch (v->type) {
 		case SCRIPT_INT:
 		case SCRIPT_BOOLEAN:
@@ -114,14 +114,14 @@ void ScriptObjectManager::assign(scriptVar *v, float f) {
 			return;
 		}
 		default:
-			assign(v, (ScriptObject*)NULL);
+			assign(v, (ScriptObject*)nullptr);
 			return;
 	}
 }
 
 // Assigns a double to an int, float or double variable. 
 void ScriptObjectManager::assign(scriptVar *v, double d) {
-	ASSERT(v != NULL);
+	ASSERT(v != nullptr);
 	switch (v->type) {
 		case SCRIPT_INT:
 		case SCRIPT_BOOLEAN:
@@ -141,14 +141,14 @@ void ScriptObjectManager::assign(scriptVar *v, double d) {
 			return;
 		}
 		default:
-			assign(v, (ScriptObject*)NULL);
+			assign(v, (ScriptObject*)nullptr);
 			return;
 	}
 }
 
 // Assigns a object to an object variable, handles hierarchy.
 void ScriptObjectManager::assign(scriptVar *v, ScriptObject *o) {
-	ASSERT(v != NULL);
+	ASSERT(v != nullptr);
 	// TODO: temporarily assert descendancy
 	v->data.odata = o;
 }
@@ -158,8 +158,8 @@ void ScriptObjectManager::assign(scriptVar *v, ScriptObject *o) {
 // or an object to another object
 // Autocasts
 void ScriptObjectManager::assign(scriptVar *v1, scriptVar *v2) {
-	ASSERT(v1 != NULL);
-	ASSERT(v2 != NULL);
+	ASSERT(v1 != nullptr);
+	ASSERT(v2 != nullptr);
 	switch (v1->type) {
 		case SCRIPT_INT:
 			assign(v1, SOM::makeInt(v2));
@@ -183,8 +183,8 @@ void ScriptObjectManager::assign(scriptVar *v1, scriptVar *v2) {
 }
 
 void ScriptObjectManager::assignPersistent(scriptVar *v1, scriptVar *v2) {
-	ASSERT(v1 != NULL);
-	ASSERT(v2 != NULL);
+	ASSERT(v1 != nullptr);
+	ASSERT(v2 != nullptr);
 	switch (v1->type) {
 		case SCRIPT_INT:
 			assign(v1, SOM::makeInt(v2));
@@ -209,23 +209,23 @@ void ScriptObjectManager::assignPersistent(scriptVar *v1, scriptVar *v2) {
 
 void ScriptObjectManager::strflatassign(scriptVar *v, const wchar_t *str) 
 {
-	ASSERT(v != NULL);
+	ASSERT(v != nullptr);
 	ASSERT(v->type == SCRIPT_STRING); // Compiler discarded
 	if (v->data.sdata) FREE((wchar_t *)v->data.sdata);
 	if ((int)str > 65536)
 		v->data.sdata = (wchar_t *)str;
 	else
-		v->data.sdata = NULL;
+		v->data.sdata = nullptr;
 }
 
 void ScriptObjectManager::persistentstrassign(scriptVar *v, const wchar_t *str) {
-	ASSERT(v != NULL);
+	ASSERT(v != nullptr);
 	ASSERT(v->type == SCRIPT_STRING); // Compiler discarded
 	if (v->data.sdata) FREE((wchar_t *)v->data.sdata);
 	if ((int)str > 65536)
 		v->data.sdata = WCSDUP(str);
 	else
-		v->data.sdata = NULL;
+		v->data.sdata = nullptr;
 }
 
 // comparision functions
@@ -387,7 +387,7 @@ int ScriptObjectManager::compBe(scriptVar *v1, scriptVar *v2) {
 }
 
 void ScriptObjectManager::mid(wchar_t *dest, const wchar_t *str, int s, int l) {
-	if (str == NULL) return;
+	if (str == nullptr) return;
 	int rl = wcslen(str);
 	if (l == 0) return;
 	if (s >= rl) return;
@@ -466,7 +466,7 @@ bool ScriptObjectManager::makeBoolean(scriptVar *v) {
 			return (WTOI(s.getValue()) != 0);
 		}
 		default:
-			return (v->data.odata != NULL) ? 1 : 0;
+			return (v->data.odata != nullptr) ? 1 : 0;
 	}
 }
 
@@ -504,7 +504,7 @@ WACObject *ScriptObjectManager::getWACObject(GUID cg) {
 	    if (!MEMCMP(&dg,&cg,sizeof(GUID)))
 			return comps[i];
 	}
-	return NULL;
+	return nullptr;
 }
 #endif
 
@@ -514,7 +514,7 @@ SystemObject *ScriptObjectManager::getSystemObject(int n) {
 
 SystemObject *ScriptObjectManager::getSystemObjectByScriptId(int id) {
 	static int lasti = -1;
-	static SystemObject *lasto = NULL;
+	static SystemObject *lasto = nullptr;
 	if (lasti == id && syslist.haveItem(lasto)) return lasto;
 	for (int i=0;i<syslist.getNumItems();i++) {
 		if (syslist.enumItem(i)->getScriptId() == id) {
@@ -523,7 +523,7 @@ SystemObject *ScriptObjectManager::getSystemObjectByScriptId(int id) {
 			return lasto;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 void ScriptObjectManager::registerSystemObject(SystemObject *o) {
@@ -566,7 +566,7 @@ WindowHolder *ScriptObjectManager::getSuitableWindowHolderFromScript(GUID g) {
 		WindowHolder *so = o->getSuitableWindowHolderByGuid(g);
 		if (so) return so;
 	}
-	return NULL;
+	return nullptr;
 }
 
 int ScriptObjectManager::checkAbortShowHideWindow(GUID g, int visible) {
@@ -592,7 +592,7 @@ ScriptObject *ScriptObjectManager::findObject(const wchar_t *name)
 		if (WCSCASEEQLSAFE(go->guiobject_getId(), name)) 
 		return so;
 	}
-	return NULL;
+	return nullptr;
 }
 #endif
 

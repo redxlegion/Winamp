@@ -77,7 +77,7 @@ int SStatus::onInit() {
 
 int SStatus::onPaint(Canvas *canvas) {
   PaintBltCanvas paintcanvas;
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (!paintcanvas.beginPaint(this)) return 0;
     canvas = &paintcanvas;
   }
@@ -87,13 +87,13 @@ int SStatus::onPaint(Canvas *canvas) {
   RECT r;
   getClientRect(&r);
 
-  AutoSkinBitmap *rb = NULL;
+  AutoSkinBitmap *rb = nullptr;
   switch(currentStatus) {
     case -1: rb = &pauseBitmap; break;
     case 0: rb = &stopBitmap; break;
     case 1: rb = &playBitmap; break;
   }
-  if (rb != NULL && rb->getBitmap() != NULL) rb->stretchToRect(canvas, &r);
+  if (rb != nullptr && rb->getBitmap() != nullptr) rb->stretchToRect(canvas, &r);
 
   return 1;
 }
@@ -136,18 +136,18 @@ const wchar_t *StatusScriptController::getAncestorClassName() {
 
 ScriptObject *StatusScriptController::instantiate() {
   SStatus *st = new SStatus;
-  ASSERT(st != NULL);
+  ASSERT(st != nullptr);
   return st->getScriptObject();
 }
 
 void StatusScriptController::destroy(ScriptObject *o) {
   SStatus *st = static_cast<SStatus*>(o->vcpu_getInterface(statusGuid));
-  ASSERT(st != NULL);
+  ASSERT(st != nullptr);
   delete st;
 }
 
 void *StatusScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for status yet
+  return nullptr; // no encapsulation for status yet
 }
 
 void StatusScriptController::deencapsulate(void *o) {

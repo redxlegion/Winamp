@@ -5,7 +5,6 @@
 #include <bfc/platform/types.h>
 #include <bfc/platform/platform.h>
 
-#warning move this typedef to bfc/platform/platform.h
 #ifdef _WIN32
 typedef HBITMAP OSBITMAPHANDLE;
 #elif defined(__APPLE__)

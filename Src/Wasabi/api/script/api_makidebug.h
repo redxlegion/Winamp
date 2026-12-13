@@ -93,11 +93,11 @@ inline void api_makiDebugger::debugger_eventComplete() {
 }
 
 inline MakiJITD *api_makiDebugger::debugger_createJITD(int vcpuid, int bringitup) {
-  return _call(API_MAKIDEBUGGER_DEBUGGER_CREATEJITD, (MakiJITD *)NULL, vcpuid, bringitup);
+  return _call(API_MAKIDEBUGGER_DEBUGGER_CREATEJITD, (MakiJITD *)nullptr, vcpuid, bringitup);
 }
 
 inline const char *api_makiDebugger::debugger_getCodeBlock(int vcpuid) {
-  return _call(API_MAKIDEBUGGER_DEBUGGER_GETCODEBLOCK, (const char *)NULL, vcpuid);
+  return _call(API_MAKIDEBUGGER_DEBUGGER_GETCODEBLOCK, (const char *)nullptr, vcpuid);
 }
 
 inline scriptVar api_makiDebugger::debugger_readStack(int n) {

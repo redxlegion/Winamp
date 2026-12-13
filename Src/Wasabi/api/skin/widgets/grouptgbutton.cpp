@@ -97,7 +97,7 @@ void GroupToggleButton::grouptoggle_onRightPush() {
 GroupClickWnd *GroupToggleButton::enumGroups(int n) {
   if (n == 0) return &on;
   if (n == 1) return &off;
-  return NULL;
+  return nullptr;
 }
 
 int GroupToggleButton::getNumGroups() {

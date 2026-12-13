@@ -22,7 +22,7 @@ public:
 	virtual ~Guru();
 #endif
 
-	static void spawn(SystemObject *_script, int code, const wchar_t *pub = NULL, int intinfo = 0);
+	static void spawn(SystemObject *_script, int code, const wchar_t *pub = nullptr, int intinfo = 0);
 
 #ifdef WASABI_COMPILE_WND
 	virtual int onPaint(Canvas *canvas);

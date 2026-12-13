@@ -17,7 +17,7 @@ class ScriptTreeItem;
 class TreeItemScript : public TreeItem
 {
 public:
-	TreeItemScript(const wchar_t *label = NULL, ScriptTreeItem *_scriptitem = NULL) : scriptitem(_scriptitem), TreeItem(label)
+	TreeItemScript(const wchar_t *label = nullptr, ScriptTreeItem *_scriptitem = nullptr) : scriptitem(_scriptitem), TreeItem(label)
 	{}
 	virtual ~TreeItemScript()
 	{}
@@ -157,7 +157,7 @@ ScriptTree::ScriptTree()
 	myxuihandle = newXuiHandle();
 	CreateXMLParameters(myxuihandle);
 	
-	feed = NULL;
+	feed = nullptr;
 	childtabs = 1;
 	expandroot = 1;
 }
@@ -178,11 +178,11 @@ ScriptTree::~ScriptTree()
 
 	// Clean up the ScriptTreeItems owned by this guy.
 	TreeItem *item = enumRootItem(0);
-	while (item != NULL)
+	while (item != nullptr)
 	{
 		// Delete this item.
-		ScriptTreeItem *dead = NULL;
-		//if (TISC::g_scriptitems.getItem(item, &dead) && (dead != NULL))
+		ScriptTreeItem *dead = nullptr;
+		//if (TISC::g_scriptitems.getItem(item, &dead) && (dead != nullptr))
 		//{ // true if it found something.
 		//	TISC::g_scriptitems.delItem(item);
 		//	delete dead;
@@ -206,7 +206,7 @@ ScriptTree::~ScriptTree()
 
 		// 1) Children first.
 		TreeItem *child = item->getChild();
-		if (child != NULL)
+		if (child != nullptr)
 		{
 			item = child;
 		}
@@ -214,7 +214,7 @@ ScriptTree::~ScriptTree()
 		{
 			// 2) Siblings next.
 			TreeItem *sibling = item->getSibling();
-			if (sibling != NULL)
+			if (sibling != nullptr)
 			{
 				item = sibling;
 			}
@@ -223,11 +223,11 @@ ScriptTree::~ScriptTree()
 				// 3) Zip up parent chain last.
 				TreeItem *item_parent, *parent_sibling;
 				item_parent = item->getParent();
-				item = NULL; // at this point if we do not assign, we are NULL.
-				while (item_parent != NULL)
+				item = nullptr; // at this point if we do not assign, we are nullptr.
+				while (item_parent != nullptr)
 				{
 					parent_sibling = item_parent->getSibling();
-					if (parent_sibling != NULL)
+					if (parent_sibling != nullptr)
 					{
 						item = parent_sibling;
 						break;
@@ -245,8 +245,8 @@ ScriptTree::~ScriptTree()
 	  int i = 0;
 	  TreeItem *next = enumRootItem(0);
 	  while (next) { // go through all of our items
-	    ScriptTreeItem *dead = NULL;
-	    if (TISC::g_scriptitems.getItem(next, &dead) && (dead != NULL)) { // true if it found something.
+	    ScriptTreeItem *dead = nullptr;
+	    if (TISC::g_scriptitems.getItem(next, &dead) && (dead != nullptr)) { // true if it found something.
 	      TISC::g_scriptitems.delItem(next);
 	      delete dead;
 	//      DebugString(" === deleting tree item (%08X, %08X)\n", next, dead);
@@ -318,7 +318,7 @@ int ScriptTree::onAction(const wchar_t *action, const wchar_t *param, int x, int
 	SCRIPTTREE_PARENT::onAction(action, param, x, y, p1, p2, data, datalen, source);
 	if (!WCSICMP(action, L"get_selection"))
 	{
-		if (source != NULL)
+		if (source != nullptr)
 		{
 			StringW res(L"");
 
@@ -333,9 +333,9 @@ int ScriptTree::onAction(const wchar_t *action, const wchar_t *param, int x, int
 // -----------------------------------------------------------------------
 ScriptTreeItem *ScriptTree::bindScriptTreeItem(TreeItem *item)
 {
-	ASSERT(item != NULL);
+	ASSERT(item != nullptr);
 	// find this tree item in our map of tree items.
-	ScriptTreeItem *si = NULL;
+	ScriptTreeItem *si = nullptr;
 	//TISC::g_scriptitems.getItem(item, &si);
 	auto it = TISC::g_scriptitems.find(item);
 	if (TISC::g_scriptitems.end() == it)
@@ -355,12 +355,12 @@ ScriptTreeItem *ScriptTree::bindScriptTreeItem(TreeItem *item)
 // -----------------------------------------------------------------------
 int ScriptTree::destroyScriptTreeItem(ScriptTreeItem *item)
 {
-	ASSERT(item != NULL);
+	ASSERT(item != nullptr);
 	// find this tree item in our map of tree items.
 	TreeItem *ti = item->getItem();
 	if (ti)
 	{
-		ScriptTreeItem *check = NULL;
+		ScriptTreeItem *check = nullptr;
 		//TISC::g_scriptitems.getItem(ti, &check);  // this is a doublecheck on who owns who.
 		auto it = TISC::g_scriptitems.find(ti);
 		
@@ -475,7 +475,7 @@ void ScriptTree::openFeed(const wchar_t *feedid)
 {
 	if (!_wcsicmp(feedid, last_feed)) return ;
 	feed = TextFeedEnum(feedid).getFirst();
-	if (feed != NULL)
+	if (feed != nullptr)
 	{
 		viewer_addViewItem(feed->getDependencyPtr());
 		setXuiParam(myxuihandle, SCRIPTTREE_SETITEMS, L"items", feed->getFeedText(feedid));
@@ -491,7 +491,7 @@ void ScriptTree::closeFeed()
 		viewer_delViewItem(feed->getDependencyPtr());
 		SvcEnum::release(feed);
 	}
-	feed = NULL;
+	feed = nullptr;
 	last_feed = L"";
 }
 
@@ -875,20 +875,20 @@ function_descriptor_struct GuiTreeScriptController::exportedFunction[] = {
 ScriptObject *GuiTreeScriptController::instantiate()
 {
 	ScriptTree *sp = new ScriptTree;
-	ASSERT(sp != NULL);
+	ASSERT(sp != nullptr);
 	return sp->getScriptObject();
 }
 
 void GuiTreeScriptController::destroy(ScriptObject *o)
 {
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	ASSERT(sp != NULL);
+	ASSERT(sp != nullptr);
 	delete sp;
 }
 
 void *GuiTreeScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for guitrees yet
+	return nullptr; // no encapsulation for guitrees yet
 }
 
 void GuiTreeScriptController::deencapsulate(void *o)
@@ -909,7 +909,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree*>(o->vcpu_getInterface(guitreeGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->getNumRootItems();
 	}
@@ -920,16 +920,16 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree*>(o->vcpu_getInterface(guitreeGuid));
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		int _which = GET_SCRIPT_INT(which);
 		a = sp->enumRootItem(_which);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1080,7 +1080,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _c = GET_SCRIPT_INT(c);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->jumpToNext(_c);
 	}
@@ -1092,7 +1092,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1102,7 +1102,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->ensureItemVisible(_item);
 	}
@@ -1114,7 +1114,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->getContentsWidth();
@@ -1128,7 +1128,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->getContentsHeight();
@@ -1141,7 +1141,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_par = NULL;
+	TreeItem *_par = nullptr;
 	ScriptObject *so_par = GET_SCRIPT_OBJECT(par);
 	if (so_par)
 	{
@@ -1151,7 +1151,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_par = sti_par->getItem();
 		}
 	}
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1163,15 +1163,15 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	}
 	int _haschildtab = GET_SCRIPT_INT(haschildtab);
 	int _sorted = GET_SCRIPT_INT(sorted);
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		a = sp->addTreeItem(_item, _par, _sorted, _haschildtab);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1184,7 +1184,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1195,7 +1195,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->removeTreeItem(_item);
@@ -1208,7 +1208,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_newparent = NULL;
+	TreeItem *_newparent = nullptr;
 	ScriptObject *so_newparent = GET_SCRIPT_OBJECT(newparent);
 	if (so_newparent)
 	{
@@ -1218,7 +1218,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_newparent = sti_newparent->getItem();
 		}
 	}
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1228,7 +1228,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->moveTreeItem(_item, _newparent);
 	}
@@ -1239,7 +1239,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->deleteAllItems();
 	}
@@ -1250,7 +1250,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1261,7 +1261,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->expandItem(_item);
@@ -1274,7 +1274,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1284,7 +1284,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->expandItemDeferred(_item);
 	}
@@ -1295,7 +1295,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1306,7 +1306,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->collapseItem(_item);
@@ -1319,7 +1319,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1329,7 +1329,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->collapseItemDeferred(_item);
 	}
@@ -1340,7 +1340,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1350,7 +1350,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->selectItem(_item);
 	}
@@ -1361,7 +1361,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1371,7 +1371,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->selectItemDeferred(_item);
 	}
@@ -1382,7 +1382,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1392,7 +1392,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->delItemDeferred(_item);
 	}
@@ -1403,7 +1403,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1413,7 +1413,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->hiliteItem(_item);
 	}
@@ -1424,7 +1424,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1434,7 +1434,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->unhiliteItem(_item);
 	}
@@ -1445,15 +1445,15 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		a = sp->getCurItem();
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1468,15 +1468,15 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _y = GET_SCRIPT_INT(y);
 	int _x = GET_SCRIPT_INT(x);
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		a = sp->hitTest(_x, _y);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1489,7 +1489,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1499,7 +1499,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->editItemLabel(_item);
 	}
@@ -1511,7 +1511,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _destroyit = GET_SCRIPT_INT(destroyit);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->cancelEditLabel(_destroyit);
 	}
@@ -1523,7 +1523,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _ae = GET_SCRIPT_INT(ae);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->setAutoEdit(_ae);
 	}
@@ -1535,7 +1535,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->getAutoEdit();
@@ -1548,7 +1548,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1559,15 +1559,15 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	StringW _name = GET_SCRIPT_STRING(name);
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		a = sp->getByLabel(_item, _name);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1581,7 +1581,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _dosort = GET_SCRIPT_INT(dosort);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->setSorted(!!_dosort);
 	}
@@ -1592,10 +1592,10 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		int a = NULL;
+		int a = nullptr;
 		a = sp->getSorted();
 		retval = MAKE_SCRIPT_INT(a);
 	}
@@ -1606,7 +1606,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->sortTreeItems();
 	}
@@ -1617,7 +1617,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1627,15 +1627,15 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 			_item = sti_item->getItem();
 		}
 	}
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		a = sp->getSibling(_item);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1649,7 +1649,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _doautocollapse = GET_SCRIPT_INT(doautocollapse);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->setAutoCollapse(!!_doautocollapse);
 	}
@@ -1662,7 +1662,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _newsize = GET_SCRIPT_INT(newsize);
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->setFontSize(_newsize);
@@ -1676,7 +1676,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->getFontSize();
@@ -1689,7 +1689,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_c = NULL;
+	TreeItem *_c = nullptr;
 	ScriptObject *so_c = GET_SCRIPT_OBJECT(c);
 	if (so_c)
 	{
@@ -1700,7 +1700,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->getNumVisibleChildItems(_c);
@@ -1714,7 +1714,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		a = sp->getNumVisibleItems();
@@ -1728,15 +1728,15 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _n = GET_SCRIPT_INT(n);
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		a = sp->enumVisibleItems(_n);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1749,7 +1749,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_c = NULL;
+	TreeItem *_c = nullptr;
 	ScriptObject *so_c = GET_SCRIPT_OBJECT(c);
 	if (so_c)
 	{
@@ -1760,15 +1760,15 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	int _n = GET_SCRIPT_INT(n);
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		a = sp->enumVisibleChildItems(_c, _n);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1782,15 +1782,15 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _n = GET_SCRIPT_INT(n);
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		a = sp->enumAllItems(_n);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -1803,7 +1803,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1814,7 +1814,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		RECT r;
@@ -1829,7 +1829,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1840,7 +1840,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		RECT r;
@@ -1855,7 +1855,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1866,7 +1866,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		RECT r;
@@ -1881,7 +1881,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
-	TreeItem *_item = NULL;
+	TreeItem *_item = nullptr;
 	ScriptObject *so_item = GET_SCRIPT_OBJECT(item);
 	if (so_item)
 	{
@@ -1892,7 +1892,7 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 		}
 	}
 	scriptVar retval = MAKE_SCRIPT_INT(0);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		int a = 0;
 		RECT r;
@@ -1910,16 +1910,16 @@ const function_descriptor_struct *GuiTreeScriptController::getExportedFunctions(
 	ScriptTree *sp = static_cast<ScriptTree *>(o->vcpu_getInterface(guitreeGuid));
 	int _y = GET_SCRIPT_INT(y);
 	int _x = GET_SCRIPT_INT(x);
-	scriptVar retval = MAKE_SCRIPT_OBJECT(NULL);
-	if (sp != NULL)
+	scriptVar retval = MAKE_SCRIPT_OBJECT(nullptr);
+	if (sp != nullptr)
 	{
-		TreeItem *a = NULL;
+		TreeItem *a = nullptr;
 		POINT p = {_x, _y};
 		a = sp->getItemFromPoint(&p);
-		if (a != NULL)
+		if (a != nullptr)
 		{
 			ScriptTreeItem *item = sp->bindScriptTreeItem(a);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				retval = MAKE_SCRIPT_OBJECT(item->getScriptObject());
 			}
@@ -2142,9 +2142,9 @@ ScriptTreeMap TreeItemScriptController::g_scriptitems;
 ScriptObject *TreeItemScriptController::instantiate()
 {
 	ScriptTreeItem *sp = new ScriptTreeItem;
-	ASSERT(sp != NULL);
+	ASSERT(sp != nullptr);
 	TreeItem *child_item = new TreeItemScript(L"", sp);
-	ASSERT(child_item != NULL);
+	ASSERT(child_item != nullptr);
 	sp->setItem(child_item);
 	TISC::g_scriptitems.insert({ child_item, sp });
 	// We're not attached to a tree.  that's okay!
@@ -2156,7 +2156,7 @@ ScriptObject *TreeItemScriptController::instantiate()
 void TreeItemScriptController::destroy(ScriptObject *o)
 {
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	ASSERT(sp != NULL);
+	ASSERT(sp != nullptr);
 	if (!sp->destroyScriptTreeItem())
 	{
 		auto item = sp->getItem();
@@ -2178,7 +2178,7 @@ void TreeItemScriptController::destroy(ScriptObject *o)
 
 void *TreeItemScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for guitrees yet
+	return nullptr; // no encapsulation for guitrees yet
 }
 
 void TreeItemScriptController::deencapsulate(void *o)
@@ -2199,7 +2199,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->getNumChildren();
 	}
@@ -2211,7 +2211,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	StringW _label = GET_SCRIPT_STRING(label);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->setLabel(_label);
 	}
@@ -2222,7 +2222,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		staticStr = sp->getLabel();
 	}
@@ -2233,7 +2233,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->ensureVisible();
 	}
@@ -2245,13 +2245,13 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int _nth = GET_SCRIPT_INT(nth);
-	TreeItem *a = NULL;
-	if (sp != NULL)
+	TreeItem *a = nullptr;
+	if (sp != nullptr)
 	{
 		a = sp->getNthChild(_nth);
 	}
 	ScriptTree *tree = sp->getScriptTree();
-	ScriptTreeItem *retval = NULL;
+	ScriptTreeItem *retval = nullptr;
 	if (tree && a)
 	{
 		retval = tree->bindScriptTreeItem(a);
@@ -2260,20 +2260,20 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	{
 		return MAKE_SCRIPT_OBJECT(retval->getScriptObject());
 	}
-	return MAKE_SCRIPT_OBJECT(NULL); // Return NULL
+	return MAKE_SCRIPT_OBJECT(nullptr); // Return nullptr
 }
 
 /*TreeItem*/ scriptVar TreeItemScriptController::treeitem_getChild(SCRIPT_FUNCTION_PARAMS,  ScriptObject *o)
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	TreeItem *a = NULL;
-	if (sp != NULL)
+	TreeItem *a = nullptr;
+	if (sp != nullptr)
 	{
 		a = sp->getChild();
 	}
 	ScriptTree *tree = sp->getScriptTree();
-	ScriptTreeItem *retval = NULL;
+	ScriptTreeItem *retval = nullptr;
 	if (tree && a)
 	{
 		retval = tree->bindScriptTreeItem(a);
@@ -2282,14 +2282,14 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	{
 		return MAKE_SCRIPT_OBJECT(retval->getScriptObject());
 	}
-	return MAKE_SCRIPT_OBJECT(NULL); // Return NULL
+	return MAKE_SCRIPT_OBJECT(nullptr); // Return nullptr
 }
 
 /*TreeItem*/ scriptVar TreeItemScriptController::treeitem_getChildSibling(SCRIPT_FUNCTION_PARAMS,  ScriptObject *o,  /*TreeItem*/ scriptVar _item)
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	TreeItem *__item = NULL;
+	TreeItem *__item = nullptr;
 	ScriptObject *io = GET_SCRIPT_OBJECT(_item);
 	if (io)
 	{
@@ -2299,13 +2299,13 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 			__item = sio->getItem();
 		}
 	}
-	TreeItem *a = NULL;
-	if (sp != NULL)
+	TreeItem *a = nullptr;
+	if (sp != nullptr)
 	{
 		a = sp->getChildSibling(__item);
 	}
 	ScriptTree *tree = sp->getScriptTree();
-	ScriptTreeItem *retval = NULL;
+	ScriptTreeItem *retval = nullptr;
 	if (tree && a)
 	{
 		retval = tree->bindScriptTreeItem(a);
@@ -2314,20 +2314,20 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	{
 		return MAKE_SCRIPT_OBJECT(retval->getScriptObject());
 	}
-	return MAKE_SCRIPT_OBJECT(NULL); // Return NULL
+	return MAKE_SCRIPT_OBJECT(nullptr); // Return nullptr
 }
 
 /*TreeItem*/ scriptVar TreeItemScriptController::treeitem_getSibling(SCRIPT_FUNCTION_PARAMS,  ScriptObject *o)
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	TreeItem *a = NULL;
-	if (sp != NULL)
+	TreeItem *a = nullptr;
+	if (sp != nullptr)
 	{
 		a = sp->getSibling();
 	}
 	ScriptTree *tree = sp->getScriptTree();
-	ScriptTreeItem *retval = NULL;
+	ScriptTreeItem *retval = nullptr;
 	if (tree && a)
 	{
 		retval = tree->bindScriptTreeItem(a);
@@ -2336,20 +2336,20 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	{
 		return MAKE_SCRIPT_OBJECT(retval->getScriptObject());
 	}
-	return MAKE_SCRIPT_OBJECT(NULL); // Return NULL
+	return MAKE_SCRIPT_OBJECT(nullptr); // Return nullptr
 }
 
 /*TreeItem*/ scriptVar TreeItemScriptController::treeitem_getParent(SCRIPT_FUNCTION_PARAMS,  ScriptObject *o)
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	TreeItem *a = NULL;
-	if (sp != NULL)
+	TreeItem *a = nullptr;
+	if (sp != nullptr)
 	{
 		a = sp->getParent();
 	}
 	ScriptTree *tree = sp->getScriptTree();
-	ScriptTreeItem *retval = NULL;
+	ScriptTreeItem *retval = nullptr;
 	if (tree && a)
 	{
 		retval = tree->bindScriptTreeItem(a);
@@ -2358,14 +2358,14 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	{
 		return MAKE_SCRIPT_OBJECT(retval->getScriptObject());
 	}
-	return MAKE_SCRIPT_OBJECT(NULL); // Return NULL
+	return MAKE_SCRIPT_OBJECT(nullptr); // Return nullptr
 }
 
 /*void*/ scriptVar TreeItemScriptController::treeitem_editLabel(SCRIPT_FUNCTION_PARAMS,  ScriptObject *o)
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->editLabel();
 	}
@@ -2377,7 +2377,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->hasSubItems();
 	}
@@ -2389,7 +2389,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int _issorted = GET_SCRIPT_INT(issorted);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->setSorted(_issorted);
 	}
@@ -2401,7 +2401,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int _haschildtab = GET_SCRIPT_INT(haschildtab);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->setChildTab(_haschildtab);
 	}
@@ -2413,7 +2413,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->isSorted();
 	}
@@ -2425,7 +2425,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->isCollapsed();
 	}
@@ -2437,7 +2437,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->isExpanded();
 	}
@@ -2448,7 +2448,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->invalidate();
 	}
@@ -2460,7 +2460,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->isSelected();
 	}
@@ -2472,7 +2472,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->isHilited();
 	}
@@ -2484,7 +2484,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int _ishilited = GET_SCRIPT_INT(ishilited);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->setHilited(!!_ishilited);
 	}
@@ -2496,7 +2496,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->collapse();
 	}
@@ -2508,7 +2508,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int a = 0;
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		a = sp->expand();
 	}
@@ -2522,7 +2522,7 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
 	int _tf = GET_SCRIPT_INT(tf);
-	if (sp != NULL)
+	if (sp != nullptr)
 	{
 		sp->setCurrent(_tf);
 	}
@@ -2534,9 +2534,9 @@ const function_descriptor_struct *TreeItemScriptController::getExportedFunctions
 {
 	SCRIPT_FUNCTION_INIT
 	ScriptTreeItem *sp = static_cast<ScriptTreeItem *>(o->vcpu_getInterface(treeitemGuid));
-	ScriptTree *a = NULL;
-	ScriptObject *retval = NULL;
-	if (sp != NULL)
+	ScriptTree *a = nullptr;
+	ScriptObject *retval = nullptr;
+	if (sp != nullptr)
 	{
 		a = sp->getScriptTree();
 	}

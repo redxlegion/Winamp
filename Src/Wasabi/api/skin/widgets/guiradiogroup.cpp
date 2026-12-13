@@ -8,9 +8,9 @@ void GuiRadioGroup::toggleChild(GuiObject *who) {
   int i, num = children.getNumItems();
   for (i = 0; i < num; i++) {
     GuiObject *childGuiObj = children.enumItem(i);
-    if (childGuiObj != NULL) {
+    if (childGuiObj != nullptr) {
       GuiObject *toggleGuiObj = childGuiObj->guiobject_findObject(L"checkbox.toggle");
-      if (toggleGuiObj != NULL) {
+      if (toggleGuiObj != nullptr) {
         C_Button buttonObj(*toggleGuiObj);
         if (childGuiObj != who) {
           buttonObj.setActivated(0);
@@ -25,7 +25,7 @@ void GuiRadioGroup::registerChild(GuiObject *who) {
 }
 
 int GuiRadioGroup::onAction(const wchar_t *action, const wchar_t *param, int x, int y, intptr_t p1, intptr_t p2, void *data, size_t datalen, ifc_window *source) {
-  if (!_wcsicmp(action, L"REGISTER") && source != NULL) {
+  if (!_wcsicmp(action, L"REGISTER") && source != nullptr) {
     registerChild(static_cast<GuiObject *>(source->getInterface(guiObjectGuid)));
   } else if (!_wcsicmp(action, L"TOGGLE")) {
     toggleChild(static_cast<GuiObject *>(source->getInterface(guiObjectGuid)));

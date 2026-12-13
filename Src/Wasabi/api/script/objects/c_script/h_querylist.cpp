@@ -7,23 +7,23 @@
 
 H_QueryList::H_QueryList(ScriptObject *o) : H_GuiObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_QueryList::H_QueryList() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_QueryList::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, queryListGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &queryListGuid);
   if (loaded == 0) {
@@ -39,7 +39,7 @@ H_QueryList::~H_QueryList() {
 }
 
 ScriptObject *H_QueryList::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_QUERYLIST_PARENT::getHookedObject();
 }
 

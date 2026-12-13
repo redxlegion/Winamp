@@ -63,7 +63,7 @@ class StaticServiceMgr {
     AutoServiceList __m_modules2;
 };
 
-#define DECLARE_MODULE_SVCMGR StaticServiceMgr *staticServiceMgr = NULL;
+#define DECLARE_MODULE_SVCMGR StaticServiceMgr *staticServiceMgr = nullptr;
 
 extern StaticServiceMgr *staticServiceMgr;
 
@@ -168,7 +168,7 @@ public: \
   } \
 private: \
   void registerService(waServiceFactoryI *svc) { \
-    if (svc != NULL) { \
+    if (svc != nullptr) { \
       services.addItem(svc); \
       WASABI_API_SVC->service_register(svc); \
     } \

@@ -6,6 +6,7 @@
  ** Created:
  **/
 #include "main.h"
+#include <wchar.h>
 #include "resource.h"
 #include "Options.h"
 #include "../nu/AutoWide.h"
@@ -62,7 +63,7 @@ INT_PTR CALLBACK OutputProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam
 				PathStripPathW(fn);
 
 				LVITEMW lvi = {LVIF_TEXT | LVIF_PARAM, (int)x, 0};
-				lstrcpynW(buf, ((out_modules[x]->version == OUT_VER_U) ? (wchar_t*)out_modules[x]->description : AutoWide(out_modules[x]->description)), 512);
+				wcsncpy_s(buf, 512, ((out_modules[x]->version == OUT_VER_U) ? (wchar_t*)out_modules[x]->description : AutoWide(out_modules[x]->description)), _TRUNCATE);
 				lvi.pszText = buf;
 				lvi.lParam = x;
 				lvi.iItem = ListView_InsertItemW(listWindow, &lvi);

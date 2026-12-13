@@ -16,8 +16,40 @@ extern EXT_WFX convert_wfx;
 extern WAVEFORMATEX wfx_default;
 
 
-static DWORD FileTell(HANDLE hFile) { return SetFilePointer(hFile, 0, 0, FILE_CURRENT);}
-static void FileAlign(HANDLE hFile) {if (FileTell(hFile)&1) SetFilePointer(hFile, 1, 0, FILE_CURRENT);}
+/*
+  The place of a file is moved, asked and its size is asked.  The old
+  ways of doing it have been taken away, for they cannot go past the
+  gigabytes of a file.
+*/
+static void FileSeek(HANDLE file, __int64 distance, DWORD method)
+{
+	LARGE_INTEGER move;
+	LARGE_INTEGER place;
+
+	move.QuadPart = distance;
+	SetFilePointerEx(file, move, &place, method);
+}
+
+static DWORD FileTell(HANDLE hFile)
+{
+	LARGE_INTEGER move;
+	LARGE_INTEGER place;
+	move.QuadPart = 0;
+	if (!SetFilePointerEx(hFile, move, &place, FILE_CURRENT))
+		return 0;
+	return (DWORD)place.QuadPart;
+}
+
+static DWORD FileSize(HANDLE hFile)
+{
+	LARGE_INTEGER size;
+	size.QuadPart = 0;
+	if (!GetFileSizeEx(hFile, &size))
+		return INVALID_FILE_SIZE;
+	return (DWORD)size.QuadPart;
+}
+
+static void FileAlign(HANDLE hFile) {if (FileTell(hFile)&1) FileSeek(hFile, 1, FILE_CURRENT);}
 
 
 #define rev32(X) ((((DWORD)(X)&0xFF)<<24)|(((DWORD)(X)&0xFF00)<<8)|(((DWORD)(X)&0xFF0000)>>8)|(((DWORD)(X)&0xFF000000)>>24))
@@ -279,7 +311,7 @@ void WavEncoder::FinishAudio(HANDLE fh, WavEncoder *coder)
 
 	FileAlign(fh);
 
-	SetFilePointer(fh, 0, 0, FILE_BEGIN);
+	FileSeek(fh, 0, FILE_BEGIN);
 
 	WriteFile(fh, ispred1, sizeof(ispred1), &a, NULL);
 	i = len + (m_hlen) - 8;
@@ -345,7 +377,7 @@ void WavEncoder::FinishAudio(HANDLE fh, WavEncoder *coder)
 			t = 4;
 			WriteFile(fh, &t, 4, &a, 0);
 			fact_ofs = FileTell(fh);
-			SetFilePointer(fh, 4, 0, FILE_CURRENT);
+			FileSeek(fh, 4, FILE_CURRENT);
 		}
 
 		t = rev32('data');
@@ -354,15 +386,15 @@ void WavEncoder::FinishAudio(HANDLE fh, WavEncoder *coder)
 
 		{
 			DWORD t, bw;
-			SetFilePointer(fh, 4, 0, FILE_BEGIN);
-			t = GetFileSize(fh, 0) - 8;
+			FileSeek(fh, 4, FILE_BEGIN);
+			t = FileSize(fh) - 8;
 			WriteFile(fh, &t, 4, &bw, 0);
-			DWORD data_size = GetFileSize(fh, 0) - (data_ofs + 4);
-			SetFilePointer(fh, data_ofs, 0, FILE_BEGIN);
+			DWORD data_size = FileSize(fh) - (data_ofs + 4);
+			FileSeek(fh, data_ofs, FILE_BEGIN);
 			WriteFile(fh, &data_size, 4, &bw, 0);
 			if (fact_ofs)
 			{
-				SetFilePointer(fh, fact_ofs, 0, FILE_BEGIN);
+				FileSeek(fh, fact_ofs, FILE_BEGIN);
 				t = coder->m_nsam / ((coder->m_bps >> 3) * coder->m_nch);
 				WriteFile(fh, &t, 4, &bw, 0);
 			}

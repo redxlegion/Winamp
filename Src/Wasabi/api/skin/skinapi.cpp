@@ -35,7 +35,7 @@ SkinApi::SkinApi()
 
 SkinApi::~SkinApi()
 {
-	delete tha; tha = NULL;
+	delete tha; tha = nullptr;
 #ifdef WASABI_COMPILE_WNDMGR
 	AutoPopup::reset();
 #endif
@@ -98,19 +98,19 @@ const wchar_t *SkinApi::getDefaultSkinPath()
 
 ARGB32 *SkinApi::imgldr_requestSkinBitmap(const wchar_t *file, int *has_alpha, int *x, int *y, int *subw, int *subh, int *w, int *h, int cached)
 {
-	if (file == NULL)
+	if (file == nullptr)
 	{
-		DebugStringW(L"illegal param : file == NULL\n");
-		return NULL;
+		DebugStringW(L"illegal param : file == nullptr\n");
+		return nullptr;
 	}
 	return imageLoader::requestSkinBitmap(file, has_alpha, x, y, subw, subh, w, h, cached);
 }
 
 void SkinApi::imgldr_releaseSkinBitmap(ARGB32 *bmpbits)
 {
-	if (bmpbits == NULL)
+	if (bmpbits == nullptr)
 	{
-		DebugStringW(L"illegal param : bmpbits == NULL\n");
+		DebugStringW(L"illegal param : bmpbits == nullptr\n");
 		return ;
 	}
 	imageLoader::releaseSkinBitmap(bmpbits);
@@ -203,7 +203,7 @@ void SkinApi::unloadSkinPart(int skinpartid)
 
 ifc_window *SkinApi::group_create(const wchar_t *groupid, int scripts_enabled)
 {
-	return GroupMgr::instantiate(groupid, GROUP_GROUP, NULL, scripts_enabled);
+	return GroupMgr::instantiate(groupid, GROUP_GROUP, nullptr, scripts_enabled);
 }
 
 int SkinApi::group_destroy(ifc_window *group)
@@ -226,7 +226,7 @@ ifc_window *SkinApi::group_create_cfg(const wchar_t *groupid, CfgItem *cfgitem, 
 #ifdef WASABI_COMPILE_WNDMGR
 ifc_window *SkinApi::group_create_layout(const wchar_t *groupid, int scripts_enabled)
 {
-	return GroupMgr::instantiate(groupid, GROUP_LAYOUTGROUP, NULL, scripts_enabled);
+	return GroupMgr::instantiate(groupid, GROUP_LAYOUTGROUP, nullptr, scripts_enabled);
 }
 #endif //WASABI_COMPILE_WNDMGR
 
@@ -262,7 +262,7 @@ SkinItem *SkinApi::enumGroupDef(int n)
 
 ifc_window *SkinApi::group_createBySkinItem(SkinItem *item, int scripts_enabled)
 {
-	return GroupMgr::instantiate(NULL, GROUP_GROUP, item, scripts_enabled);
+	return GroupMgr::instantiate(nullptr, GROUP_GROUP, item, scripts_enabled);
 }
 
 SkinItem *SkinApi::getGroupDefAncestor(SkinItem *item)
@@ -279,7 +279,7 @@ int SkinApi::groupdef_getNumObjects(SkinItem *_item)
 	while (1)
 	{
 		GuiTreeItem *it = guiTree->getList()->enumItem(idx);
-		if (it->getType() == XML_TAG_GROUPDEF && it->getParams() == NULL) break;
+		if (it->getType() == XML_TAG_GROUPDEF && it->getParams() == nullptr) break;
 		idx++; n++;
 	}
 	return n;
@@ -291,11 +291,11 @@ SkinItem *SkinApi::groupdef_enumObject(SkinItem *_item, int n)
 	int idx = item->getIdx();
 	idx++;
 	int _n = 0;
-	GuiTreeItem *it = NULL;
+	GuiTreeItem *it = nullptr;
 	while (1)
 	{
 		it = guiTree->getList()->enumItem(idx);
-		if (it->getType() == XML_TAG_GROUPDEF && it->getParams() == NULL) break;
+		if (it->getType() == XML_TAG_GROUPDEF && it->getParams() == nullptr) break;
 		if (n == _n) break;
 		idx++; _n++;
 	}
@@ -315,7 +315,7 @@ int SkinApi::loadGroupDefData(const wchar_t *groupdef, SkinItem **lastgroupdef)
 	s += L"</WinampAbstractionLayer>";
 
 	int r = Skin::loadSkinPart(s);
-	if (lastgroupdef != NULL)
+	if (lastgroupdef != nullptr)
 		*lastgroupdef = guiTree->getLastDefinedGroup();
 	return r;
 }
@@ -333,7 +333,7 @@ ARGB32 SkinApi::skin_getBitmapColor(const wchar_t *id)
 	int x = bitmap.getWidth() / 2;
 	int y = bitmap.getHeight() / 2;
 	int *bits = (int *)c.getBits();
-	if (bits != NULL)
+	if (bits != nullptr)
 	{
 		return bits[x + y*bitmap.getWidth() + 1];
 	}

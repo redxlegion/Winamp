@@ -1,0 +1,153 @@
+---
+# .clang-tidy — the checks of the port of the player
+#
+# The player is the client of windows of the tree, written in the C of
+# it and brought to macOS, so the checks that want the code to be modern
+# C++ are left out.  The names of the things follow the client of
+# windows: the functions and the classes have names with the first letter
+# in upper case, the globals have the letter g in front of them, and the
+# ones that never change have the letter k in front of them.
+#
+# The check is run with:
+#
+#   python3 BuildTools/clang-tidy.py build
+#
+# A few of the checks are left out, for they do not fit the code that
+# comes from the client of windows:
+#
+#   bugprone-signed-char-misuse - the wchar_t of the port is UTF-32, and
+#       the compiler of the check takes it for a narrow letter, so it
+#       wants the letters of it to be cut to a single byte
+#   modernize-avoid-variadic-functions - the texts of the player are
+#       written with the printf of the client of windows, which is a
+#       function of a variable number of arguments
+#   performance-no-int-to-ptr - the messages of the windows carry
+#       pointers in numbers, the same way the client of windows does
+#   clang-analyzer-optin.cplusplus.VirtualCall - the classes of the
+#       framework call the ways of themselves in their own constructor
+#       and in their own destructor, for that is where they are made
+#
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-signed-char-misuse,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-narrowing-conversions,
+  -bugprone-unchecked-optional-access,
+  -bugprone-signed-bitwise,
+  -bugprone-switch-missing-default-case,
+  -bugprone-exception-escape,
+  -bugprone-derived-method-shadowing-base-method,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  -clang-analyzer-optin.osx.cocoa.localizability.NonLocalizedStringChecker,
+  -clang-analyzer-optin.performance.GCDAntipattern,
+  -clang-analyzer-optin.cplusplus.VirtualCall,
+  -cppcoreguidelines-init-variables,
+  misc-*,
+  -misc-const-correctness,
+  -misc-include-cleaner,
+  -misc-no-recursion,
+  -misc-non-private-member-variables-in-classes,
+  -misc-unused-parameters,
+  -misc-use-anonymous-namespace,
+  -misc-header-include-cycle,
+  -misc-use-internal-linkage,
+  modernize-*,
+  -modernize-avoid-c-arrays,
+  -modernize-avoid-variadic-functions,
+  -modernize-avoid-c-style-cast,
+  -modernize-deprecated-headers,
+  -modernize-loop-convert,
+  -modernize-macro-to-enum,
+  -modernize-redundant-void-arg,
+  -modernize-return-braced-init-list,
+  -modernize-trailing-return-type,
+  -modernize-use-auto,
+  -modernize-use-bool-literals,
+  -modernize-use-default-member-init,
+  -modernize-use-emplace,
+  -modernize-use-nodiscard,
+  -modernize-use-nullptr,
+  -modernize-use-trailing-return-type,
+  -modernize-use-using,
+  objc-*,
+  -objc-property-declaration,
+  performance-*,
+  -performance-avoid-endl,
+  -performance-no-int-to-ptr,
+  -performance-enum-size,
+  readability-*,
+  -readability-braces-around-statements,
+  -readability-constant-condition,
+  -readability-container-data-pointer,
+  -readability-convert-member-functions-to-static,
+  -readability-else-after-return,
+  -readability-function-cognitive-complexity,
+  -readability-identifier-length,
+  -readability-implicit-bool-conversion,
+  -readability-inconsistent-ifelse-braces,
+  -readability-inconsistent-declaration-parameter-name,
+  -readability-isolate-declaration,
+  -readability-magic-numbers,
+  -readability-make-member-function-const,
+  -readability-math-missing-parentheses,
+  -readability-named-parameter,
+  -readability-qualified-auto,
+  -readability-redundant-access-specifiers,
+  -readability-redundant-nested-if,
+  -readability-redundant-parentheses,
+  -readability-simplify-boolean-expr,
+  -readability-trailing-comma,
+  -readability-uppercase-literal-suffix,
+  -readability-use-std-min-max,
+  -readability-identifier-naming,
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(Src|src)/.*\.(h|hpp|mm)$'
+FormatStyle: file
+
+CheckOptions:
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumConstantCase
+    value: PascalCase
+  - key: readability-identifier-naming.FunctionCase
+    value: PascalCase
+  - key: readability-identifier-naming.MethodCase
+    value: PascalCase
+  - key: readability-identifier-naming.VariableCase
+    value: camelBack
+  - key: readability-identifier-naming.ParameterCase
+    value: camelBack
+  - key: readability-identifier-naming.LocalVariableCase
+    value: camelBack
+  - key: readability-identifier-naming.GlobalVariableCase
+    value: camelBack
+  - key: readability-identifier-naming.GlobalVariablePrefix
+    value: 'g_'
+  - key: readability-identifier-naming.ConstantCase
+    value: PascalCase
+  - key: readability-identifier-naming.ConstantPrefix
+    value: 'k'
+  - key: readability-identifier-naming.GlobalConstantCase
+    value: PascalCase
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: 'k'
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: '_'
+  - key: readability-identifier-naming.ProtectedMemberSuffix
+    value: '_'
+  - key: readability-simplify-boolean-expr.ChainedConditionalReturn
+    value: 'true'
+  - key: performance-for-range-copy.WarnOnAllAutoCopies
+    value: 'true'
+  - key: performance-unnecessary-value-param.AllowedTypes
+    value: 'NSRange;CGPoint;CGSize;CGRect;NSEdgeInsets;std::string_view;std::span'
+  - key: cppcoreguidelines-rvalue-reference-param-not-moved.AllowPartialMove
+    value: 'true'

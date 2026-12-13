@@ -11,15 +11,15 @@
 #include <api/wnd/PaintCanvas.h>
 
 TabSheet::TabSheet(int bbtype) {
-  leftscroll = rightscroll = NULL;
-  background = NULL;
+  leftscroll = rightscroll = nullptr;
+  background = nullptr;
   tabrowmargin = 0;
-  active = NULL;
+  active = nullptr;
   type = bbtype;
-  bb = NULL;
-  tsb = NULL;
+  bb = nullptr;
+  tsb = nullptr;
   content_margin_top = content_margin_right = content_margin_left = content_margin_bottom = 0;
-  contentwnd = NULL;
+  contentwnd = nullptr;
 
   if (bbtype == TABSHEET_GROUPS) {
     tsb = new TabSheetBar();
@@ -43,21 +43,21 @@ TabSheet::~TabSheet() {
 
 void TabSheet::setButtonType(int _type) {
   type = _type;
-  if (contentwnd != NULL) {
+  if (contentwnd != nullptr) {
     if (type == ButtBar::STACK)
       contentwnd->setContent(L"wasabi.tabsheet.content.noborder");
     else if (type != TABSHEET_NOTABS)
       contentwnd->setContent(L"wasabi.tabsheet.content");
     else
-      contentwnd->setContent(NULL);
+      contentwnd->setContent(nullptr);
   }
-  if (_type == TABSHEET_GROUPS && bb != NULL) {
+  if (_type == TABSHEET_GROUPS && bb != nullptr) {
     PtrList<BaseWnd> l;
     foreach(tabs)
       l.addItem(tabs.getfor()->getBaseWnd());
       tabs.getfor()->setNoDeleteLinked(1);
     endfor;
-    delete bb; bb = NULL;
+    delete bb; bb = nullptr;
     tabs.removeAll();
     tsb = new TabSheetBar();
     tsb->setParent(this);
@@ -66,13 +66,13 @@ void TabSheet::setButtonType(int _type) {
     foreach(l)
       addChild(l.enumItem(foreach_index));
     endfor;
-  } else if (_type != TABSHEET_GROUPS && tsb != NULL) {
+  } else if (_type != TABSHEET_GROUPS && tsb != nullptr) {
     PtrList<BaseWnd> l;
     foreach(tabs)
       l.addItem(tabs.getfor()->getBaseWnd());
       tabs.getfor()->setNoDeleteLinked(1);
     endfor;
-    delete tsb; tsb = NULL;
+    delete tsb; tsb = nullptr;
     tabs.removeAll();
     bb = new ButtBar((type == -1) ? ButtBar::NORMAL : type);
     bb->setParent(this);
@@ -84,7 +84,7 @@ void TabSheet::setButtonType(int _type) {
       addChild(l.enumItem(foreach_index));
     endfor;
   }
-  if (bb != NULL) bb->setResizeMode(type);
+  if (bb != nullptr) bb->setResizeMode(type);
 }
 
 void TabSheet::killChildren() {
@@ -105,7 +105,7 @@ void TabSheet::killChildren() {
 
   // mig: if you don't do this, you crash changing tabsheets at runtime.
   tabs.removeAll();
-  active = NULL;
+  active = nullptr;
 }
 
 int TabSheet::onInit() {
@@ -117,16 +117,16 @@ int TabSheet::onInit() {
   else if (type != TABSHEET_NOTABS)
     contentwnd->setContent(L"wasabi.tabsheet.content");
   else
-    contentwnd->setContent(NULL);
+    contentwnd->setContent(nullptr);
   contentwnd->setParent(this);
   contentwnd->init(this);
   rootwndholder_setRootWnd(contentwnd);
 
-  if (leftscroll != NULL) {
+  if (leftscroll != nullptr) {
     leftscroll->init(this);
     leftscroll->setParent(this);
   }
-  if (rightscroll != NULL) {
+  if (rightscroll != nullptr) {
     rightscroll->init(this);
     rightscroll->setParent(this);
   }
@@ -177,7 +177,7 @@ void TabSheet::getClientRect(RECT *r) {
 void TabSheet::setBackgroundBmp(const wchar_t *name) 
 {
   if (background) delete background;
-  background = NULL;
+  background = nullptr;
   if (name && *name)
     background = new SkinBitmap(name);
 }
@@ -190,7 +190,7 @@ SkinBitmap *TabSheet::getBackgroundBitmap() {
 int TabSheet::onPaint(Canvas *canvas) {
 
   PaintBltCanvas paintcanvas;
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (!paintcanvas.beginPaintNC(this)) return 0;
     canvas = &paintcanvas;
   }
@@ -212,7 +212,7 @@ int TabSheet::onPaint(Canvas *canvas) {
 
   if (br.right <= br.left) return 1;
 
-  if (background != NULL) {
+  if (background != nullptr) {
 #if 0
     int i, x = tilex;
     for (i = 0; ; i++) {
@@ -251,7 +251,7 @@ void TabSheet::setTabRowMargin(int newmargin) {
 
 int TabSheet::addChild(BaseWnd *newchild, const wchar_t *tip) {
 
-  ASSERT(newchild != NULL);
+  ASSERT(newchild != nullptr);
 
   int first=0;
   if (tabs.getNumItems() == 0) first = 1;
@@ -260,10 +260,10 @@ int TabSheet::addChild(BaseWnd *newchild, const wchar_t *tip) {
     if (!first) newchild->setStartHidden(TRUE);
 
     ifc_window *holder = this;
-    if (contentwnd != NULL) {
-      if (contentwnd->getContentRootWnd() != NULL) {
+    if (contentwnd != nullptr) {
+      if (contentwnd->getContentRootWnd() != nullptr) {
         GuiObject *o = contentwnd->getContent()->guiobject_findObject(L"content");
-        if (o != NULL)
+        if (o != nullptr)
           holder = o->guiobject_getRootWnd();
       }
     }
@@ -294,7 +294,7 @@ int TabSheet::addChild(BaseWnd *newchild, const wchar_t *tip) {
 
 void TabSheet::activateChild(BaseWnd *newactive) {
   BaseWnd *prevactive = active;
-  if (newactive == NULL) newactive = active;
+  if (newactive == nullptr) newactive = active;
 
   if (prevactive == newactive) return;	// not a switch
 
@@ -317,11 +317,11 @@ void TabSheet::activateChild(BaseWnd *newactive) {
 
 #if 0
   // reveal tha new winder
-  if (newactive!= NULL) newactive->setVisible(TRUE);
+  if (newactive!= nullptr) newactive->setVisible(TRUE);
 
   enable(FALSE);
-  if (prevactive!= NULL) prevactive->enable(FALSE);
-  if (newactive!= NULL) newactive->enable(FALSE);
+  if (prevactive!= nullptr) prevactive->enable(FALSE);
+  if (newactive!= nullptr) newactive->enable(FALSE);
 
 #define STEPS 6
 
@@ -332,26 +332,26 @@ void TabSheet::activateChild(BaseWnd *newactive) {
     else x = (w * (STEPS - c)) / STEPS;		// left to right
     int y = r.top;
     if (prevpos > nextpos) {
-      if (newactive!= NULL) newactive->move(x - w, y);
-      if (prevactive!= NULL) prevactive->move(x, y);
+      if (newactive!= nullptr) newactive->move(x - w, y);
+      if (prevactive!= nullptr) prevactive->move(x, y);
     } else {
-      if (newactive!= NULL) newactive->move(x, y);
-      if (prevactive!= NULL) prevactive->move(x - w, y);
+      if (newactive!= nullptr) newactive->move(x, y);
+      if (prevactive!= nullptr) prevactive->move(x - w, y);
     }
-    if (newactive!= NULL) newactive->repaint();
-    if (prevactive!= NULL) prevactive->repaint();
+    if (newactive!= nullptr) newactive->repaint();
+    if (prevactive!= nullptr) prevactive->repaint();
     Sleep(15);
   }
 #endif
 
-  if (newactive!= NULL) newactive->setVisible(TRUE);
+  if (newactive!= nullptr) newactive->setVisible(TRUE);
 
-  if (prevactive!= NULL) prevactive->setVisible(FALSE);
+  if (prevactive!= nullptr) prevactive->setVisible(FALSE);
 
 #if 0
   enable(TRUE);
-  if (prevactive!= NULL) prevactive->enable(TRUE);
-  if (newactive!= NULL) newactive->enable(TRUE);
+  if (prevactive!= nullptr) prevactive->enable(TRUE);
+  if (newactive!= nullptr) newactive->enable(TRUE);
 #endif
 
   if (bb && newactive) 
@@ -377,7 +377,7 @@ int TabSheet::onResize() {
     // since its holder is not resizing its content, we need to do it ourselves
     foreach(tabs)
       BaseWnd *c = tabs.getfor()->getBaseWnd();
-      if (c->getParent() != NULL && c->getParent() != this && c->getParent()->getParent() == contentwnd->getContentRootWnd()) {
+      if (c->getParent() != nullptr && c->getParent() != this && c->getParent()->getParent() == contentwnd->getContentRootWnd()) {
         RECT r;
         c->getParent()->getClientRect(&r);
         c->resize(&r);
@@ -399,7 +399,7 @@ int TabSheet::onResize() {
 
 BaseWnd *TabSheet::enumChild(int child) {
   TabButtonBase *tb = tabs[child];
-  if (tb == NULL) return NULL;
+  if (tb == nullptr) return nullptr;
   return tb->getBaseWnd();
 }
 
@@ -409,14 +409,14 @@ int TabSheet::getNumChild() {
 
 void TabSheet::setCurPage(int page) {
   BaseWnd *e = enumChild(page);
-  if (e != NULL) activateChild(e);
+  if (e != nullptr) activateChild(e);
 }
 
 TabButtonBase *TabSheet::enumButton(int i) {
   if (i < tabs.getNumItems())
     return tabs[i];
   else
-    return NULL;
+    return nullptr;
 }
 
 int TabSheet::childNotify(ifc_window *child, int msg, intptr_t param1, intptr_t param2) {
@@ -433,9 +433,9 @@ int TabSheet::childNotify(ifc_window *child, int msg, intptr_t param1, intptr_t 
   if (msg == ChildNotify::GROUPRELOAD && child == contentwnd) {
     foreach(tabs)
       ifc_window *holder = this;
-      if (contentwnd->getContentRootWnd() != NULL) {
+      if (contentwnd->getContentRootWnd() != nullptr) {
 				GuiObject *o = contentwnd->getContent()->guiobject_findObject(L"content");
-        if (o != NULL)
+        if (o != nullptr)
           holder = o->guiobject_getRootWnd();
       }
       tabs.getfor()->getBaseWnd()->reparent(holder);
@@ -480,7 +480,7 @@ int TabSheet::onAction(const wchar_t *action, const wchar_t *param, int x, int y
 TabButtonBase::TabButtonBase(BaseWnd *linkwnd, TabSheet *par, const wchar_t *tip) 
 : linked(linkwnd), parent(par) {
   nodeletelinked = 0;
-  ASSERT(linked != NULL);
+  ASSERT(linked != nullptr);
 }
 
 TabButtonBase::~TabButtonBase() {
@@ -495,8 +495,8 @@ int TabButton::onInit()
 }
 
 void TabButton::onLeftPush(int x, int y) {
-  ASSERT(parent != NULL);
-  ASSERT(linked != NULL);
+  ASSERT(parent != nullptr);
+  ASSERT(linked != nullptr);
   parent->activateChild(linked);
 }
 
@@ -513,8 +513,8 @@ void TabButton::btn_setText(const wchar_t *text)
 
 void GroupTabButton::grouptoggle_onLeftPush() {
   GROUPTABBUTTON_PARENT::grouptoggle_onLeftPush();
-  ASSERT(parent != NULL);
-  ASSERT(linked != NULL);
+  ASSERT(parent != nullptr);
+  ASSERT(linked != nullptr);
   parent->activateChild(linked);
 }
 
@@ -526,9 +526,9 @@ void GroupTabButton::btn_setText(const wchar_t *text)
 {
   for (int i=0;i<getNumGroups();i++) {
     GuiObject *grp = enumGroups(i)->getContent();
-    if (grp != NULL) {
+    if (grp != nullptr) {
       GuiObject *o = grp->guiobject_findObject(L"text");
-      if (o != NULL) {
+      if (o != nullptr) {
         C_Text txt(o->guiobject_getScriptObject());
         txt.setText(text);
       }

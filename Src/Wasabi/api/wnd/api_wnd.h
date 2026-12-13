@@ -78,7 +78,7 @@ class wnd_api : public Dispatchable
   void popupexit_signal();
 #define RenderBaseTexture renderBaseTexture //CUT
   void skin_renderBaseTexture(ifc_window *base, ifc_canvas *c, const RECT &r, ifc_window *destWnd, int alpha=255);
-  void skin_registerBaseTextureWindow(ifc_window *window, const wchar_t *bmp=NULL);
+  void skin_registerBaseTextureWindow(ifc_window *window, const wchar_t *bmp=nullptr);
   void skin_unregisterBaseTextureWindow(ifc_window *window);
   void appdeactivation_push_disallow(ifc_window *w);
   void appdeactivation_pop_disallow(ifc_window *w);
@@ -309,7 +309,7 @@ inline void wnd_api::setDefaultDropTarget(void *dt) {
 }
 
 inline void *wnd_api::getDefaultDropTarget() {
-  return _call(API_WND_GETDEFAULTDROPTARGET, (void*)NULL);
+  return _call(API_WND_GETDEFAULTDROPTARGET, (void*)nullptr);
 }
 
 inline int wnd_api::pushKeyboardLock() {
@@ -355,7 +355,7 @@ class wnd_apiI : public wnd_api {
     virtual int popupexit_check(ifc_window *w)=0;
     virtual void popupexit_signal()=0;
     virtual void skin_renderBaseTexture(ifc_window *base, ifc_canvas *c, const RECT *r, ifc_window *destWnd, int alpha=255)=0;
-    virtual void skin_registerBaseTextureWindow(ifc_window *window, const wchar_t *bmp=NULL)=0;
+    virtual void skin_registerBaseTextureWindow(ifc_window *window, const wchar_t *bmp=nullptr)=0;
     virtual void skin_unregisterBaseTextureWindow(ifc_window *window)=0;
     virtual void appdeactivation_push_disallow(ifc_window *w)=0;
     virtual void appdeactivation_pop_disallow(ifc_window *w)=0;

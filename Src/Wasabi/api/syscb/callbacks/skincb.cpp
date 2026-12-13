@@ -11,10 +11,12 @@ int SkinCallbackI::syscb_notify(int msg, intptr_t param1, intptr_t param2) {
     case SkinCallback::COLORTHEMECHANGED: return skincb_onColorThemeChanged(WASABI_API_SKIN->colortheme_getColorSet());
     case SkinCallback::COLORTHEMESLISTCHANGED: return skincb_onColorThemesListChanged();
     case SkinCallback::CHECKPREVENTSWITCH: {
-      int r = skincb_onCheckPreventSwitch((const wchar_t *)param1);
+      int r = skincb_onCheckPreventSwitch(reinterpret_cast<const wchar_t *>(param1));
       if (r && param2)
-        *(int *)param2 = r;
+        *reinterpret_cast<int *>(param2) = r;
     }
+    	default:
+    		break;
   }
   return 0;
 }

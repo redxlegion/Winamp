@@ -10,6 +10,7 @@
 #define CONFIG_IMPL
 #endif
 #include "Main.h"
+#include <wchar.h>
 #include "config.h"
 #include "WinampAttributes.h"
 #include "../nu/AutoWide.h"
@@ -927,7 +928,7 @@ void trimPathW(wchar_t *pathStart)
 
 void config_setinifile(wchar_t *inifile)
 {
-	lstrcpynW(INI_FILE, inifile, sizeof(INI_FILE) / sizeof(INI_FILE[0]));
+	wcsncpy_s(INI_FILE, sizeof(INI_FILE) / sizeof(INI_FILE[0]), inifile, _TRUNCATE);
 }
 
 void config_setinidir(const wchar_t *inidir)
@@ -1006,7 +1007,7 @@ void setup_config(void)
 		{
 			wchar_t temp[MAX_PATH] = {0};
 			PathCombineW(temp, CONFIGDIR, INI_FILE);
-			lstrcpynW(INI_FILE, temp, MAX_PATH);
+			wcsncpy_s(INI_FILE, MAX_PATH, temp, _TRUNCATE);
 		}
 	}
 	else

@@ -26,7 +26,7 @@ public:
 	virtual uint64_t bytesAvailable(uint64_t requested) { return requested; }
 
 	virtual int hasHeaders() { return 0; }
-	virtual const char *getHeader(const char *header) { return (const char *)NULL; }
+	virtual const char *getHeader(const char *header) { return (const char *)nullptr; }
 
 	virtual int exists(const wchar_t *filename) { return 0; } // return 1 if true, 0 if not, -1 if unknown
 
@@ -75,7 +75,7 @@ public:
       for (int done = 0, c = 0; !done && c < MAX_FILEREADER_REDIRECT; done = 1, c++) {
         RedirectEnum re(fn);
         svc_redirect *svc;
-        while ((svc = re.getNext(FALSE)) != NULL) {
+        while ((svc = re.getNext(FALSE)) != nullptr) {
           wchar_t buf[WA_MAX_PATH]=L"";
           if (svc->redirect(fn, L"Filename", buf, WA_MAX_PATH)) {
             fn = buf;

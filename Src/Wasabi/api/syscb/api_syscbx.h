@@ -21,7 +21,7 @@ class api_syscbX : public api_syscb {
   protected:
     api_syscbX() {}
   public:
-    virtual int syscb_registerCallback(SysCallback *cb, void *param = NULL)=0;
+    virtual int syscb_registerCallback(SysCallback *cb, void *param = nullptr)=0;
     virtual int syscb_deregisterCallback(SysCallback *cb)=0;
     virtual int syscb_issueCallback(int eventtype, int msg, intptr_t p1=0, intptr_t p2=0)=0;
   

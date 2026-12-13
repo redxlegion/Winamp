@@ -20,6 +20,8 @@
 #define _WA_IPC_H_
 
 #include <windows.h>
+#include <wchar.h>
+#include <string.h>
 #include <stddef.h>
 #if (_MSC_VER <= 1200)
 typedef int intptr_t;
@@ -1051,13 +1053,13 @@ typedef struct _prefsDlgRecW {
 ** void GetIniFilePath(HWND hwnd){
 **   if(SendMessageW(hwnd_winamp,WM_WA_IPC,0,IPC_GETVERSION) >= 0x2900){
 **     // this gets the string of the full ini file path
-**     lstrcpynA(ini_path,(char*)SendMessageW(hwnd_winamp,WM_WA_IPC,0,IPC_GETINIFILE),sizeof(ini_path)/sizeof(char));
+**     strncpy_s(ini_path, sizeof(ini_path)/sizeof(char), (char*)SendMessageW(hwnd_winamp,WM_WA_IPC,0,IPC_GETINIFILE), _TRUNCATE);
 **   }
 **   else{
 **   char* p = ini_path;
 **     p += GetModuleFileNameA(0,ini_path,sizeof(ini_path)/sizeof(char)) - 1;
 **     while(p && *p != '.' && p != ini_path){p = CharPrevA(ini_path,p);}
-**     lstrcpynA(p+1,"ini",sizeof(ini_path)/sizeof(char));
+**     strncpy_s(p+1, sizeof(ini_path)/sizeof(char), "ini", _TRUNCATE);
 **   }
 ** }
 */
@@ -1073,13 +1075,13 @@ typedef struct _prefsDlgRecW {
 ** void GetIniFilePath(HWND hwnd){
 **   if(SendMessageW(hwnd_winamp,WM_WA_IPC,0,IPC_GETVERSION) >= 0x5058){
 **     // this gets the string of the full ini file path
-**     lstrcpynW(ini_path,(wchar_t*)SendMessageW(hwnd_winamp,WM_WA_IPC,0,IPC_GETINIFILEW),sizeof(ini_path)/sizeof(wchar_t));
+**     wcsncpy_s(ini_path, sizeof(ini_path)/sizeof(wchar_t), (wchar_t*)SendMessageW(hwnd_winamp,WM_WA_IPC,0,IPC_GETINIFILEW), _TRUNCATE);
 **   }
 **   else{
 **   wchar_t* p = ini_path;
 **     p += GetModuleFileNameW(0,ini_path,sizeof(ini_path)/sizeof(wchar_t)) - 1;
 **     while(p && *p != '.' && p != ini_path){p = CharPrevW(ini_path,p);}
-**     lstrcpynW(p+1,L"ini",sizeof(ini_path)/sizeof(wchar_t));
+**     wcsncpy_s(p+1, sizeof(ini_path)/sizeof(wchar_t), L"ini", _TRUNCATE);
 **   }
 ** }
 **

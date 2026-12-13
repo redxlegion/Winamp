@@ -53,9 +53,9 @@ int FxDynamicMove::render(Layer *l, int _w, int _h, int *input, int tw, int th, 
 
 /*if (fx_canvas) {
   HDC dc;
-  dc = GetDC(NULL);
+  dc = GetDC(nullptr);
   BitBlt(dc, 0, 0, w, h, fx_canvas->getHDC(),0, 0, SRCCOPY);
-  ReleaseDC(NULL, dc);
+  ReleaseDC(nullptr, dc);
   }*/
 
   prepareCanvas(_w, _h);
@@ -342,9 +342,9 @@ int FxDynamicMove::render(Layer *l, int _w, int _h, int *input, int tw, int th, 
     }
   }
 
-/*HDC dc = GetDC(NULL);
+/*HDC dc = GetDC(nullptr);
 BitBlt(dc, 0, 0, w, h, fx_canvas->getHDC(),0, 0, SRCCOPY);
-ReleaseDC(NULL, dc);*/
+ReleaseDC(nullptr, dc);*/
 
   #ifndef NO_MMX
     Blenders::BLEND_MMX_END();

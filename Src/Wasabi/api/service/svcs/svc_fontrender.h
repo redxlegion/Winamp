@@ -110,7 +110,7 @@ protected:
 
 class FontRenderEnum : public SvcEnumT<svc_fontRender> {
 public:
-  FontRenderEnum(const char *_renderer_name = NULL) : renderer_name(_renderer_name) {}
+  FontRenderEnum(const char *_renderer_name = nullptr) : renderer_name(_renderer_name) {}
 protected:
   virtual int testService(svc_fontRender *svc) {
     return (svc->isNamed(renderer_name));

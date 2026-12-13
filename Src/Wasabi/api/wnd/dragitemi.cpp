@@ -4,7 +4,7 @@
 DragItemI::DragItemI(const wchar_t *_datatype, void *_data) :
 		datatype(_datatype)
 {
-	if (_data != NULL) addVoidDatum(_data);
+	if (_data != nullptr) addVoidDatum(_data);
 }
 
 void DragItemI::addVoidDatum(void *newdatum)

@@ -16,7 +16,7 @@ extern HINSTANCE hInstance;
 Guru::Guru() 
 {
 	fcount = 0;
-	txt=NULL;
+	txt=nullptr;
 	code=0;
 	intinfo=0;
 }
@@ -48,7 +48,7 @@ void Guru::spawn(SystemObject *_script, int code, const wchar_t *pub, int intinf
 	g.init(hInstance, INVALIDOSWINDOWHANDLE, TRUE);
 
 	RECT r;
-	Wasabi::Std::getViewport(&r, (POINT*)NULL);
+	Wasabi::Std::getViewport(&r, (POINT*)nullptr);
 
 	r.left = r.left + ((r.right-r.left-640)/2);
 	r.right = r.left + 640;
@@ -63,7 +63,7 @@ void Guru::spawn(SystemObject *_script, int code, const wchar_t *pub, int intinf
 #endif
 	fontInfo.bold = true;
   
-	r.bottom = r.top + c.getTextHeight(&fontInfo)* (script != NULL ? 9 : 7);
+	r.bottom = r.top + c.getTextHeight(&fontInfo)* (script != nullptr ? 9 : 7);
 
 	g.resize(&r);
 	g.setVisible(1);
@@ -77,7 +77,7 @@ void Guru::spawn(SystemObject *_script, int code, const wchar_t *pub, int intinf
 	while (!mustquit) {
 		mustquit = !GetMessage(&msg, g.gethWnd(), 0, 0);
 #ifdef WIN32
-		if (!msg.hwnd || !TranslateAccelerator(msg.hwnd, NULL, &msg)) {
+		if (!msg.hwnd || !TranslateAccelerator(msg.hwnd, nullptr, &msg)) {
 #endif
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
@@ -108,7 +108,7 @@ int Guru::onPaint(Canvas *canvas) {
 	GURU_PARENT::onPaint(canvas);
 
 	PaintBltCanvas paintcanvas;
-	if (canvas == NULL) {
+	if (canvas == nullptr) {
 		paintcanvas.beginPaint(this);
 		canvas = &paintcanvas;
 	}
@@ -140,7 +140,7 @@ int Guru::onPaint(Canvas *canvas) {
 		s.bottom=s.top+w;
 		canvas->textOutCentered(&s, t, &fontInfo);
 
-		if (script != NULL) {
+		if (script != nullptr) {
 			s.top=w*6;
 			s.bottom=s.top+w;
 			canvas->textOutCentered(&s, script->getFilename(), &fontInfo);
@@ -212,5 +212,5 @@ void Guru::timerCallback(int id) {
 
 int Guru::mustquit = 0;
 int Guru::last_iterator = -1;
-SystemObject * Guru::script = NULL;
+SystemObject * Guru::script = nullptr;
 #endif

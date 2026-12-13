@@ -7,23 +7,23 @@
 
 C_Text::C_Text(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_Text::C_Text() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_Text::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, textGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -37,11 +37,10 @@ void C_Text::C_hook(ScriptObject *object) {
   inited = 1;
 }
 
-C_Text::~C_Text() {
-}
+C_Text::~C_Text() = default;
 
 ScriptObject *C_Text::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_TEXT_PARENT::getScriptObject();
 }
 
@@ -64,13 +63,13 @@ void C_Text::setAlternateText(const wchar_t *txt)
 const wchar_t *C_Text::getText() 
 {
   ASSERT(inited);
-  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettext_id, NULL));
+  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettext_id, nullptr));
 }
 
 int C_Text::getTextWidth() 
 {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettextwidth_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettextwidth_id, nullptr));
 }
 
 void C_Text::onTextChanged(const wchar_t *newtxt) 

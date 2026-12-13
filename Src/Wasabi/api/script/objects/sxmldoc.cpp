@@ -39,18 +39,18 @@ ScriptObjectController *XmlDocScriptController::getAncestorController() { return
 
 ScriptObject *XmlDocScriptController::instantiate() {
   SXmlDoc *xd = new SXmlDoc;
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   return xd->getScriptObject();
 }
 
 void XmlDocScriptController::destroy(ScriptObject *o) {
   SXmlDoc *xd = static_cast<SXmlDoc *>(o->vcpu_getInterface(xmlDocGuid));
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   delete xd;
 }
 
 void *XmlDocScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for XmlDocs for now
+  return nullptr; // no encapsulation for XmlDocs for now
 }
 
 void XmlDocScriptController::deencapsulate(void *o) {
@@ -73,8 +73,8 @@ SXmlDoc::SXmlDoc() {
   getScriptObject()->vcpu_setInterface(xmlDocGuid, (void *)static_cast<SXmlDoc *>(this));
   getScriptObject()->vcpu_setClassName(L"XmlDoc");
   getScriptObject()->vcpu_setController(xmlDocController);
-  filename = NULL;
-  myXmlParser = NULL;
+  filename = nullptr;
+  myXmlParser = nullptr;
 }
 
 SXmlDoc::~SXmlDoc() {
@@ -106,7 +106,7 @@ myXmlParser->xmlreader_registerCallback(L"WasabiXML\fbrowserQuickLinks", &myXmlP
 
 void SXmlDoc::createParser()
 {
-	if (myXmlParser != NULL) return;
+	if (myXmlParser != nullptr) return;
 
 	myXmlParserCallback.parent = this;
 
@@ -132,7 +132,7 @@ void SXmlDoc::destroyParser()
 	myXmlParser->xmlreader_unregisterCallback(&myXmlParserCallback);
 	myXmlParser->xmlreader_close();
 	myXmlParserFactory->releaseInterface(myXmlParser);
-	myXmlParser = NULL;
+	myXmlParser = nullptr;
 }
 
 // ParserCallbacks

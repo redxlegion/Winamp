@@ -16,6 +16,24 @@
 #include <io.h>
 #endif
 
+/*
+  The standard cursor ids.  They are the Win32 resource ids, so that the
+  same values work on both platforms.
+*/
+#define WASABI_CURSOR_ARROW       32512
+#define WASABI_CURSOR_IBEAM       32513
+#define WASABI_CURSOR_WAIT        32514
+#define WASABI_CURSOR_CROSS       32515
+#define WASABI_CURSOR_UPARROW     32516
+#define WASABI_CURSOR_SIZENWSE    32517
+#define WASABI_CURSOR_SIZENESW    32518
+#define WASABI_CURSOR_SIZEWE      32519
+#define WASABI_CURSOR_SIZENS      32520
+#define WASABI_CURSOR_SIZEALL     32521
+#define WASABI_CURSOR_NO          32522
+#define WASABI_CURSOR_HAND        32649
+#define WASABI_CURSOR_APPSTARTING 32650
+
 #if defined(_MSC_VER)	// msvc
 # define WASABIDLLEXPORT __declspec(dllexport)
 # if _MSC_VER >= 1100

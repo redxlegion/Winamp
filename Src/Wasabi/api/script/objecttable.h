@@ -92,7 +92,7 @@ class ObjectTable {
   static void unloadExternalClasses(); // unload external classes
   static void loadExternalClasses(); // reload external classes
 
-  static int registerClass(ScriptObjectController *c, waServiceFactory *sf = NULL); // returns classid. ancestorclass = 0 = Object
+  static int registerClass(ScriptObjectController *c, waServiceFactory *sf = nullptr); // returns classid. ancestorclass = 0 = Object
 
 //    static void instantiate(ScriptObject *o, int classid);
   static int addrefDLF(VCPUdlfEntry *dlf, int id);

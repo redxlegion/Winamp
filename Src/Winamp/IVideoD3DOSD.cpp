@@ -1,4 +1,5 @@
 #include "main.h"
+#include <wchar.h>
 #include "IVideoD3DOSD.h"
 #include "resource.h"
 
@@ -525,7 +526,7 @@ void IVideoD3DOSD::DrawOSD(IDirect3DDevice9 * device)
 				if (now - then > 250)  // slow it down so people can read it.
 				{
 					static int charCount = 2; // start with the first char + 1 for null
-					lstrcpynW(displayTitle,marqueeTitleSrc,charCount);
+					wcsncpy_s(displayTitle, charCount, marqueeTitleSrc, _TRUNCATE);
 					charCount++;
 					if (charCount > lstrlenW(marqueeTitleSrc))
 						charCount = lstrlenW(FileTitle);

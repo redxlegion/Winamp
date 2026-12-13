@@ -248,21 +248,21 @@ GUID XuiMenuScriptController::getClassGuid() {
 // This method creates and returns a new script class instance.
 ScriptObject *XuiMenuScriptController::instantiate() {
   XuiMenu*_pObj = new XuiMenu();
-  ASSERT(_pObj != NULL);
+  ASSERT(_pObj != nullptr);
   return _pObj->XuiMenuScriptObject::getScriptObject();
 }
 
 // This method deletes a given script class instance.
 void XuiMenuScriptController::destroy(ScriptObject *o) {
   XuiMenu*_pObj = static_cast<XuiMenu*>(o->vcpu_getInterface(XuiMenuScriptGuid));
-  ASSERT(_pObj != NULL);
+  ASSERT(_pObj != nullptr);
   delete _pObj;
 }
 
 // This method returns an encapsulated interface for the given instance.
 void *XuiMenuScriptController::encapsulate(ScriptObject *o) {
   // No automatic encapsulation
-  return NULL;
+  return nullptr;
 }
 
 // This method frees a previously encapsulated interface.

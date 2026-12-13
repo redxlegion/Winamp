@@ -12,7 +12,14 @@ static HANDLE ReadFromFile(LPCWSTR pszImage, DWORD *size, HANDLE *hres)
 	*size = 0;
 	if (INVALID_HANDLE_VALUE != hFile)
 	{
-		*size = GetFileSize(hFile, NULL);
+		/*
+		  The size of the file is asked with the new way of it, for the
+		  old one has been taken away and cannot tell of more than the
+		  four gigabytes of a file.
+		*/
+		LARGE_INTEGER length;
+		length.QuadPart = 0;
+		*size = GetFileSizeEx(hFile, &length) ? (DWORD)length.QuadPart : INVALID_FILE_SIZE;
 		if (INVALID_FILE_SIZE != *size)
 		{
 			hmem = HeapAlloc(GetProcessHeap(), 0, *size);

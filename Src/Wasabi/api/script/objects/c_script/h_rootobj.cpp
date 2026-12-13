@@ -5,13 +5,13 @@
 
 H_RootObject::H_RootObject(ScriptObject *o) {
   inited = 0;
-  me = NULL;
+  me = nullptr;
   H_hook(o);
 }
 
 H_RootObject::H_RootObject() {
   inited = 0;
-  me = NULL;
+  me = nullptr;
 }
 
 void H_RootObject::H_hook(ScriptObject *o) {

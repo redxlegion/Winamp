@@ -42,7 +42,7 @@ ARGB32 *SolidImage::genImage(const wchar_t *desc, int *has_alpha, int *w, int *h
 	if (_w == 0) _w = 1;
 	int _h = params->getItemValueInt(L"h", 1);
 	if (_h == 0) _h = 1;
-	if (_w <= 0 || _h <= 0) return NULL;
+	if (_w <= 0 || _h <= 0) return nullptr;
 	ARGB32 color = _byteswap_ulong(WASABI_API_SKIN->parse(params->getItemValue(L"color"), L"color") << 8);
 
 	unsigned int alpha = params->getItemValueInt(L"alpha", 255); 

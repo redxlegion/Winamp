@@ -34,7 +34,7 @@ ScriptBrowserWnd::~ScriptBrowserWnd()
 {
 
 	if (WASABI_API_MAKI->maki_getObjectAtom(MAIN_BROWSER_ATOM_NAME) == getScriptObject())
-		WASABI_API_MAKI->maki_setObjectAtom(MAIN_BROWSER_ATOM_NAME, NULL);
+		WASABI_API_MAKI->maki_setObjectAtom(MAIN_BROWSER_ATOM_NAME, nullptr);
 }
 
 int ScriptBrowserWnd::setXuiParam(int xuihandle, int xmlattributeid, const wchar_t *xmlattributename, const wchar_t *value)
@@ -84,7 +84,7 @@ void ScriptBrowserWnd::setMainMB(int m)
 		WASABI_API_MAKI->maki_setObjectAtom(MAIN_BROWSER_ATOM_NAME, getScriptObject());
 	else
 		if (WASABI_API_MAKI->maki_getObjectAtom(MAIN_BROWSER_ATOM_NAME) == getScriptObject())
-			WASABI_API_MAKI->maki_setObjectAtom(MAIN_BROWSER_ATOM_NAME, NULL);
+			WASABI_API_MAKI->maki_setObjectAtom(MAIN_BROWSER_ATOM_NAME, nullptr);
 }
 
 void ScriptBrowserWnd::setUrl(const wchar_t *url)
@@ -209,20 +209,20 @@ function_descriptor_struct BrowserScriptController::exportedFunction[] = {
 ScriptObject *BrowserScriptController::instantiate()
 {
 	ScriptBrowserWnd *sb = new ScriptBrowserWnd;
-	ASSERT(sb != NULL);
+	ASSERT(sb != nullptr);
 	return sb->getScriptObject();
 }
 
 void BrowserScriptController::destroy(ScriptObject *o)
 {
 	ScriptBrowserWnd *sb = static_cast<ScriptBrowserWnd *>(o->vcpu_getInterface(browserGuid));
-	ASSERT(sb != NULL);
+	ASSERT(sb != nullptr);
 	delete sb;
 }
 
 void *BrowserScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for browsers yet
+	return nullptr; // no encapsulation for browsers yet
 }
 
 void BrowserScriptController::deencapsulate(void *o)

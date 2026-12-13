@@ -2,6 +2,24 @@
 #include <api/timer/api_timer.h>
 #include <api/timer/timerclient.h>
 
+/*
+  Takes the token that was handed out for the given timer id out of the
+  map, so that the map is looked at only once.
+*/
+bool TimerClientI::takeToken(intptr_t id, TimerToken *token)
+{
+	for (TokenMap::iterator it = tokens.begin(); it != tokens.end(); ++it)
+	{
+		if (it->second == id)
+		{
+			if (token) *token = it->first;
+			tokens.erase(it);
+			return true;
+		}
+	}
+	return false;
+}
+
 #define CBCLASS TimerClientI
 START_DISPATCH;
 // this one doesn't map directly so that we can catch deferredcb timers
@@ -26,11 +44,8 @@ TimerClientI::~TimerClientI()
 	if (cbs.getNumItems() > 0)
 	{
 		TimerToken token;
-		if (tokens.reverseGetItem(DEFERREDCB_TIMERID, &token)) // TODO: it would be nice to have a combo get/del, so we don't have to search twice
-		{
+		if (takeToken(DEFERREDCB_TIMERID, &token))
 			WASABI_API_TIMER->timer_remove(this, token);
-			tokens.delItem(token);
-		}
 	}
 	cbs.deleteAll();
 }
@@ -41,18 +56,15 @@ int TimerClientI::timerclient_setTimer(intptr_t id, int ms)
 	ASSERTPR(id > 0, "A timer id cannot be <= 0");
 	ASSERTPR(id != DEFERREDCB_TIMERID, "please chose another timer id");
 	TimerToken token = WASABI_API_TIMER->timer_add(this, id, ms);
-	tokens.addItem(token, id);
+	tokens[token] = id;
 	return 1;
 }
 
 int TimerClientI::timerclient_killTimer(intptr_t id)
 {
 	TimerToken token;
-	if (tokens.reverseGetItem(id, &token)) // TODO: it would be nice to have a combo get/del, so we don't have to search twice
-	{
+	if (takeToken(id, &token))
 		WASABI_API_TIMER->timer_remove(this, token);
-		tokens.delItem(token);
-	}
 	return 1;
 }
 
@@ -74,7 +86,7 @@ void TimerClientI::timerclient_postDeferredCallback(intptr_t param1, intptr_t pa
 	c->param2 = param2;
 	cbs.addItem(c);
 	TimerToken token = WASABI_API_TIMER->timer_add(this, DEFERREDCB_TIMERID, MAX(1, mindelay));
-	tokens.addItem(token, DEFERREDCB_TIMERID);
+	tokens[token] = DEFERREDCB_TIMERID;
 }
 
 void TimerClientI::timerclient_handleDeferredCallback(TimerToken token)
@@ -88,8 +100,10 @@ void TimerClientI::timerclient_handleDeferredCallback(TimerToken token)
 #else
 	intptr_t id;
 #endif
-	if (tokens.getItem(token, &id))
+	TokenMap::iterator it = tokens.find(token);
+	if (it != tokens.end())
 	{
+		id = it->second;
 		timerclient_timerCallback((int)id);
 
 		// process our deferred cb id

@@ -1,4 +1,5 @@
 #include "main.h"
+#include <wchar.h>
 #include "ExplorerFindFile.h"
 
 ExplorerFindFile::ExplorerFindFile()
@@ -28,7 +29,7 @@ BOOL ExplorerFindFile::AddFile( wchar_t *file )
 
 		// doing this to handle zip:// entries where there is a valid file
 		// path included in the entry so extract it (from FFOD plugin code)
-		lstrcpynW( param, file, 7 );
+		wcsncpy_s(param, 7, file, _TRUNCATE);
 		if ( !lstrcmpiW( param, L"zip://" ) )
 		{
 			file += 6;
@@ -69,7 +70,7 @@ BOOL ExplorerFindFile::AddFile( wchar_t *file )
 		}
 
 		// and now get the folder path of the file
-		lstrcpynW( folder, file, MAX_PATH );
+		wcsncpy_s(folder, MAX_PATH, file, _TRUNCATE);
 
 		if ( PathIsRelativeW( folder ) )
 		{
@@ -80,7 +81,7 @@ BOOL ExplorerFindFile::AddFile( wchar_t *file )
 			PathCombineW( szTemp2, szTemp, folder );
 			PathCanonicalizeW( folder, szTemp2 );
 			// and once calculated then we copy the file back
-			lstrcpynW( file, folder, MAX_PATH );
+			wcsncpy_s(file, MAX_PATH, folder, _TRUNCATE);
 		}
 
 		PathRemoveFileSpecW( folder );

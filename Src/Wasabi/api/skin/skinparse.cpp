@@ -163,8 +163,8 @@ void SkinParser::initialize()
 void SkinParser::shutdown()
 {
 	skinXML.unregisterCallback((void*)xmlReaderCallback);
-	delete guiTree; guiTree = NULL;
-	delete xuiCache; xuiCache = NULL;
+	delete guiTree; guiTree = nullptr;
+	delete xuiCache; xuiCache = nullptr;
 }
 
 #ifdef WASABI_COMPILE_WNDMGR
@@ -207,7 +207,7 @@ int SkinParser::loadContainers(const wchar_t *skin)
 	instantiatinggroup = 0;
 	transcientcontainer = 0;
 	inContainer = inLayout = 0;
-	curGroup = NULL;
+	curGroup = nullptr;
 	recording_container = 0;
 	recording_groupdef = 0;
 	inElements = inGroup = inGroupDef = inAccelerators = inStringTable = 0;
@@ -281,7 +281,7 @@ int SkinParser::loadContainers(const wchar_t *skin)
 	WASABI_API_CONFIG->setStringPrivate(L"last_skin", Skin::getSkinName());
 #endif
 
-	ASSERT(tha != NULL);
+	ASSERT(tha != nullptr);
 	SkinElementsMgr::onAfterLoadingSkinElements();
 	GammaMgr::onAfterLoadingGammaGroups();
 
@@ -325,11 +325,11 @@ int SkinParser::getSkinRect(RECT *r, ifc_window *exclude)
 {
 	if (!r) return 0;
 	ZERO(*r);
-	Container *cexcluded = NULL;
-	if (exclude != NULL)
+	Container *cexcluded = nullptr;
+	if (exclude != nullptr)
 	{
 		Layout *l = static_cast<Layout *>(exclude->getDesktopParent());
-		if (l != NULL) cexcluded = l->getParentContainer();
+		if (l != nullptr) cexcluded = l->getParentContainer();
 	}
 	int x = 99999, y = 99999, x2 = -1, y2 = -1;
 	int l = getNumContainers();
@@ -374,7 +374,7 @@ void SkinParser::loadScriptXml(const wchar_t *filename, int scriptid)
 	staticloading = 1;
 	recording_container = 0;
 	recording_groupdef = 0;
-	curGroup = NULL;
+	curGroup = nullptr;
 	inElements = inGroup = inGroupDef = inAccelerators = inStringTable = 0;
 	scriptId = scriptid;
 
@@ -414,7 +414,7 @@ void SkinParser::loadScriptXml(const wchar_t *filename, int scriptid)
 // do not forget to popParserState(); before returning
 Container *SkinParser::loadContainerForWindowHolder(const wchar_t *groupid, GUID g, int initit, int transcient, const wchar_t *containerid, int container_flag)
 {
-	ASSERTPR((g == INVALID_GUID || groupid == NULL) && (g != INVALID_GUID || groupid != NULL), "sorry, one or the other, indulge aristotle");
+	ASSERTPR((g == INVALID_GUID || groupid == nullptr) && (g != INVALID_GUID || groupid != nullptr), "sorry, one or the other, indulge aristotle");
 	pushParserState();
 	allowscripts = 1;
 	instantiatinggroup = 0;
@@ -422,44 +422,44 @@ Container *SkinParser::loadContainerForWindowHolder(const wchar_t *groupid, GUID
 	staticloading = 0;
 	recording_container = 0;
 	recording_groupdef = 0;
-	curContainer = NULL;
-	lastCreatedContainer = NULL;
-	curGroup = NULL;
+	curContainer = nullptr;
+	lastCreatedContainer = nullptr;
+	curGroup = nullptr;
 	inContainer = inLayout = inElements = inGroup = inGroupDef = inAccelerators = inStringTable = 0;
 	scriptId = -1; //WASABI_API_PALETTE->getSkinPartIterator();
-	SkinItem *found = NULL;
-	SkinItem *generic = NULL;
+	SkinItem *found = nullptr;
+	SkinItem *generic = nullptr;
 
-	for (int i = guiTree->getNumObject(XML_TAG_CONTAINER) - 1;i >= 0 && found == NULL;i--)
+	for (int i = guiTree->getNumObject(XML_TAG_CONTAINER) - 1;i >= 0 && found == nullptr;i--)
 	{
 		SkinItem *item = guiTree->getObject(XML_TAG_CONTAINER, i);
-		if (item == NULL) continue;
+		if (item == nullptr) continue;
 		ifc_xmlreaderparams *par = item->getParams();
 		if (!par) continue;
 
 		if (g != INVALID_GUID)
 		{
-			for (size_t j = 0;found == NULL && j != par->getNbItems();j++)
+			for (size_t j = 0;found == nullptr && j != par->getNbItems();j++)
 			{
 				const wchar_t *p = par->getItemName(j);
 				if (!WCSICMP(p, L"component") || !WCSICMP(p, L"hold"))
 				{
 					ParamParser pp(par->getItemValue(j));
-					if (pp.hasGuid(g) && found == NULL)
+					if (pp.hasGuid(g) && found == nullptr)
 					{
 						found = item;
 						break;
 					}
-					if (generic == NULL && (pp.hasGuid(GENERIC_GUID) || pp.hasString(L"@ALL@")))
+					if (generic == nullptr && (pp.hasGuid(GENERIC_GUID) || pp.hasString(L"@ALL@")))
 					{
 						generic = item;
 					}
 				}
 			}
 		}
-		else if (groupid != NULL)
+		else if (groupid != nullptr)
 		{
-			for (size_t j = 0;j != par->getNbItems() && found == NULL;j++)
+			for (size_t j = 0;j != par->getNbItems() && found == nullptr;j++)
 			{
 				const wchar_t *p = par->getItemName(j);
 				if (!WCSICMP(p, L"hold"))
@@ -479,18 +479,18 @@ Container *SkinParser::loadContainerForWindowHolder(const wchar_t *groupid, GUID
 		}
 	}
 
-	if (found == NULL && generic == NULL)
+	if (found == nullptr && generic == nullptr)
 	{
 		popParserState();
-		return NULL;
+		return nullptr;
 	}
 
 	if (!found)
 	{
-		if (containerid != NULL)
+		if (containerid != nullptr)
 		{
 			SkinItem *item = guiTree->getContainerById(containerid);
-			if (item != NULL)
+			if (item != nullptr)
 			{
 				Container *c = instantiateDynamicContainer(item, initit);
 				popParserState();
@@ -499,11 +499,11 @@ Container *SkinParser::loadContainerForWindowHolder(const wchar_t *groupid, GUID
 		}
 		else
 		{
-			if (container_flag != 0) return NULL;
+			if (container_flag != 0) return nullptr;
 		}
 	}
 
-	Container *c = instantiateDynamicContainer(found != NULL ? found : generic, initit);
+	Container *c = instantiateDynamicContainer(found != nullptr ? found : generic, initit);
 	popParserState();
 	return c;
 }
@@ -548,14 +548,14 @@ Container *SkinParser::newDynamicContainer(const wchar_t *containerid, int trans
 	staticloading = 0;
 	recording_container = 0;
 	recording_groupdef = 0;
-	curContainer = NULL;
-	lastCreatedContainer = NULL;
-	curGroup = NULL;
+	curContainer = nullptr;
+	lastCreatedContainer = nullptr;
+	curGroup = nullptr;
 	inContainer = inLayout = inElements = inGroup = inGroupDef = inAccelerators = inStringTable = 0;
 	scriptId = WASABI_API_PALETTE->getSkinPartIterator();
-	SkinItem *found = NULL;
+	SkinItem *found = nullptr;
 
-	for (int i = guiTree->getNumObject(XML_TAG_CONTAINER) - 1;i >= 0 && found == NULL;i--)
+	for (int i = guiTree->getNumObject(XML_TAG_CONTAINER) - 1;i >= 0 && found == nullptr;i--)
 	{
 		SkinItem *item = guiTree->getObject(XML_TAG_CONTAINER, i);
 		ifc_xmlreaderparams *par = item->getParams();
@@ -568,8 +568,8 @@ Container *SkinParser::newDynamicContainer(const wchar_t *containerid, int trans
 		}
 	}
 
-	Container *c = NULL;
-	if (found != NULL)
+	Container *c = nullptr;
+	if (found != nullptr)
 		c = instantiateDynamicContainer(found);
 
 	popParserState();
@@ -582,7 +582,7 @@ Container *SkinParser::newDynamicContainer(const wchar_t *containerid, int trans
 // do not forget to popParserState(); before returning
 void SkinParser::fillGroup(Group *group, const wchar_t *groupid, SkinItem *specific_item, int params_only, int no_params, int scripts_enabled)
 {
-	ASSERT(group != NULL);
+	ASSERT(group != nullptr);
 	pushParserState();
 
 	instantiatinggroup = 1;
@@ -595,15 +595,15 @@ void SkinParser::fillGroup(Group *group, const wchar_t *groupid, SkinItem *speci
 	staticloading = 0;
 	recording_container = 0;
 	recording_groupdef = 0;
-	lastCreatedGroup = NULL;
+	lastCreatedGroup = nullptr;
 	scriptId = group->getSkinPartId();
-	SkinItem *found = NULL;
+	SkinItem *found = nullptr;
 
 	PtrList<ifc_xmlreaderparams> ancestor_param_list;
 
-	found = specific_item == NULL ? guiTree->getGroupDef(groupid) : specific_item;
+	found = specific_item == nullptr ? guiTree->getGroupDef(groupid) : specific_item;
 
-	if (found == NULL)
+	if (found == nullptr)
 	{
 		popParserState();
 		return ;
@@ -633,7 +633,7 @@ GuiObject *SkinParser::newDynamicGroup(const wchar_t *groupid, int grouptype, Sk
 	int islayoutgroup = (grouptype == GROUP_LAYOUTGROUP);
 #endif
 
-	Group *r = NULL;
+	Group *r = nullptr;
 #ifdef WASABI_COMPILE_CONFIG
 	if (!iscfggroup)
 	{
@@ -645,7 +645,7 @@ GuiObject *SkinParser::newDynamicGroup(const wchar_t *groupid, int grouptype, Sk
 		{
 			Layout *l = new Layout;
 			r = l;
-			l->setParentContainer(NULL);
+			l->setParentContainer(nullptr);
 		}
 #else // wndmgr
 		r = new Group;
@@ -659,14 +659,14 @@ GuiObject *SkinParser::newDynamicGroup(const wchar_t *groupid, int grouptype, Sk
 
 	r->setSkinPartId(specific_scriptid > -1 ? specific_scriptid : WASABI_API_PALETTE->getSkinPartIterator());
 
-	if (r != NULL)
+	if (r != nullptr)
 	{
 		r->setXmlParam(L"id", groupid);
 		r->setGroupContent(groupid, specific_item, scripts_enabled);
 		fillGroup(r, groupid, specific_item, 1, 0, scripts_enabled);
 		return r->getGuiObject();
 	}
-	return NULL;
+	return nullptr;
 }
 
 void SkinParser::pushParserState()
@@ -698,7 +698,7 @@ void SkinParser::popParserState()
 	ASSERT(statusstack.getNumItems() > 0);
 	parser_status *p = statusstack.enumItem(statusstack.getNumItems() - 1);
 	statusstack.removeByPos(statusstack.getNumItems() - 1);
-	ASSERT(p != NULL);
+	ASSERT(p != nullptr);
 #ifdef WASABI_COMPILE_WNDMGR
 	curContainer = p->curContainer;
 	curLayout = p->curLayout;
@@ -727,7 +727,7 @@ Container *SkinParser::getContainer(const wchar_t *id)
 	for (int i = 0;i < containers.getNumItems();i++)
 		if (!WCSICMP(id, containers.enumItem(i)->getId()))
 			return containers.enumItem(i);
-	return NULL;
+	return nullptr;
 }
 
 Layout *SkinParser::getLayout(const wchar_t *contlay)
@@ -745,7 +745,7 @@ Layout *SkinParser::getLayout(const wchar_t *contlay)
 			}
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 int SkinParser::script_getNumContainers()
@@ -775,7 +775,7 @@ Container *SkinParser::script_getContainer(const wchar_t *id)
 				return containers.enumItem(i);
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 void SkinParser::componentToggled(GUID *g, int visible)
@@ -874,7 +874,7 @@ GUID *SkinParser::getComponentGuid(const wchar_t *id)
 {
 	static GUID g;
 	g = nsGUID::fromCharW(id);
-	if (g == INVALID_GUID) return NULL;
+	if (g == INVALID_GUID) return nullptr;
 	return &g;
 }
 
@@ -915,7 +915,7 @@ int SkinParser::parseGroupInheritance(const wchar_t *str)
 
 ARGB32 SkinParser::parseColor(const wchar_t *color, int *error)
 {
-	if (color == NULL || *color == '\0') { if (error) *error = 1; return COLOR_ERROR; }
+	if (color == nullptr || *color == '\0') { if (error) *error = 1; return COLOR_ERROR; }
 	if (!WCSICMP(color, L"white")) return COLOR_WHITE;
 	if (!WCSICMP(color, L"black")) return COLOR_BLACK;
 	if (wcschr(color, ','))
@@ -936,7 +936,7 @@ ARGB32 SkinParser::parseColor(const wchar_t *color, int *error)
 
 ARGB32 SkinParser::parseColorAlpha(const wchar_t *color)
 {
-	if (color == NULL || *color == '\0') return COLOR_BLACKA;
+	if (color == nullptr || *color == '\0') return COLOR_BLACKA;
 	if (!WCSICMP(color, L"white")) return COLOR_WHITEA;
 	if (!WCSICMP(color, L"black")) return COLOR_BLACKA;
 	if (wcschr(color, ','))
@@ -997,12 +997,12 @@ void SkinParser::showContainer(const wchar_t *id, int show)
 int SkinParser::getAction(const wchar_t *action, const wchar_t **name)
 {
 	//CT> this should be a binary search for more efficiency
-	if (name != NULL) *name = NULL;
+	if (name != nullptr) *name = nullptr;
 	int a = actionlist.getId(action);
 	if (a == -1) return ACTION_NONE;
 
 	// these strings are for accessibility when no text has been assigned to the control that triggers these actions
-	if (name != NULL)
+	if (name != nullptr)
 	{
 		switch (a)
 		{
@@ -1147,22 +1147,22 @@ void SkinParser::parseGroup(SkinItem *groupitem, PtrList<ifc_xmlreaderparams> *a
 
 	int inheritance_flags = parseGroupInheritance(ic);
 	int inherit_params = 1;
-	if (ip != NULL && *ip != 0) inherit_params = WTOI(ip);
+	if (ip != nullptr && *ip != 0) inherit_params = WTOI(ip);
 	if ((og && *og) && (!ic || !*ic)) inheritance_flags = GROUP_INHERIT_ALLCONTENT;
 
 	if (inherit_params) inheritance_flags |= GROUP_INHERIT_PARAMS;
 
-	if (WCSCASEEQLSAFE(og, groupid)) og = NULL;
+	if (WCSCASEEQLSAFE(og, groupid)) og = nullptr;
 
 
 	if (inheritance_flags != GROUP_INHERIT_NOTHING)
 	{
-		SkinItem *prior_item = NULL;
-		if (og != NULL && *og)
+		SkinItem *prior_item = nullptr;
+		if (og != nullptr && *og)
 			prior_item = guiTree->getGroupDef(og);
 		else
 			prior_item = guiTree->getGroupDefAncestor(groupitem);
-		if (prior_item != NULL)
+		if (prior_item != nullptr)
 			parseGroup(prior_item, ancestor_param_list, params_only, inheritance_flags);
 	}
 
@@ -1195,9 +1195,9 @@ void SkinParser::parseGroup(SkinItem *groupitem, PtrList<ifc_xmlreaderparams> *a
 
 void SkinParser::_onXmlStartElement(int object_type, const wchar_t *object_name, ifc_xmlreaderparams *params)
 {
-	GuiObject *g = NULL;                                // We'll need to build a GUI object
-	XmlObject *x = NULL;
-	Group *g_group = NULL;
+	GuiObject *g = nullptr;                                // We'll need to build a GUI object
+	XmlObject *x = nullptr;
+	Group *g_group = nullptr;
 
 	if (object_type == XML_TAG_UNKNOWN)
 	{
@@ -1279,7 +1279,7 @@ void SkinParser::_onXmlStartElement(int object_type, const wchar_t *object_name,
 						Script::setScriptParam(vcpuid, params->getItemValue(L"param"));
 						Script::setParentGroup(vcpuid, curGroup);
 						Script::setSkinPartId(vcpuid, scriptId);
-						if (curGroup != NULL)
+						if (curGroup != nullptr)
 							curGroup->addScript(vcpuid);
 						else // todo: schedule this for the end of skinparse, after all layouts are inited
 							SOM::getSystemObjectByScriptId(vcpuid)->onLoad();
@@ -1321,22 +1321,22 @@ void SkinParser::_onXmlStartElement(int object_type, const wchar_t *object_name,
 #endif
 			else if (object_type != XML_TAG_UNKNOWN)
 			{
-				g = NULL;
+				g = nullptr;
 			}
 			else
 			{
 				SkinItem *item = guiTree->getXuiGroupDef(object_name);
-				if (item != NULL)
+				if (item != nullptr)
 				{
 					Group *old = curGroup;
-					const wchar_t *grpid = NULL;
-					if (item->getParams() != NULL)
+					const wchar_t *grpid = nullptr;
+					if (item->getParams() != nullptr)
 						grpid = item->getParams()->getItemValue(L"id");
-					GuiObject *newgrp = NULL;
-					if (grpid == NULL)
+					GuiObject *newgrp = nullptr;
+					if (grpid == nullptr)
 						newgrp = newDynamicGroup(params->getItemValue(L"id"), GROUP_GROUP, item);
 					else
-						newgrp = newDynamicGroup(grpid, GROUP_GROUP, NULL, -1, allowscripts);
+						newgrp = newDynamicGroup(grpid, GROUP_GROUP, nullptr, -1, allowscripts);
 					if (newgrp)
 					{
 						x = static_cast<XmlObject *>(newgrp->guiobject_getScriptObject()->vcpu_getInterface(xmlObjectGuid));
@@ -1425,7 +1425,7 @@ void SkinParser::_onXmlStartElement(int object_type, const wchar_t *object_name,
 void SkinParser::_onXmlEndElement(int object_type, const wchar_t *name)
 {
 	if (recording_container || recording_groupdef)
-		guiTree->addItem(object_type, name, NULL, scriptId, includepath);
+		guiTree->addItem(object_type, name, nullptr, scriptId, includepath);
 
 	if (object_type == XML_TAG_GROUPDEF)
 	{
@@ -1435,7 +1435,7 @@ void SkinParser::_onXmlEndElement(int object_type, const wchar_t *name)
 		if (recording_groupdef < 0) recording_groupdef = 0;
 		inGroup = 0;
 		inGroupDef--;
-		curGroup = NULL;
+		curGroup = nullptr;
 	}
 
 #ifdef WASABI_COMPILE_WNDMGR
@@ -1446,13 +1446,13 @@ void SkinParser::_onXmlEndElement(int object_type, const wchar_t *name)
 			//if (!curContainer->isDynamic()) containers.addItem(curContainer); //FG>script
 			//containers.addItem(curContainer);
 			lastCreatedContainer = curContainer;
-			curContainer = NULL;
+			curContainer = nullptr;
 			inContainer = 0;
 		}
 		recording_container = 0;
 		if (recording_groupdef)
 		{
-			WASABI_API_WNDMGR->messageBox(L"container closed but group still open, closing group", L"error in xml data", 0, NULL, NULL);
+			WASABI_API_WNDMGR->messageBox(L"container closed but group still open, closing group", L"error in xml data", 0, nullptr, nullptr);
 			recording_groupdef = 0;
 		}
 	}
@@ -1474,9 +1474,9 @@ void SkinParser::_onXmlEndElement(int object_type, const wchar_t *name)
 		curLayout->init(hInstance, curLayout->getCustomOwner() ? curLayout->getCustomOwner()->gethWnd() : Main::gethWnd(), TRUE);
 #endif
 		curLayout->getGuiObject()->guiobject_onStartup();
-		curLayout = NULL;
+		curLayout = nullptr;
 		inLayout = 0;
-		curGroup = NULL;
+		curGroup = nullptr;
 	}
 #endif
 
@@ -1606,21 +1606,21 @@ const wchar_t *SkinParser::getXmlRootPath()
 const wchar_t *SkinParser::getCurrentContainerId()
 {
 	if (curContainer) return curContainer->getId();
-	return NULL;
+	return nullptr;
 }
 
 const wchar_t *SkinParser::getCurrentGroupId()
 {
 	if (curGroup) return curGroup->getGuiObject()->guiobject_getId();
-	return NULL;
+	return nullptr;
 }
 #endif
 
 GuiObject *SkinParser::createExternalGuiObject(const wchar_t *object_name, XmlObject **x, ifc_xmlreaderparams *params)
 {
-	svc_xuiObject *svc = NULL;
+	svc_xuiObject *svc = nullptr;
 	waServiceFactory *sf = xuiCache->findServiceFactory(object_name);
-	if (sf != NULL)
+	if (sf != nullptr)
 		svc = castService<svc_xuiObject>(sf, FALSE);
 	else
 	{
@@ -1628,18 +1628,18 @@ GuiObject *SkinParser::createExternalGuiObject(const wchar_t *object_name, XmlOb
 		svc = xose.getNext(FALSE);
 		sf = xose.getLastFactory();
 	}
-	if (svc != NULL)
+	if (svc != nullptr)
 	{
 		GuiObject *go = svc->instantiate(object_name, params);
-		if (!go) return NULL;
+		if (!go) return nullptr;
 		go->guiobject_setXuiService(svc);
 		go->guiobject_setXuiServiceFactory(sf);
 		ScriptObject *so = go->guiobject_getScriptObject();
-		ASSERTPR(so != NULL, "tell francis to fix scriptobjectless xuiobjects");
+		ASSERTPR(so != nullptr, "tell francis to fix scriptobjectless xuiobjects");
 		if (x) *x = static_cast<XmlObject *>(so->vcpu_getInterface(xmlObjectGuid));
 		return go;
 	}
-	return NULL;
+	return nullptr;
 }
 
 void SkinParser::destroyGuiObject(GuiObject *o)
@@ -1648,9 +1648,9 @@ void SkinParser::destroyGuiObject(GuiObject *o)
 	if (!svc)
 	{
 		ScriptObject *so = o->guiobject_getScriptObject();
-		ASSERT(so != NULL);
+		ASSERT(so != nullptr);
 		GuiObjectWnd *go = static_cast<GuiObjectWnd *>(so->vcpu_getInterface(guiObjectWndGuid));
-		ASSERT(go != NULL);
+		ASSERT(go != nullptr);
 		delete go;
 	}
 	else
@@ -1668,7 +1668,7 @@ void SkinParser::focusFirst()
 	for (int j = 0;j < containers.getfor()->getNumLayouts();j++)
 	{
 		Layout *l = containers.getfor()->enumLayout(j);
-		if (l != NULL && l->isVisible())
+		if (l != nullptr && l->isVisible())
 		{
 			l->setFocus();
 			return ;
@@ -1704,19 +1704,19 @@ void SkinParser::emmergencyReloadDefaultSkin()
 GuiObject *SkinParser::xui_new(const wchar_t *classname)
 {
 	SkinItem *item = guiTree->getXuiGroupDef(classname);
-	if (item != NULL)
+	if (item != nullptr)
 	{
 		Group *old = curGroup;
-		const wchar_t *grpid = NULL;
-		if (item->getParams() != NULL)
+		const wchar_t *grpid = nullptr;
+		if (item->getParams() != nullptr)
 			grpid = item->getParams()->getItemValue(L"id");
-		GuiObject *newgrp = NULL;
-		if (grpid != NULL)
+		GuiObject *newgrp = nullptr;
+		if (grpid != nullptr)
 			newgrp = newDynamicGroup(grpid, GROUP_GROUP);
 		curGroup = old;
-		if (newgrp != NULL) return newgrp;
+		if (newgrp != nullptr) return newgrp;
 	}
-	return createExternalGuiObject(classname, NULL, NULL);
+	return createExternalGuiObject(classname, nullptr, nullptr);
 }
 
 void SkinParser::xui_delete(GuiObject *o)
@@ -1764,7 +1764,7 @@ Layout *SkinParser::getMainLayout()
 	if (!c->isMainContainer()) continue;
 	return c->enumLayout(0);
 	endfor;
-	return NULL;
+	return nullptr;
 }
 
 /*
@@ -1804,7 +1804,7 @@ int SkinParser::staticloading = 0;
 PtrList<parser_status> SkinParser::statusstack;
 int SkinParser::instantiatinggroup = 0;
 int SkinParser::allowscripts = 0;
-skin_xmlreaderparams *SkinParser::groupparams = NULL;
+skin_xmlreaderparams *SkinParser::groupparams = nullptr;
 PtrListQuickSorted<xml_tag, XmlTagComp> SkinParser::quickxmltaglist;
 double SkinParser::skinversion = 0.0;
 

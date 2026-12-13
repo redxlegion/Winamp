@@ -1,17 +1,18 @@
 #include "filteredcolor.h"
+#include <bfc/wasabi_std.h>
 #include <tataki/api__tataki.h>
 #include <bfc/bfc_assert.h>
 
 static const int *skin_iterator=0;
 
-FilteredColor::FilteredColor(ARGB32 _color, const wchar_t *colorgroupname)
+FilteredColor::FilteredColor(ARGB32 _color, const wchar_t *colorgroupname) noexcept
 {
 	group=0;
 	color = _color;
 	filteredcolor = _color;
 	if (colorgroupname)
-		group = _wcsdup(colorgroupname);
-	skin_iterator = NULL;
+		group = WASABI_WCSDUP(colorgroupname);
+	skin_iterator = nullptr;
 	latest_iteration = -1;
 	need_filter = 1;
 }
@@ -31,7 +32,7 @@ void FilteredColor::setColorGroup(const wchar_t *_group)
 {
 	free(group);
 	if (_group)
-		group = _wcsdup(_group);
+		group = WASABI_WCSDUP(_group);
 	else
 		group = 0;
 	need_filter = 1;
@@ -55,10 +56,10 @@ ARGB32 *FilteredColor::getColorRef()
 void FilteredColor::ensureFiltered()
 {
 	// fetch iterator pointer if necessary
-	if (skin_iterator == NULL)
+	if (skin_iterator == nullptr)
 	{
 		skin_iterator = WASABI_API_PALETTE->getSkinPartIteratorPtr();
-		ASSERT(skin_iterator != NULL);
+		ASSERT(skin_iterator != nullptr);
 	}
 
 	// see if we're current

@@ -24,7 +24,7 @@ private:
 ButtBar::ButtBar(int resizemode) {
   spacer = 0;
   resize_mode = resizemode;
-  hooker = NULL;
+  hooker = nullptr;
   if (resize_mode == STACK) {
     setContent(L"wasabi.buttonbar.stack");
   }
@@ -181,7 +181,7 @@ int ButtBar::onResize() {
 }
 
 int ButtBar::onPaint(Canvas *canvas) {
-  ASSERT(canvas != NULL);
+  ASSERT(canvas != nullptr);
   if (resize_mode != STACK) {
     BUTTBAR_PARENT::onPaint(canvas);
     renderBaseTexture(canvas, clientRect()); 
@@ -198,7 +198,7 @@ void ButtBar::onNewContent()
 {
   if (resize_mode != STACK) return;
   ScriptObject *text = findScriptObject(L"buttonbar.text");
-  if (text == NULL) return;
+  if (text == nullptr) return;
   C_Text(text).setText(getNameSafe(L"no tabs"));
 
   // hook the clicks

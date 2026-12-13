@@ -8,7 +8,7 @@ class ImgLdrApi : public imgldr_apiI
   public:
      ARGB32 *imgldr_makeBmp(const wchar_t *filename, int *has_alpha, int *w, int *h);
 #ifdef _WIN32
-     ARGB32 *imgldr_makeBmp2(OSMODULEHANDLE hInst, int id, int *has_alpha, int *w, int *h, const wchar_t *colorgroup = NULL);
+     ARGB32 *imgldr_makeBmp2(OSMODULEHANDLE hInst, int id, int *has_alpha, int *w, int *h, const wchar_t *colorgroup = nullptr);
 #endif
      void imgldr_releaseBmp(ARGB32 *bmpbits);
 #ifdef WASABI_COMPILE_SKIN

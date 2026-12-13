@@ -24,7 +24,7 @@ public:
     delete singleService;
   }
   virtual SERVICETYPE *newService() {
-    ASSERT(singleService != NULL);
+    ASSERT(singleService != nullptr);
     refcount++;
     return singleService;
   }

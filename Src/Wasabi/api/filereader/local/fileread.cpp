@@ -72,10 +72,10 @@ int FileReaders::exists(const wchar_t *filename) {
     if(fr->isMine(filename) == 1 || fr->open(filename)) {
       int ret=fr->exists(filename);
       fr->close();
-      s->releaseInterface(fr); fr = NULL;
+      s->releaseInterface(fr); fr = nullptr;
       return ret;
     }
-    s->releaseInterface(fr); fr = NULL;
+    s->releaseInterface(fr); fr = nullptr;
   }
   return 0;
 }
@@ -89,10 +89,10 @@ int FileReaders::remove(const wchar_t *filename) {
     if (fr->isMine(filename) == 1 || fr->open(filename)) {
       fr->close();
       int ret = fr->remove(filename);
-      s->releaseInterface(fr); fr = NULL;
+      s->releaseInterface(fr); fr = nullptr;
       return ret;
     }
-    s->releaseInterface(fr); fr = NULL;
+    s->releaseInterface(fr); fr = nullptr;
   }
   return 0;
 }
@@ -106,10 +106,10 @@ int FileReaders::removeUndoable(const wchar_t *filename) {
     if(fr->isMine(filename) == 1 || fr->open(filename)) {
       fr->close();
       int ret = fr->removeUndoable(filename);
-      s->releaseInterface(fr); fr = NULL;
+      s->releaseInterface(fr); fr = nullptr;
       return ret;
     }
-    s->releaseInterface(fr); fr = NULL;
+    s->releaseInterface(fr); fr = nullptr;
   }
   return 0;
 }
@@ -123,10 +123,10 @@ int FileReaders::move(const wchar_t *filename, const wchar_t *destfilename) {
     if(fr->isMine(filename) == 1 || fr->open(filename)) {
       fr->close();
       int ret = fr->move(filename,destfilename);
-      s->releaseInterface(fr); fr = NULL;
+      s->releaseInterface(fr); fr = nullptr;
       return ret;
     }
-    s->releaseInterface(fr); fr = NULL;
+    s->releaseInterface(fr); fr = nullptr;
   }
   return 0;
 }

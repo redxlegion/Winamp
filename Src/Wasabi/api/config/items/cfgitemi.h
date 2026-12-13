@@ -36,7 +36,7 @@ public:
     @param name Name of the configuration item.
     @param guid GUID of the configuration item.
   */
-  CfgItemI(const wchar_t *name=NULL, GUID guid=INVALID_GUID);
+  CfgItemI(const wchar_t *name=nullptr, GUID guid=INVALID_GUID);
   
   /**
     Does nothing.
@@ -116,7 +116,7 @@ protected:
 
 public:
   int setName(const wchar_t *name);
-  int registerAttribute(Attribute *attr, AttrCallback *acb=NULL);
+  int registerAttribute(Attribute *attr, AttrCallback *acb=nullptr);
   // does not call delete on the attribute
   int deregisterAttribute(Attribute *attr);
   void deregisterAll();

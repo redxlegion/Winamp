@@ -32,26 +32,26 @@ int CompareTreeItem::compareItem(TreeItem *p1, TreeItem *p2) {
 }
 
 TreeWnd::TreeWnd() {
-  tabClosed = NULL;
-  tabOpen = NULL;
-  linkTopBottom = NULL;
-  linkTopRight = NULL;
-  linkTopRightBottom = NULL;
-  linkTabTopBottom = NULL;
-  linkTabTopRight = NULL;
-  linkTabTopRightBottom = NULL;
-  curSelected = NULL;
-  mousedown_item = NULL;
-  hitItem = NULL;
-  draggedItem = NULL;
-  tipitem = NULL;
-  edited = NULL;
-  editwnd = NULL;
+  tabClosed = nullptr;
+  tabOpen = nullptr;
+  linkTopBottom = nullptr;
+  linkTopRight = nullptr;
+  linkTopRightBottom = nullptr;
+  linkTabTopBottom = nullptr;
+  linkTabTopRight = nullptr;
+  linkTabTopRightBottom = nullptr;
+  curSelected = nullptr;
+  mousedown_item = nullptr;
+  hitItem = nullptr;
+  draggedItem = nullptr;
+  tipitem = nullptr;
+  edited = nullptr;
+  editwnd = nullptr;
   metrics_ok = FALSE;
   setSorted(TRUE);
   setFontSize(DEF_TEXT_SIZE);
   redraw = TRUE;
-  prevbdownitem = NULL;
+  prevbdownitem = nullptr;
   autoedit=0;
   autocollapse=1;
 
@@ -92,7 +92,7 @@ int TreeWnd::onPaint(Canvas *canvas) {
   PaintCanvas paintcanvas;
   PaintBltCanvas paintbcanvas;
 
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (needDoubleBuffer()) {
       if (!paintbcanvas.beginPaintNC(this)) return 0;
       canvas = &paintbcanvas;
@@ -118,15 +118,15 @@ int TreeWnd::onPaint(Canvas *canvas) {
 	fontInfo.opaque=false;
 	fontInfo.pointSize = getFontSize();
 
-  firstItemVisible = NULL;
-  lastItemVisible = NULL;
+  firstItemVisible = nullptr;
+  lastItemVisible = nullptr;
 
   ensureMetricsValid();
 
   //drawSubItems(canvas, x, &y, items, r.top, r.bottom, 0);
   drawItems(canvas, &fontInfo);
 
-  canvas->selectClipRgn(NULL); // reset cliping region - NEEDED;
+  canvas->selectClipRgn(nullptr); // reset cliping region - NEEDED;
 
 //  delete clip; uncomment if necessary
 
@@ -136,7 +136,7 @@ int TreeWnd::onPaint(Canvas *canvas) {
 void TreeWnd::drawItems(Canvas *canvas, const Wasabi::FontInfo *fontInfo) 
 {
   RECT r, c, ir;
-  RegionI *orig=NULL;
+  RegionI *orig=nullptr;
   getClientRect(&r);
   if (!canvas->getClipBox(&c)) {
     getClientRect(&c);
@@ -217,7 +217,7 @@ TreeItem *TreeWnd::hitTest(POINT pt) {
     }
   }
 
-  return NULL;  
+  return nullptr;  
 }
 
 void TreeWnd::getMetrics(int *numItemsShown, int *mWidth) {
@@ -255,7 +255,7 @@ void TreeWnd::countSubItems(PtrList<TreeItem> &drawlist, TreeItemList *_list, in
 void TreeWnd::timerCallback(int c) {
   switch (c) {
     case TIMER_EDIT_ID:
-      prevbdownitem = NULL;
+      prevbdownitem = nullptr;
       killTimer(TIMER_EDIT_ID);
       break;
     default:
@@ -267,7 +267,7 @@ int TreeWnd::onLeftButtonDown(int x, int y) {
 
   if (edited) 
 	{
-    delete editwnd; editwnd = NULL;
+    delete editwnd; editwnd = nullptr;
     endEditLabel(editbuffer);
   }
 
@@ -301,7 +301,7 @@ int TreeWnd::onLeftButtonUp(int x, int y) {
       setTimer(TIMER_EDIT_ID, TIMER_EDIT_DELAY);
     }
 
-  mousedown_item = NULL;
+  mousedown_item = nullptr;
   return 1;
 }
 
@@ -310,7 +310,7 @@ int TreeWnd::onRightButtonUp(int x, int y){
   POINT pos={x,y};
 
   TreeItem *ti = hitTest(pos);
-  if (ti != NULL) {
+  if (ti != nullptr) {
     selectItem(ti);
     if (onPreItemContextMenu(ti, x, y) == 0) {
       int ret = ti->onContextMenu(x, y);
@@ -348,15 +348,15 @@ int TreeWnd::onMouseMove(int x, int y) {
         getClientRect(&c);
         item->getCurRect(&r);
         const wchar_t *tt = item->getTip();
-        if (tt != NULL && *tt != '\0')
+        if (tt != nullptr && *tt != '\0')
           setLiveTip(tt);
         else if (r.right > c.right || r.bottom > c.bottom || r.top < c.top || r.left < c.left)
           setLiveTip(item->getLabel());
         else
-          setLiveTip(NULL);
+          setLiveTip(nullptr);
       }
     } else {
-      setLiveTip(NULL);
+      setLiveTip(nullptr);
     }
   }
 
@@ -365,13 +365,13 @@ int TreeWnd::onMouseMove(int x, int y) {
 
 int TreeWnd::onLeftButtonDblClk(int x, int y) {
   TreeItem *item = hitTest(x, y);
-  if (item == NULL) return 0;
+  if (item == nullptr) return 0;
   return item->onLeftDoubleClick();
 }
 
 int TreeWnd::onRightButtonDblClk(int x, int y) {
   TreeItem *item = hitTest(x, y);
-  if (item == NULL) return 0;
+  if (item == nullptr) return 0;
   return item->onRightDoubleClick();
 }
 
@@ -392,7 +392,7 @@ int TreeWnd::onBeginDrag(TreeItem *treeitem)
   wchar_t title[WA_MAX_PATH]=L"";
   // item calls addDragItem()
   if (!treeitem->onBeginDrag(title)) return 0;
-  ASSERT(draggedItem == NULL);
+  ASSERT(draggedItem == nullptr);
   draggedItem = treeitem;
   if (*title != 0) setSuggestedDropTitle(title);
   handleDrag();
@@ -401,7 +401,7 @@ int TreeWnd::onBeginDrag(TreeItem *treeitem)
 
 int TreeWnd::dragEnter(ifc_window *sourceWnd) {
   // uh... we don't know yet, but we can accept drops in general
-  hitItem = NULL;
+  hitItem = nullptr;
   return 1;
 }
 
@@ -414,10 +414,10 @@ int TreeWnd::dragOver(int x, int y, ifc_window *sourceWnd) {
   hitItem = hitTest(pos);
 
   // no dropping on yourself! :)
-  if (hitItem == draggedItem) hitItem = NULL;
+  if (hitItem == draggedItem) hitItem = nullptr;
 
   // unselect previous item
-  if (prevItem != hitItem && prevItem != NULL) {
+  if (prevItem != hitItem && prevItem != nullptr) {
     unhiliteDropItem(prevItem);
     repaint(); // commit invalidation of unhilited item so no trouble with scrolling
     prevItem->dragLeave(sourceWnd);
@@ -436,7 +436,7 @@ int TreeWnd::dragOver(int x, int y, ifc_window *sourceWnd) {
     }
   }
 
-  if (hitItem != NULL) {
+  if (hitItem != nullptr) {
     // hilight it
     if (prevItem != hitItem) {
       hiliteDropItem(hitItem);
@@ -444,24 +444,24 @@ int TreeWnd::dragOver(int x, int y, ifc_window *sourceWnd) {
     }
   } 
 
-  if (hitItem == NULL) return defaultDragOver(x, y, sourceWnd);
+  if (hitItem == nullptr) return defaultDragOver(x, y, sourceWnd);
 
   // ask the item if it can really accept such a drop
   return hitItem->dragOver(sourceWnd);
 }
 
 int TreeWnd::dragLeave(ifc_window *sourceWnd) {
-  if (hitItem != NULL) {
+  if (hitItem != nullptr) {
     unhiliteDropItem(hitItem);
     hitItem->dragLeave(sourceWnd);
   }
-  hitItem = NULL;
+  hitItem = nullptr;
   return 1;
 }
 
 int TreeWnd::dragDrop(ifc_window *sourceWnd, int x, int y) {
   int res;
-  if (hitItem == NULL) return defaultDragDrop(sourceWnd, x, y);
+  if (hitItem == nullptr) return defaultDragDrop(sourceWnd, x, y);
   // unhilite the dest
   unhiliteDropItem(hitItem);
   // the actual drop
@@ -469,15 +469,15 @@ int TreeWnd::dragDrop(ifc_window *sourceWnd, int x, int y) {
   if (res) {
     onItemRecvDrop(hitItem);
   }
-  hitItem = NULL;
+  hitItem = nullptr;
   return res;
 }
 
 int TreeWnd::dragComplete(int success) {
   int ret;
-  ASSERT(draggedItem != NULL);
+  ASSERT(draggedItem != nullptr);
   ret = draggedItem->dragComplete(success);
-  draggedItem = NULL;
+  draggedItem = nullptr;
   return ret;
 }
 
@@ -562,19 +562,19 @@ void TreeWnd::ensureMetricsValid() {
 int TreeWnd::childNotify(ifc_window *child, int msg, intptr_t param1, intptr_t param2) {
   switch (msg) {
     case ChildNotify::EDITWND_ENTER_PRESSED:
-      if (child == editwnd && editwnd != NULL) {
+      if (child == editwnd && editwnd != nullptr) {
         endEditLabel(editbuffer);
         return 1;
       }
       break;
     case ChildNotify::EDITWND_CANCEL_PRESSED:
-      if (child == editwnd && editwnd != NULL) {
+      if (child == editwnd && editwnd != nullptr) {
         cancelEditLabel();
         return 1;
       }
       break;
     case ChildNotify::EDITWND_DATA_MODIFIED:
-      if (child == editwnd && editwnd != NULL) {
+      if (child == editwnd && editwnd != nullptr) {
         editUpdate();
         return 1;
       }
@@ -585,7 +585,7 @@ int TreeWnd::childNotify(ifc_window *child, int msg, intptr_t param1, intptr_t p
 }
 
 void TreeWnd::editUpdate() {
-  ASSERT(edited != NULL && editwnd != NULL);
+  ASSERT(edited != nullptr && editwnd != nullptr);
   if (!edited || !editwnd) return;
   int w = editwnd->getTextLength()+16;
   RECT i, r, e;
@@ -604,16 +604,16 @@ void TreeWnd::editUpdate() {
 
 TreeItem *TreeWnd::addTreeItem(TreeItem *item, TreeItem *par, int _sorted, int haschildtab) {
 
-  ASSERT(item != NULL);
-  ASSERTPR(item->getTree() == NULL, "can't transplant TreeItems");
-  ASSERTPR(item->getLabel() != NULL, "tree items must have a label to be inserted");
+  ASSERT(item != nullptr);
+  ASSERTPR(item->getTree() == nullptr, "can't transplant TreeItems");
+  ASSERTPR(item->getLabel() != nullptr, "tree items must have a label to be inserted");
 
   item->setSorted(_sorted);
-  item->setChildTab(haschildtab ? TAB_AUTO : TAB_NO/*&& par != NULL*/);
+  item->setChildTab(haschildtab ? TAB_AUTO : TAB_NO/*&& par != nullptr*/);
   item->setTree(this);
   item->linkTo(par);
 
-  if (par == NULL)
+  if (par == nullptr)
     items.addItem(item);
 
   all_items.addItem(item);
@@ -629,10 +629,10 @@ TreeItem *TreeWnd::addTreeItem(TreeItem *item, TreeItem *par, int _sorted, int h
 }
 
 int TreeWnd::removeTreeItem(TreeItem *item) {
-  ASSERT(item != NULL);
+  ASSERT(item != nullptr);
   ASSERT(item->getTree() == this);
   if (item->isSelected()) item->setSelected(FALSE);
-  if (curSelected == item) curSelected = NULL;
+  if (curSelected == item) curSelected = nullptr;
 //CUT  item->deleteSubitems();
   TreeItem *par = item->getParent();
   if (!par) { // is root item ?
@@ -648,16 +648,16 @@ int TreeWnd::removeTreeItem(TreeItem *item) {
   if (redraw)
     invalidate();
 
-  item->setTree(NULL);
+  item->setTree(nullptr);
   item->onTreeRemove();
 
-  if (par != NULL) par->onChildItemRemove(item);
+  if (par != nullptr) par->onChildItemRemove(item);
   
   return 1;
 }
 
 void TreeWnd::moveTreeItem(TreeItem *item, TreeItem *newparent) {
-  ASSERT(item != NULL);
+  ASSERT(item != nullptr);
   ASSERTPR(item->getTree() == this, "can't move between trees (fucks up Freelist)");
   removeTreeItem(item);
   addTreeItem(item, newparent, item->subitems.getAutoSort(), item->childTab);
@@ -668,7 +668,7 @@ void TreeWnd::deleteAllItems() {
   setRedraw(FALSE);
   
   TreeItem *item;
-  while ((item = enumRootItem(0)) != NULL)
+  while ((item = enumRootItem(0)) != nullptr)
     delete item;
 
   setRedraw(save_redraw);
@@ -692,11 +692,11 @@ void TreeWnd::sortTreeItems() {
 TreeItem *TreeWnd::getSibling(TreeItem *item) {
   for (int i=0;i<items.getNumItems();i++) {
     if (items[i] == item) {
-      if (i == items.getNumItems()-1) return NULL;
+      if (i == items.getNumItems()-1) return nullptr;
       return items[i+1];
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 void TreeWnd::setAutoCollapse(bool doautocollase) {
@@ -707,7 +707,7 @@ int TreeWnd::onContextMenu(int x, int y) {
   POINT pos={x,y};
   screenToClient(&pos);
   TreeItem *ti = hitTest(pos);
-  if (ti != NULL) {
+  if (ti != nullptr) {
     selectItem(ti);
     return ti->onContextMenu(x, y);
   }
@@ -746,12 +746,12 @@ void TreeWnd::invalidateMetrics() {
 
 int TreeWnd::getLinkLine(TreeItem *item, int level) {
 
-  ASSERT(item != NULL);
+  ASSERT(item != nullptr);
 
   int l = 0;
   int r = 0;
 
-  if (item->parent == NULL)
+  if (item->parent == nullptr)
     return 0;
 
   TreeItem *cur=item;
@@ -786,7 +786,7 @@ int TreeWnd::onMouseWheelUp(int clicked, int lines) {
 }
 
 int TreeWnd::expandItem(TreeItem *item) {
-  ASSERT(item != NULL);
+  ASSERT(item != nullptr);
 
   return item->expand();
 }
@@ -796,7 +796,7 @@ void TreeWnd::expandItemDeferred(TreeItem *item) {
 }
 
 int TreeWnd::collapseItem(TreeItem *item) {
-  ASSERT(item != NULL);
+  ASSERT(item != nullptr);
 
   return item->collapse();
 }
@@ -810,7 +810,7 @@ TreeItem *TreeWnd::getCurItem() {
 }
 
 int TreeWnd::getItemRect(TreeItem *item, RECT *r) {
-  ASSERT(item != NULL);
+  ASSERT(item != nullptr);
 
   return item->getCurRect(r);
 }
@@ -823,8 +823,8 @@ void TreeWnd::editItemLabel(TreeItem *item) {
   }
 
 
-  ASSERT(item != NULL);
-  if (item == NULL) return;
+  ASSERT(item != nullptr);
+  if (item == nullptr) return;
 
   if (item->onBeginLabelEdit()) return;
   item->setEdition(TRUE);
@@ -851,28 +851,28 @@ void TreeWnd::editItemLabel(TreeItem *item) {
 
 void TreeWnd::endEditLabel(const wchar_t *newlabel) 
 {
-  editwnd = NULL; // editwnd self destructs
+  editwnd = nullptr; // editwnd self destructs
   if (edited->onEndLabelEdit(newlabel))
     edited->setLabel(newlabel);
   edited->setEdition(FALSE);
   edited->invalidate();
   onLabelChange(edited);
-  edited = NULL;
+  edited = nullptr;
   invalidateMetrics();
   setSlidersPosition();
 }
 
 void TreeWnd::cancelEditLabel(int destroyit) {
-  ASSERT(edited != NULL);
+  ASSERT(edited != nullptr);
   if (!edited) return;
 
   if (destroyit)
     delete editwnd;
 
-  editwnd = NULL; // editwnd self destructs (update> except if destroyit for cancelling from treewnd)
+  editwnd = nullptr; // editwnd self destructs (update> except if destroyit for cancelling from treewnd)
   edited->setEdition(FALSE);
   edited->invalidate();
-  edited = NULL;
+  edited = nullptr;
 }
 
 void TreeWnd::setAutoEdit(int ae) {
@@ -887,7 +887,7 @@ TreeItem *TreeWnd::getByLabel(TreeItem *item, const wchar_t *name)
 {
   TreeItem *ti;
   // handle root-level searching
-  if (item == NULL) {
+  if (item == nullptr) {
     int n = getNumRootItems();
     for (int i = 0; i < n; i++) {
       ti = enumRootItem(i);
@@ -895,7 +895,7 @@ TreeItem *TreeWnd::getByLabel(TreeItem *item, const wchar_t *name)
       ti = getByLabel(ti, name);
       if (ti) return ti;
     }
-    return NULL;
+    return nullptr;
   }
 
   // check the given item
@@ -903,14 +903,14 @@ TreeItem *TreeWnd::getByLabel(TreeItem *item, const wchar_t *name)
 
   // depth first search
   ti = item->getChild();
-  if (ti != NULL) {
+  if (ti != nullptr) {
     ti = getByLabel(ti, name);
-    if (ti != NULL) return ti;
+    if (ti != nullptr) return ti;
   }
 
   // recursively check siblings
   ti = item->getSibling();
-  if (ti != NULL) ti = getByLabel(ti, name);
+  if (ti != nullptr) ti = getByLabel(ti, name);
 
   return ti;
 }
@@ -921,7 +921,7 @@ int TreeWnd::onGetFocus() {
 #if 0
 DebugString("yay got focus");
   TreeItem *ti = getCurItem();
-  if (ti != NULL) {
+  if (ti != nullptr) {
     ti->setSelected(FALSE);
     selectItemDeferred(ti);
   }
@@ -933,7 +933,7 @@ DebugString("yay got focus");
 int TreeWnd::onKillFocus() {
 
   TREEWND_PARENT::onKillFocus();
-  mousedown_item=NULL;
+  mousedown_item=nullptr;
 /*  if (edited)
     cancelEditLabel();*/
 #if 0
@@ -952,7 +952,7 @@ int TreeWnd::onChar(unsigned int c)
       cancelEditLabel(1);
   }
 
-  if (curSelected != NULL && (r = curSelected->onChar(c)) != 0) return r;
+  if (curSelected != nullptr && (r = curSelected->onChar(c)) != 0) return r;
 
   wchar_t b = TOUPPERW(c);
   if (b >= 'A' && b <= 'Z') 
@@ -998,7 +998,7 @@ TreeItem *TreeWnd::enumVisibleChildItems(TreeItem *c, int n) {
     }
     nb++;
   }
-  return NULL;
+  return nullptr;
 }
 
 TreeItem *TreeWnd::enumVisibleItems(int n) {
@@ -1013,7 +1013,7 @@ TreeItem *TreeWnd::enumVisibleItems(int n) {
     }
     nb++;
   }
-  return NULL;
+  return nullptr;
 }
 
 int TreeWnd::findChildItem(TreeItem *c, TreeItem *i, int *nb) {
@@ -1059,7 +1059,7 @@ int TreeWnd::onKeyDown(int keycode)
   case STDKEY_UP: {
     TreeItem *t=getCurItem();
     int l=getNumVisibleItems();
-    if (t == NULL) {
+    if (t == nullptr) {
       if (l > 0) setCurItem(enumVisibleItems(getNumVisibleItems()-1), FALSE, FALSE);
     } else {
       for(int i=0;i<l;i++)
@@ -1075,7 +1075,7 @@ int TreeWnd::onKeyDown(int keycode)
   case STDKEY_DOWN: {
     TreeItem *t=getCurItem();
     int l=getNumVisibleItems();
-    if (t == NULL) {
+    if (t == nullptr) {
       if (l > 0) setCurItem(enumVisibleItems(0), FALSE, FALSE);
     } else {
       for(int i=0;i<l;i++)
@@ -1163,7 +1163,7 @@ int TreeWnd::jumpToNextSubItems(TreeItemList *list, wchar_t c) {
 }
 
 void TreeWnd::ensureItemVisible(TreeItem *item) {
-  ASSERT(item != NULL);
+  ASSERT(item != nullptr);
 
   // walk the parent tree to make sure item is visible
   for (TreeItem *cur = item->getParent(); cur; cur = cur->getParent()) {
@@ -1226,7 +1226,7 @@ int TreeWnd::getFontSize() {
 
 void TreeWnd::onSelectItem(TreeItem *i) {
   Accessible *a = getAccessibleObject();
-  if (a != NULL) 
+  if (a != nullptr) 
     a->onGetFocus(findItem(i));
 }
 
@@ -1239,15 +1239,15 @@ void TreeWnd::onDeselectItem(TreeItem *i) {
 ////////////////////////////////////////////////////////////////////////////////////
 
 TreeItem::TreeItem(const wchar_t *label) {
-  parent=NULL;
+  parent=nullptr;
   MEMZERO(&curRect, sizeof(RECT));
   childTab = TAB_AUTO;
-  tree = NULL;
+  tree = nullptr;
   expandStatus = STATUS_COLLAPSED;
-  icon = NULL;
+  icon = nullptr;
   _z = 0;
 
-  if (label != NULL) 
+  if (label != nullptr) 
 		setLabel(label);
 
   selected = FALSE;
@@ -1285,7 +1285,7 @@ void TreeItem::setChildTab(int haschildtab) {
 void TreeItem::linkTo(TreeItem *par) {
   parent = par;
 
-  if (par == NULL) return;
+  if (par == nullptr) return;
 
   par->addSubItem(this);
 }
@@ -1309,11 +1309,11 @@ TreeItem *TreeItem::getChild() {
 TreeItem *TreeItem::getChildSibling(TreeItem *item) { // locate item in children and return its sibling
   for (int i=0;i<subitems.getNumItems();i++) {
     if (subitems.enumItem(i) == item) {
-      if (i == subitems.getNumItems()-1) return NULL;
+      if (i == subitems.getNumItems()-1) return nullptr;
       return subitems.enumItem(i+1);
     }
   }
-return NULL;
+return nullptr;
 }
 
 TreeItem *TreeItem::getSibling() { // returns next item
@@ -1328,7 +1328,7 @@ void TreeItem::setTree(TreeWnd *newtree) {
   // recursively reset tree for children, if any
   for (int i = 0; ; i++) {
     TreeItem *item = getNthChild(i);
-    if (item == NULL) break;
+    if (item == nullptr) break;
     item->setTree(tree);
   }
 }
@@ -1422,7 +1422,7 @@ int TreeItem::getNumChildren() {
 }
 
 TreeItem *TreeItem::getNthChild(int nth) {
-  if (nth >= subitems.getNumItems()) return NULL;
+  if (nth >= subitems.getNumItems()) return nullptr;
   return subitems.enumItem(nth);
 }
 
@@ -1483,11 +1483,11 @@ void TreeItem::setSelected(bool isSelected, bool expandCollapse, bool editifsele
     tree->repaint();
     if (selected) {
       onSelect();
-      ASSERT(tree != NULL);
+      ASSERT(tree != nullptr);
       tree->onItemSelected(this);
     } else {
       onDeselect();
-      ASSERT(tree != NULL);
+      ASSERT(tree != nullptr);
       tree->onItemDeselected(this);
     }
   } else {
@@ -1601,7 +1601,7 @@ bool TreeItem::isHilited() {
 void TreeItem::setIcon(SkinBitmap *newicon) {
   if (icon) {
     delete icon;
-    icon = NULL;
+    icon = nullptr;
   }
   icon = newicon;
   invalidate();

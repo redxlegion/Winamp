@@ -275,7 +275,7 @@ class DropDownList : public DROPDOWNLIST_PARENT, public PopupExitCallbackI, publ
     virtual void feedwatcher_onSetFeed(svc_textFeed *svc);
     virtual void feedwatcher_onFeedChange(const wchar_t *data);
     
-    virtual int onAction(const wchar_t *action, const wchar_t *param=NULL, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL);
+    virtual int onAction(const wchar_t *action, const wchar_t *param=nullptr, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr);
     
     
     /**
@@ -307,7 +307,7 @@ class DropDownList : public DROPDOWNLIST_PARENT, public PopupExitCallbackI, publ
     virtual const wchar_t *embeddedxui_getContentId() { return dropdownlist_getMainGroupId(); }
     virtual const wchar_t *embeddedxui_getEmbeddedObjectId() { return dropdownlist_getTextId(); }
 
-    int isListOpen() { return list_group != NULL; };
+    int isListOpen() { return list_group != nullptr; };
     virtual int wantAutoSort() { return 1; }
 
     virtual void dropdownlist_onCloseList();

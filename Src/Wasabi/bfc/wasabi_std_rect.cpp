@@ -1,6 +1,7 @@
 #include "wasabi_std_rect.h"
 #include <bfc/platform/minmax.h>
 #include <bfc/std_mem.h>
+#include <math.h>
 
 bool  Wasabi::Std::rectIntersect(const RECT &i1, const RECT &i2, RECT *intersection)
 {
@@ -69,9 +70,9 @@ bool  Wasabi::Std::rectEqual(const RECT *a, const RECT *b)
 
 void  Wasabi::Std::scaleRect(RECT *r, double scale)
 {
-  r->left =(long)(r->left * scale + 0.5);
-  r->right = (long)(r->right * scale + 0.5);
-  r->bottom = (long)(r->bottom * scale + 0.5);
-  r->top = (long)(r->top * scale + 0.5);
+  r->left =lround(r->left * scale);
+  r->right = lround(r->right * scale);
+  r->bottom = lround(r->bottom * scale);
+  r->top = lround(r->top * scale);
 }
 

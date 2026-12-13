@@ -7,23 +7,23 @@
 
 H_TreeItem::H_TreeItem(ScriptObject *o) : H_RootObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_TreeItem::H_TreeItem() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_TreeItem::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, treeItemGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &treeItemGuid);
 
@@ -52,7 +52,7 @@ H_TreeItem::~H_TreeItem() {
 }
 
 ScriptObject *H_TreeItem::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_TREEITEM_PARENT::getHookedObject();
 }
 

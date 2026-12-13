@@ -27,8 +27,8 @@ SEQVis::SEQVis()
 	getScriptObject()->vcpu_setController(eqvisController);
 	colortop = colormid = colorbottom = 0xffffff;
 	colorpreamp = 0x888888;
-	shadedColors = NULL;
-	bc = NULL;
+	shadedColors = nullptr;
+	bc = nullptr;
 	sfe = new SkinFilterEnum();
 
 	while (1)
@@ -190,7 +190,7 @@ void SEQVis::DrawEQVis()
 int SEQVis::onPaint(Canvas *canvas)
 {
 	PaintCanvas paintcanvas;
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (!paintcanvas.beginPaint(this)) return 0;
 		canvas = &paintcanvas;
@@ -209,7 +209,7 @@ int SEQVis::onPaint(Canvas *canvas)
 	{
 		SkinBitmap *b = bc->getSkinBitmap();
 		foreach(filters)
-		filters.getfor()->filterBitmap((unsigned char *)bc->getBits(), b->getWidth(), b->getHeight(), 32, NULL, L"Vis/Eq");
+		filters.getfor()->filterBitmap((unsigned char *)bc->getBits(), b->getWidth(), b->getHeight(), 32, nullptr, L"Vis/Eq");
 		endfor;
 		invalidated = 0;
 		b->stretchToRectAlpha(canvas, &s, &r, getPaintingAlpha());
@@ -322,20 +322,20 @@ const wchar_t *EqVisScriptController::getAncestorClassName()
 ScriptObject *EqVisScriptController::instantiate()
 {
 	SEQVis *eqv = new SEQVis;
-	ASSERT(eqv != NULL);
+	ASSERT(eqv != nullptr);
 	return eqv->getScriptObject();
 }
 
 void EqVisScriptController::destroy(ScriptObject *o)
 {
 	SEQVis *eqv = static_cast<SEQVis *>(o->vcpu_getInterface(eqvisGuid));
-	ASSERT(eqv != NULL);
+	ASSERT(eqv != nullptr);
 	delete eqv;
 }
 
 void *EqVisScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for eqvis yet
+	return nullptr; // no encapsulation for eqvis yet
 }
 
 void EqVisScriptController::deencapsulate(void *o)

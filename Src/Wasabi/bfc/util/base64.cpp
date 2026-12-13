@@ -1,5 +1,5 @@
 /* Based on code from Dave Winer (http://www.scripting.com/midas/base64/) */
-#include "precomp_wasabi_bfc.h"
+#include "../precomp_wasabi_bfc.h"
 #include "base64.h"
  
 char Base64::encodingTable [64] = {
@@ -59,6 +59,8 @@ int Base64::encode(MemBlock<char> &htext, MemBlock<char> &h64, int linelength) {
       case 2: 
         ctcopy = 3; 
         break;
+      	default:
+      		break;
     } 
     
     for (i = 0; i < ctcopy; i++)
@@ -131,6 +133,8 @@ int Base64::encode(MemBlock<char> &htext, MemBlock<wchar_t> &h64, int linelength
       case 2: 
         ctcopy = 3; 
         break;
+      	default:
+      		break;
     } 
     
     for (i = 0; i < ctcopy; i++)
@@ -162,8 +166,8 @@ int Base64::decode(MemBlock<char> &h64, MemBlock<char> &htext) {
   unsigned char ch;
   unsigned char inbuf [4] = {0}, outbuf [4] = {0};
   short i, ixinbuf;
-  boolean flignore;
-  boolean flendtext = false;
+  bool flignore;
+  bool flendtext = false;
     
   ixtext = 0;
  
@@ -195,7 +199,7 @@ int Base64::decode(MemBlock<char> &h64, MemBlock<char> &htext) {
   
     if (!flignore) {
       short ctcharsinbuf = 3;
-      boolean flbreak = false;
+      bool flbreak = false;
        
       if (flendtext) {
         if (ixinbuf == 0)
@@ -240,8 +244,8 @@ int Base64::decode(MemBlock<wchar_t> &h64, MemBlock<char> &htext) {
   unsigned char ch;
   unsigned char inbuf [4] = {0}, outbuf [4] = {0};
   short i, ixinbuf;
-  boolean flignore;
-  boolean flendtext = false;
+  bool flignore;
+  bool flendtext = false;
     
   ixtext = 0;
  
@@ -273,7 +277,7 @@ int Base64::decode(MemBlock<wchar_t> &h64, MemBlock<char> &htext) {
   
     if (!flignore) {
       short ctcharsinbuf = 3;
-      boolean flbreak = false;
+      bool flbreak = false;
        
       if (flendtext) {
         if (ixinbuf == 0)

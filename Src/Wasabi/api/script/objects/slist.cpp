@@ -29,18 +29,18 @@ const wchar_t *ListScriptController::getAncestorClassName() {
 
 ScriptObject *ListScriptController::instantiate() {
   SList *l = new SList;
-  ASSERT(l != NULL);
+  ASSERT(l != nullptr);
   return l->getScriptObject();
 }
 
 void ListScriptController::destroy(ScriptObject *o) {
   SList *obj = static_cast<SList *>(o->vcpu_getInterface(slistGuid));
-  ASSERT(obj != NULL);
+  ASSERT(obj != nullptr);
   delete obj;
 }
 
 void *ListScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for list yet
+  return nullptr; // no encapsulation for list yet
 }
 
 void ListScriptController::deencapsulate(void *o) {

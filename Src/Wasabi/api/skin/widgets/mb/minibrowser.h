@@ -114,7 +114,7 @@ class MiniBrowser : public Dispatchable  {
 };
 
 inline ifc_window *MiniBrowser::minibrowser_getRootWnd() {
-  return _call(MINIBROWSER_GETROOTWND, (ifc_window *)NULL);
+  return _call(MINIBROWSER_GETROOTWND, (ifc_window *)nullptr);
 }
 
 inline int MiniBrowser::minibrowser_navigateUrl(const wchar_t *url) {
@@ -150,7 +150,7 @@ inline void MiniBrowser::minibrowser_setTargetName(const wchar_t *name) {
 }
 
 inline const wchar_t *MiniBrowser::minibrowser_getTargetName() {
-  return _call(MINIBROWSER_GETTARGETNAME, (const wchar_t *)NULL);
+  return _call(MINIBROWSER_GETTARGETNAME, (const wchar_t *)nullptr);
 }
 
 inline void MiniBrowser::minibrowser_getDocumentTitle(wchar_t *str, size_t len) {
@@ -158,7 +158,7 @@ inline void MiniBrowser::minibrowser_getDocumentTitle(wchar_t *str, size_t len) 
 }
 
 inline const wchar_t *MiniBrowser::minibrowser_getCurrentUrl() {
-  return _call(MINIBROWSER_GETCURRENTURL, (const wchar_t *)NULL);
+  return _call(MINIBROWSER_GETCURRENTURL, (const wchar_t *)nullptr);
 }
 
 inline void MiniBrowser::minibrowser_addCB(MiniBrowserCallback *cb) {
@@ -181,7 +181,7 @@ inline void MiniBrowser::minibrowser_setCancelIEErrorPage(bool cancel)
 
 inline const wchar_t* MiniBrowser::minibrowser_messageToJS(const wchar_t* str1, const wchar_t* str2, int i1, int i2, int i3)
 {
-	return _call(MINIBROWSER_MESSAGETOJS, (const wchar_t *)NULL, str1, str2, i1, i2, i3);
+	return _call(MINIBROWSER_MESSAGETOJS, (const wchar_t *)nullptr, str1, str2, i1, i2, i3);
 }
 
 class MiniBrowserI : public MiniBrowser {

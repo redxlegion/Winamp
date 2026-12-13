@@ -6,10 +6,12 @@
  ** Created:
  **/
 #include "main.h"
+#include <wchar.h>
 #include "language.h"
 #include "resource.h"
 #include "Options.h"
 #include "main.hpp"
+#include "api/util/filedialog.h"
 
 static WNDPROC list_oldWndProc;
 static wchar_t rename_lang[MAX_PATH];
@@ -115,20 +117,6 @@ int EnumerateLanguages(ENUMLANGPROC fnEnumLang, void *user)
 	return !bTerminated;
 }
 
-static int CALLBACK BrowseLangCallbackProc( HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)
-{
-	switch (uMsg)
-	{
-	case BFFM_INITIALIZED:
-		{
-			SetWindowTextW(hwnd, getStringW(IDS_P_SELECT_LANGDIR,NULL,0));
-			SendMessageW(hwnd, BFFM_SETSELECTIONW, 1, (LPARAM)LANGDIR);
-		}
-		return 0;
-	}
-	return 0;
-}
-
 static void _setreadme(HWND hwndDlg, wchar_t* readme_only_wlz_extraction)
 {
 	if (config_langpack[0] || readme_only_wlz_extraction && readme_only_wlz_extraction[0])
@@ -228,7 +216,7 @@ void LangSwitchToLangPrompt(HWND hwndDlg, wchar_t* newLang)
 				(GetAsyncKeyState(VK_SHIFT)&0x8000))
 	{
 		config_langpack2[0] = 0;
-		lstrcpynW(config_langpack,newLang,MAX_PATH);
+		wcsncpy_s(config_langpack, MAX_PATH, newLang, _TRUNCATE);
 		config_save_langpack_var();
 		_w_i("show_prefs", 25);
 		PostMessageW(hMainWindow,WM_USER,0,IPC_RESTARTWINAMP);
@@ -240,7 +228,7 @@ void LangSwitchToLangPrompt(HWND hwndDlg, wchar_t* newLang)
 	{
 		// fool the exit code to think that we've got a change to save out
 		if(!newLang[0]) newLang[0] = '<';
-		lstrcpynW(config_langpack2,newLang,MAX_PATH);
+		wcsncpy_s(config_langpack2, MAX_PATH, newLang, _TRUNCATE);
 	}
 }
 
@@ -319,7 +307,7 @@ static void LangRenameLang(HWND hwndDlg, int id)
 	if (rename_lang[0] && _wcsicmp(rename_lang, L"English (US)"))
 	{
 		wchar_t oldlang[MAX_PATH] = {0};
-		lstrcpynW(oldlang, rename_lang, MAX_PATH);
+		wcsncpy_s(oldlang, MAX_PATH, rename_lang, _TRUNCATE);
     
 		if (LPDialogBoxW(IDD_RENAMESKIN,hwndDlg,renameSkinProc) && wcscmp(oldlang,rename_lang))
 		{
@@ -347,7 +335,7 @@ static void LangRenameLang(HWND hwndDlg, int id)
 				if(is_cur_lp)
 				{
 					wchar_t *p = scanstr_backW(newname,L"\\",0)+1;
-					lstrcpynW(config_langpack, p, MAX_PATH);
+					wcsncpy_s(config_langpack, MAX_PATH, p, _TRUNCATE);
 					config_save_langpack_var();
 				}
 			}
@@ -600,17 +588,10 @@ INT_PTR CALLBACK LangProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 				}
 				case IDC_CHDIR:
 				{
-					BROWSEINFOW bi = {0};
-					bi.hwndOwner = hwndDlg;
-					bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-					bi.lpfn = BrowseLangCallbackProc;
-					ITEMIDLIST *idlist = SHBrowseForFolderW(&bi);
-					if (idlist)
+					wchar_t path[MAX_PATH] = {0};
+					if (BrowseForFolder(hwndDlg, getStringW(IDS_P_SELECT_LANGDIR, NULL, 0),
+					                    LANGDIR, path, MAX_PATH))
 					{
-						wchar_t path[MAX_PATH] = {0};
-						SHGetPathFromIDListW(idlist, path);
-						Shell_Free(idlist);
-
 						if(!PathIsRootW(path))
 						{
 							wchar_t orig[MAX_PATH] = {0};

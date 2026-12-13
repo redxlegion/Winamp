@@ -63,18 +63,18 @@ function_descriptor_struct LayoutStatusController::exportedFunction[] = {
 
 ScriptObject *LayoutStatusController::instantiate() {
   XuiStatus *xs = new XuiStatus;
-  ASSERT(xs != NULL);
+  ASSERT(xs != nullptr);
   return xs->getScriptObject();
 }
 
 void LayoutStatusController::destroy(ScriptObject *o) {
   XuiStatus *xs = static_cast<XuiStatus *>(o->vcpu_getInterface(layoutStatusGuid));
-  ASSERT(xs!= NULL);
+  ASSERT(xs!= nullptr);
   delete xs;
 }
 
 void *LayoutStatusController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for layoutstatus yet
+  return nullptr; // no encapsulation for layoutstatus yet
 }
 
 void LayoutStatusController::deencapsulate(void *o) {

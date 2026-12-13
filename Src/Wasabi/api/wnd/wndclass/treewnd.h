@@ -57,7 +57,7 @@ class TreeItem
 {
 friend class TreeWnd;
 public:
-  TreeItem(const wchar_t *label=NULL);
+  TreeItem(const wchar_t *label=nullptr);
   virtual ~TreeItem();
 
   virtual SkinBitmap *getIcon();
@@ -470,7 +470,7 @@ public:
 
   void setRedraw(bool r);
 
-  TreeItem *addTreeItem(TreeItem *item, TreeItem *par=NULL, int sorted=TRUE, int haschildtab=FALSE);
+  TreeItem *addTreeItem(TreeItem *item, TreeItem *par=nullptr, int sorted=TRUE, int haschildtab=FALSE);
 
   // just removes a TreeItem from the tree, doesn't delete it... this is for
   // ~TreeItem to call only
@@ -502,7 +502,7 @@ public:
   void cancelEditLabel(int destroyit=0);
   void setAutoEdit(int ae);
   int getAutoEdit();
-  // use a NULL item to search all items. returns first item found
+  // use a nullptr item to search all items. returns first item found
   TreeItem *getByLabel(TreeItem *item, const wchar_t *name);
 
   int getItemRect(TreeItem *item, RECT *r);
@@ -612,7 +612,7 @@ private:
 
 template<class T> class TreeItemParam : public TreeItem {
 public:
-  TreeItemParam(T _param, const wchar_t *label=NULL) : TreeItem(label) { param = _param; }
+  TreeItemParam(T _param, const wchar_t *label=nullptr) : TreeItem(label) { param = _param; }
 
   T getParam() { return param; }
   operator T() { return getParam(); }

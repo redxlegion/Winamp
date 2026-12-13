@@ -7,23 +7,23 @@
 
 H_ToggleButton::H_ToggleButton(ScriptObject *o) : H_Button(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_ToggleButton::H_ToggleButton() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_ToggleButton::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, toggleButtonGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &toggleButtonGuid);
 
@@ -41,7 +41,7 @@ H_ToggleButton::~H_ToggleButton() {
 }
 
 ScriptObject *H_ToggleButton::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_TOGGLEBUTTON_PARENT::getHookedObject();
 }
 

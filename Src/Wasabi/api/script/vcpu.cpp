@@ -11,7 +11,7 @@
 #include <api/syscb/callbacks/consolecb.h>
 #include "../nu/AutoWide.h"
 
-ScriptObjectManager *VCPU::scriptManager = NULL;
+ScriptObjectManager *VCPU::scriptManager = nullptr;
 
 void VCPU::shutdown()
 {
@@ -116,7 +116,7 @@ int VCPU::oldClassToClassId(int id) {
     case 32: return ObjectTable::getClassFromName(L"List");
     case 33: return ObjectTable::getClassFromName(L"SBitList");
     case 34: return ObjectTable::getClassFromName(L"SEqVis");
-    default: Script::guruMeditation(NULL, GURU_INVALIDOLDID, L"xlat error", id);
+    default: Script::guruMeditation(nullptr, GURU_INVALIDOLDID, L"xlat error", id);
       break;
   }
   return SCRIPT_INT; // heh =)
@@ -230,7 +230,7 @@ int VCPU::addScript(void *mem, int memsize, int id) {
 
     if (!*functionName) {
       Script::guruMeditation(SOM::getSystemObjectByScriptId(id), GURU_INVALIDFUNCINDLF);
-//      api->messageBox("Invalid function name in DLF table", "Script Error", MSGBOX_OK, NULL, NULL);
+//      api->messageBox("Invalid function name in DLF table", "Script Error", MSGBOX_OK, nullptr, nullptr);
       return -1;
     }
 
@@ -255,7 +255,7 @@ int VCPU::addScript(void *mem, int memsize, int id) {
     // insert safe values
     e->nparams = -1;
     e->DLFid = -1;
-    e->ptr = NULL;
+    e->ptr = nullptr;
     DLFentryTable.addItem(e);
 
     setupDLF(e, DLFEntryBase);
@@ -309,12 +309,12 @@ int VCPU::addScript(void *mem, int memsize, int id) {
       // Autoassign system variables
       if (e.type == ObjectTable::getClassFromName(L"SystemObject")) {
         SystemObject *so = SOM::getSystemObjectByScriptId(id);
-        if (so) e.data.odata = so->getScriptObject(); else e.data.odata = NULL;
+        if (so) e.data.odata = so->getScriptObject(); else e.data.odata = nullptr;
       }
     } else {
       if (v->isstatic && e.type == ObjectTable::getClassFromName(L"SystemObject")) {
         SystemObject *so = SOM::getSystemObjectByScriptId(id);
-        if (so) e.data.odata = so->getScriptObject(); else e.data.odata = NULL;
+        if (so) e.data.odata = so->getScriptObject(); else e.data.odata = nullptr;
         v->isstatic = 0; // disable deletion
       } else if (v->isstatic) {
         // Autoassign class variables
@@ -407,19 +407,19 @@ int VCPU::addScript(void *mem, int memsize, int id) {
 
     // check if this event seems valid
     if (DLFentry >= nDLFentries || DLFentry < 0) {
-//      api->messageBox("Invalid event DLF descriptor", "Script Error", MSGBOX_OK, NULL, NULL);
+//      api->messageBox("Invalid event DLF descriptor", "Script Error", MSGBOX_OK, nullptr, nullptr);
       Script::guruMeditation(SOM::getSystemObjectByScriptId(id), GURU_INVALIDEVENTDLF);
       return -1;
     }
 
     if (pointer < 0) {
-//      api->messageBox("Invalid event address", "Script Error", MSGBOX_OK, NULL, NULL);
+//      api->messageBox("Invalid event address", "Script Error", MSGBOX_OK, nullptr, nullptr);
       Script::guruMeditation(SOM::getSystemObjectByScriptId(id), GURU_INVALIDEVENTADDR);
       return -1;
     }
 
     if (varId < 0 || varId >= nVariables) {
-//      api->messageBox("Invalid event variable", "Script Error", MSGBOX_OK, NULL, NULL);
+//      api->messageBox("Invalid event variable", "Script Error", MSGBOX_OK, nullptr, nullptr);
       Script::guruMeditation(SOM::getSystemObjectByScriptId(id), GURU_INVALIDEVENTVAR);
       return -1;
     }
@@ -706,11 +706,11 @@ scriptVar VCPU::executeEvent(scriptVar v, int functionId, int np, int vcpuid) {
   int next = 0;
 
   while (!complete) {
-    VCPUscriptVar *vclass=NULL;
+    VCPUscriptVar *vclass=nullptr;
     int inheritedevent=0;
 //    varId = VCPU::findObject(v.data.odata, varId, vcpuid);
     int event;
-	  ASSERT(v.data.odata != NULL);
+	  ASSERT(v.data.odata != nullptr);
     varId = ((ScriptObject *)v.data.odata)->vcpu_getAssignedVariable(next, vcpuid, functionId, &next, &event, &inheritedevent);
 
     if (varId < 0) break;
@@ -763,37 +763,37 @@ void VCPU::callDlfCommand(void *ptr, int nargs, maki_cmd *cmd) {
     scriptVar v={0,0};
     switch (nargs) {
       case 0:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *))ptr)(cmd, -1, NULL);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *))ptr)(cmd, -1, nullptr);
         break;
       case 1:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar))ptr)(cmd, -1, NULL, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar))ptr)(cmd, -1, nullptr, v);
         break;
       case 2:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v);
         break;
       case 3:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v, v);
         break;
       case 4:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v, v, v);
         break;
       case 5:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v, v, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v, v, v, v);
         break;
       case 6:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v, v, v, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v, v, v, v, v);
         break;
       case 7:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v, v, v, v, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v, v, v, v, v, v);
         break;
       case 8:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v, v, v, v, v, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v, v, v, v, v, v, v);
         break;
       case 9:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v, v, v, v, v, v, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v, v, v, v, v, v, v, v);
         break;
       case 10:
-        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, NULL, v, v, v, v, v, v, v, v, v, v);
+        ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))ptr)(cmd, -1, nullptr, v, v, v, v, v, v, v, v, v, v);
         break;
     }
   } 
@@ -879,11 +879,11 @@ addresses in code to DLF entries, so we don't need that kind of tweaking.
 char *VCPU::getCodeBlock(int id, int *size) {
   for (int i=0;i<codeTable.getNumItems();i++) {
     if (codeTable.enumItem(i)->scriptId == id) {
-      if (size != NULL) *size = codeTable.enumItem(i)->size;
+      if (size != nullptr) *size = codeTable.enumItem(i)->size;
       return codeTable.enumItem(i)->codeBlock;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 // -------------------------------------------------------------
@@ -893,7 +893,7 @@ VCPUcodeBlock *VCPU::getCodeBlockEntry(int id) {
       return codeTable.enumItem(i);
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 // -------------------------------------------------------------
@@ -1022,8 +1022,8 @@ void VCPU::runCode(int scriptId, int pointer, int np) {
 				{
         VCPUscriptVar name = pop();
         VCPUscriptVar obj = pop();
-        ASSERT(obj.v.data.odata!=NULL);
-        ASSERT(name.v.data.sdata!=NULL);
+        ASSERT(obj.v.data.odata!=nullptr);
+        ASSERT(name.v.data.sdata!=nullptr);
 
         int rettype = *(int *)p;
         p+=sizeof(int); VIP+=sizeof(int);
@@ -1036,7 +1036,7 @@ void VCPU::runCode(int scriptId, int pointer, int np) {
 
         int oid = ((ScriptObject *)obj.v.data.odata)->vcpu_getMember(name.v.data.sdata, VSD, rettype);
         VCPUscriptVar *v = getOrphan(oid);
-        ASSERT(v != NULL);
+        ASSERT(v != nullptr);
         push(*v);
         break;
         }
@@ -1141,7 +1141,7 @@ void VCPU::runCode(int scriptId, int pointer, int np) {
           r.v.data.idata = (!v.v.data.sdata || !*v.v.data.sdata) ? 1 : 0;
           break;
         default:
-          r.v.data.idata = (v.v.data.odata == NULL) ? 1 : 0;
+          r.v.data.idata = (v.v.data.odata == nullptr) ? 1 : 0;
           break;
         }
         push(r);
@@ -1259,7 +1259,7 @@ void VCPU::runCode(int scriptId, int pointer, int np) {
           if (v1.v.data.sdata) n+= wcslen(v1.v.data.sdata);
           n+= wcslen(v2.v.data.sdata);
           wchar_t *s = (wchar_t *)WMALLOC((n+1));
-          ASSERT(s != NULL);
+          ASSERT(s != nullptr);
 
           if (v1.v.data.sdata) 
 		  {
@@ -1484,14 +1484,14 @@ void VCPU::runCode(int scriptId, int pointer, int np) {
 
           so->addInstantiatedObject(s);
 
-          if (s == NULL) {
+          if (s == nullptr) {
             Script::guruMeditation(SOM::getSystemObjectByScriptId(VSD), GURU_NEWFAILED);
           }
           VCPUscriptVar v={{SCRIPT_OBJECT, {0}}, 0};
           SOM::assign(&v.v, s);
           push(v);
         } else {
-          VCPUscriptVar n = {{SCRIPT_OBJECT,NULL}, 0};
+          VCPUscriptVar n = {{SCRIPT_OBJECT,nullptr}, 0};
           push(n);
         }
         break;
@@ -1523,7 +1523,7 @@ void VCPU::runCode(int scriptId, int pointer, int np) {
 
 // -------------------------------------------------------------
 scriptVar VCPU::VCPUassign(int id, scriptVar sv, int scriptId) {
-  VCPUscriptVar *v = NULL;
+  VCPUscriptVar *v = nullptr;
 
   if (id & (1 << 31)) {
     id = id & ~(1 << 31);
@@ -1537,16 +1537,16 @@ scriptVar VCPU::VCPUassign(int id, scriptVar sv, int scriptId) {
 
       scriptVar _sv = sv;
 
-      if (_sv.data.odata != NULL && !SystemObject::isObjectValid(_sv.data.odata))
-        _sv.data.odata = NULL;
+      if (_sv.data.odata != nullptr && !SystemObject::isObjectValid(_sv.data.odata))
+        _sv.data.odata = nullptr;
 
       if (v->v.data.odata != _sv.data.odata) {
 
-        if (v->v.data.odata != NULL && !v->transcient && SystemObject::isObjectValid(v->v.data.odata))
+        if (v->v.data.odata != nullptr && !v->transcient && SystemObject::isObjectValid(v->v.data.odata))
           ((ScriptObject *)v->v.data.odata)->vcpu_removeAssignedVariable(v->varId, v->scriptId);
 
-        if (_sv.data.odata == NULL) {
-          v->v.data.odata = NULL;
+        if (_sv.data.odata == nullptr) {
+          v->v.data.odata = nullptr;
         } else {
           SOM::assign(&v->v, &sv);
           if (SOM::typeCheck(v, 0)) {
@@ -1561,16 +1561,16 @@ scriptVar VCPU::VCPUassign(int id, scriptVar sv, int scriptId) {
                 type = v->v.type;
               } while (type >= 0x10000);
             class_entry *e = ObjectTable::getClassEntry(type);
-            ASSERT(e != NULL);
+            ASSERT(e != nullptr);
             GUID g = e->classGuid;
-            ScriptObject *o = NULL;
+            ScriptObject *o = nullptr;
             v->v.data.odata->vcpu_getInterfaceObject(g, &o);
-            if (o != NULL) {
+            if (o != nullptr) {
               v->v.data.odata = o;
               if (!v->isaclass && !v->transcient)
                 o->vcpu_addAssignedVariable(v->varId, v->scriptId);
             } else {
-              v->v.data.odata = NULL;
+              v->v.data.odata = nullptr;
             }
           }
         }
@@ -1638,7 +1638,7 @@ scriptVar VCPU::callDLF(VCPUdlfEntry *e, int np) {
 
   //traceState(object, e);
 
-  if (object.v.data.odata == NULL) {
+  if (object.v.data.odata == nullptr) {
     Script::guruMeditation(SOM::getSystemObjectByScriptId(VCPU::VSD), GURU_NULLCALLED, L"Null object called", object.varId);
     cpuidstack.pop(&VCC);
     cpuidstack.pop(&VIP);
@@ -1652,40 +1652,40 @@ scriptVar VCPU::callDLF(VCPUdlfEntry *e, int np) {
 	{
     if (object.v.data.odata) object.v.data.odata->vcpu_setScriptId(object.scriptId);
 
-    if (e->ptr != NULL) {
+    if (e->ptr != nullptr) {
       switch (np) {
         case 0:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *))e->ptr)(NULL, VCPU::VSD, object.v.data.odata);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata);
           break;
         case 1:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0]);
           break;
         case 2:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1]);
           break;
         case 3:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2]);
           break;
         case 4:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3]);
           break;
         case 5:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4]);
           break;
         case 6:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5]);
           break;
         case 7:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5], paramList[6]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5], paramList[6]);
           break;
         case 8:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5], paramList[6], paramList[7]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5], paramList[6], paramList[7]);
           break;
         case 9:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5], paramList[6], paramList[7], paramList[8]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5], paramList[6], paramList[7], paramList[8]);
           break;
         case 10:
-          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(NULL, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5], paramList[6], paramList[7], paramList[8], paramList[9]);
+          r = ((scriptVar (*)(maki_cmd *, int vsd, class ScriptObject *, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar, scriptVar))e->ptr)(nullptr, VCPU::VSD, object.v.data.odata, paramList[0], paramList[1], paramList[2], paramList[3], paramList[4], paramList[5], paramList[6], paramList[7], paramList[8], paramList[9]);
           break;
       }
     }
@@ -1882,7 +1882,7 @@ int VCPU::createOrphan(int type) {
 void VCPU::killOrphan(int id) {
   int pos;
   OrphanEntry *p = orphans.findItem((const wchar_t *)&id, &pos);
-  ASSERT(p != NULL && pos >= 0);
+  ASSERT(p != nullptr && pos >= 0);
   if (p->v.v.type == SCRIPT_STRING)
     FREE((void *)p->v.v.data.sdata);
   delete p;
@@ -1892,7 +1892,7 @@ void VCPU::killOrphan(int id) {
 // -------------------------------------------------------------
 VCPUscriptVar *VCPU::getOrphan(int id) {
   OrphanEntry *p = orphans.findItem((const wchar_t *)&id);
-  ASSERT(p != NULL);
+  ASSERT(p != nullptr);
   return &p->v;
 }
 
@@ -1941,22 +1941,22 @@ ScriptObject *VCPU::getAtom(const wchar_t *atomname) {
   if (sa) {
     return sa->getAtomObject();
   }
-  return NULL;
+  return nullptr;
 }
 
 // -------------------------------------------------------------
 const wchar_t *VCPU::getClassName(int vcpuid, int localclassid) {
   SystemObject *so = SOM::getSystemObject(vcpuid);
-  if (so != NULL) {
+  if (so != nullptr) {
     TList<int> *l = so->getTypesList();
-    if (l != NULL) {
+    if (l != nullptr) {
       int global = l->enumItem(localclassid);
       class_entry *e = ObjectTable::getClassEntry(global);
-      if (e != NULL)
+      if (e != nullptr)
         return e->classname;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 

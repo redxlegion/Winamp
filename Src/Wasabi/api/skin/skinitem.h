@@ -37,7 +37,7 @@ inline const wchar_t *SkinItem::getName()
 
 inline ifc_xmlreaderparams *SkinItem::getParams() 
 {
-  return _call(SKINITEM_GETPARAMS, (ifc_xmlreaderparams *)NULL);
+  return _call(SKINITEM_GETPARAMS, (ifc_xmlreaderparams *)nullptr);
 }
 
 inline int SkinItem::getSkinPartId() 
@@ -47,7 +47,7 @@ inline int SkinItem::getSkinPartId()
 
 inline SkinItem *SkinItem::getAncestor() 
 {
-  return _call(SKINITEM_GETANCESTOR, (SkinItem *)NULL);
+  return _call(SKINITEM_GETANCESTOR, (SkinItem *)nullptr);
 }
 
 class SkinItemI : public SkinItem 

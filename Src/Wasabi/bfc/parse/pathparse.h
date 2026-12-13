@@ -44,7 +44,7 @@ public:
   */
   char *enumString(int i);
 
-  char *enumStringSafe(int i, char *def_val="");
+  char *enumStringSafe(int i, const char *def_val="");
 
   /**
     Gets the last path element from the parsed path.
@@ -112,7 +112,7 @@ public:
   */
   wchar_t *enumString(int i);
 
-  wchar_t *enumStringSafe(int i, wchar_t *def_val=L"");
+  wchar_t *enumStringSafe(int i, const wchar_t *def_val=L"");
 
   /**
     Gets the last path element from the parsed path.

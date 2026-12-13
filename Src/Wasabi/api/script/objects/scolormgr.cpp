@@ -43,18 +43,18 @@ ScriptObjectController *ColorMgrScriptController::getAncestorController() { retu
 
 ScriptObject *ColorMgrScriptController::instantiate() {
   SColorMgr *xd = new SColorMgr;
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   return xd->getScriptObject();
 }
 
 void ColorMgrScriptController::destroy(ScriptObject *o) {
   SColorMgr *xd = static_cast<SColorMgr *>(o->vcpu_getInterface(colorMgrSoGuid));
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   delete xd;
 }
 
 void *ColorMgrScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for now
+  return nullptr; // no encapsulation for now
 }
 
 void ColorMgrScriptController::deencapsulate(void *o) {
@@ -123,9 +123,9 @@ scriptVar SColorMgr::script_vcpu_getColor(SCRIPT_FUNCTION_PARAMS, ScriptObject *
 {
 	SCRIPT_FUNCTION_INIT; 
 	ASSERT(colorID.type == SCRIPT_STRING);
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	SColor *sc = new SColor(colorID.data.sdata);
-	if (sc != NULL) s = sc->getScriptObject();
+	if (sc != nullptr) s = sc->getScriptObject();
 	return MAKE_SCRIPT_OBJECT(s); 
 }
 
@@ -133,9 +133,9 @@ scriptVar SColorMgr::script_vcpu_enumColor(SCRIPT_FUNCTION_PARAMS, ScriptObject 
 {
 	SCRIPT_FUNCTION_INIT; 
 	ASSERT(n.type == SCRIPT_INT);
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	SColor *sc = new SColor(n.data.idata);
-	if (sc != NULL) s = sc->getScriptObject();
+	if (sc != nullptr) s = sc->getScriptObject();
 	return MAKE_SCRIPT_OBJECT(s);
 }
 
@@ -149,9 +149,9 @@ scriptVar SColorMgr::script_vcpu_getGammaSet(SCRIPT_FUNCTION_PARAMS, ScriptObjec
 {
 	SCRIPT_FUNCTION_INIT; 
 	ASSERT(colorID.type == SCRIPT_STRING);
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	SGammaset *gs = new SGammaset(colorID.data.sdata);
-	if (gs != NULL) s = gs->getScriptObject();
+	if (gs != nullptr) s = gs->getScriptObject();
 	return MAKE_SCRIPT_OBJECT(s); 
 }
 
@@ -160,9 +160,9 @@ scriptVar SColorMgr::script_vcpu_newGammaSet(SCRIPT_FUNCTION_PARAMS, ScriptObjec
 	SCRIPT_FUNCTION_INIT; 
 	ASSERT(colorID.type == SCRIPT_STRING);
 	WASABI_API_COLORTHEMES->newGammaSet(colorID.data.sdata);
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	SGammaset *gs = new SGammaset(colorID.data.sdata);
-	if (gs != NULL) s = gs->getScriptObject();
+	if (gs != nullptr) s = gs->getScriptObject();
 	return MAKE_SCRIPT_OBJECT(s); 
 }
 
@@ -170,20 +170,20 @@ scriptVar SColorMgr::script_vcpu_enumGammaSet(SCRIPT_FUNCTION_PARAMS, ScriptObje
 {
 	SCRIPT_FUNCTION_INIT; 
 	ASSERT(n.type == SCRIPT_INT);
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	SGammaset *gs = new SGammaset(n.data.idata);
-	if (gs != NULL) s = gs->getScriptObject();
+	if (gs != nullptr) s = gs->getScriptObject();
 	return MAKE_SCRIPT_OBJECT(s);
 }
 
 scriptVar SColorMgr::script_vcpu_getCurrentGammaSet(SCRIPT_FUNCTION_PARAMS, ScriptObject *o)
 {
 	SCRIPT_FUNCTION_INIT; 
-	ScriptObject *s = NULL;
+	ScriptObject *s = nullptr;
 	const wchar_t * cur = WASABI_API_COLORTHEMES->getGammaSet();
-	SGammaset *gs = NULL;
-	if (cur != NULL) new SGammaset(cur);
-	if (gs != NULL) s = gs->getScriptObject();
+	SGammaset *gs = nullptr;
+	if (cur != nullptr) new SGammaset(cur);
+	if (gs != nullptr) s = gs->getScriptObject();
 	return MAKE_SCRIPT_OBJECT(s);
 }
 

@@ -7,6 +7,8 @@
  **/
 
 #include <windows.h>
+#include <wchar.h>
+#include <string.h>
 #include <Shlwapi.h>
 #include "strutil.h"
 
@@ -60,11 +62,11 @@ void MakeRelativePathName(const wchar_t *filename, wchar_t *outFile, const wchar
 	{
 		PathAddBackslashW(outPath);
 		const wchar_t *p = filename + lstrlenW(outPath);
-		lstrcpynW(outFile, p, FILENAME_SIZE);
+		wcsncpy_s(outFile, FILENAME_SIZE, p, _TRUNCATE);
 	}
 	else if (!PathIsUNCW(filename) && PathIsSameRootW(filename, path))
 	{
-		lstrcpynW(outFile, filename+2, FILENAME_SIZE);
+		wcsncpy_s(outFile, FILENAME_SIZE, filename+2, _TRUNCATE);
 	}
 }
 
@@ -435,7 +437,7 @@ void extension_ex(const char *fn, char *buf, int buflen)
 	if (!PathIsURLA(fn) 
 		|| (!strstr(s, "?") && !strstr(s, "&") && !strstr(s, "=") && *s))
 	{
-		lstrcpynA(buf, s, buflen);
+		strncpy_s(buf, buflen, s, _TRUNCATE);
 		return ;
 	}
 	// s is not a terribly good extension, let's try again
@@ -451,7 +453,7 @@ void extension_ex(const char *fn, char *buf, int buflen)
 				s = extension(copy);
 				if (!*s) goto again;
 			}
-			lstrcpynA(buf, s, buflen);
+			strncpy_s(buf, buflen, s, _TRUNCATE);
 		}
 		free(copy);
 	}
@@ -463,7 +465,7 @@ void extension_exW(const wchar_t *fn, wchar_t *buf, int buflen)
 	if (!PathIsURLW(fn) 
 		|| (!wcsstr(s, L"?") && !wcsstr(s, L"&") && !wcsstr(s, L"=") && *s))
 	{
-		lstrcpynW(buf, s, buflen);
+		wcsncpy_s(buf, buflen, s, _TRUNCATE);
 		return ;
 	}
 	// s is not a terribly good extension, let's try again
@@ -479,7 +481,7 @@ void extension_exW(const wchar_t *fn, wchar_t *buf, int buflen)
 				s = extensionW(copy);
 				if (!*s) goto again;
 			}
-			lstrcpynW(buf, s, buflen);
+			wcsncpy_s(buf, buflen, s, _TRUNCATE);
 		}
 		free(copy);
 	}

@@ -181,7 +181,7 @@ wchar_t *Keyboard::getVkName(int vkey)
 #ifdef _DEBUG
   //DebugString("undefined vk key pressed! (0x%x) :(\n",vkey);
 #endif
-  return NULL;
+  return nullptr;
 }
 
 
@@ -198,7 +198,7 @@ int Keyboard::forwardKbdMessage(ifc_window *from, int msg, int wp, int lp)
   // we still avoid doing that if a mouse button is down, this will allow key+drags with capture
   #ifdef WIN32
   if (!(GetAsyncKeyState(VK_LBUTTON)&(1 << 31)) && !(GetAsyncKeyState(VK_RBUTTON)&(1 << 31)) && !(GetAsyncKeyState(VK_MBUTTON)&(1 << 31))) {
-    SetCapture(NULL);
+    SetCapture(nullptr);
   }
 
    
@@ -282,7 +282,7 @@ int Keyboard::onForwardOnKeyDown(ifc_window *from, int k, int kd, int nomsg)
     const wchar_t *action;
 #endif
     int found=0;
-    while(wnd!=NULL) {
+    while(wnd!=nullptr) {
       for(int i=0;i<accSecEntries.getNumItems();i++) {
         AccSec *ase = accSecEntries[i];
         if(ase->global || ase->wnd==wnd) {
@@ -305,7 +305,7 @@ int Keyboard::onForwardOnKeyDown(ifc_window *from, int k, int kd, int nomsg)
     }
     if (found) return 1;
 	
-	if (NULL != from)
+	if (nullptr != from)
 	{
 		const wchar_t *accelSec = from->getId();
 		if (accelSec && *accelSec)
@@ -367,12 +367,12 @@ int Keyboard::onForwardOnKeyDown(ifc_window *from, int k, int kd, int nomsg)
   {
     int next = pressedKeys[VK_SHIFT] ? -1 : 1;
     HWND w = GetForegroundWindow();
-    if (w == NULL) {
+    if (w == nullptr) {
       WASABI_API_WND->main_getRootWnd()->setFocus();
       return 1;
     }
     ifc_window *cur = windowTracker->rootWndFromHwnd(w); // TODO: API_WNDMGR->
-    if (cur != NULL) {
+    if (cur != nullptr) {
       ifc_window *nextwnd = windowTracker->getNextDesktopWindow(cur, next);
       if (nextwnd) nextwnd->setFocus();
       return 1;

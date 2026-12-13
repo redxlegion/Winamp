@@ -9,6 +9,6 @@
 #include <precomp.h>
 #include "api_syscb.h"
 
-api_syscb *sysCallbackApi=NULL;
+api_syscb *sysCallbackApi=nullptr;
 
 

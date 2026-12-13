@@ -50,7 +50,7 @@ int Script::addScript(const wchar_t *path, const wchar_t *filename, const wchar_
 			}
 			reentering = 1;
 #ifdef WANT_WASABI_API_WNDMGR
-			WASABI_API_SKIN->messageBox(StringPrintf("Could not load script \'%s%s\'\r\n\r\nPress \'OK\' to continue.", path, filename), "Skin Warning", MSGBOX_OK, NULL, NULL);
+			WASABI_API_SKIN->messageBox(StringPrintf("Could not load script \'%s%s\'\r\n\r\nPress \'OK\' to continue.", path, filename), "Skin Warning", MSGBOX_OK, nullptr, nullptr);
 #else
 			Wasabi::Std::messageBox(StringPrintfW(L"Could not load script \'%s%s\'\r\n\r\nPress \'OK\' to continue.", path, filename), L"Skin Warning", 0);
 #endif
@@ -155,13 +155,13 @@ int Script::codeToSeverity(int code, wchar_t *t, int len)
 			wcsncpy(t, L"Returning 0", len);
 			return 4;
 		case GURU_NEWFAILED:
-			wcsncpy(t, L"Returning NULL", len);
+			wcsncpy(t, L"Returning nullptr", len);
 			return 4;
 		case GURU_NULLCALLED:
 			wcsncpy(t, L"Ignoring call", len);
 			return 4;
 		case GURU_INCOMPATIBLEOBJECT:
-			wcsncpy(t, L"Assigning NULL", len);
+			wcsncpy(t, L"Assigning nullptr", len);
 			return 4;
 		default:
 			wcsncpy(t, L"Internal error", len);

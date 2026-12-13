@@ -34,7 +34,7 @@ inline void GuiStatusCallback ::onSetStatusText(const wchar_t *text, int overlay
 }
 
 inline api_dependent *GuiStatusCallback ::status_getDependencyPtr() {
-  return  _call(STATUS_GETDEP, (api_dependent *)NULL);
+  return  _call(STATUS_GETDEP, (api_dependent *)nullptr);
 }
 
 inline void GuiStatusCallback ::onAddAppCmds(AppCmds *commands) {

@@ -67,7 +67,7 @@ class AlphaMgr : public TimerClientDI {
     void setGlobalAlpha(int a);
     int isFocusInLayout(Layout *l);
     int isMouseInLayout(Layout *l);
-    int isPointInLayout(Layout *l, int x, int y, api_region **rgn=NULL);
+    int isPointInLayout(Layout *l, int x, int y, api_region **rgn=nullptr);
     int needForcedTransparencyFlag(Layout *l);
     int hasAutoOpacity(Layout *l);
     int hasAutoOpacityOnHover(Layout *l);

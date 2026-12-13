@@ -96,7 +96,7 @@ int Title::onPaint(Canvas *canvas)
 	const wchar_t *tempname = title;
 	//StringW tempname(title);
 	PaintCanvas paintcanvas;
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (!paintcanvas.beginPaint(this)) return 0;
 		canvas = &paintcanvas;
@@ -112,7 +112,7 @@ int Title::onPaint(Canvas *canvas)
 
 #ifdef WASABI_COMPILE_PAINTSETS
 	RECT pr(TITLE_PARENT::clientRect());
-	const wchar_t *t = NULL;
+	const wchar_t *t = nullptr;
 	switch(wantTranslation())
 	{
 	case 0:
@@ -213,20 +213,20 @@ const wchar_t *TitleScriptController::getAncestorClassName()
 ScriptObject *TitleScriptController::instantiate()
 {
 	Title *t = new Title;
-	ASSERT(t != NULL);
+	ASSERT(t != nullptr);
 	return t->getScriptObject();
 }
 
 void TitleScriptController::destroy(ScriptObject *o)
 {
 	Title *t = static_cast<Title *>(o->vcpu_getInterface(titleGuid));
-	ASSERT(t != NULL);
+	ASSERT(t != nullptr);
 	delete t;
 }
 
 void *TitleScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for title yet
+	return nullptr; // no encapsulation for title yet
 }
 
 void TitleScriptController::deencapsulate(void *o)

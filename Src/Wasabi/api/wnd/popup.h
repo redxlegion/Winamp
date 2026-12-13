@@ -4,7 +4,7 @@
 
 #include <wasabicfg.h>
 #include <bfc/string/StringW.h>
-#include <bfc/PtrList.h>
+#include <bfc/ptrlist.h>
 #include <api/locales/xlatstr.h>
 //#define WANT_NEW_POPUPMENU
 
@@ -23,15 +23,15 @@ enum { POPUP_ANCHOR_UL, POPUP_ANCHOR_LL, POPUP_ANCHOR_UR, POPUP_ANCHOR_LR };
 class PopupMenuEntry
 {
 public:
-	PopupMenuEntry(const wchar_t *txt, int cmd, PopupMenu *_submenu, int _checked, int _disabled, PopupMenuCallback *cb = NULL, int cbparam = 0) : text(_(txt)), command(cmd), submenu(_submenu), checked(_checked), disabled(_disabled), callback(cb), callbackparam(cbparam) {} // txt = null for separators and menus, cmd = -1 for separators and submenus, if submenu == null && cmd == -1 and text == NULL then it's a separator
+	PopupMenuEntry(const wchar_t *txt, int cmd, PopupMenu *_submenu, int _checked, int _disabled, PopupMenuCallback *cb = nullptr, int cbparam = 0) : text(_(txt)), command(cmd), submenu(_submenu), checked(_checked), disabled(_disabled), callback(cb), callbackparam(cbparam) {} // txt = null for separators and menus, cmd = -1 for separators and submenus, if submenu == null && cmd == -1 and text == nullptr then it's a separator
 	virtual ~PopupMenuEntry() {}
 	int getCommand() { return command; }
 	const wchar_t *getText() { return text; }
 	PopupMenu *getSubmenu() { return submenu; }
 	int getChecked() { return checked; }
 	int getDisabled() { return disabled; }
-	int isSeparator() { return command == -1 && submenu == NULL && text == NULL; }
-	int isSubmenu() { return (command == -1 && submenu != NULL) || callback; }
+	int isSeparator() { return command == -1 && submenu == nullptr && text == nullptr; }
+	int isSubmenu() { return (command == -1 && submenu != nullptr) || callback; }
 	void setChecked(int check) { checked = check; }
 	void setDisabled(int disable) { disabled = disable; }
 	PopupMenuCallback *getCallback() { return callback; }
@@ -85,6 +85,8 @@ public:
 	virtual int getNumCommands();
 	virtual const wchar_t *getCommandText(int command);
 	OSMENUHANDLE getOSMenuHandle();
+	// the window the menu is popped up for
+	HWND getParentWindowHandle();
 	virtual void abort();
 
 private:
@@ -307,7 +309,7 @@ public:
 	virtual int popAtMouse();
 	virtual void showAtXY(int x, int y, int *rc, int revside = 0, int parentW = 0);
 	virtual int getNumCommands() { return 0;}
-	virtual const wchar_t *getCommandText(int command) { return NULL; }
+	virtual const wchar_t *getCommandText(int command) { return nullptr; }
 	virtual void onPostPop(intptr_t result) {}
 
 	virtual int onInit();

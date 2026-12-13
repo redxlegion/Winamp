@@ -73,17 +73,17 @@ int VirtualHostWnd::onPaint(Canvas *c) {
 
   virtualhostwnd_onPaintBackground(c);
 
-  if (group == NULL) return 1;
+  if (group == nullptr) return 1;
 
   RECT wr;
-  Canvas *cv = NULL;
+  Canvas *cv = nullptr;
 
   group->getNonClientRect(&wr);
-  group->paint(NULL, NULL);
+  group->paint(nullptr, nullptr);
 
   cv = group->getFrameBuffer();
 
-  if (cv != NULL) {
+  if (cv != nullptr) {
     BltCanvas *bltcanvas = static_cast<BltCanvas *>(cv); // HACK!
     bltcanvas->/*getSkinBitmap()->*/blitAlpha(c, xoffset, yoffset);
   }
@@ -98,7 +98,7 @@ void VirtualHostWnd::virtualhostwnd_onPaintBackground(Canvas *c) {
 
 int VirtualHostWnd::onResize() {
   GuiObjectWnd::onResize();
-  if (group != NULL) {
+  if (group != nullptr) {
     RECT r;
     getClientRect(&r);
     if (fittoclient) {
@@ -122,7 +122,7 @@ int VirtualHostWnd::onResize() {
 }
 
 void VirtualHostWnd::virtualhostwnd_getContentRect(RECT *r) {
-  ASSERT(r != NULL);
+  ASSERT(r != nullptr);
   getClientRect(r);
   r->left += xoffset;
   r->top += yoffset;

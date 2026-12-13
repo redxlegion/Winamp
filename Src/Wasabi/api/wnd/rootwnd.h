@@ -166,7 +166,7 @@ public:
   virtual int onEnable(int e)=0;
 
   virtual int getPaintingAlpha()=0; 
-  virtual void getAlpha(int *active=NULL, int *inactive=NULL)=0; 
+  virtual void getAlpha(int *active=nullptr, int *inactive=nullptr)=0; 
   virtual void setAlpha(int activealpha, int inactivealpha=-1)=0; 
 
   virtual void setTip(const wchar_t *tip)=0;
@@ -208,7 +208,7 @@ public:
   virtual int getNumMinMaxEnforcers()=0;
   virtual void signalMinMaxEnforcerChanged()=0;
 
-  virtual int onAction(const wchar_t *action, const wchar_t *param=NULL, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL)=0;
+  virtual int onAction(const wchar_t *action, const wchar_t *param=nullptr, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr)=0;
 
   virtual void setRenderBaseTexture(int r)=0;
   virtual int getRenderBaseTexture()=0;

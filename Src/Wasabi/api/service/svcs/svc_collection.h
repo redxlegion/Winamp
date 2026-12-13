@@ -64,15 +64,15 @@ inline int svc_collection::getNumElementsUnique() {
 }
 
 inline CollectionElement *svc_collection::enumElement(int n, int *ancestor) {
-  return _call(COLLECTION_ENUMELEMENT, (CollectionElement *)NULL, n, ancestor);
+  return _call(COLLECTION_ENUMELEMENT, (CollectionElement *)nullptr, n, ancestor);
 }
 
 inline CollectionElement *svc_collection::enumElementUnique(int n, int *ancestor) {
-  return _call(COLLECTION_ENUMELEMENTUNIQUE, (CollectionElement *)NULL, n, ancestor);
+  return _call(COLLECTION_ENUMELEMENTUNIQUE, (CollectionElement *)nullptr, n, ancestor);
 }
 
 inline CollectionElement *svc_collection::getElement(const wchar_t *id, int *ancestor) {
-  return _call(COLLECTION_GETELEMENT, (CollectionElement *)NULL, id, ancestor);
+  return _call(COLLECTION_GETELEMENT, (CollectionElement *)nullptr, id, ancestor);
 }
 
 class SortPairString {
@@ -88,9 +88,9 @@ public:
 class CollectionElement : public Dispatchable {
   public:
     const wchar_t *getId();
-    const wchar_t *getParamValue(const wchar_t *param, CollectionElement **item=NULL);
+    const wchar_t *getParamValue(const wchar_t *param, CollectionElement **item=nullptr);
     int getParamValueInt(const wchar_t *param);
-    const wchar_t *getIncludePath(const wchar_t *param=NULL); 
+    const wchar_t *getIncludePath(const wchar_t *param=nullptr); 
     CollectionElement *getAncestor();
 
     enum {
@@ -103,11 +103,11 @@ class CollectionElement : public Dispatchable {
 };
 
 inline const wchar_t *CollectionElement::getId() {
-  return _call(COLLECTIONELEMENT_GETID, (const wchar_t *)NULL);
+  return _call(COLLECTIONELEMENT_GETID, (const wchar_t *)nullptr);
 }
 
 inline const wchar_t *CollectionElement::getParamValue(const wchar_t *param, CollectionElement **item) {
-  return _call(COLLECTIONELEMENT_GETPARAMVALUE, (const wchar_t *)NULL, param, item);
+  return _call(COLLECTIONELEMENT_GETPARAMVALUE, (const wchar_t *)nullptr, param, item);
 }
 
 inline int CollectionElement::getParamValueInt(const wchar_t *param) {
@@ -115,11 +115,11 @@ inline int CollectionElement::getParamValueInt(const wchar_t *param) {
 }
 
 inline CollectionElement *CollectionElement::getAncestor() {
-  return _call(COLLECTIONELEMENT_GETANCESTOR, (CollectionElement *)NULL);
+  return _call(COLLECTIONELEMENT_GETANCESTOR, (CollectionElement *)nullptr);
 }
 
 inline const wchar_t *CollectionElement::getIncludePath(const wchar_t *param) {
-  return _call(COLLECTIONELEMENT_GETINCLUDEPATH, (const wchar_t *)NULL, param);
+  return _call(COLLECTIONELEMENT_GETINCLUDEPATH, (const wchar_t *)nullptr, param);
 }
 
 class CollectionElementI : public CollectionElement {
@@ -128,10 +128,10 @@ class CollectionElementI : public CollectionElement {
     virtual ~CollectionElementI();
 
     virtual const wchar_t *getId();
-    virtual const wchar_t *getParamValue(const wchar_t *param, CollectionElement **item=NULL);
+    virtual const wchar_t *getParamValue(const wchar_t *param, CollectionElement **item=nullptr);
     virtual int getParamValueInt(const wchar_t *param);
     virtual CollectionElement *getAncestor();
-    const wchar_t *getIncludePath(const wchar_t *param=NULL);  // null returns last override's include path
+    const wchar_t *getIncludePath(const wchar_t *param=nullptr);  // null returns last override's include path
 
     int getSecCount();
 

@@ -7,23 +7,23 @@
 
 C_QueryList::C_QueryList(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_QueryList::C_QueryList() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_QueryList::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, queryListGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   if (!loaded) {
     loaded = 1;
@@ -36,13 +36,13 @@ C_QueryList::~C_QueryList() {
 }
 
 ScriptObject *C_QueryList::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_QUERYLIST_PARENT::getScriptObject();
 }
 
 void C_QueryList::onResetQuery() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onresetquery_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onresetquery_id, nullptr);
 }
 
 int C_QueryList::loaded=0;

@@ -8,7 +8,7 @@
 #include <strsafe.h>
 
 static WACIrctell Irctell;
-extern "C" __declspec(dllexport) ifc_wa5component *GetWinamp5SystemComponent()
+extern "C" WASABI_PLUGIN_EXPORT ifc_wa5component *GetWinamp5SystemComponent()
 {
 	return &Irctell;
 }

@@ -7,23 +7,23 @@
 
 H_Group::H_Group(ScriptObject *o) : H_GuiObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_Group::H_Group() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_Group::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, groupGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &groupGuid);
 
@@ -41,7 +41,7 @@ H_Group::~H_Group() {
 }
 
 ScriptObject *H_Group::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_GROUP_PARENT::getHookedObject();
 }
 

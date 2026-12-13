@@ -50,7 +50,7 @@ public:
 
 inline void *api_memmgr::sysMalloc(size_t size)
 {
-	return _call(API_MEMMGR_SYSMALLOC, (void *)NULL, size);
+	return _call(API_MEMMGR_SYSMALLOC, (void *)nullptr, size);
 }
 
 inline void api_memmgr::sysFree(void *ptr)
@@ -60,7 +60,7 @@ inline void api_memmgr::sysFree(void *ptr)
 
 inline void *api_memmgr::sysRealloc(void *ptr, size_t newsize)
 {
-	return _call(API_MEMMGR_SYSREALLOC, (void *)NULL, ptr, newsize);
+	return _call(API_MEMMGR_SYSREALLOC, (void *)nullptr, ptr, newsize);
 }
 
 inline void api_memmgr::sysMemChanged(void *ptr)

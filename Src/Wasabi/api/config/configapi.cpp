@@ -4,7 +4,7 @@
 
 #include "../../studio/cfglist.h"
 
-config_api *configApi = NULL;
+config_api *configApi = nullptr;
 
 static CfgList cfglist;
 
@@ -25,7 +25,7 @@ CfgItem *ConfigApi::config_enumCfgItem(int n) {
 }
 
 CfgItem *ConfigApi::config_getCfgItemByGuid(GUID g) {
-  return NULL;//cfglist.getByGuid(g);
+  return nullptr;//cfglist.getByGuid(g);
 }
 
 void ConfigApi::setIntPrivate(const char *name, int val) {

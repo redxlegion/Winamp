@@ -14,9 +14,9 @@
 #define NEXT_DELAY  75
 
 ScrollBar::ScrollBar() {
-	leftrgn = NULL;
-	rightrgn = NULL;
-	buttonrgn = NULL;
+	leftrgn = nullptr;
+	rightrgn = nullptr;
+	buttonrgn = nullptr;
 
 	position = 0;
 	moving = 0;
@@ -48,9 +48,9 @@ ScrollBar::~ScrollBar() {
 }
 
 void ScrollBar::deleteResources() {
-  delete leftrgn; leftrgn = NULL;
-  delete buttonrgn; buttonrgn = NULL;
-  delete rightrgn; rightrgn = NULL;
+  delete leftrgn; leftrgn = nullptr;
+  delete buttonrgn; buttonrgn = nullptr;
+  delete rightrgn; rightrgn = nullptr;
 }
 
 // this one is inherited
@@ -278,9 +278,12 @@ int ScrollBar::onMouseWheelDown(int clicked, int lines) {
 }
 
 int ScrollBar::onPaint(Canvas *canvas) {
-  AutoSkinBitmap &thisleft = curmouseposition == POS_LEFT ? (clicked ? bmplpressed : bmplhilite) : bmpleft;
-  AutoSkinBitmap &thisbutton = curmouseposition == POS_BUTTON ? (clicked ? bmpbpressed : bmpbhilite) : bmpbutton;
-  AutoSkinBitmap &thisright = curmouseposition == POS_RIGHT ? (clicked ? bmprpressed : bmprhilite) : bmpright;
+  AutoSkinBitmap &left_active = clicked ? bmplpressed : bmplhilite;
+  AutoSkinBitmap &button_active = clicked ? bmpbpressed : bmpbhilite;
+  AutoSkinBitmap &right_active = clicked ? bmprpressed : bmprhilite;
+  AutoSkinBitmap &thisleft = curmouseposition == POS_LEFT ? left_active : bmpleft;
+  AutoSkinBitmap &thisbutton = curmouseposition == POS_BUTTON ? button_active : bmpbutton;
+  AutoSkinBitmap &thisright = curmouseposition == POS_RIGHT ? right_active : bmpright;
 
   if (curmouseposition != clickmouseposition && clicked) {
     thisleft = bmpleft;
@@ -291,7 +294,7 @@ int ScrollBar::onPaint(Canvas *canvas) {
   RECT r;
   PaintBltCanvas paintcanvas;
 
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (!paintcanvas.beginPaint(this)) return 0;
     canvas = &paintcanvas;
   }
@@ -413,9 +416,9 @@ int ScrollBar::onInit() {
   return 1;
 }
 
-void ScrollBar::setBitmaps(wchar_t *left, wchar_t *lpressed, wchar_t *lhilite,
-                  wchar_t *right, wchar_t *rpressed, wchar_t *rhilite, 
-                  wchar_t *button, wchar_t *bpressed, wchar_t *bhilite) {
+void ScrollBar::setBitmaps(const wchar_t *left, const wchar_t *lpressed, const wchar_t *lhilite,
+                  const wchar_t *right, const wchar_t *rpressed, const wchar_t *rhilite, 
+                  const wchar_t *button, const wchar_t *bpressed, const wchar_t *bhilite) {
 
   deleteResources();
 
@@ -460,7 +463,7 @@ void ScrollBar::setPrivatePosition(int pos, bool signal, bool smooth) {
   calcXPosition();
   if (signal) onSetPosition(smooth);
   if (isInited() && isVisible())
-  invalidate();
+    invalidate();
   insetpos = 0;
 }
 
@@ -666,6 +669,8 @@ int ScrollBar::upDown(int which) {
     case POS_RIGHT:
       setPrivatePosition(getPosition()+updown);
       break;
+    	default:
+    		break;
   }
   return 1;
 }

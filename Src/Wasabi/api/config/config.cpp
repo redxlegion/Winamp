@@ -6,7 +6,7 @@
 #include <bfc/parse/pathparse.h>
 #include <api/xml/xmlwrite.h>
 
-#include "../xml/ifc_xmlreadercallbackI.h"
+#include "../xml/ifc_xmlreadercallbacki.h"
 #include "../xml/obj_xml.h"
 #include <bfc/string/url.h>
 #include <api/service/waservicefactory.h>
@@ -56,7 +56,7 @@ void Reader::xmlReaderOnStartElementCallback(const wchar_t *xmlpath, const wchar
   if (!WCSICMP(xmltag, L"section"))
   {
     const wchar_t *name = params->getItemValue(L"name");
-    if (name == NULL) 
+    if (name == nullptr) 
       return ;
 
     StringW *strName = new StringW(name);
@@ -69,10 +69,10 @@ void Reader::xmlReaderOnStartElementCallback(const wchar_t *xmlpath, const wchar
     const wchar_t *value = params->getItemValue(L"value");
 
     // just in case
-    if (!WCSICMP(name, L"(null)")) name = NULL;
-    if (!WCSICMP(value, L"(null)")) value = NULL;
+    if (!WCSICMP(name, L"(null)")) name = nullptr;
+    if (!WCSICMP(value, L"(null)")) value = nullptr;
 
-    if (name == NULL /*| !*name */ || value == NULL /*|| !*value*/) return ;
+    if (name == nullptr /*| !*name */ || value == nullptr /*|| !*value*/) return ;
     StringW strName = name;
     Url::decode(strName);
 
@@ -145,7 +145,7 @@ StringPair *ConfigFile::getPair(const wchar_t *name)
 StringPair *ConfigFile::makePair(const wchar_t *name, const wchar_t *value)
 {
   StringPair *ret = getPair(name);
-  if (ret == NULL)
+  if (ret == nullptr)
   {
 		StringW nname;
 		nname.catPostSeparator(sectionname.getValue(), '/');
@@ -181,7 +181,7 @@ ConfigFile::~ConfigFile()
   if (ninstances == 0)
   {
     FILE *fp = _wfopen(iniFile, WF_WRITE_TEXT);
-    if (fp != NULL)
+    if (fp != nullptr)
     {
       // write out the file
       XMLWrite xml(fp, L"WasabiXML");
@@ -232,7 +232,7 @@ ConfigFile::~ConfigFile()
         xml.writeCategoryAttrib(L"name", enc);
         enc = p->b;
         Url::encode(enc, FALSE, URLENCODE_EXCLUDE_ABOVEEQ32);
-        if (enc.iscaseequal(L"(null)") || enc.getValue() == NULL)
+        if (enc.iscaseequal(L"(null)") || enc.getValue() == nullptr)
           enc.setValue(L"");
         xml.writeCategoryAttrib(L"value", enc);
         xml.closeCategoryAttrib();
@@ -243,7 +243,7 @@ ConfigFile::~ConfigFile()
 
       strings.deleteAll();
       fclose(fp);
-    } // fp != NULL
+    } // fp != nullptr
   }	// ninstances==0
 }
 
@@ -264,7 +264,7 @@ int verifyName(const wchar_t *str)
 void ConfigFile::setInt(const wchar_t *name, int val)
 {
   INCRITICALSECTION(cs);
-  if (name == NULL) return ;
+  if (name == nullptr) return ;
   if (!verifyName(name))
   {
     DebugStringW(L"illegal name given\n");
@@ -277,25 +277,25 @@ void ConfigFile::setInt(const wchar_t *name, int val)
 int ConfigFile::getInt(const wchar_t *name, int def_val)
 {
   INCRITICALSECTION(cs);
-  if (name == NULL) return def_val;
+  if (name == nullptr) return def_val;
   StringPair *p = getPair(name);
-  if (p == NULL) return def_val;
+  if (p == nullptr) return def_val;
   return WTOI(p->b.getValue());
 }
 
 void ConfigFile::setString(const wchar_t *name, const wchar_t *str)
 {
   INCRITICALSECTION(cs);
-  if (name == NULL) return ;
+  if (name == nullptr) return ;
   if (!verifyName(name))
   {
     DebugStringW(L"illegal name given\n");
     return ;
   }
-  if (str == NULL)
+  if (str == nullptr)
   {
     StringPair *p = getPair(name);
-    if (p != NULL)
+    if (p != nullptr)
     {
       strings.delItem(p);
       delete p;
@@ -308,11 +308,11 @@ void ConfigFile::setString(const wchar_t *name, const wchar_t *str)
 int ConfigFile::getString(const wchar_t *name, wchar_t *buf, int buf_len, const wchar_t *def_str)
 {
   INCRITICALSECTION(cs);
-  if (name == NULL || buf == NULL) return -1;
-  if (def_str == NULL)
+  if (name == nullptr || buf == nullptr) return -1;
+  if (def_str == nullptr)
 		def_str = L"";
   StringPair *p = getPair(name);
-  if (p == NULL)
+  if (p == nullptr)
     WCSCPYN(buf, def_str, buf_len);
   else
     WCSCPYN(buf, p->b.getValueSafe(), buf_len);
@@ -322,8 +322,8 @@ int ConfigFile::getString(const wchar_t *name, wchar_t *buf, int buf_len, const 
 int ConfigFile::getStringLen(const wchar_t *name)
 {
   INCRITICALSECTION(cs);
-  if (name == NULL) return -1;
+  if (name == nullptr) return -1;
   StringPair *p = getPair(name);
-  if (p == NULL) return -1;
+  if (p == nullptr) return -1;
   return wcslen(p->b.getValue());
 }

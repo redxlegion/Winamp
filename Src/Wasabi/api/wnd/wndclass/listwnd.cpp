@@ -3,6 +3,7 @@
 #include <precomp.h>
 
 #include "listwnd.h"
+#include <api/wnd/PaintCanvas.h>
 
 #include <bfc/wasabi_std.h>
 #include <api/wnd/usermsg.h>
@@ -59,12 +60,12 @@ protected:
   listItem() 
 	{
     data = 0;
-    subitems = NULL;
-	listwnd = NULL;
+    subitems = nullptr;
+	listwnd = nullptr;
   }
   ~listItem() 
 	{
-    if (subitems != NULL) 
+    if (subitems != nullptr) 
 		{
       for (int i=0;i<subitems->getNumItems();i++) 
 			{
@@ -141,9 +142,9 @@ ListWnd::ListWnd()
 	setFontSize(DEF_TEXT_SIZE);
 	redraw = TRUE;
 	columnsHeight = COLUMNS_DEFAULT_HEIGHT;
-	lastItemFocused = NULL;
+	lastItemFocused = nullptr;
 	lastItemFocusedPos = -1;
-	lastAddedItem = NULL;
+	lastAddedItem = nullptr;
 	selectionStart = -1;
 	colresize = -1;
 	resizing_col = FALSE;
@@ -193,8 +194,8 @@ int ListWnd::setXuiParam(int _xuihandle, int xmlattributeid, const wchar_t *xmla
 		break;
 	case LIST_BACKGROUND:
 		{
-			SkinBitmap __bmp(value);
-			if (!__bmp.isInvalid())
+			SkinBitmap bmp(value);
+			if (!bmp.isInvalid())
 			{
 				this->setBgBitmap(value);
 				hasUserBg = true;
@@ -242,7 +243,7 @@ int ListWnd::onPaint(Canvas *canvas)
   PaintCanvas paintcanvas;
   PaintBltCanvas paintbcanvas;
 
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (needDoubleBuffer()) {
       if (!paintbcanvas.beginPaintNC(this)) return 0;
       canvas = &paintbcanvas;
@@ -304,7 +305,7 @@ void ListWnd::drawItems(Canvas *canvas) {
     clip.setRect(&r);
   }
 
-  if (GetClipBox(canvas->getHDC(), &c) == NULLREGION) {
+  if (!canvas->getClipBox(&c)) {
     getClientRect(&c);
   }
 
@@ -397,12 +398,12 @@ void ListWnd::drawItems(Canvas *canvas) {
           }
           case COL_RIGHTALIGN: {
             const wchar_t *txt = getSubitemText(i, j);
-            int __x = cr.left;
-            int __y = cr.top;
+            int rx = cr.left;
+            int ry = cr.top;
             int fw = canvas->getTextWidth(txt, &fontInfo);
             int aw = cr.right-cr.left-4;
-            __x -= fw-aw;
-            canvas->textOut(__x, __y, txt, &fontInfo);
+            rx -= fw-aw;
+            canvas->textOut(rx, ry, txt, &fontInfo);
             break;
           }
         }
@@ -615,7 +616,7 @@ ListColumn *ListWnd::getColumn(int n) {
 
 int ListWnd::getColumnWidth(int c) {
   ListColumn *col = columnsList[c];
-  ASSERT(col != NULL);
+  ASSERT(col != nullptr);
   return col->getWidth();
 }
 
@@ -639,7 +640,7 @@ int ListWnd::deselectAll(int cb) {
   int lif = getItemFocused();
   if (lif != -1) 
     invalidateItem(lif);
-  lastItemFocused = NULL;
+  lastItemFocused = nullptr;
 
   for (int i = 0; i < itemList.getNumItems(); i++) {
     selItemList.setSelected(i, FALSE, cb);
@@ -680,7 +681,8 @@ int ListWnd::invalidateItem(int pos) {
 int ListWnd::onLeftButtonDblClk(int x, int y) {
   // check for column dblclick
   int colhit;
-  if ((colhit = hitTestColumns(Wasabi::Std::makePoint(x, y))) >= 0) {
+  colhit = hitTestColumns(Wasabi::Std::makePoint(x, y));
+  if (colhit >= 0) {
     return onColumnDblClick(colhit, x, y);
   }
 
@@ -787,7 +789,8 @@ int ListWnd::onLeftButtonUp(int x, int y) {
 
   // check for column label click
   int colhit;
-  if ((colhit = hitTestColumnsLabel(Wasabi::Std::makePoint(x, y))) >= 0) {
+  colhit = hitTestColumnsLabel(Wasabi::Std::makePoint(x, y));
+  if (colhit >= 0) {
     ListColumn *lc = getColumn(colhit);
     int ret = lc->onHeaderClick();
     if (!ret) ret = onColumnLabelClick(colhit, x, y);
@@ -829,7 +832,7 @@ int ListWnd::onLeftButtonUp(int x, int y) {
     int r = 0;
     if (cn >= 0) {
       ListColumn *lc = getColumn(cn);
-      ASSERT(lc != NULL);
+      ASSERT(lc != nullptr);
       r = lc->onColumnLeftClick(i);
     }
     if (!r)
@@ -846,7 +849,7 @@ int ListWnd::onLeftButtonUp(int x, int y) {
 int ListWnd::onMouseMove(int x, int y) {
   LISTWND_PARENT::onMouseMove(x,y);
 
-  if (!bdown && (Std::keyDown(MK_RBUTTON) || Std::keyDown(MK_RBUTTON))) {
+  if (!bdown && Std::keyDown(MK_RBUTTON)) {
     bdown = TRUE;
     processbup = TRUE;
     _enterCapture();
@@ -876,7 +879,7 @@ int ListWnd::onMouseMove(int x, int y) {
       int c = hitTestColumns(p, &colresizeo);
       if (c != -1) {
         if (colresize != c) {
-          SetCursor(LoadCursor(NULL, IDC_SIZEWE)); // NONPORTABLE
+          Wasabi::Std::Wnd::setSystemCursor(getOsWindowHandle(), WASABI_CURSOR_SIZEWE);
           if (!getCapture())
             beginCapture();
           colresize = c;
@@ -884,7 +887,7 @@ int ListWnd::onMouseMove(int x, int y) {
         }
       } else {
         if (colresize != -1) {
-          SetCursor(LoadCursor(NULL, IDC_ARROW)); // NONPORTABLE
+          Wasabi::Std::Wnd::setSystemCursor(getOsWindowHandle(), WASABI_CURSOR_ARROW);
           endCapture();
           colresize = -1;
         }
@@ -914,8 +917,8 @@ int ListWnd::onMouseMove(int x, int y) {
   return 1;
 }
 
-// NONPORTABLE / Todo: implement necessary stuff in canvas
 void ListWnd::drawXorLine(int x) {
+#ifdef _WIN32
   HDC dc = GetDC(gethWnd());
 	HBRUSH brush = CreateSolidBrush(0xFFFFFF);
 	HPEN pen = CreatePen(PS_SOLID,0,0xFFFFFF);
@@ -933,7 +936,7 @@ void ListWnd::drawXorLine(int x) {
     multRatio(&r);
   }
 
-  MoveToEx(dc, x, r.top, NULL);
+  MoveToEx(dc, x, r.top, nullptr);
   LineTo(dc, x, r.bottom);
 
 	SelectObject(dc, oldB);
@@ -942,6 +945,39 @@ void ListWnd::drawXorLine(int x) {
 	DeleteObject(pen);
 	DeleteObject(brush);
 	ReleaseDC(gethWnd(), dc);
+#else
+  /*
+    The macOS equivalent of R2_XORPEN is the difference blend mode, and the
+    window's graphics context is reached through the canvas.
+  */
+  WndCanvas canvas;
+  if (!canvas.attachToClient(this))
+    return;
+
+  CGContextRef ctx = canvas.getHDC();
+  if (!ctx)
+    return;
+
+  RECT r;
+  getClientRect(&r);
+  r.top -= getColumnsHeight();
+  r.bottom = r.top + getColumnsHeight();
+
+  if (renderRatioActive()) {
+    multRatio(&x);
+    multRatio(&r);
+  }
+
+  CGContextSaveGState(ctx);
+  CGContextSetBlendMode(ctx, kCGBlendModeDifference);
+  CGContextSetRGBStrokeColor(ctx, 1, 1, 1, 1);
+  CGContextSetLineWidth(ctx, 1);
+  CGContextBeginPath(ctx);
+  CGContextMoveToPoint(ctx, x, r.top);
+  CGContextAddLineToPoint(ctx, x, r.bottom);
+  CGContextStrokePath(ctx);
+  CGContextRestoreGState(ctx);
+#endif
 }
 
 void ListWnd::calcNewColWidth(int c, int px) {
@@ -961,8 +997,7 @@ void ListWnd::calcNewColWidth(int c, int px) {
     }
     x += col->getWidth();  
   }
-  return;
-}
+  }
 
 int ListWnd::hitTestColumns(POINT p, int *origin) {
   RECT r;
@@ -989,7 +1024,7 @@ int ListWnd::hitTestColumns(POINT p, int *origin) {
   }
 
   if (best != -1)
-    if (origin != NULL) *origin = besto;
+    if (origin != nullptr) *origin = besto;
   return best;
 }
 
@@ -1089,7 +1124,7 @@ void ListWnd::toggleSelection(int pos, int setfocus, int cb) {
   } else {
     selItemList.setSelected(pos, FALSE, cb);
     if (setfocus) {
-      lastItemFocused = NULL;
+      lastItemFocused = nullptr;
       lastItemFocusedPos = -1;
     }
   }
@@ -1101,7 +1136,7 @@ void ListWnd::toggleSelection(int pos, int setfocus, int cb) {
 
 int ListWnd::onBeginDrag(int iItem) {
   // nothing by default
-  lastItemFocused = NULL;
+  lastItemFocused = nullptr;
   lastItemFocusedPos = -1;
   invalidateItem(iItem);
   return 0;
@@ -1139,6 +1174,8 @@ void ListWnd::onDragTimer() {
         case LW_HT_ABOVE:
           scrollUp();
           break;
+        	default:
+        		break;
       }
       dragskipcount = 0;
       if (dragskip > 0) dragskip--;
@@ -1150,10 +1187,9 @@ void ListWnd::onDragTimer() {
 }
 
 void ListWnd::timerCallback(int id) {
-  switch (id) {
-    case LISTWND_DRAG_TIMERID:
-      onDragTimer();
-      return;
+  if (id == LISTWND_DRAG_TIMERID) {
+    onDragTimer();
+    return;
   }
   LISTWND_PARENT::timerCallback(id);
 }
@@ -1193,7 +1229,7 @@ int ListWnd::scrollRelative(int x) {
 }
 
 int ListWnd::getItemFocused() {
-  if (lastItemFocused == NULL) return -1;
+  if (lastItemFocused == nullptr) return -1;
   if (itemList[lastItemFocusedPos] == lastItemFocused)
     return lastItemFocusedPos;
   else {
@@ -1206,7 +1242,7 @@ void ListWnd::setItemFocused(int pos, int ensure_visible) {
   invalidateItem(lastItemFocusedPos);
   lastItemFocused = itemList[pos];
   lastItemFocusedPos = -1;
-  if (lastItemFocused != NULL) lastItemFocusedPos = pos;
+  if (lastItemFocused != nullptr) lastItemFocusedPos = pos;
   invalidateItem(lastItemFocusedPos);
   if (ensure_visible) ensureItemVisible(pos);
 }
@@ -1272,17 +1308,36 @@ void ListWnd::selectRect(int x1, int y1, int x2, int y2) {
 }
 
 void ListWnd::drawRect(int x1, int y1, int x2, int y2) {
-  HDC dc = GetDC(gethWnd());
   RECT r={x1,y1,x2,y2};
+#ifdef _WIN32
+  HDC dc = GetDC(gethWnd());
   DrawFocusRect(dc, &r);
   ReleaseDC(gethWnd(), dc);
+#else
+  /* the dashed focus rectangle of DrawFocusRect() */
+  WndCanvas canvas;
+  if (!canvas.attachToClient(this))
+    return;
+
+  CGContextRef ctx = canvas.getHDC();
+  if (!ctx)
+    return;
+
+  CGFloat dashes[] = { 1, 1 };
+  CGContextSaveGState(ctx);
+  CGContextSetLineDash(ctx, 0, dashes, 2);
+  CGContextSetRGBStrokeColor(ctx, 0, 0, 0, 1);
+  CGContextSetLineWidth(ctx, 1);
+  CGContextStrokeRect(ctx, CGRectFromRECT(&r));
+  CGContextRestoreGState(ctx);
+#endif
 }
 
 LPARAM ListWnd::getItemData(int pos) {
   if (pos >= itemList.getNumItems()) return 0;
   listItem *item = itemList[pos];
   if (item) return item->data;
-  return NULL;
+  return 0;
 }
 
 int ListWnd::getItemLabel(int pos, int subpos, wchar_t *txt, int textmax) 
@@ -1335,7 +1390,7 @@ int ListWnd::sortCompareItem(listItem *p1, listItem *p2)
 
   if(sortcol!=0) 
 	{
-    if (p1->subitems != NULL) 
+    if (p1->subitems != nullptr) 
 		{
       for (i=0;i<p1->subitems->getNumItems();i++) 
 			{
@@ -1349,7 +1404,7 @@ int ListWnd::sortCompareItem(listItem *p1, listItem *p2)
     } else {
       l1 = L"";
     }
-    if (p2->subitems != NULL) {
+    if (p2->subitems != nullptr) {
       for (i=0;i<p2->subitems->getNumItems();i++) {
         listSubitemStruct *subitem = p2->subitems->enumItem(i);
         if (subitem->column == sortcol) {
@@ -1389,7 +1444,7 @@ void ListWnd::setItemParam(int pos, LPARAM param) {
 
 int ListWnd::deleteByPos(int pos) {
   listItem *item = itemList[pos];
-  if (item == NULL) return 0;
+  if (item == nullptr) return 0;
 
 //  selItemList.setSelected(pos, FALSE); // If you do not delete the item from the selItemList, you corrupt it for all item positions downstream of this one.
   selItemList.deleteByPos(pos);
@@ -1398,7 +1453,7 @@ int ListWnd::deleteByPos(int pos) {
 
   onItemDelete(item->data);
 
-  deleteListItem(item); item=NULL;
+  deleteListItem(item); item=nullptr;
 
   if (redraw) {
     invalidate();
@@ -1431,7 +1486,7 @@ void ListWnd::setSubItem(int pos, int subpos, const wchar_t *txt)
     if (subitem->column == subpos) {
       if (subitem->label) {
         FREE(subitem->label);
-        subitem->label = NULL;
+        subitem->label = nullptr;
       }
       if (txt)
         subitem->label = WCSDUP(txt);
@@ -1448,7 +1503,7 @@ void ListWnd::setSubItem(int pos, int subpos, const wchar_t *txt)
 
 SkinBitmap *ListWnd::getItemIcon(int pos) 
 {
-  if (pos >= itemList.getNumItems()) return NULL;
+  if (pos >= itemList.getNumItems()) return nullptr;
   listItem *item = itemList[pos];
   return item->icon;
 }
@@ -1461,20 +1516,20 @@ void ListWnd::setItemIcon(int pos, const wchar_t *bitmapid) {
 }
 
 const wchar_t *ListWnd::getSubitemText(int pos, int subpos) {
-  if (pos >= itemList.getNumItems()) return NULL;
+  if (pos >= itemList.getNumItems()) return nullptr;
   listItem *item = itemList[pos];
-  if (!item) return NULL;
+  if (!item) return nullptr;
   if (subpos == 0) {
     return item->label;
   }
-  if (!item->subitems) return NULL;
+  if (!item->subitems) return nullptr;
   for (int i=0;i<item->subitems->getNumItems();i++) {
     listSubitemStruct *subitem = item->subitems->enumItem(i);
     if (subitem->column == subpos) {
       return subitem->label;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 listItem *ListWnd::createListItem() {
@@ -1485,7 +1540,7 @@ listItem *ListWnd::createListItem() {
 }
 
 void ListWnd::deleteListItem(listItem *item) {
-  if (item == NULL) return;
+  if (item == nullptr) return;
   item->~listItem();
   listItem_freelist.freeRecord(item);
 }
@@ -1499,7 +1554,7 @@ int ListWnd::getColumnPosByName(const wchar_t *name)
   for (int i = 0; i < columnsList.getNumItems(); i++) 
 	{
     const wchar_t *name2 = columnsList[i]->getName();
-    if (name2 == NULL) continue;
+    if (name2 == nullptr) continue;
     if (!wcscmp(name, name2)) return i;
   }
   return -1;
@@ -1550,7 +1605,7 @@ void ListWnd::itemSelection(int itemnum, int selected) {
 void ListWnd::onItemSelection(int itemnum, int selected) {
   if (selected) {
     Accessible *a = getAccessibleObject();
-    if (a != NULL) 
+    if (a != nullptr) 
       a->onGetFocus(itemnum);
   }
 }
@@ -1595,7 +1650,7 @@ int ListWnd::insertItem(int pos, const wchar_t *label, LPARAM lParam)
 }
 
 int ListWnd::getLastAddedItemPos() {
-  if (lastAddedItem == NULL) return -1;
+  if (lastAddedItem == nullptr) return -1;
   return itemList.searchItem(lastAddedItem);
 }
 
@@ -1611,7 +1666,7 @@ int ListWnd::getColumnsWidth() {
 
 int ListWnd::insertColumn(ListColumn *col, int pos, int alignment) 
 {
-  ASSERT(col != NULL);
+  ASSERT(col != nullptr);
   ASSERT(pos >= -1);
   if (pos < 0) col->setIndex(columnsList.getNumItems());
   else col->setIndex(pos);
@@ -1705,6 +1760,8 @@ int ListWnd::onKeyDown(int keyCode) {
         onDoubleClick(i);
       return 1;
     }
+    	default:
+    		break;
   }
   return LISTWND_PARENT::onKeyDown(keyCode);
 }
@@ -1882,7 +1939,7 @@ int ListWnd::doJumpToNext(wchar_t c, bool fromtop)
   for (int j=from;j<itemList.getNumItems();j++) 
 	{
     listItem *item = itemList[j];
-    if (item->label != NULL) {
+    if (item->label != nullptr) {
       wchar_t z = TOUPPERW(*(item->label));
       if (z == c) 
 			{
@@ -2004,7 +2061,7 @@ ListColumn::ListColumn(const wchar_t *name, int isdynamic)
 	align=COL_LEFTALIGN;
 	index = -1;
 	width = COLUMNS_DEFAULT_WIDTH;
-	list = NULL;
+	list = nullptr;
 	numeric = 0;
 }
 
@@ -2046,7 +2103,7 @@ void ListColumn::setDynamic(int isdynamic)
 {
   int prev = dynamic;
   dynamic = !!isdynamic;
-  if (prev != dynamic && dynamic && list != NULL) 
+  if (prev != dynamic && dynamic && list != nullptr) 
 		list->recalcHeaders();
 }
 
@@ -2063,7 +2120,7 @@ int ListWnd::wantAutoContextMenu() {
 }
 
 int ListWnd::onAcceleratorEvent(const wchar_t *name) {
-  if(!_wcsicmp(name, L"selectall")) {
+  if(!WCSICMP(name, L"selectall")) {
     selectAll();
     return 1;
   }

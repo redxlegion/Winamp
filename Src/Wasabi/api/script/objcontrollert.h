@@ -19,7 +19,7 @@ public:
     T *t = static_cast<T *>(o->vcpu_getInterface(T::scriptobject_getClassGuid()));
     delete t;
   }
-  virtual void *encapsulate(ScriptObject *o) { return NULL; }
+  virtual void *encapsulate(ScriptObject *o) { return nullptr; }
   virtual void deencapsulate(void *o) { }
 
 #if 0

@@ -93,10 +93,10 @@ int XuiOSWndHost::setXuiParam(int xuihandle, int xmlattributeid, const wchar_t *
 
 // -----------------------------------------------------------------------
 void XuiOSWndHost::oswndhost_setRegionOffsets(RECT *r) {
-  if (r == NULL) {
+  if (r == nullptr) {
     hasregionrect = 0;
-    if (wnd != NULL && isPostOnInit()) {
-      SetWindowRgn(wnd, NULL, 0);
+    if (wnd != nullptr && isPostOnInit()) {
+      SetWindowRgn(wnd, nullptr, 0);
       onResize();
     }
     return;
@@ -109,7 +109,7 @@ void XuiOSWndHost::oswndhost_setRegionOffsets(RECT *r) {
 
 void XuiOSWndHost::doOnResize()
 {
-	  if (wnd != NULL) 
+	  if (wnd != nullptr) 
 		{
     RECT r;
     getClientRect(&r);
@@ -125,7 +125,7 @@ void XuiOSWndHost::doOnResize()
       r.right += regionrect.right;
       r.bottom += regionrect.bottom;
     }
-    SetWindowPos(wnd, NULL, r.left, r.top, r.right-r.left, r.bottom-r.top, SWP_NOZORDER|SWP_NOACTIVATE/*|SWP_NOCOPYBITS|SWP_NOREDRAW*/);
+    SetWindowPos(wnd, nullptr, r.left, r.top, r.right-r.left, r.bottom-r.top, SWP_NOZORDER|SWP_NOACTIVATE/*|SWP_NOCOPYBITS|SWP_NOREDRAW*/);
 		
     if (hasregionrect) {
       RECT cr={0,0,r.right-r.left,r.bottom-r.top};
@@ -136,7 +136,7 @@ void XuiOSWndHost::doOnResize()
 			//InvalidateRgn(wnd, reg.getOSHandle(), FALSE);
     }
 		//else
-			//InvalidateRect(wnd, NULL, TRUE);
+			//InvalidateRect(wnd, nullptr, TRUE);
 
 		//UpdateWindow(wnd);	
 		//repaint();
@@ -209,7 +209,7 @@ void XuiOSWndHost::oswndhost_host(HWND oswnd)
 
 // -----------------------------------------------------------------------
 void XuiOSWndHost::oswndhost_unhost() {
-  if (wnd == NULL) return;
+  if (wnd == nullptr) return;
   onBeforeReparent(0);
   
   if (IsWindow(wnd)) {
@@ -229,8 +229,8 @@ void XuiOSWndHost::oswndhost_unhost() {
 
    SetParent(wnd, oldparent);
 
-    if (hasregionrect) SetWindowRgn(wnd, NULL, 0);
-//		InvalidateRect(wnd, NULL, TRUE);
+    if (hasregionrect) SetWindowRgn(wnd, nullptr, 0);
+//		InvalidateRect(wnd, nullptr, TRUE);
 		hosted=false;
 	
   }
@@ -238,7 +238,7 @@ void XuiOSWndHost::oswndhost_unhost() {
   onAfterReparent(0);
 
   hasregionrect = 0;
-  wnd = NULL;
+  wnd = nullptr;
 }
 
 int XuiOSWndHost::onUserMessage(int msg, int w, int l, int *r) {
@@ -256,10 +256,10 @@ int XuiOSWndHost::onDeferredCallback(intptr_t p1, intptr_t p2) {
     case DCB_OSWNDHOST_REQUEST_IDEAL_SIZE:
 			{
       DCBIdealSize *ideal = (DCBIdealSize *)p2;
-      if (ideal == NULL) break;
+      if (ideal == nullptr) break;
 
       ifc_window *p=getDesktopParent(); // Gets the group/layout at the base of the wnd tree, the desktop hwnd 
-      if (p == NULL) {
+      if (p == nullptr) {
         delete ideal;
         break;
       }

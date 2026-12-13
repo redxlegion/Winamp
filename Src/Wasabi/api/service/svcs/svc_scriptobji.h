@@ -26,7 +26,7 @@ public:
   virtual ScriptObjectController *getController(int n) 
 	{
     if (n == 0) return &single_controller;
-    return NULL;
+    return nullptr;
   }
 
 private:
@@ -45,7 +45,7 @@ public:
 
 protected:
   virtual int testService(svc_scriptObject*svc) {
-    return (svc->getController(0) != NULL);
+    return (svc->getController(0) != nullptr);
   }
 };
 

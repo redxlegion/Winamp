@@ -23,7 +23,7 @@ class ObjectActuator : public OBJECTACTUATOR_PARENT {
     virtual int actuator_wantTargetParam() { return 1; }
     virtual int actuator_wantGroupParam() { return 1; }
     virtual int actuator_wantAutoPerform() { return 1; }
-    virtual void actuator_onPerform(GuiObject *target) { } // called back n times for n targets found (separated by ';'), guaranteed non NULL
+    virtual void actuator_onPerform(GuiObject *target) { } // called back n times for n targets found (separated by ';'), guaranteed non nullptr
 
     virtual const wchar_t *getActuatorTag(); // for error msgs purposes
 

@@ -31,7 +31,7 @@ int svc_dropTarget::testTarget(FOURCC type) {
 
 inline
 DragInterface *svc_dropTarget::getDragInterfaceForType(FOURCC type) {
-  return _call(GETDRAGINTERFACEFORTYPE, (DragInterface*)NULL, type);
+  return _call(GETDRAGINTERFACEFORTYPE, (DragInterface*)nullptr, type);
 }
 
 inline
@@ -64,10 +64,10 @@ public:
   static int throwDrop(FOURCC type, ifc_window *sourceWnd, int x=0, int y=0) {
     DropTargetEnum dte(type);
     svc_dropTarget *sdt = dte.getFirst();
-    if (sdt == NULL) return 0;
+    if (sdt == nullptr) return 0;
     DragInterface *di = sdt->getDragInterfaceForType(type);
     int r = 0;
-    if (di != NULL) r = di->dragDrop(sourceWnd, 0, 0);
+    if (di != nullptr) r = di->dragDrop(sourceWnd, 0, 0);
     sdt->releaseDragInterface(di);
     return r;
   }

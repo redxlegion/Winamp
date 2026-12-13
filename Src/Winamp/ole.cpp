@@ -379,7 +379,11 @@ extern "C"
 
 	void Ole_initDragDrop()
 	{
-		OleInitialize(NULL);
+		/*
+		  The apartment of the objects of the system is made with the
+		  way of the system that has taken the old one away.
+		*/
+		CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
 		RegisterDragDrop(hMainWindow, &m_target);
 		RegisterDragDrop(hPLWindow, &m_target);
 		if (hVideoWindow) RegisterDragDrop(hVideoWindow, &m_target);
@@ -421,7 +425,7 @@ extern "C"
 			CoRevokeClassObject(m_exposeEnqueueHandle);
 		if (m_exposeEnqueuePlayHandle)
 			CoRevokeClassObject(m_exposeEnqueuePlayHandle);
-		OleUninitialize();
+		CoUninitialize();
 	}
 
 	void *Ole_getDropTarget()

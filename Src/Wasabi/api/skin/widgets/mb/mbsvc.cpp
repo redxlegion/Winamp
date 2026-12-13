@@ -37,9 +37,9 @@ MiniBrowser *MbSvc::createMiniBrowser() {
 }
 
 void MbSvc::destroyMiniBrowser(MiniBrowser *b) {
-  ASSERT(b != NULL);
+  ASSERT(b != nullptr);
   BrowserWnd *bw = static_cast<BrowserWnd *>(b->minibrowser_getRootWnd());
-  ASSERT(bw != NULL);
+  ASSERT(bw != nullptr);
   int i = browsers.searchItem(bw);
   if (i < 0) return;
   browsers.removeByPos(i);

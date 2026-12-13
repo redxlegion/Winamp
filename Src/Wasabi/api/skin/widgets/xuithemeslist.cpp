@@ -307,7 +307,7 @@ void ColorThemesList::loadThemes()
 	setAutoSort(1);
 	resort();
 
-	if (curset != NULL) {
+	if (curset != nullptr) {
 		wchar_t set[256+11]=L"";
 		for (int i=0;i<WASABI_API_SKIN->colortheme_getNumColorSets();i++) 
 		{

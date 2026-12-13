@@ -71,20 +71,20 @@ void ContextMenu::addDragItem(DragItem *_item, const wchar_t *_menu_path)
 
 void ContextMenu::populate()
 {
-	if (item == NULL) return ;
+	if (item == nullptr) return ;
 
 	ContextCmdEnum cce(item, menu_path);
 	svc_contextCmd *svc;
 	int i, j, addorder = 0;
 
 	// make a list of all context cmd services that match the menu path
-	for (i = 0; (svc = cce.getNext()) != NULL; i++)
+	for (i = 0; (svc = cce.getNext()) != nullptr; i++)
 	{
 		for (j = 0; ; j++)
 		{
 			const wchar_t *text = svc->getCommand(item, j);
-			if (text == NULL) break;
-			if (!wcscmp(text, L"~~~SEP~~~")) text = NULL;	// sorry, magic value
+			if (text == nullptr) break;
+			if (!wcscmp(text, L"~~~SEP~~~")) text = nullptr;	// sorry, magic value
 			ContextMenuEntry *entry = new ContextMenuEntry(item, svc, j, text, svc->getSortVal(item, j), addorder++);
 			entries.addItem(entry);
 		}
@@ -149,7 +149,7 @@ void ContextMenu::onPostPop(intptr_t result)
 	if (result < 0) return ;
 	ASSERT(result != 0xcccccccc);
 	ContextMenuEntry *entry = reinterpret_cast<ContextMenuEntry*>(result);
-	if (entry == NULL) return ;
+	if (entry == nullptr) return ;
 	entry->svc->onCommand(entry->item, entry->pos);
 }
 
@@ -164,7 +164,7 @@ PopupMenu *ContextMenu::popupMenuCallback(PopupMenu *parent, intptr_t param)
 	if (ret->getNumCommands() <= 0)
 	{
 		delete ret;
-		ret = NULL;
+		ret = nullptr;
 	}
 	return ret;
 }

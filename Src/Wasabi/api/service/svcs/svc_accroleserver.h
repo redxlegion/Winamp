@@ -31,7 +31,7 @@ inline int roleServerObject::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM
 }
 
 inline HWND roleServerObject::gethWnd() {
-  return _call(RSO_GETHWND, (HWND)NULL);
+  return _call(RSO_GETHWND, (HWND)nullptr);
 }
 
 inline int roleServerObject::flattenContent(HWND *w) {
@@ -84,7 +84,7 @@ inline int svc_accRoleServer::handleRole(int role) {
 }
 
 inline roleServerObject *svc_accRoleServer::createObject(HWND parent, ifc_window *attached_wnd) {
-  return _call(RS_CREATEOBJECT, (roleServerObject *)NULL, parent, attached_wnd);
+  return _call(RS_CREATEOBJECT, (roleServerObject *)nullptr, parent, attached_wnd);
 }
 
 inline void svc_accRoleServer::destroyObject(roleServerObject *obj) { 

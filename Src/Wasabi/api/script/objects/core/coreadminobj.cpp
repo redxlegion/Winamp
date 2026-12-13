@@ -22,18 +22,18 @@ int CoreAdminScriptObjectController::getNumFunctions() {
 
 ScriptObject *CoreAdminScriptObjectController::instantiate() {
   ScriptCoreAdminObject *scao = new ScriptCoreAdminObject;
-  ASSERT(scao != NULL);
+  ASSERT(scao != nullptr);
   return scao->getScriptObject();
 }
 
 void CoreAdminScriptObjectController::destroy(ScriptObject *o) {
   ScriptCoreAdminObject *scao = static_cast<ScriptCoreAdminObject *>(o->vcpu_getInterface(COREADMIN_SCRIPTOBJECT_GUID));
-  ASSERT(scao != NULL);
+  ASSERT(scao != nullptr);
   delete scao;
 }
 
 void *CoreAdminScriptObjectController::encapsulate(ScriptObject *o) {
-  return NULL;
+  return nullptr;
 }
 
 void CoreAdminScriptObjectController::deencapsulate(void *o) {
@@ -58,7 +58,7 @@ scriptVar CoreAdminScriptObjectController::coreadmin_getNamedCore(SCRIPT_FUNCTIO
 #ifndef FAKE_SCRIPTCORE
       ScriptObject *coreobj = controller->instantiate(core);
 #else
-      ScriptObject *coreobj = controller->instantiate(NULL);
+      ScriptObject *coreobj = controller->instantiate(nullptr);
 #endif
       return MAKE_SCRIPT_OBJECT(coreobj);
     }
@@ -84,7 +84,7 @@ scriptVar CoreAdminScriptObjectController::coreadmin_newNamedCore(SCRIPT_FUNCTIO
         sco->initAsCreated();
       }
 #else
-      ScriptObject *coreobj = controller->instantiate(NULL);
+      ScriptObject *coreobj = controller->instantiate(nullptr);
 #endif
       return MAKE_SCRIPT_OBJECT(coreobj);
     }
@@ -143,7 +143,7 @@ ScriptCoreAdminObject::ScriptCoreAdminObject() {
 ScriptCoreAdminObject::~ScriptCoreAdminObject() {
 #ifndef FAKE_SCRIPTCORE
   api->service_release(admin);
-  admin = NULL;
+  admin = nullptr;
 #endif
 }
 

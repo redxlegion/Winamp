@@ -11,8 +11,8 @@
 
 Tooltip::Tooltip(const wchar_t *txt)
 {
-	WASABI_API_WND->appdeactivation_push_disallow(NULL);
-	svc = NULL;
+	WASABI_API_WND->appdeactivation_push_disallow(nullptr);
+	svc = nullptr;
 
 	if (!txt || !*txt) return ;
 
@@ -41,7 +41,7 @@ Tooltip::Tooltip(const wchar_t *txt)
 
 Tooltip::~Tooltip()
 {
-	if (svc != NULL)
+	if (svc != nullptr)
 		WASABI_API_SVC->service_release(svc);
-	WASABI_API_WND->appdeactivation_pop_disallow(NULL);
+	WASABI_API_WND->appdeactivation_pop_disallow(nullptr);
 }

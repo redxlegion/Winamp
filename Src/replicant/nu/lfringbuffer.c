@@ -1,5 +1,6 @@
 #include "lfringbuffer.h"
 #include "foundation/error.h"
+#include "foundation/atomics.h"
 #include <stdlib.h>
 
 typedef struct LFRingBufferHeader

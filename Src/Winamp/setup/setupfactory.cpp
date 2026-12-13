@@ -1,4 +1,5 @@
 #include "./setupfactory.h"
+#include <string.h>
 #include <api/service/waservicefactorybase.h>
 #include <api/service/services.h>
 #include "api.h"
@@ -117,7 +118,7 @@ int Setup_RegisterPlugins(void)
 						if (plugin && (plugin->version == GPPHDR_VER || plugin->version == GPPHDR_VER_U))
 						{
 							char desc[128] = {0};
-							lstrcpynA(desc, plugin->description, sizeof(desc));
+							strncpy_s(desc, sizeof(desc), plugin->description, _TRUNCATE);
 							if (desc[0] && !memcmp(desc, "nullsoft(", 9))
 							{
 								// we'll let this leak for all 3rd party plug-ins as some crash during

@@ -45,8 +45,8 @@ public:
 //	virtual int forceFocus();
 
 	// unique to this class
-	int setChildren(BaseWnd *child1, BaseWnd *child2=NULL);
-	int setChildrenRootWnd(ifc_window *child1, ifc_window *child2=NULL);
+	int setChildren(BaseWnd *child1, BaseWnd *child2=nullptr);
+	int setChildrenRootWnd(ifc_window *child1, ifc_window *child2=nullptr);
 	ifc_window *enumChild(int which);
 	// horizontal or vertical?
 	void setDividerType(FrameWndDividerType type);

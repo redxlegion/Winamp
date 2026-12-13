@@ -9,7 +9,7 @@
 class DragItemI : public DragItem
 {
 public:
-	DragItemI(const wchar_t *datatype, void *datum = NULL);
+	DragItemI(const wchar_t *datatype, void *datum = nullptr);
 	virtual ~DragItemI() {}
 
 	void addVoidDatum(void *newdatum);	// up to you to cast it right
@@ -29,7 +29,7 @@ template <class T>
 class DragItemT : public DragItemI
 {
 public:
-	DragItemT(T *item = NULL) : DragItemI(T::dragitem_getDatatype(), item) {}
+	DragItemT(T *item = nullptr) : DragItemI(T::dragitem_getDatatype(), item) {}
 	static inline DragItemI *create(T *item) { return new DragItemT<T>(item); }
 
 	void addDatum(T *newdatum)
@@ -45,8 +45,8 @@ public:
 	DragItemCast(DragItem *_item, int _pos = 0) : item(_item), pos(_pos) {}
 	operator T *()
 	{
-		if (item == NULL || !STREQL(T::dragitem_getDatatype(), item->getDatatype()))
-			return NULL;
+		if (item == nullptr || !STREQL(T::dragitem_getDatatype(), item->getDatatype()))
+			return nullptr;
 		else
 			return static_cast<T*>(item->getDatum(pos));
 	}

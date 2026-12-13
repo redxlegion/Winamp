@@ -24,13 +24,13 @@ END_DISPATCH;
 
 roleServerObjectI::roleServerObjectI(HWND par, api_window *w) {
   wnd = w;
-  hwnd = NULL;
+  hwnd = nullptr;
   parent = par;
   triedyet = 0;
 }
 
 roleServerObjectI::~roleServerObjectI() {
-  if (hwnd != NULL)
+  if (hwnd != nullptr)
     DestroyWindow(hwnd);
 }
 
@@ -42,18 +42,18 @@ HWND roleServerObjectI::gethWnd() {
   if (!triedyet) {
     triedyet = 1;
     hwnd = createWindow(parent);
-    if (hwnd !=NULL)
+    if (hwnd !=nullptr)
       oldproc = (WNDPROC)GetWindowLong(hwnd, GWL_WNDPROC);
     else
-      oldproc = NULL;
+      oldproc = nullptr;
   }
   return hwnd;
 }
 
 ScriptObject *roleServerObjectI::getScriptObject() {
-  if (wnd == NULL) return NULL;
+  if (wnd == nullptr) return nullptr;
   GuiObject *go = wnd->getGuiObject();
-  if (go == NULL) return NULL;
+  if (go == nullptr) return nullptr;
   return go->guiobject_getScriptObject();
 }
 

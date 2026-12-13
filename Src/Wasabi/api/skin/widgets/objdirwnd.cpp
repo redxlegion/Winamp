@@ -8,11 +8,11 @@
 #include <bfc/parse/pathparse.h>
 
 ObjDirWnd::ObjDirWnd() :
-   objdir(NULL), displaygroup(NULL) { }
+   objdir(nullptr), displaygroup(nullptr) { }
 
 ObjDirWnd::~ObjDirWnd() {
   WASABI_API_SVC->service_release(objdir);
-  if (displaygroup != NULL) WASABI_API_SKIN->group_destroy(displaygroup);
+  if (displaygroup != nullptr) WASABI_API_SKIN->group_destroy(displaygroup);
 }
 
 void ObjDirWnd::setTargetDirName(const wchar_t *dirname) {
@@ -40,7 +40,7 @@ int ObjDirWnd::onInit() {
   ASSERT(!objectDirName.isempty());
   objdir = ObjectDirEnum(objectDirName).getNext();
 
-  if (objdir != NULL) {
+  if (objdir != nullptr) {
     setHilitedColor(L"pledit.currentOutline");//FUCKO from service
     viewer_addViewItem(objdir);
 
@@ -55,7 +55,7 @@ int ObjDirWnd::onInit() {
 }
 
 int ObjDirWnd::onContextMenu(int x, int y) {
-  if (objdir != NULL) {
+  if (objdir != nullptr) {
     DragItemT<svc_objectDir> di(objdir);
     ContextMenu(this, &di);
   }
@@ -87,7 +87,7 @@ int ObjDirWnd::compareItem(TreeItem *p1, TreeItem *p2) {
 int ObjDirWnd::viewer_onEvent(svc_objectDir *item, int event, intptr_t param2, void *ptr, size_t ptrlen) {
   switch (event) {
     case svc_objectDir::Event_OBJECT_ADDED: {
-      int sel_after = (enumAllItems(0) == NULL);
+      int sel_after = (enumAllItems(0) == nullptr);
       ObjItem *oi = createObjItem(param2);
       folderify(oi);
       if (sel_after) selectItemDeferred(oi);
@@ -111,7 +111,7 @@ int ObjDirWnd::viewer_onEvent(svc_objectDir *item, int event, intptr_t param2, v
     break;
     case svc_objectDir::Event_OBJECT_SORTORDERCHANGE: {
       ObjItem *pli = getObjItemForHandle(param2);
-      ASSERT(pli != NULL);
+      ASSERT(pli != nullptr);
       pli->sortorder = objdir->getObjectSortOrder(param2);
       sortTreeItems();
     }
@@ -135,33 +135,33 @@ ObjItem *ObjDirWnd::createObjItem(ObjectHandle handle) {
 ObjItem *ObjDirWnd::getObjItemForHandle(ObjectHandle handle) {
   for (int i = 0; ; i++) {
     TreeItem *it = enumAllItems(i);
-    if (it == NULL) break;
+    if (it == nullptr) break;
     BaseObjItem *boi = static_cast<BaseObjItem*>(it);
     if (boi->getParam() != OBJTYPE_OBJ) continue;
     ObjItem *plit = static_cast<ObjItem *>(it);
     if (plit->getObjectHandle() == handle) return plit;
   }
-  return NULL;
+  return nullptr;
 }
 
 void ObjDirWnd::folderify(ObjItem *item) {
-  if (item->getTree() != NULL)
+  if (item->getTree() != nullptr)
     removeTreeItem(item);
 
   PathParserW pp(objdir->getObjectPath(item->getObjectHandle()));
-  TreeItem *prevpar = NULL;
+  TreeItem *prevpar = nullptr;
 
   for (int i = 0; i < pp.getNumStrings(); i++) {
-    TreeItem *newpar = NULL;
+    TreeItem *newpar = nullptr;
     // check for already-existing folder
     for (int j = 0; ; j++) {
-      if (prevpar == NULL) {	// search top level
+      if (prevpar == nullptr) {	// search top level
         newpar = enumRootItem(j);
       } else {	// search prevpar children
         newpar = prevpar->getNthChild(j);
       }
 
-      if (newpar == NULL) break;	// out of thingies
+      if (newpar == nullptr) break;	// out of thingies
       BaseObjItem *boi = static_cast<BaseObjItem*>(newpar);
       if (boi->getParam() != OBJTYPE_FOLDER) continue;
       ObjDirFolderItem *fi = static_cast<ObjDirFolderItem*>(newpar);
@@ -171,7 +171,7 @@ void ObjDirWnd::folderify(ObjItem *item) {
         break;
       }
     }
-    if (newpar == NULL) {
+    if (newpar == nullptr) {
       newpar = new ObjDirFolderItem(pp.enumString(i));
       addTreeItem(newpar, prevpar, FALSE, TRUE);
       expandItemDeferred(newpar);
@@ -193,14 +193,14 @@ void ObjDirWnd::onItemSelected(TreeItem *item) {
     if (!display.isempty()) 
 		{
       GuiObject *go = findObject(displayTarget);
-      if (go != NULL) 
+      if (go != nullptr) 
 			{
         CustomObject *co = static_cast<CustomObject *>(go->guiobject_getScriptObject()->vcpu_getInterface(customObjectGuid));
-        if (co != NULL) {
+        if (co != nullptr) {
           if (displaygroupname != display) {
-            co->customobject_setRootWnd(NULL);
+            co->customobject_setRootWnd(nullptr);
             ifc_window *prev = displaygroup;
-            if (prev != NULL) WASABI_API_SKIN->group_destroy(prev);
+            if (prev != nullptr) WASABI_API_SKIN->group_destroy(prev);
             displaygroup = WASABI_API_SKIN->group_create(display);
             co->customobject_setRootWnd(displaygroup);
             displaygroupname = display;

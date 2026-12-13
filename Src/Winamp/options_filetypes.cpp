@@ -6,6 +6,8 @@
  ** Created:
  **/
 #include "main.h"
+#include <wchar.h>
+#include <string.h>
 #include "Options.h"
 #include "api.h"
 #include "../nu/AutoWide.h"
@@ -111,7 +113,7 @@ INT_PTR CALLBACK FtypeProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 				while (a && *a)
 				{
 					int len = min(lstrlenW(a) + 1, MAX_PATH);
-					lstrcpynW(buf, a, len);
+					wcsncpy_s(buf, len, a, _TRUNCATE);
 
 					int i = SendMessageW(hwnd, LB_ADDSTRING, 0, (LPARAM)buf);
 					if (!IsWin8() && config_isregistered(a))
@@ -136,7 +138,7 @@ INT_PTR CALLBACK FtypeProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 				while (NULL != (playlistExt=playlistManager->EnumExtension(playlistEnum++)))
 				{
 					int len = min(lstrlenW(playlistExt) + 1, MAX_PATH);
-					lstrcpynW(buf, playlistExt, len);
+					wcsncpy_s(buf, len, playlistExt, _TRUNCATE);
 					CharUpperBuffW(buf, len);
 
 					if ((lastFind = SendMessageW(hwnd, LB_FINDSTRINGEXACT, lastFind, (LPARAM)buf)) == LB_ERR)
@@ -353,7 +355,7 @@ INT_PTR CALLBACK FtypeProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 					for (x = 0; x < top; x ++)
 					{
 						char buf[1024] = {0}, buf2[64] = {0};
-						lstrcpynA(buf,"test.", sizeof(buf)/sizeof(*buf));
+						strncpy_s(buf, sizeof(buf)/sizeof(*buf), "test.", _TRUNCATE);
 						SendMessageW(h,LB_GETTEXT,x,(LPARAM)(buf+5));
 
 						in_get_extended_fileinfo(buf,"type",buf2,32); // I FUCKING LOVE YOU rOn

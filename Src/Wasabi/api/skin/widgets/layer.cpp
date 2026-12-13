@@ -47,8 +47,8 @@ XMLParamPair Layer::params[] =
 
 Layer::Layer()
 		: resizer(0), resizeway(0), scaler(0), scalerway(0), scaling(0),
-		  rgn(NULL), secrgn(NULL), rgnclone(NULL), fx_wrap(0), fx_rect(0),
-		  fx_dmove(NULL)
+		  rgn(nullptr), secrgn(nullptr), rgnclone(nullptr), fx_wrap(0), fx_rect(0),
+		  fx_dmove(nullptr)
 {
 	getScriptObject()->vcpu_setInterface(layerGuid, (void *)static_cast<Layer *>(this));
 	getScriptObject()->vcpu_setClassName(L"Layer");
@@ -105,7 +105,7 @@ int Layer::onInit()
 int Layer::onPaint(Canvas *canvas)
 {
 	PaintCanvas paintcanvas;
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (!paintcanvas.beginPaint(this)) return 0;
 		canvas = &paintcanvas;
@@ -116,7 +116,7 @@ int Layer::onPaint(Canvas *canvas)
 
 	int talpha = getPaintingAlpha();
 
-	RegionI *orig = NULL;
+	RegionI *orig = nullptr;
 
 	if (secrgn)
 	{
@@ -199,7 +199,7 @@ int Layer::onPaint(Canvas *canvas)
 				if (fx_getClear() && fx_dmove->getBltCanvas() && fx_dmove->getBltCanvas()->getBits())
 					fx_dmove->getBltCanvas()->fillBits(0);
 				fx_dmove->render(this, getWidth(), getHeight(), bmbits, bmw, bmh, bmpitch);
-				//SkinBitmap *b = NULL;
+				//SkinBitmap *b = nullptr;
 				if (fx_dmove->getBltCanvas())
 				{
 					fx_dmove->getBltCanvas()->stretchToRectAlpha(canvas, &srcR, &r, talpha);
@@ -265,7 +265,7 @@ int Layer::onPaint(Canvas *canvas)
 					if (fx_getClear() && fx_dmove->getBltCanvas() && fx_dmove->getBltCanvas()->getBits())
 						fx_dmove->getBltCanvas()->fillBits(0);
 					fx_dmove->render(this, getWidth(), getHeight(), bmbits, bmw, bmh, bmpitch);
-					//SkinBitmap *b = NULL;
+					//SkinBitmap *b = nullptr;
 					if (fx_dmove->getBltCanvas())
 					{
 						fx_dmove->getBltCanvas()->stretchToRectAlpha(canvas, &srcR, &cr, talpha);
@@ -331,7 +331,7 @@ void Layer::timerCallback(int id)
 void Layer::invalidateRegionCache()
 {
 	delete rgnclone;
-	rgnclone = NULL;
+	rgnclone = nullptr;
 	invalidateWindowRegion();
 }
 
@@ -444,8 +444,8 @@ int Layer::onLeftButtonDown(int x, int y)
 	ifc_window *d = getDesktopParent();
 
 #ifdef WASABI_COMPILE_WNDMGR
-	Layout *_l = NULL;
-	if (d != NULL)
+	Layout *_l = nullptr;
+	if (d != nullptr)
 	{
 		_l = static_cast<Layout *>(d->getInterface(layoutGuid));
 		if (_l && _l->isLocked()) return 1;
@@ -653,8 +653,8 @@ int Layer::getCursorType(int x, int y)
 	ifc_window *d = getDesktopParent();
 	int scalable = 1;
 	int resizable = 1;
-	Layout *_l = NULL;
-	if (d != NULL)
+	Layout *_l = nullptr;
+	if (d != nullptr)
 	{
 		_l = static_cast<Layout *>(d->getInterface(layoutGuid));
 		if (_l)
@@ -753,7 +753,7 @@ api_region *Layer::getBitmapRegion()
 api_region *Layer::getRegion()
 {
 	api_region *_rgn = getBitmapRegion();
-	if (!_rgn) return NULL;
+	if (!_rgn) return nullptr;
 	if (!rgnclone)
 	{
 		rgnclone = new RegionI();
@@ -764,13 +764,13 @@ api_region *Layer::getRegion()
 	float w, h;
 	RECT r;
 	getClientRect(&r);
-	if (r.right - r.left == 0 || r.bottom - r.top == 0) return NULL;
+	if (r.right - r.left == 0 || r.bottom - r.top == 0) return nullptr;
 	last_w = r.right - r.left;
 	last_h = r.bottom - r.top;
-	if (getWidth() == 0 || getHeight() == 0) return NULL;
+	if (getWidth() == 0 || getHeight() == 0) return nullptr;
 	w = (float)(last_w) / (float)getWidth();
 	h = (float)(last_h) / (float)getHeight();
-	if (!w || !h) return NULL;
+	if (!w || !h) return nullptr;
 	if (!tiling)
 	{
 		if (w != 1.0 || h != 1.0)
@@ -819,7 +819,7 @@ void Layer::deleteRegion()
 	if (!rgn) return;
 	invalidateRegionCache();
 	delete rgn;
-	rgn = NULL;
+	rgn = nullptr;
 }
 
 int Layer::onLeftButtonDblClk(int x, int y)
@@ -845,8 +845,8 @@ int Layer::onLeftButtonDblClk(int x, int y)
 				int _x = x;
 				int _y = y;
 				clientToScreen(&_x, &_y);
-				act->onAction(dblClickAction, getDblClickParam(), _x, _y, NULL, 0, this);
-				//WASABI_API_WNDMGR->messageBox(L"on action; passed", L"debug", 0, NULL, NULL);
+				act->onAction(dblClickAction, getDblClickParam(), _x, _y, nullptr, 0, this);
+				//WASABI_API_WNDMGR->messageBox(L"on action; passed", L"debug", 0, nullptr, nullptr);
 				SvcEnum::release(act);
 			}
 #ifdef WASABI_COMPILE_WNDMGR
@@ -866,10 +866,10 @@ void Layer::setRegionFromMap(SMap *map, int byte, int inversed)
 	{
 		invalidate();
 		delete secrgn;
-		secrgn = NULL;
+		secrgn = nullptr;
 	}
 	//RECT r = {map->getBitmap()->getX(), map->getBitmap()->getY(), map->getBitmap()->getWidth(), map->getBitmap()->getHeight()};
-	secrgn = new RegionI(map->getBitmap(), NULL, 0, 0, FALSE, 1, (unsigned char)byte, inversed);
+	secrgn = new RegionI(map->getBitmap(), nullptr, 0, 0, FALSE, 1, (unsigned char)byte, inversed);
 	if (secrgn)
 		invalidate();
 }
@@ -880,7 +880,7 @@ void Layer::setRegion(SRegion *reg)
 	delete secrgn;
 	if (!reg)
 	{
-		secrgn = NULL; invalidate(); return;
+		secrgn = nullptr; invalidate(); return;
 	}
 	secrgn = new RegionI();
 	secrgn->addRegion(reg->getRegion());
@@ -1025,7 +1025,7 @@ void Layer::fx_setEnabled(int i)
 			fx_timeron = 0;
 		}
 		delete fx_dmove;
-		fx_dmove = NULL;
+		fx_dmove = nullptr;
 	}
 	invalidate();
 }
@@ -1303,13 +1303,13 @@ int Layer::skincb_onColorThemeChanged(const wchar_t *newcolortheme)
 void Layer::setRegionFromBitmap(const wchar_t *bmpid)
 {
 	delete secrgn;
-	secrgn = NULL;
-	if (bmpid == NULL || *bmpid == '\0')
+	secrgn = nullptr;
+	if (bmpid == nullptr || *bmpid == '\0')
 		return;
 	bool invert = (*bmpid == '!');
 	if (invert) bmpid++;
 	SkinBitmap b(bmpid);
-	secrgn = new RegionI(&b, NULL, 0, 0, invert);
+	secrgn = new RegionI(&b, nullptr, 0, 0, invert);
 }
 
 LayerScriptController _layerController;
@@ -1374,20 +1374,20 @@ const wchar_t *LayerScriptController::getAncestorClassName()
 ScriptObject *LayerScriptController::instantiate()
 {
 	Layer *l = new Layer;
-	ASSERT(l != NULL);
+	ASSERT(l != nullptr);
 	return l->getScriptObject();
 }
 
 void LayerScriptController::destroy(ScriptObject *o)
 {
 	Layer *l = static_cast<Layer *>(o->vcpu_getInterface(layerGuid));
-	ASSERT(l != NULL);
+	ASSERT(l != nullptr);
 	delete l;
 }
 
 void *LayerScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for layer yet
+	return nullptr; // no encapsulation for layer yet
 }
 
 void LayerScriptController::deencapsulate(void *o)

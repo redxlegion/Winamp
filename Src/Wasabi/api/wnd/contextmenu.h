@@ -12,11 +12,11 @@ class svc_contextCmd;
 class ContextMenu : private PopupMenu, private PopupMenuCallback 
 {
 public:
-  ContextMenu(ifc_window *sourceWnd, DragItem *item, bool autopop=TRUE, const wchar_t *menu_path=NULL);
-  ContextMenu(ifc_window *sourceWnd, int x, int y, DragItem *item, bool autopop=TRUE, const wchar_t *menu_path=NULL);
+  ContextMenu(ifc_window *sourceWnd, DragItem *item, bool autopop=TRUE, const wchar_t *menu_path=nullptr);
+  ContextMenu(ifc_window *sourceWnd, int x, int y, DragItem *item, bool autopop=TRUE, const wchar_t *menu_path=nullptr);
   virtual ~ContextMenu();
 
-  void addDragItem(DragItem *item, const wchar_t *menu_path=NULL);
+  void addDragItem(DragItem *item, const wchar_t *menu_path=nullptr);
 
   using PopupMenu::popAtXY;
   using PopupMenu::popAtMouse;

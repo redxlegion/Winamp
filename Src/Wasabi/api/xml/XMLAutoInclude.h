@@ -2,7 +2,7 @@
 #define NULLSOFT_WASABI_XMLAUTOINCLUDE_H
 
 #include "../xml/obj_xml.h"
-#include "../xml/ifc_xmlreadercallbackI.h"
+#include "../xml/ifc_xmlreadercallbacki.h"
 #include <bfc/string/StringW.h>
 
 class XMLAutoInclude : public ifc_xmlreadercallbackI

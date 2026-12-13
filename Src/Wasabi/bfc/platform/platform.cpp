@@ -1,6 +1,7 @@
-#include "precomp_wasabi_bfc.h"
+#include "../precomp_wasabi_bfc.h"
 #include "platform.h"
 
 void link_platform() {
-  OutputDebugString(L"dummy");
+  // nothing to do; this translation unit only exists so that the platform
+  // layer is pulled into the link
 }

@@ -30,7 +30,7 @@ XuiStats::XuiStats() {
   hastimer = 0;
   line = 0;
   col = 0;
-  curcanvas = NULL;
+  curcanvas = nullptr;
 }
 
 // -----------------------------------------------------------------------
@@ -126,7 +126,7 @@ int XuiStats::onPaint(Canvas *canvas)
 	addLine( StringPrintfW(L"threads in pool : %d", WASABI_API_THREADPOOL->GetNumberOfThreads()) , &fontInfo);
 	}
 
-  curcanvas = NULL;
+  curcanvas = nullptr;
   return 1;
 }
 

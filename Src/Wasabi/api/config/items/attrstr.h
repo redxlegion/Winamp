@@ -26,7 +26,7 @@ public:
     @param name
     @param default_val
   */
-  _string(const wchar_t *name=NULL, const wchar_t *default_val=NULL)
+  _string(const wchar_t *name=nullptr, const wchar_t *default_val=nullptr)
     : Attribute(name) {
     setData(default_val, true);
   }

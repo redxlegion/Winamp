@@ -679,6 +679,30 @@ void  Wasabi::Std::Wnd::revokeDragNDrop(OSWINDOWHANDLE wnd)
 	if (wnd == NULL) return;
 	RevokeDragDrop(wnd);
 }
+
+/*
+  The files of a drop.  The names are read out of the handle of the
+  windows, the same way the windows do it.
+*/
+int  Wasabi::Std::Wnd::getDroppedFileCount(HDROP drop)
+{
+	if (drop == NULL) return 0;
+	return (int)DragQueryFile(drop, 0xffffffff, NULL, 0);
+}
+
+int  Wasabi::Std::Wnd::getDroppedFile(HDROP drop, int index, wchar_t *buffer, int maxCharacters)
+{
+	if (drop == NULL || buffer == NULL || maxCharacters <= 0) return 0;
+
+	UINT length = DragQueryFileW(drop, (UINT)index, buffer, (UINT)maxCharacters);
+	buffer[length] = 0;
+	return (int)length;
+}
+
+void  Wasabi::Std::Wnd::freeDroppedFiles(HDROP drop)
+{
+	/* the windows free the handle of the drop themselves */
+}
 #endif
 void  Wasabi::Std::Wnd::setWndName(OSWINDOWHANDLE wnd, const wchar_t *name)
 {
@@ -1096,3 +1120,40 @@ OSStatus MyControlEventHandler(EventHandlerCallRef	inHandlerCallRef, EventRef in
   return err;
 }
 #endif
+
+void Wasabi::Std::Wnd::setCursor(OSWINDOWHANDLE wnd, OSCURSORHANDLE cursor)
+{
+  if (!cursor)
+    return;
+  ::SetCursor((HCURSOR)cursor);
+}
+
+void Wasabi::Std::Wnd::setSystemCursor(OSWINDOWHANDLE wnd, int cursor_id)
+{
+  ::SetCursor(::LoadCursor(NULL, MAKEINTRESOURCE(cursor_id)));
+}
+
+OSWINDOWHANDLE Wasabi::Std::Wnd::getChild(OSWINDOWHANDLE wnd)
+{
+	return ::GetWindow(wnd, GW_CHILD);
+}
+
+OSWINDOWHANDLE Wasabi::Std::Wnd::getNextSibling(OSWINDOWHANDLE wnd)
+{
+	return ::GetWindow(wnd, GW_HWNDNEXT);
+}
+
+OSWINDOWHANDLE Wasabi::Std::Wnd::getOwner(OSWINDOWHANDLE wnd)
+{
+	return ::GetWindow(wnd, GW_OWNER);
+}
+
+int Wasabi::Std::Wnd::isEnabled(OSWINDOWHANDLE wnd)
+{
+	return ::IsWindowEnabled(wnd) ? 1 : 0;
+}
+
+LRESULT Wasabi::Std::Wnd::sendMessage(OSWINDOWHANDLE wnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+	return ::SendMessageW(wnd, msg, wParam, lParam);
+}

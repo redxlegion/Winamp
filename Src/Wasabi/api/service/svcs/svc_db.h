@@ -181,23 +181,23 @@ inline int dbSvcScanner::getNumCols() {
 }
 
 inline dbSvcColInfo *dbSvcScanner::enumCol(int n) {
-  return _call(ENUMCOL, ((dbSvcColInfo *)NULL), n);
+  return _call(ENUMCOL, ((dbSvcColInfo *)nullptr), n);
 }
 
 inline dbSvcColInfo *dbSvcScanner::getColByName(const char *col) {
-  return _call(GETCOLBYNAME, ((dbSvcColInfo *)NULL), col);
+  return _call(GETCOLBYNAME, ((dbSvcColInfo *)nullptr), col);
 }
 
 inline dbSvcColInfo *dbSvcScanner::getColById(int colid) {
-  return _call(GETCOLBYID, ((dbSvcColInfo *)NULL), colid);
+  return _call(GETCOLBYID, ((dbSvcColInfo *)nullptr), colid);
 }
 
 inline dbSvcDatachunk *dbSvcScanner::getFieldByName(const char *col) {
-  return _call(GETFIELDBYNAME, ((dbSvcDatachunk *)NULL), col);
+  return _call(GETFIELDBYNAME, ((dbSvcDatachunk *)nullptr), col);
 }
 
 inline dbSvcDatachunk *dbSvcScanner::getFieldById(int colid) {
-  return _call(GETFIELDBYNAME, ((dbSvcDatachunk *)NULL), colid);
+  return _call(GETFIELDBYNAME, ((dbSvcDatachunk *)nullptr), colid);
 }
 
 inline void dbSvcScanner::setIndexByName(const char *col) {
@@ -209,11 +209,11 @@ inline void dbSvcScanner::setIndexById(int colid) {
 }
 
 inline dbSvcScanner *dbSvcScanner::newUniqueScannerByName(const char *col) {
-  return _call(UNIQUEBYNAME, (dbSvcScanner *)NULL, col);
+  return _call(UNIQUEBYNAME, (dbSvcScanner *)nullptr, col);
 }
 
 inline dbSvcScanner *dbSvcScanner::newUniqueScannerById(int colid) {
-  return _call(UNIQUEBYID, (dbSvcScanner *)NULL, colid);
+  return _call(UNIQUEBYID, (dbSvcScanner *)nullptr, colid);
 }
 
 inline void dbSvcScanner::deleteUniqueScanner(dbSvcScanner *s) {
@@ -237,7 +237,7 @@ inline void dbSvcScanner::clearDirtyBit() {
 }
 
 inline const char *dbSvcScanner::getLastQuery() {
-  return _call(GETLASTQUERY, (const char *)NULL);
+  return _call(GETLASTQUERY, (const char *)nullptr);
 }
 
 inline void dbSvcScanner::joinScanner(dbSvcScanner *scanner, const char *field) {
@@ -341,11 +341,11 @@ public:
 };
 
 inline dbSvcScanner *dbSvcTable::getScanner() {
-  return _call(GETSCANNER, static_cast<dbSvcScanner *>(NULL));
+  return _call(GETSCANNER, static_cast<dbSvcScanner *>(nullptr));
 }
 
 inline dbSvcScanner *dbSvcTable::newScanner() {
-  return _call(NEWSCANNER, static_cast<dbSvcScanner *>(NULL));
+  return _call(NEWSCANNER, static_cast<dbSvcScanner *>(nullptr));
 }
 
 inline void dbSvcTable::deleteScanner(dbSvcScanner *scanner) {
@@ -471,7 +471,7 @@ inline int svc_db::testQueryFormat(int queryformat) {
 }
 
 inline dbSvcTable *svc_db::openTable(const char *tablename, int create_if_not_exist, int cache_in_memory) {
-  return _call(OPENTABLE, static_cast<dbSvcTable *>(NULL), tablename, create_if_not_exist, cache_in_memory);
+  return _call(OPENTABLE, static_cast<dbSvcTable *>(nullptr), tablename, create_if_not_exist, cache_in_memory);
 }
 
 inline void svc_db::closeTable(dbSvcTable *table) {

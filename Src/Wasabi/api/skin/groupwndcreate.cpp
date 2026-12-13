@@ -13,7 +13,7 @@
  
 api_window *GroupWndCreateSvc::createWindowByGuid(GUID g, api_window *parent) { 
   int n = GuiTree::getGroupDef(g);
-  if (n < 0) return NULL;
+  if (n < 0) return nullptr;
  
   return createGuiTreeItem(n, parent);
 }*/
@@ -21,15 +21,15 @@ api_window *GroupWndCreateSvc::createWindowByGuid(GUID g, api_window *parent) {
 ifc_window *GroupWndCreateSvc::createWindowOfType(const wchar_t *windowtype, ifc_window *parent, int i)
 {
 	SkinItem *item = guiTree->enumGroupDefOfType(windowtype, i);
-	if (item == NULL) return NULL;
+	if (item == nullptr) return nullptr;
 
 	return createGuiTreeItem(item, parent);
 }
 
 ifc_window *GroupWndCreateSvc::createGuiTreeItem(SkinItem*item, ifc_window *parent)
 {
-	ifc_window *wnd = GroupMgr::instantiate(NULL, GROUP_GROUP, item);
-	if (!wnd) return NULL;
+	ifc_window *wnd = GroupMgr::instantiate(nullptr, GROUP_GROUP, item);
+	if (!wnd) return nullptr;
 	wnd->setParent(parent);
 	group_list.addItem(wnd);
 	num_group_list = group_list.getNumItems();

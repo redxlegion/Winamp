@@ -19,7 +19,7 @@ public:
 };
 
 inline Accessible *svc_accessibility::createAccessibleObject(ifc_window *w) {
-  return _call(SVC_ACCESSIBILITY_CREATEACCESSIBLEOBJECT, (Accessible *)NULL, w);
+  return _call(SVC_ACCESSIBILITY_CREATEACCESSIBLEOBJECT, (Accessible *)nullptr, w);
 }
 
 class NOVTABLE svc_accessibilityI: public svc_accessibility {

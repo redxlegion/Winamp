@@ -6,6 +6,7 @@
  ** Created:
  **/
 #include "Main.h"
+#include <wchar.h>
 #include "wa_dlg.h"
 #include "./api.h" 
 
@@ -104,7 +105,7 @@ void Main_OnEndSession(HWND hwnd, BOOL fEnding)
 		if(config_langpack2[0]){
 			// if < is the buffer contents then we're setting it back to the base support
 			if(config_langpack2[0] == '<') config_langpack2[0] = 0;
-			lstrcpynW(config_langpack,config_langpack2,MAX_PATH);
+			wcsncpy_s(config_langpack, MAX_PATH, config_langpack2, _TRUNCATE);
 			config_save_langpack_var();
 		}
 	}

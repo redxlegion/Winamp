@@ -42,7 +42,7 @@ StatusBar::StatusBar() {
   completed = 0;
   progress_width = 0;
   bg.setContent(L"wasabi.statusbar");
-  bbleft = bbright = NULL;
+  bbleft = bbright = nullptr;
 }
 
 StatusBar::~StatusBar() 
@@ -85,7 +85,7 @@ void StatusBar::pushCompleted(int _max) {
 
   GuiObject *outer = bg.findObject(L"wasabi.statusbar.progress.outline");
   outer->guiobject_setXmlParam(L"visible", L"0");
-  ASSERT(outer != NULL);
+  ASSERT(outer != nullptr);
   ifc_window *outerw = outer->guiobject_getRootWnd();
   RECT cr;
   outerw->getClientRect(&cr);
@@ -112,7 +112,7 @@ void StatusBar::incCompleted(int add) {
 void StatusBar::setCompleted(int _completed) {
   completed = _completed;
   GuiObject *inner = bg.findObject(L"wasabi.statusbar.progress.inside");
-  ASSERT(inner != NULL);
+  ASSERT(inner != nullptr);
   if (!inner->guiobject_getRootWnd()->isVisible(1)) {
     inner->guiobject_setXmlParam(L"visible", L"1");
     inner->guiobject_setTargetA(255);
@@ -163,7 +163,7 @@ void StatusBar::onSetStatusText(const wchar_t *text, int overlay)
 		status_text = text;
   else setTimer(STATUS_TIMER_DECAY, 4000);
   ScriptObject *tx = bg.findScriptObject(L"wasabi.statusbar.text");
-  if (tx == NULL) return;
+  if (tx == nullptr) return;
   C_Text(tx).setText(text ? text : L"");
 }
 
@@ -196,7 +196,7 @@ void StatusBar::regenerate() {
     for (int i = 0; i < n; i++) {
       int side, id;
       const wchar_t *name = appcmds.getfor()->appcmds_enumCmd(i, &side, &id);
-      if (name == NULL) break;
+      if (name == nullptr) break;
       if (exclude.hasString(name)) continue;	// exclusion list
       if (showonly.getNumItems()) {
         if (!showonly.hasString(name)) continue;	// include-only list

@@ -76,7 +76,7 @@ public:
 	void *getBits();
 	void getOffsets(int *x, int *y);
 	bool isFixedCoords(); //FG> allows onPaint to handle double buffers as well as normal DCs
-	bool getDim(int *w, int *h = NULL, int *p = NULL);  // w & h in pixels, pitch in bytes. 0 on success.
+	bool getDim(int *w, int *h = nullptr, int *p = nullptr);  // w & h in pixels, pitch in bytes. 0 on success.
 	int getClipBox(RECT *r); // returns 0 if no clipping region
 	const wchar_t *getTextFont();
 	int getTextSize();

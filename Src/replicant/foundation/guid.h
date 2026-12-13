@@ -33,3 +33,6 @@ static const GUID INVALID_GUID = { 0, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0} };
 static const GUID GENERIC_GUID = { 0xFFFFFFFF, 0xFFFF, 0xFFFF, {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF} };
 
 #endif
+
+/* the null GUID, the Win32 spelling of it */
+static const GUID GUID_NULL = { 0, 0, 0, 0, 0, 0, 0, 0 };

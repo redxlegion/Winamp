@@ -21,8 +21,8 @@
 SimpleDebuggerUI::SimpleDebuggerUI()
 {
 	leave = 0;
-	jitd = NULL;
-	edit = NULL;
+	jitd = nullptr;
+	edit = nullptr;
 	memset(cmdbuf, 0, sizeof(cmdbuf));
 	retcode = JITD_RETURN_CONTINUE;
 }
@@ -71,7 +71,7 @@ int SimpleDebuggerUI::messageLoop()
 		switch (v.type)
 		{
 			case SCRIPT_VOID:
-				str = L"NULL";
+				str = L"nullptr";
 				break;
 			case SCRIPT_INT:
 				str = StringPrintfW(L"%d", GET_SCRIPT_INT(v));
@@ -96,10 +96,10 @@ int SimpleDebuggerUI::messageLoop()
 					str = ObjectTable::getClassName(v.type);
 #ifdef WASABI_COMPILE_SKIN
 				ScriptObject *o = GET_SCRIPT_OBJECT(v);
-				if (o != NULL)
+				if (o != nullptr)
 				{
 					GuiObject *go = static_cast<GuiObject *>(o->vcpu_getInterface(guiObjectGuid));
-					if (go != NULL)
+					if (go != nullptr)
 					{
 						str += L";";
 						str.cat(go->guiobject_getId());
@@ -121,9 +121,9 @@ int SimpleDebuggerUI::messageLoop()
 	//DWORD leavetime = GetTickCount()+5;
 	while (!leave/* && !(GetTickCount() >leavetime)*/)
 	{
-		if (PeekMessage(&msg, /*(HWND)NULL*/ getOsWindowHandle(), 0, 0, PM_NOREMOVE))
+		if (PeekMessage(&msg, /*(HWND)nullptr*/ getOsWindowHandle(), 0, 0, PM_NOREMOVE))
 		{
-			GetMessage(&msg, /*(HWND) NULL*/getOsWindowHandle(), 0, 0) &&
+			GetMessage(&msg, /*(HWND) nullptr*/getOsWindowHandle(), 0, 0) &&
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
@@ -188,7 +188,7 @@ void SimpleDebuggerUI::disassemble(Canvas *c)
 	{
 		Wasabi::FontInfo fontInfo;
 		SourceCodeLine *l = jitd->enumLine(ln);
-		int sourcecode = l->getSourceFile() != NULL;
+		int sourcecode = l->getSourceFile() != nullptr;
 		int g;
 		int j = 0;
 		for (g = y;g < r.bottom - (INPUTHEIGHT + 4 + (NCONSOLELINES*LINEHEIGHT)) - LINEHEIGHT;g += LINEHEIGHT)
@@ -260,7 +260,7 @@ void SimpleDebuggerUI::disassemble(Canvas *c)
 int SimpleDebuggerUI::onResize()
 {
 	SimpleDebuggerUI_PARENT::onResize();
-	if (edit != NULL)
+	if (edit != nullptr)
 	{
 		RECT r;
 		getClientRect(&r);
@@ -364,7 +364,7 @@ void SimpleDebuggerUI::stepOver()
 	ln++;
 	SourceCodeLine *l = jitd->enumLine(ln);
 
-	if (l != NULL) // else ret as last opcode
+	if (l != nullptr) // else ret as last opcode
 		jitd->setSysBreakpoint(l->getPointer());
 
 	retcode = JITD_RETURN_CONTINUE;

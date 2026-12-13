@@ -8,7 +8,7 @@
 #include <api/wndmgr/msgbox.h>
 #include <api/util/varmgr.h>
 
-wndmgr_api *wndManagerApi = NULL;
+wndmgr_api *wndManagerApi = nullptr;
 
 WndMgrApi::WndMgrApi()
 {
@@ -19,16 +19,16 @@ WndMgrApi::WndMgrApi()
 WndMgrApi::~WndMgrApi()
 {
 	delete skinEmbedder;
-	skinEmbedder = NULL;
+	skinEmbedder = nullptr;
 	delete windowTracker;
-	windowTracker = NULL;
+	windowTracker = nullptr;
 }
 
 void WndMgrApi::wndTrackAdd(ifc_window *wnd)
 {
-	if (wnd == NULL)
+	if (wnd == nullptr)
 	{
-		DebugString("wndTrackAdd, illegal param : wnd == NULL\n");
+		DebugString("wndTrackAdd, illegal param : wnd == nullptr\n");
 		return ;
 	}
 	windowTracker->addWindow(wnd);
@@ -36,9 +36,9 @@ void WndMgrApi::wndTrackAdd(ifc_window *wnd)
 
 void WndMgrApi::wndTrackRemove(ifc_window *wnd)
 {
-	if (wnd == NULL)
+	if (wnd == nullptr)
 	{
-		DebugString("wndTrackAdd, illegal param : wnd == NULL\n");
+		DebugString("wndTrackAdd, illegal param : wnd == nullptr\n");
 		return ;
 	}
 	windowTracker->removeWindow(wnd);
@@ -127,20 +127,20 @@ void WndMgrApi::skinwnd_attachToSkin(ifc_window *w, int side, int size)
 ScriptObject *WndMgrApi::skin_getContainer(const wchar_t *container_name)
 {
 	Container *c = SkinParser::getContainer(container_name);
-	if (c != NULL) return c->getScriptObject();
-	return NULL;
+	if (c != nullptr) return c->getScriptObject();
+	return nullptr;
 }
 
 ScriptObject *WndMgrApi::skin_getLayout(ScriptObject *container, const wchar_t *layout_name)
 {
-	ASSERT(container != NULL);
+	ASSERT(container != nullptr);
 	Container *c = static_cast<Container *>(container->vcpu_getInterface(containerGuid));
-	if (c != NULL)
+	if (c != nullptr)
 	{
 		Layout *l = c->getLayout(layout_name);
-		if (l != NULL) return l->getScriptObject();
+		if (l != nullptr) return l->getScriptObject();
 	}
-	return NULL;
+	return nullptr;
 }
 
 void WndMgrApi::wndholder_register(WindowHolder *wh)
@@ -164,7 +164,7 @@ int WndMgrApi::messageBox(const wchar_t *txt, const wchar_t *title, int flags, c
 	if (flags & MSGBOX_YES) f |= MB_YESNO;
 	if ((flags & MSGBOX_YES) && (flags & MSGBOX_CANCEL)) f |= MB_YESNOCANCEL;
 
-	int r = MessageBoxW(parentwnd ? parentwnd->gethWnd() : NULL, txt, title, f);
+	int r = MessageBoxW(parentwnd ? parentwnd->gethWnd() : nullptr, txt, title, f);
 
 	if (r == IDOK) r = MSGBOX_OK;
 	if (r == IDCANCEL) r = MSGBOX_CANCEL;
@@ -184,14 +184,14 @@ int WndMgrApi::messageBox(const wchar_t *txt, const wchar_t *title, int flags, c
 
 void WndMgrApi::drawAnimatedRects(const RECT *r1, const RECT *r2)
 {
-	if (r1 == NULL)
+	if (r1 == nullptr)
 	{
-		DebugString("drawAnimatedRects, illegal param : r1 == NULL\n");
+		DebugString("drawAnimatedRects, illegal param : r1 == nullptr\n");
 		return ;
 	}
-	if (r2 == NULL)
+	if (r2 == nullptr)
 	{
-		DebugString("drawAnimatedRects, illegal param : r2 == NULL\n");
+		DebugString("drawAnimatedRects, illegal param : r2 == nullptr\n");
 		return ;
 	}
 	AnimatedRects::draw(r1, r2);
@@ -258,7 +258,7 @@ Stack<ifc_window*> WndMgrApi::modal_wnd_stack;
 
 ifc_window *WndMgrApi::getModalWnd()
 {
-	if (!modal_wnd_stack.peek()) return NULL;
+	if (!modal_wnd_stack.peek()) return nullptr;
 	return modal_wnd_stack.top();
 }
 

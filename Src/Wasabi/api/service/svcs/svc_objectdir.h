@@ -42,7 +42,7 @@ public:
   const wchar_t *getObjectLabel(ObjectHandle handle);
   int setObjectLabel(ObjectHandle handle, const wchar_t *newlabel);
 
-  ObjectHandle insertObject(const wchar_t *parameter=NULL, const wchar_t *label=NULL, const wchar_t *path=NULL);
+  ObjectHandle insertObject(const wchar_t *parameter=nullptr, const wchar_t *label=nullptr, const wchar_t *path=nullptr);
   int removeObject(ObjectHandle handle);
 
   void clearAll();
@@ -117,12 +117,12 @@ public:
 
 inline
 api_dependent *svc_objectDir::getDependencyPtr() {
-  return _call(GETDEPENDENCYPTR, (api_dependent*)NULL);
+  return _call(GETDEPENDENCYPTR, (api_dependent*)nullptr);
 }
 
 inline
 const wchar_t *svc_objectDir::getDirType() {
-  return _call(GETDIRTYPE, (const wchar_t *)NULL);
+  return _call(GETDIRTYPE, (const wchar_t *)nullptr);
 }
 
 inline
@@ -137,12 +137,12 @@ ObjectHandle svc_objectDir::enumObject(int n) {
 
 inline
 void *svc_objectDir::getObject(ObjectHandle handle) {
-  return _call(GETOBJECT, (void*)NULL, handle);
+  return _call(GETOBJECT, (void*)nullptr, handle);
 }
 
 inline
 const wchar_t *svc_objectDir::getObjectLabel(ObjectHandle handle) {
-  return _call(GETOBJECTLABEL, (const wchar_t *)NULL, handle);
+  return _call(GETOBJECTLABEL, (const wchar_t *)nullptr, handle);
 }
 
 inline
@@ -167,7 +167,7 @@ void svc_objectDir::clearAll() {
 
 inline
 const wchar_t *svc_objectDir::getObjectPath(ObjectHandle handle) {
-  return _call(GETOBJECTPATH, (const wchar_t *)NULL, handle);
+  return _call(GETOBJECTPATH, (const wchar_t *)nullptr, handle);
 }
 
 inline
@@ -177,7 +177,7 @@ const wchar_t *svc_objectDir::getObjectDisplayGroup(ObjectHandle handle) {
 
 inline
 const wchar_t *svc_objectDir::getObjectIcon(ObjectHandle handle) {
-  return _call(GETOBJECTICON, (const wchar_t *)NULL, handle);
+  return _call(GETOBJECTICON, (const wchar_t *)nullptr, handle);
 }
 
 inline
@@ -246,7 +246,7 @@ public:
   virtual const wchar_t *getObjectLabel(ObjectHandle handle)=0;
   virtual int setObjectLabel(ObjectHandle handle, const wchar_t *newlabel)=0;
 
-  virtual ObjectHandle insertObject(const wchar_t *parameter=NULL, const wchar_t *label=NULL, const wchar_t *path=NULL)=0;
+  virtual ObjectHandle insertObject(const wchar_t *parameter=nullptr, const wchar_t *label=nullptr, const wchar_t *path=nullptr)=0;
   virtual int removeObject(ObjectHandle handle)=0;
 
   virtual void clearAll()=0;

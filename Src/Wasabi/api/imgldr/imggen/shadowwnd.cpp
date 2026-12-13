@@ -14,8 +14,8 @@ char XuiShadowWndParams[][]=
 XuiShadowWnd::XuiShadowWnd() {
   myxuihandle = newXuiHandle();
   addParam(myxuihandle, XuiShadowWndParams[0], TARGET, XUI_ATTRIBUTE_REQUIRED);
-  group = NULL;
-  bltcanvas = NULL;
+  group = nullptr;
+  bltcanvas = nullptr;
   c_w = c_h = 0;
   in_paint = 0;
 }
@@ -37,7 +37,7 @@ setTimer(10, 50);
 
 void XuiShadowWnd::timerclient_timerCallback(int id) {
   if (id == 10) {
-    if (group == NULL) attachToGroup();
+    if (group == nullptr) attachToGroup();
     delete bltcanvas;
     RECT r; group->getClientRect(&r);
     bltcanvas = new BltCanvas(r.right - r.left, r.bottom - r.top);
@@ -52,9 +52,9 @@ MEMFILL<ARGB32>((unsigned long *)bltcanvas->getBits(), 0xffffffff, (r.right - r.
 
 int XuiShadowWnd::onPaint(Canvas *canvas) {
 #if 0
-if (group == NULL) attachToGroup();
-if (group == NULL) { DebugString("groupNull"); }
-if (group == NULL) return 0;
+if (group == nullptr) attachToGroup();
+if (group == nullptr) { DebugString("groupNull"); }
+if (group == nullptr) return 0;
 
 #endif
 DebugString("begin painting");
@@ -82,7 +82,7 @@ c.blit(0, 0, canvas, 0, 0, cr.right - cr.left, cr.bottom - cr.top);
 
 DebugString("get from group!");
 #endif
-  if (bltcanvas != NULL) {
+  if (bltcanvas != nullptr) {
     SkinBitmap *bm = bltcanvas->getSkinBitmap();
     bm->stretchToRectAlpha(canvas, &clientRect(), getPaintingAlpha());
 DebugString("bleet!");
@@ -109,11 +109,11 @@ DebugString("set target %s", value);
 void XuiShadowWnd::attachToGroup() {
   if (targetname.isempty()) return;
   group = findWindow(targetname);
-  if (group == NULL) return;
+  if (group == nullptr) return;
   monitorWindow(group);
 DebugString("attached to group rw %d", group);
 
-  delete bltcanvas; bltcanvas = NULL;
+  delete bltcanvas; bltcanvas = nullptr;
 }
 
 void XuiShadowWnd::onAfterPaint(PaintCallbackInfo *info) {
@@ -126,7 +126,7 @@ DebugString("after paint");
 
 DebugString("w %d h %d", c_w, c_h);
 
-  delete bltcanvas; bltcanvas = NULL;
+  delete bltcanvas; bltcanvas = nullptr;
   if (c_w != 0 && c_h != 0) bltcanvas = new BltCanvas(c_w, c_h);
 
   Canvas *c = info->getCanvas();
@@ -148,5 +148,5 @@ DebugString("got invalidate");
 }
 
 void XuiShadowWnd::onWindowDeleted(api_window *w) {
-  if (w == group) group = NULL;
+  if (w == group) group = nullptr;
 }

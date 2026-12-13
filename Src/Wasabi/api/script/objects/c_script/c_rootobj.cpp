@@ -7,14 +7,14 @@
 C_RootObject::C_RootObject(ScriptObject *o) 
 {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(o);
 }
 
 C_RootObject::C_RootObject() 
 {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_RootObject::C_hook(ScriptObject *o) 
@@ -44,7 +44,7 @@ ScriptObject *C_RootObject::getScriptObject()
 const wchar_t *C_RootObject::getClassName() 
 {
   ASSERT(inited);
-  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(obj, getclassname_id, NULL));
+  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(obj, getclassname_id, nullptr));
 }
 
 void C_RootObject::notify(const wchar_t *a, const wchar_t *b, int c, int d) 

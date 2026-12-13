@@ -63,7 +63,7 @@ int svc_collectionI::getNumElements() {
 int svc_collectionI::getNumElementsUnique() {
   int i=0;
   int n=0;
-  const char *previous = NULL;
+  const char *previous = nullptr;
   for (i=0;i<elements.getNumItems();i++) {
     const char *id = elements.enumItem(i)->getId();
     if (!STRCASEEQLSAFE(id, previous))
@@ -76,12 +76,12 @@ int svc_collectionI::getNumElementsUnique() {
 CollectionElement *svc_collectionI::enumElementUnique(int n, int *ancestor) {
   int i=0;
   int _n=-1;
-  CollectionElement *e=NULL;
-  CollectionElement *previous = NULL;
+  CollectionElement *e=nullptr;
+  CollectionElement *previous = nullptr;
   elements.sort(1);
   for (i=0;i<elements.getNumItems();i++) {
     CollectionElement *c = elements.enumItem(i);
-    if (!STRCASEEQLSAFE(c->getId(), previous ? previous->getId() : NULL)) {
+    if (!STRCASEEQLSAFE(c->getId(), previous ? previous->getId() : nullptr)) {
       if (_n == n) 
         break;
       _n++;
@@ -91,17 +91,17 @@ CollectionElement *svc_collectionI::enumElementUnique(int n, int *ancestor) {
   if (_n == n) 
     e = previous;
   else
-    e = NULL;
-  if (ancestor != NULL) {
-    if (e != NULL) {
+    e = nullptr;
+  if (ancestor != nullptr) {
+    if (e != nullptr) {
       int pos=-1;
       elements.findItem(static_cast<CollectionElementI*>(e), &pos);
       if (pos > 0) {
         CollectionElement *f = elements.enumItem(pos-1);
-        if (!STRCASEEQLSAFE(f ? f->getId() : NULL, e->getId())) *ancestor = -1;
+        if (!STRCASEEQLSAFE(f ? f->getId() : nullptr, e->getId())) *ancestor = -1;
       } else {
         *ancestor = -1;
-        e = NULL;
+        e = nullptr;
       }
     } else
       *ancestor = -1;
@@ -111,7 +111,7 @@ CollectionElement *svc_collectionI::enumElementUnique(int n, int *ancestor) {
 
 CollectionElement *svc_collectionI::enumElement(int n, int *ancestor) {
   CollectionElement *e = elements.enumItem(n);
-  if (ancestor != NULL) {
+  if (ancestor != nullptr) {
     CollectionElement *a = elements.enumItem(n-1);
     if (!STRCASEEQL(a->getId(), e->getId())) *ancestor = -1;
     *ancestor = n-1;
@@ -122,7 +122,7 @@ CollectionElement *svc_collectionI::enumElement(int n, int *ancestor) {
 CollectionElement *svc_collectionI::getElement(const char *id, int *ancestor) {
   int pos=-1;
   CollectionElement *e = elements.findLastItem(id, &pos);
-  if (ancestor != NULL) {
+  if (ancestor != nullptr) {
     CollectionElement *a = elements.enumItem(pos-1);
     if (!STRCASEEQL(a->getId(), e->getId())) *ancestor = -1;
     *ancestor = pos-1;
@@ -138,7 +138,7 @@ CollectionElement *svc_collectionI::getAncestor(CollectionElement *e) {
     pos--;
     if (STRCASEEQL(elements.enumItem(pos)->getId(), e->getId())) return elements.enumItem(pos);
   }
-  return NULL;
+  return nullptr;
 }
 
 CollectionElementI::CollectionElementI(svc_collectionI *col, const char *_id, skin_xmlreaderparams *p, int _seccount, const char *_path) {
@@ -164,10 +164,10 @@ const char *CollectionElementI::getId() {
 
 const char *CollectionElementI::getParamValue(const char *param, CollectionElement **item){
   CollectionElement *e = getAncestor();
-  const char *a = e ? e->getParamValue(param) : NULL;
+  const char *a = e ? e->getParamValue(param) : nullptr;
   Pair<String, String> *p = params.findItem(param);
   a = p ? p->b.getValue() : a;
-  if (item && p != NULL) *item = this;
+  if (item && p != nullptr) *item = this;
   return a;
 }
 
@@ -184,11 +184,11 @@ CollectionElement *CollectionElementI::getAncestor() {
   return collection->getAncestor(this);
 }
 
-const char *CollectionElementI::getIncludePath(const char *param/* =NULL */) {
-  if (param == NULL) return path;
+const char *CollectionElementI::getIncludePath(const char *param/* =nullptr */) {
+  if (param == nullptr) return path;
   CollectionElement *i;
-  if (!getParamValue(param, &i)) return NULL;
-  if (i != NULL) 
-    return i->getIncludePath(NULL);
-  return NULL;
+  if (!getParamValue(param, &i)) return nullptr;
+  if (i != nullptr) 
+    return i->getIncludePath(nullptr);
+  return nullptr;
 }

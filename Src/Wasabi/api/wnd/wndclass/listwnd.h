@@ -26,7 +26,7 @@ class ListColumn : public NamedW
 {
 friend class ListWnd;
 public:
-  ListColumn(const wchar_t *name=NULL, int isdynamic=FALSE);
+  ListColumn(const wchar_t *name=nullptr, int isdynamic=FALSE);
   virtual ~ListColumn() { }
 
   int getWidth();
@@ -243,7 +243,7 @@ public:
 	virtual int onAcceleratorEvent(const wchar_t *name);
 
 	// override this to turn the LPARAM into a text
-	virtual const wchar_t *convertlParam(LPARAM lParam) { return NULL; }
+	virtual const wchar_t *convertlParam(LPARAM lParam) { return nullptr; }
 	virtual void convertlParamColumn(int col, int pos, LPARAM param, wchar_t *str, int maxlen) { };
 
 protected:
@@ -278,7 +278,7 @@ public:
 
 	void setSelectOnUpDown(int i) { selectonupdown = i; }
 	int getSelectOnUpDown() { return selectonupdown; }
-	virtual int onAction(const wchar_t *action, const wchar_t *param=NULL, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL);
+	virtual int onAction(const wchar_t *action, const wchar_t *param=nullptr, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr);
 
 	/**
 	Method
@@ -374,7 +374,7 @@ private:
 	int doAddItem(const wchar_t *label, LPARAM lParam, int pos);
 
 
-	int hitTestColumns(POINT p, int *origin=NULL);
+	int hitTestColumns(POINT p, int *origin=nullptr);
 	int hitTestColumnClient(int x);
 	int hitTestColumnsLabel(POINT p);
 	void drawXorLine(int x);

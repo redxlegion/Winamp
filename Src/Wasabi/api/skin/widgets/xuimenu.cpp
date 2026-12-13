@@ -15,9 +15,9 @@ extern HINSTANCE hInstance;
 const wchar_t MenuXuiObjectStr[] = L"Menu"; // This is the xml tag
 char MenuXuiSvcName[] = "Menu xui object";
 
-static XuiMenu *xuimenu_hookingMenu = NULL;
-static HHOOK hhook=NULL;
-static HHOOK hhook_menuselect=NULL;
+static XuiMenu *xuimenu_hookingMenu = nullptr;
+static HHOOK hhook=nullptr;
+static HHOOK hhook_menuselect=nullptr;
 static int hookusercount = 0;
 
 XMLParamPair XuiMenu::params[] = {
@@ -33,24 +33,24 @@ XMLParamPair XuiMenu::params[] = {
 XuiMenu::XuiMenu() {
 	timerset = 0;
 	disablespawn = 0;
-	nextinchain = NULL;
-	normal = NULL;
-	down = NULL;
+	nextinchain = nullptr;
+	normal = nullptr;
+	down = nullptr;
 	isspawned = 0;
 	inarea = 0;
 	kbdhook = 0;
 	kbdlocktimer = 0;
 	submenu_isselected = 0;
 	submenu_selectedbymouse = 0;
-	submenu_selected = NULL;
-	first_hmenu = NULL;
-	cur_hmenu = NULL;
+	submenu_selected = nullptr;
+	first_hmenu = nullptr;
+	cur_hmenu = nullptr;
 	getScriptObject()->vcpu_setInterface(xuiMenuGuid, (void *)static_cast<XuiMenu *>(this));
 	xuihandle = newXuiHandle();
 	CreateXMLParameters(xuihandle);
-	hover = NULL;
+	hover = nullptr;
 	orig_x = orig_y = 0;
-	menu_parent = NULL;
+	menu_parent = nullptr;
 }
 
 void XuiMenu::CreateXMLParameters(int master_handle)
@@ -137,16 +137,16 @@ void XuiMenu::timerCheck() {
   POINT pt;
   Wasabi::Std::getMousePos((long*)&pt.x, (long*)&pt.y);
   if (pt.x == orig_x && pt.y == orig_y) return;
-  nextinchain = NULL;
+  nextinchain = nullptr;
   ifc_window *w = WASABI_API_WND->rootWndFromPoint(&pt);
-  if (w != NULL) {
+  if (w != nullptr) {
     XuiMenu *x = static_cast<XuiMenu *>(w->getInterface(xuiMenuGuid));
     switchToMenu(x);
   }
 }
 
 void XuiMenu::switchToMenu(XuiMenu *x) {
-  if (x != NULL && x != this && x != nextinchain) 
+  if (x != nullptr && x != this && x != nextinchain) 
 	{
     if (WCSCASEEQLSAFE(x->getMenuGroup(), getMenuGroup())) 
 		{
@@ -175,7 +175,7 @@ void XuiMenu::spawnMenu(int monitor) {
     RECT r;
     getClientRect(&r);
     clientToScreen(&r);
-    act->onAction(actionstr, NULL, r.left, r.bottom, NULL, 0, this);
+    act->onAction(actionstr, nullptr, r.left, r.bottom, nullptr, 0, this);
     SvcEnum::release(act);
   }
 
@@ -196,7 +196,7 @@ void XuiMenu::spawnMenu(int monitor) {
 int XuiMenu::onDeferredCallback(intptr_t p1, intptr_t p2) {
   if (p1 == DC_MENU_CHAIN) {
     XuiMenu *x = nextinchain;
-    nextinchain = NULL;
+    nextinchain = nullptr;
     x->spawnMenu();
   } else if (p1 == DC_MENU_REENABLE) {
     disablespawn = 0;
@@ -269,7 +269,7 @@ int XuiMenu::onAction(const wchar_t *action, const wchar_t *param, int x, int y,
 }
 
 LRESULT CALLBACK xuimenu_KeyboardProc(int code, WPARAM wParam, LPARAM lParam) {
-  if (code >= 0 && xuimenu_hookingMenu != NULL) {
+  if (code >= 0 && xuimenu_hookingMenu != nullptr) {
     if (code != HC_NOREMOVE && !(lParam & (1 << 31))) {
       switch (wParam) {
         case VK_LEFT: xuimenu_hookingMenu->onTrappedLeft(); break;
@@ -283,7 +283,7 @@ LRESULT CALLBACK xuimenu_KeyboardProc(int code, WPARAM wParam, LPARAM lParam) {
 } 
 
 LRESULT CALLBACK xuimenu_msgProc(int code, WPARAM wParam, LPARAM lParam) {
-  if (code >= 0 && xuimenu_hookingMenu != NULL) {
+  if (code >= 0 && xuimenu_hookingMenu != nullptr) {
     MSG *msg = (MSG *)lParam;
     if (msg->message == WM_MENUSELECT) {
       xuimenu_hookingMenu->onMenuSelect(msg->hwnd, (HMENU)msg->lParam, LOWORD(msg->wParam), HIWORD(msg->wParam));
@@ -298,7 +298,7 @@ void XuiMenu::startKbdHook() {
   if (kbdlocktimer) { killTimer(MENU_TIMER_POPKBDLOCK); kbdlocktimer = 0; }
   else WASABI_API_WND->pushKeyboardLock();
   xuimenu_hookingMenu = this;
-  if (hhook == NULL) {
+  if (hhook == nullptr) {
     hhook = SetWindowsHookEx(WH_KEYBOARD, xuimenu_KeyboardProc, 0, GetCurrentThreadId());
     hhook_menuselect = SetWindowsHookEx(WH_MSGFILTER, xuimenu_msgProc, 0, GetCurrentThreadId());
     hookusercount = 1;
@@ -314,31 +314,31 @@ void XuiMenu::stopKbdHook() {
       setTimer(MENU_TIMER_POPKBDLOCK, 500);
     }
   } else WASABI_API_WND->popKeyboardLock();
-  if (xuimenu_hookingMenu == this) xuimenu_hookingMenu = NULL;
-  first_hmenu = NULL;
+  if (xuimenu_hookingMenu == this) xuimenu_hookingMenu = nullptr;
+  first_hmenu = nullptr;
   submenu_isselected = 0;
   submenu_selectedbymouse = 0;
-  submenu_selected = NULL;
-  cur_hmenu = NULL;
-  menu_parent = NULL;
+  submenu_selected = nullptr;
+  cur_hmenu = nullptr;
+  menu_parent = nullptr;
   if (--hookusercount == 0) {
     UnhookWindowsHookEx(hhook_menuselect);
     UnhookWindowsHookEx(hhook);
-    hhook = NULL;
-    hhook_menuselect = NULL;
+    hhook = nullptr;
+    hhook_menuselect = nullptr;
   }
   kbdhook = 0;
 }
 
 void XuiMenu::onMenuSelect(HWND hwnd, HMENU menu, int item, int flags) {
-  if (first_hmenu == NULL) first_hmenu = menu;
+  if (first_hmenu == nullptr) first_hmenu = menu;
   cur_hmenu = menu;
   menu_parent = hwnd;
 
 //  DebugString("Menu Item Selected! HMENU = %X, item = %d, flags = %d, submenu = %X\n", menu, item, flags, flags & MF_POPUP);
   
   if (flags & MF_POPUP) { submenu_isselected = 1; submenu_selected = GetSubMenu(menu, item); submenu_selectedbymouse = flags & MF_MOUSESELECT; }
-  else { submenu_isselected = 0; submenu_selected = NULL; submenu_selectedbymouse = 0; }
+  else { submenu_isselected = 0; submenu_selected = nullptr; submenu_selectedbymouse = 0; }
 }
 
 void XuiMenu::onTrappedLeft() {

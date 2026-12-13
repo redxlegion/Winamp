@@ -7,6 +7,7 @@
 */
 
 #include "netinc.h"
+#include <string.h>
 #include "util.h"
 
 #include "wac_network_connection.h"
@@ -110,7 +111,7 @@ void WAC_Network_Connection::connect( const char *hostname, int port )
 	m_remote_port = (unsigned short)port;
 
 #ifdef _WIN32
-	lstrcpynA( m_host, hostname, sizeof( m_host ) );
+	strncpy_s(m_host, sizeof( m_host ), hostname, _TRUNCATE);
 #elif defined(__APPLE__)
 	strlcpy( m_host, hostname, sizeof( m_host ) );
 #else

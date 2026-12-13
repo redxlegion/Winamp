@@ -15,7 +15,7 @@ TextBar::TextBar() {
   size = 16;
   usebt = 0;
   alignment = TEXTALIGN_LEFT;  //set default alignment
-  checkwndtarget = NULL;
+  checkwndtarget = nullptr;
 
   textshadowed = 1; // display a shadow of the text in bgcolor.  default: on
   textoutlined = 0; // draw an outline of the text in bgcolor.  default: off
@@ -39,7 +39,7 @@ int TextBar::onPaint(Canvas *canvas) {
   RECT r;
 
   PaintCanvas paintcanvas;
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (!paintcanvas.beginPaint(this)) return 0;
     canvas = &paintcanvas;
   }
@@ -68,7 +68,7 @@ int TextBar::onPaint(Canvas *canvas) {
 
   const char *name = getName();
 
-  if (name != NULL) {
+  if (name != nullptr) {
     canvas->setTextOpaque(FALSE);
     canvas->pushTextSize(size);
     int w, h;

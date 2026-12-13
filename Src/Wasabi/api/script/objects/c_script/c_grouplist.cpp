@@ -7,23 +7,23 @@
 
 C_GroupList::C_GroupList(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_GroupList::C_GroupList() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_GroupList::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, groupListGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -41,7 +41,7 @@ C_GroupList::~C_GroupList() {
 }
 
 ScriptObject *C_GroupList::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_GROUPLIST_PARENT::getScriptObject();
 }
 
@@ -55,7 +55,7 @@ ScriptObject *C_GroupList::instantiate(const char *group_id, int num_groups) {
 
 int C_GroupList::getNumItems() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumitems_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumitems_id, nullptr));
 }
 
 ScriptObject *C_GroupList::enumItem(int num) {
@@ -67,7 +67,7 @@ ScriptObject *C_GroupList::enumItem(int num) {
 
 void C_GroupList::removeAll() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), removeall_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), removeall_id, nullptr);
 }
 
 void C_GroupList::scrollToPercent(int percent) {

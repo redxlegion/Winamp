@@ -9,6 +9,7 @@
 #include <api/script/objects/systemobj.h>
 #include <api/service/svcs/svc_action.h>
 #include <api/util/selectfile.h>
+#include <api/util/filedialog.h>
 #include <api/script/vcpu.h> // for getAtom, CUT
 
 #ifdef WASABI_COMPILE_WNDMGR
@@ -346,7 +347,7 @@ const wchar_t *SystemScriptObjectController::getAncestorClassName()
 
 ScriptObject *SystemScriptObjectController::instantiate()
 {
-	return NULL;
+	return nullptr;
 }
 
 void SystemScriptObjectController::destroy(ScriptObject *o)
@@ -356,7 +357,7 @@ void SystemScriptObjectController::destroy(ScriptObject *o)
 
 void *SystemScriptObjectController::encapsulate(ScriptObject *o)
 {
-	return NULL;
+	return nullptr;
 }
 
 void SystemScriptObjectController::deencapsulate(void *o)
@@ -400,7 +401,7 @@ SystemObject::SystemObject()
 	started_up   = 0;
 	scriptVCPUId = -1;
 	isoldformat  = 0;
-	parentGroup  = NULL;
+	parentGroup  = nullptr;
 
 #ifdef WASABI_COMPILE_SKIN
 	skinpartid   = WASABI_API_PALETTE->getSkinPartIterator();
@@ -497,7 +498,7 @@ WindowHolder *SystemObject::getSuitableWindowHolderByGuid( GUID g )
 			return co;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 int SystemObject::onGetCancelComponent( GUID g, int i )
@@ -576,7 +577,7 @@ static bool FilterBrowserUrl( const wchar_t *url )
 	const wchar_t filterNowPlaying[] = L"http://client.winamp.com/nowplaying";
 	size_t urlLength, filterLength;
 
-	if ( NULL == url )
+	if ( nullptr == url )
 		return false;
 
 	urlLength = wcslen( url );
@@ -712,7 +713,7 @@ void SystemObject::garbageCollect()
 
 int SystemObject::isObjectValid( ScriptObject *o )
 {
-	static ScriptObject *cached = NULL;
+	static ScriptObject *cached = nullptr;
 	static int cachedn = -1;
 	if ( o == cached && scriptobjects.enumItem( cachedn ) == o ) return 1;
 	int is = scriptobjects.searchItem( o );
@@ -780,7 +781,7 @@ scriptVar SystemObject::vcpu_onScriptLoaded( SCRIPT_FUNCTION_PARAMS, ScriptObjec
 	PROCESS_HOOKS0( o, systemController );
 	SCRIPT_FUNCTION_CHECKABORTEVENT_SYS( o );
 	SystemObject *so = static_cast<SystemObject *>( o->vcpu_getInterface( systemObjectGuid ) );
-	ASSERT( so != NULL );
+	ASSERT( so != nullptr);
 	return WASABI_API_MAKI->maki_triggerEvent( o, DLF_ID, 0, so->scriptVCPUId );
 }
 
@@ -790,7 +791,7 @@ scriptVar SystemObject::vcpu_onScriptUnloading( SCRIPT_FUNCTION_PARAMS, ScriptOb
 	PROCESS_HOOKS0( o, systemController );
 	SCRIPT_FUNCTION_CHECKABORTEVENT_SYS( o );
 	SystemObject *so = static_cast<SystemObject *>( o->vcpu_getInterface( systemObjectGuid ) );
-	ASSERT( so != NULL );
+	ASSERT( so != nullptr);
 	return WASABI_API_MAKI->maki_triggerEvent( o, DLF_ID, 0, so->scriptVCPUId );
 }
 
@@ -954,19 +955,19 @@ scriptVar SystemObject::vcpu_triggerAction( SCRIPT_FUNCTION_PARAMS, ScriptObject
 	const wchar_t *pstr = GET_SCRIPT_STRING( paramstr );
 #ifdef WASABI_COMPILE_WNDMGR
 	ScriptObject *context = guiobj.data.odata;
-	if ( context != NULL )
+	if ( context != nullptr)
 	{
 		GuiObject *go = static_cast<GuiObject *>( context->vcpu_getInterface( guiObjectGuid ) );
-		if ( go != NULL )
+		if ( go != nullptr)
 		{
 			ifc_window *wc = go->guiobject_getRootWnd();
-			if ( wc != NULL )
+			if ( wc != nullptr)
 			{
 				ifc_window *lr = wc->getDesktopParent();
-				if ( lr != NULL )
+				if ( lr != nullptr)
 				{
 					Layout *lay = static_cast<Layout *>( lr->getInterface( layoutGuid ) );
-					if ( lay != NULL )
+					if ( lay != nullptr)
 					{
 						int ia = WASABI_API_SKIN->parse( astr, L"internal_action" );
 						if ( ia == ACTION_NONE )
@@ -975,7 +976,7 @@ scriptVar SystemObject::vcpu_triggerAction( SCRIPT_FUNCTION_PARAMS, ScriptObject
 							svc_action *act = ae.getFirst();
 							if ( act )
 							{
-								act->onAction( astr, pstr, 0, 0, NULL, 0, wc );
+								act->onAction( astr, pstr, 0, 0, nullptr, 0, wc );
 								SvcEnum::release( act );
 							}
 						}
@@ -1016,21 +1017,21 @@ scriptVar SystemObject::vcpu_getScriptGroup( SCRIPT_FUNCTION_PARAMS, ScriptObjec
 	if ( o )
 	{
 		Group *g = o->getParentGroup();
-		return MAKE_SCRIPT_OBJECT( g ? g->getScriptObject() : NULL );
+		return MAKE_SCRIPT_OBJECT( g ? g->getScriptObject() : nullptr);
 	}
-	return MAKE_SCRIPT_OBJECT( NULL );
+	return MAKE_SCRIPT_OBJECT( nullptr);
 }
 
 scriptVar SystemObject::vcpu_newGroup( SCRIPT_FUNCTION_PARAMS, ScriptObject *object, scriptVar groupname )
 {
 	SCRIPT_FUNCTION_INIT;
 	GuiObject *g = SkinParser::newDynamicGroup( GET_SCRIPT_STRING( groupname ), GROUP_GROUP );
-	if ( g != NULL )
+	if ( g != nullptr)
 	{
 		SystemObject *so = static_cast<SystemObject *>( object->vcpu_getInterface( systemObjectGuid ) );
 		so->addInstantiatedObject( g->guiobject_getScriptObject() );
 	}
-	return MAKE_SCRIPT_OBJECT( g ? g->guiobject_getScriptObject() : NULL );
+	return MAKE_SCRIPT_OBJECT( g ? g->guiobject_getScriptObject() : nullptr);
 }
 #endif
 
@@ -1456,7 +1457,7 @@ scriptVar SystemObject::vcpu_getextension( SCRIPT_FUNCTION_PARAMS, ScriptObject 
 {
 	SCRIPT_FUNCTION_INIT;
 	const wchar_t *pt = Wasabi::Std::extension( GET_SCRIPT_STRING( _str ) );
-	if ( pt != NULL ) WCSCPYN( staticStr, pt, ( sizeof( staticStr ) / sizeof( *staticStr ) ) );
+	if ( pt != nullptr) WCSCPYN( staticStr, pt, ( sizeof( staticStr ) / sizeof( *staticStr ) ) );
 	else *staticStr = '\0';
 	return MAKE_SCRIPT_STRING( staticStr );
 }
@@ -1566,7 +1567,7 @@ scriptVar SystemObject::vcpu_random( SCRIPT_FUNCTION_PARAMS, ScriptObject *objec
 {
 	SCRIPT_FUNCTION_INIT;
 	int m_ = GET_SCRIPT_INT( m );
-	return MAKE_SCRIPT_INT( m_ <= 0 ? 0 : ::rand() % m_ );
+	return MAKE_SCRIPT_INT( m_ <= 0 ? 0 : Wasabi::Std::random(m_) );
 }
 
 scriptVar SystemObject::vcpu_integer( SCRIPT_FUNCTION_PARAMS, ScriptObject *object, scriptVar v )
@@ -1929,9 +1930,9 @@ scriptVar SystemObject::vcpu_messageBox( SCRIPT_FUNCTION_PARAMS, ScriptObject *o
 {
 	SCRIPT_FUNCTION_INIT;
 #ifdef WASABI_COMPILE_WNDMGR
-	return MAKE_SCRIPT_INT( WASABI_API_WNDMGR->messageBox( GET_SCRIPT_STRING( msg ), GET_SCRIPT_STRING( title ), GET_SCRIPT_INT( flags ), GET_SCRIPT_STRING( nam ), NULL ) );
+	return MAKE_SCRIPT_INT( WASABI_API_WNDMGR->messageBox( GET_SCRIPT_STRING( msg ), GET_SCRIPT_STRING( title ), GET_SCRIPT_INT( flags ), GET_SCRIPT_STRING( nam ), nullptr) );
 #else
-	return MAKE_SCRIPT_INT( MessageBox( NULL, GET_SCRIPT_STRING( msg ), GET_SCRIPT_STRING( title ), GET_SCRIPT_INT( flags ) ) );
+	return MAKE_SCRIPT_INT( MessageBox( nullptr, GET_SCRIPT_STRING( msg ), GET_SCRIPT_STRING( title ), GET_SCRIPT_INT( flags ) ) );
 #endif
 }
 
@@ -2000,7 +2001,7 @@ scriptVar SystemObject::vcpu_getContainer( SCRIPT_FUNCTION_PARAMS, ScriptObject 
 	SCRIPT_FUNCTION_INIT;
 #ifdef WASABI_COMPILE_WNDMGR
 	Container *c = SkinParser::script_getContainer( GET_SCRIPT_STRING( contname ) );
-	return MAKE_SCRIPT_OBJECT( c ? c->getScriptObject() : NULL );
+	return MAKE_SCRIPT_OBJECT( c ? c->getScriptObject() : nullptr);
 #else
 	RETURN_SCRIPT_NULL;
 #endif
@@ -2011,7 +2012,7 @@ scriptVar SystemObject::vcpu_newDynamicContainer( SCRIPT_FUNCTION_PARAMS, Script
 	SCRIPT_FUNCTION_INIT;
 #ifdef WASABI_COMPILE_WNDMGR
 	Container *c = SkinParser::newDynamicContainer( GET_SCRIPT_STRING( contname ) );
-	return MAKE_SCRIPT_OBJECT( c ? c->getScriptObject() : NULL );
+	return MAKE_SCRIPT_OBJECT( c ? c->getScriptObject() : nullptr);
 #else
 	RETURN_SCRIPT_NULL;
 #endif
@@ -2038,9 +2039,9 @@ scriptVar SystemObject::vcpu_newGroupAsLayout( SCRIPT_FUNCTION_PARAMS, ScriptObj
 			g->init( 0, par->gethWnd(), TRUE );
 #endif
 		SystemObject *so = SOM::getSystemObjectByScriptId( __vsd );
-		if ( so != NULL ) so->addInstantiatedObject( g->getScriptObject() );
+		if ( so != nullptr) so->addInstantiatedObject( g->getScriptObject() );
 	}
-	return MAKE_SCRIPT_OBJECT( g ? g->getScriptObject() : NULL );
+	return MAKE_SCRIPT_OBJECT( g ? g->getScriptObject() : nullptr);
 #else
 	RETURN_SCRIPT_NULL;
 #endif
@@ -2061,7 +2062,7 @@ scriptVar SystemObject::vcpu_enumContainer( SCRIPT_FUNCTION_PARAMS, ScriptObject
 	SCRIPT_FUNCTION_INIT;
 #ifdef WASABI_COMPILE_WNDMGR
 	Container *c = SkinParser::enumContainer( GET_SCRIPT_INT( n ) );
-	return MAKE_SCRIPT_OBJECT( c ? c->getScriptObject() : NULL );
+	return MAKE_SCRIPT_OBJECT( c ? c->getScriptObject() : nullptr);
 #else
 	RETURN_SCRIPT_NULL;
 #endif
@@ -2156,7 +2157,7 @@ scriptVar SystemObject::vcpu_showWindow( SCRIPT_FUNCTION_PARAMS, ScriptObject *o
 	const wchar_t *s = GET_SCRIPT_STRING( wndguidorgroup );
 	const wchar_t *p = GET_SCRIPT_STRING( prefcontainer );
 	int t = GET_SCRIPT_INT( transient );
-	if ( p != NULL && *p == 0 ) p = NULL;
+	if ( p != nullptr && *p == 0 ) p = nullptr;
 	GUID _g = nsGUID::fromCharW( s );
 #ifdef ON_CREATE_EXTERNAL_WINDOW_GUID
 	if ( _g != INVALID_GUID )
@@ -2166,11 +2167,11 @@ scriptVar SystemObject::vcpu_showWindow( SCRIPT_FUNCTION_PARAMS, ScriptObject *o
 		if ( y ) RETURN_SCRIPT_NULL;
 	}
 #endif
-	ifc_window *ret = NULL;
+	ifc_window *ret = nullptr;
 	if ( _g != INVALID_GUID )
-		ret = WASABI_API_WNDMGR->skinwnd_createByGuid( _g, p, 0, NULL, t );
+		ret = WASABI_API_WNDMGR->skinwnd_createByGuid( _g, p, 0, nullptr, t );
 	else
-		ret = WASABI_API_WNDMGR->skinwnd_createByGroupId( s, p, 0, NULL, t );
+		ret = WASABI_API_WNDMGR->skinwnd_createByGroupId( s, p, 0, nullptr, t );
 	if ( ret )
 	{
 		if ( ret->getGuiObject() )
@@ -2199,7 +2200,7 @@ scriptVar SystemObject::vcpu_hideNamedWindow( SCRIPT_FUNCTION_PARAMS, ScriptObje
 #ifdef WASABI_COMPILE_WNDMGR
 	const wchar_t *s = GET_SCRIPT_STRING( guidorgroup );
 	GUID _g = nsGUID::fromCharW( s );
-	ifc_window *w = NULL;
+	ifc_window *w = nullptr;
 	if ( _g != INVALID_GUID )
 	{
 		int n = WASABI_API_WNDMGR->skinwnd_getNumByGuid( _g ); // benski> CUT: int n = skinEmbedder->getNumItems(_g);
@@ -2227,7 +2228,7 @@ scriptVar SystemObject::vcpu_isNamedWindowVisible( SCRIPT_FUNCTION_PARAMS, Scrip
 	SCRIPT_FUNCTION_INIT;
 	const wchar_t *s = GET_SCRIPT_STRING( guidorgroup );
 	GUID _g = nsGUID::fromCharW( s );
-	ifc_window *w = NULL;
+	ifc_window *w = nullptr;
 	if ( _g != INVALID_GUID )
 	{
 		int n = WASABI_API_WNDMGR->skinwnd_getNumByGuid( _g ); // benski> CUT: int n = skinEmbedder->getNumItems(_g);
@@ -2389,7 +2390,7 @@ scriptVar SystemObject::vcpu_getIdealVideoHeight( SCRIPT_FUNCTION_PARAMS, Script
 	SCRIPT_FUNCTION_INIT;
 #ifdef GEN_FF
 	int h = -1;
-	wa2.getIdealVideoSize( NULL, &h );
+	wa2.getIdealVideoSize( nullptr, &h );
 	return MAKE_SCRIPT_INT( h );
 #else
 #pragma CHAT("lone", "bas", "how can we ask for the ideal video size thru the core objects ?")
@@ -2402,7 +2403,7 @@ scriptVar SystemObject::vcpu_getIdealVideoWidth( SCRIPT_FUNCTION_PARAMS, ScriptO
 	SCRIPT_FUNCTION_INIT;
 #ifdef GEN_FF
 	int w = -1;
-	wa2.getIdealVideoSize( &w, NULL );
+	wa2.getIdealVideoSize( &w, nullptr);
 	return MAKE_SCRIPT_INT( w );
 #else
 #pragma CHAT("lone", "bas", "how can we ask for the ideal video size thru the core objects ?")
@@ -2607,7 +2608,7 @@ scriptVar SystemObject::vcpu_getPlayItemString( SCRIPT_FUNCTION_PARAMS, ScriptOb
 	SCRIPT_FUNCTION_INIT;
 #ifdef WASABI_COMPILE_MEDIACORE
 	const wchar_t *cur = WASABI_API_MEDIACORE->core_getCurrent( 0 );
-	if ( cur == NULL ) cur = L"";
+	if ( cur == nullptr) cur = L"";
 	return MAKE_SCRIPT_STRING( cur );
 #else
 	return MAKE_SCRIPT_STRING( L"" );
@@ -2636,7 +2637,7 @@ scriptVar SystemObject::vcpu_getPlayItemMetadataString( SCRIPT_FUNCTION_PARAMS, 
 	SCRIPT_FUNCTION_INIT;
 #if defined(WASABI_COMPILE_MEDIACORE) & defined(WASABI_COMPILE_METADB)
 	const char *cur = WASABI_API_MEDIACORE->core_getCurrent( 0 );
-	if ( cur == NULL ) return MAKE_SCRIPT_STRING( "" );
+	if ( cur == nullptr) return MAKE_SCRIPT_STRING( "" );
 	if ( cur && WASABI_API_METADB->metadb_getMetaData( cur, GET_SCRIPT_STRING( name ), staticStr, ( sizeof( staticStr ) / sizeof( *staticStr ) ) ) <= 0 ) return MAKE_SCRIPT_STRING( "" );
 	return MAKE_SCRIPT_STRING( staticStr );
 #elif defined(WASABI_CUSTOM_MINIDB)
@@ -2661,10 +2662,10 @@ scriptVar SystemObject::vcpu_getExtFamily( SCRIPT_FUNCTION_PARAMS, ScriptObject 
 #ifdef WASABI_COMPILE_MEDIACORE
 	const wchar_t *ps = GET_SCRIPT_STRING( ext );
 	staticStr[ 0 ] = '\0';
-	if ( ps != NULL )
+	if ( ps != nullptr)
 	{
 		const wchar_t *f = WASABI_API_MEDIACORE->core_getExtensionFamily( ps );
-		if ( f == NULL ) f = L"";
+		if ( f == nullptr) f = L"";
 		WCSCPYN( staticStr, f, 4096 );
 	}
 	return MAKE_SCRIPT_STRING( staticStr );
@@ -2679,10 +2680,10 @@ scriptVar SystemObject::vcpu_getDecoderName( SCRIPT_FUNCTION_PARAMS, ScriptObjec
 #ifdef WASABI_COMPILE_MEDIACORE
 	const wchar_t *ps = GET_SCRIPT_STRING( ext );
 	staticStr[ 0 ] = '\0';
-	if ( ps != NULL )
+	if ( ps != nullptr)
 	{
 		const wchar_t *f = WASABI_API_MEDIACORE->core_getDecoderName( ps );
-		if ( f == NULL ) f = L"";
+		if ( f == nullptr) f = L"";
 		WCSCPYN( staticStr, f, 4096 );
 	}
 	return MAKE_SCRIPT_STRING( staticStr );
@@ -3004,7 +3005,7 @@ scriptVar SystemObject::vcpu_getWac( SCRIPT_FUNCTION_PARAMS, ScriptObject *objec
 	SCRIPT_FUNCTION_INIT;
 #ifdef WASABI_COMPILE_COMPONENTS
 	WACObject *wo = SOM::getWACObject( GET_SCRIPT_STRING( guid ) );
-	return MAKE_SCRIPT_OBJECT( wo ? wo->getScriptObject() : NULL );
+	return MAKE_SCRIPT_OBJECT( wo ? wo->getScriptObject() : nullptr);
 #else
 	RETURN_SCRIPT_NULL;
 #endif
@@ -3151,7 +3152,7 @@ scriptVar SystemObject::vcpu_windowMenu( SCRIPT_FUNCTION_PARAMS, ScriptObject *o
 {
 	SCRIPT_FUNCTION_INIT;
 #ifdef WA3COMPATIBILITY
-	Main::thingerContextMenu( NULL );
+	Main::thingerContextMenu( nullptr);
 #endif
 	RETURN_SCRIPT_VOID;
 }
@@ -3160,7 +3161,7 @@ scriptVar SystemObject::vcpu_systemMenu( SCRIPT_FUNCTION_PARAMS, ScriptObject *o
 {
 	SCRIPT_FUNCTION_INIT;
 #ifdef WA3COMPATIBILITY
-	Main::appContextMenu( NULL, FALSE, FALSE );
+	Main::appContextMenu( nullptr, FALSE, FALSE );
 #endif
 	RETURN_SCRIPT_VOID;
 }
@@ -3174,7 +3175,7 @@ scriptVar SystemObject::vcpu_selectFile( SCRIPT_FUNCTION_PARAMS, ScriptObject *o
 	if ( !ff.isempty() )
 	{
 		wchar_t *p = const_cast<wchar_t *>(Wasabi::Std::filename( ff ) );
-		if ( p != NULL ) *p = 0;
+		if ( p != nullptr) *p = 0;
 		sf.setDefaultDir( ff );
 	}
 	StringW exts = GET_SCRIPT_STRING( extlist );
@@ -3199,38 +3200,6 @@ scriptVar SystemObject::vcpu_selectFile( SCRIPT_FUNCTION_PARAMS, ScriptObject *o
 
 const wchar_t *dldir;
 
-BOOL CALLBACK browseEnumProc( HWND hwnd, LPARAM lParam )
-{
-	wchar_t cl[ 32 ] = { 0 };
-	GetClassName( hwnd, cl, ARRAYSIZE( cl ) );
-	if ( !lstrcmpi( cl, WC_TREEVIEW ) )
-	{
-		PostMessage( hwnd, TVM_ENSUREVISIBLE, 0, (LPARAM)TreeView_GetSelection( hwnd ) );
-		return FALSE;
-	}
-
-	return TRUE;
-}
-
-static int CALLBACK BrowseCallbackProcX( HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData )
-{
-	switch ( uMsg )
-	{
-		case BFFM_INITIALIZED:
-		{
-			const wchar_t *wnd_title = (wchar_t *)lpData;
-			//if(wnd_title) wnd_title = _(wnd_title);
-			if ( WCSICMP( _( wnd_title ), L"" ) ) SetWindowTextW( hwnd, _( wnd_title ) );
-			SendMessageW( hwnd, BFFM_SETSELECTIONW, 1, (LPARAM)dldir );
-
-			// this is not nice but it fixes the selection not working correctly on all OSes
-			EnumChildWindows( hwnd, browseEnumProc, 0 );
-		}
-		return 0;
-	}
-	return 0;
-}
-
 void Shell_Free( void *p )
 {
 	IMalloc *m;
@@ -3244,20 +3213,13 @@ scriptVar SystemObject::vcpu_selectFolder( SCRIPT_FUNCTION_PARAMS, ScriptObject 
 
 	dldir = defPath.data.sdata;
 
-	BROWSEINFOW bi = { 0 };
-	bi.hwndOwner = WASABI_API_WND->main_getRootWnd()->gethWnd();
-	bi.lpszTitle = _( info.data.sdata );	// Info Text
-	bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-	bi.lpfn = BrowseCallbackProcX;
-	bi.lParam = (LPARAM)title.data.sdata;	// Window Title
-
-	ITEMIDLIST *idlist = SHBrowseForFolderW( &bi );
-	if ( idlist )
+	wchar_t chosen[WA_MAX_PATH] = {0};
+	if ( BrowseForFolder( WASABI_API_WND->main_getRootWnd()->gethWnd(),
+	                      title.data.sdata ? _( title.data.sdata ) : L"",
+	                      dldir ? dldir : L"",
+	                      chosen, WA_MAX_PATH ) )
 	{
-		SHGetPathFromIDListW( idlist, staticStr );
-		Shell_Free( idlist );
-
-		return MAKE_SCRIPT_STRING( staticStr );
+		return MAKE_SCRIPT_STRING( chosen );
 	}
 
 	return MAKE_SCRIPT_STRING( L"" );
@@ -3475,7 +3437,7 @@ scriptVar SystemObject::vcpu_getFileSize( SCRIPT_FUNCTION_PARAMS, ScriptObject *
 {
 	SCRIPT_FUNCTION_INIT;
 	const wchar_t *file = GET_SCRIPT_STRING( _file );
-	if ( file == NULL ) // make the table
+	if ( file == nullptr) // make the table
 	{
 		return MAKE_SCRIPT_INT( 0 );
 	}

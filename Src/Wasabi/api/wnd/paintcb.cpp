@@ -13,15 +13,15 @@ PaintCallback::PaintCallback(ifc_window *w) {
 }
 
 PaintCallback::~PaintCallback() {
-  if (wnd != NULL) viewer_delViewItem(wnd);
+  if (wnd != nullptr) viewer_delViewItem(wnd);
 }
 
 void PaintCallback::monitorWindow(ifc_window *w) {
-  if (wnd != NULL) {
+  if (wnd != nullptr) {
     viewer_delViewItem(wnd);
-    wnd = NULL;
+    wnd = nullptr;
   }
-  if (w != NULL) {
+  if (w != nullptr) {
     viewer_addViewItem(w);
     wnd = w;
   }
@@ -30,7 +30,7 @@ void PaintCallback::monitorWindow(ifc_window *w) {
 int PaintCallback::viewer_onItemDeleted(ifc_window *item) {
   ASSERT(item == wnd);//jic
   onWindowDeleted(wnd);
-  wnd = NULL;
+  wnd = nullptr;
   return 1;
 }
 

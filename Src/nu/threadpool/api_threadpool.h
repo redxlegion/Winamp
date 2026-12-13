@@ -1,6 +1,5 @@
 #pragma once
 
-#include <windows.h>
 #include <bfc/platform/types.h>
 #include <bfc/dispatch.h>
 

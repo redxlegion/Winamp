@@ -392,7 +392,6 @@
 #define IDS_PREFS_PLAYBACK              259
 #define IDD_RENAMESKIN                  260
 #define IDS_P_CLASSIC_70FPS             260
-#define IDD_BROWSE_RECDLG               261
 #define IDS_P_CLASSIC_35FPS             261
 #define ICON_TB1                        262
 #define IDS_P_CLASSIC_18FPS             262

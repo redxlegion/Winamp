@@ -11,7 +11,7 @@ public:
 		registerAction(L"ThemesSlotsMenu", 0);
   }
   virtual ~ThemesSlotActionSvc() {}
-  virtual int onActionId(int pvtid, const wchar_t *action, const wchar_t *param=NULL, int p1=0, int p2=0, void *data=NULL, int datalen=0, ifc_window *source=NULL);
+  virtual int onActionId(int pvtid, const wchar_t *action, const wchar_t *param=nullptr, int p1=0, int p2=0, void *data=nullptr, int datalen=0, ifc_window *source=nullptr);
   static const char *getServiceName() { return "ThemesSlotMenu Service"; }
 };
 

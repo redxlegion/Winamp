@@ -23,7 +23,7 @@ class CheckBox : public CHECKBOX_PARENT {
   
   public:
 
-    CheckBox(const wchar_t *_text = L"ERROR", const wchar_t *_radioid = NULL);
+    CheckBox(const wchar_t *_text = L"ERROR", const wchar_t *_radioid = nullptr);
     virtual ~CheckBox();
 
     

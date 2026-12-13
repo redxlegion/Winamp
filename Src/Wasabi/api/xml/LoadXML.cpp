@@ -9,7 +9,7 @@ void LoadXmlServiceProvider(obj_xml *parser, const wchar_t *filename)
 	svc = XmlProviderEnum(filename).getNext();
 	pbuf = svc->getXmlData(filename, incpath, &p);
 	SvcEnum::release(svc);
-	svc = NULL;
+	svc = nullptr;
 	*/
 }
 
@@ -24,7 +24,7 @@ void LoadXmlBuffer(obj_xml *parser, const wchar_t *filename)
 bool LoadXmlFilename(obj_xml *parser, const wchar_t *filename)
 {
 	OSFILETYPE file = WFOPEN(filename, WF_READONLY_BINARY, NO_FILEREADERS);
-//	HANDLE file = CreateFileW(filename, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, NULL, NULL);
+//	HANDLE file = CreateFileW(filename, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, nullptr, nullptr);
 
 //	if (file == INVALID_HANDLE_VALUE)
   	if (file == OPEN_FAILED)
@@ -35,7 +35,7 @@ bool LoadXmlFilename(obj_xml *parser, const wchar_t *filename)
 	{
 		char data[4096] = {0};
 		bytesRead = FREAD(data, 1, sizeof(data), file);
-//		if (ReadFile(file, data, 1024, &bytesRead, NULL) && bytesRead)
+//		if (ReadFile(file, data, 1024, &bytesRead, nullptr) && bytesRead)
 		if (bytesRead)
 		{
 			if (parser->xmlreader_feed(data, bytesRead)!=API_XML_SUCCESS)

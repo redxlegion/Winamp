@@ -3,41 +3,47 @@
 
 #include <tataki/export.h>
 #include <tataki/canvas/canvas.h>
-#include <api/wnd/basewnd.h>
 
+class BaseWnd;
+
+/*
+  Paints into an NSWindow.
+
+  The Carbon implementation used HIWindowRef and the QuickDraw window port.
+  On modern macOS the paint context comes from the NSWindow's content view,
+  so beginPaint() takes the window handle (OSWINDOWHANDLE, an NSWindow *).
+
+  Note: the BaseWnd flavoured beginPaint() of the Win32 backend is not
+  available here, because the Wasabi api layer (api/wnd/basewnd.h) does not
+  compile on macOS yet.
+*/
 class TATAKIAPI PaintCanvas : public Canvas
 {
 public:
   PaintCanvas();
-  ~PaintCanvas();
+  virtual ~PaintCanvas();
+  bool beginPaint(OSWINDOWHANDLE wnd);
+  /*
+    The Wasabi api layer flavoured entry point.  It is implemented by the
+    api layer (see api/wnd/platform/osx/PaintCanvasBaseWnd.cpp) because it
+    needs the BaseWnd class, which lives one level up.
+  */
   bool beginPaint(BaseWnd *wnd);
 protected:
-  CGrafPtr qdcontext;
+  OSWINDOWHANDLE macWindow; // NSWindow *
+  void *nsContext;          // NSGraphicsContext *
 };
 
 class TATAKIAPI PaintBltCanvas : public PaintCanvas
 {
 public:
-  bool beginPaintNC(BaseWnd *wnd)
+  bool beginPaintNC(OSWINDOWHANDLE wnd)
   {
     return beginPaint(wnd);
   }
 };
-#warning port PaintBltCanvas
-class TATAKIAPI WndCanvas : public Canvas 
-{
-public:
-  WndCanvas();
-  virtual ~WndCanvas();
-  
-  // address client area
-  int attachToClient(BaseWnd *basewnd);
 
-private:
-  CGrafPtr qdcontext;
-};
-
-class TATAKIAPI TextInfoCanvas : public Canvas 
+class TATAKIAPI TextInfoCanvas : public Canvas
 {
 public:
   TextInfoCanvas(BaseWnd *baseWnd);

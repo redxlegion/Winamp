@@ -6,14 +6,14 @@ static int nid=0;
 
 int AutoPopup::registerGuid(int skinpartid, GUID g, const wchar_t *desc, const wchar_t *prefered_container, int required) 
 {
-  if (desc == NULL || !*desc) desc = L"[????]";
-  AutoPopupEntry *ape = new AutoPopupEntry(skinpartid, g, NULL, desc, prefered_container, required);
+  if (desc == nullptr || !*desc) desc = L"[????]";
+  AutoPopupEntry *ape = new AutoPopupEntry(skinpartid, g, nullptr, desc, prefered_container, required);
   entries.addItem(ape);
   return ape->getNid();
 }
 
 int AutoPopup::registerGroupId(int skinpartid, const wchar_t *groupid, const wchar_t *desc, const wchar_t *prefered_container, int required) {
-  if (desc == NULL || !*desc) desc = L"[????]";
+  if (desc == nullptr || !*desc) desc = L"[????]";
   AutoPopupEntry *ape = new AutoPopupEntry(skinpartid, INVALID_GUID, groupid, desc, prefered_container, required);
   entries.addItem(ape);
   return ape->getNid();
@@ -26,7 +26,7 @@ int AutoPopup::getNumGroups() {
   int n = 0;
   foreach(entries)
     AutoPopupEntry *e = entries.getfor();
-    if (e->getGroupId() != NULL && e->getGuid() == INVALID_GUID) n++;
+    if (e->getGroupId() != nullptr && e->getGuid() == INVALID_GUID) n++;
   endfor;
   return n;
 }
@@ -35,7 +35,7 @@ int AutoPopup::getNumGuids() {
   int n = 0;
   foreach(entries)
     AutoPopupEntry *e = entries.getfor();
-    if (e->getGroupId() == NULL && e->getGuid() != INVALID_GUID) n++;
+    if (e->getGroupId() == nullptr && e->getGuid() != INVALID_GUID) n++;
   endfor;
   return n;
 }
@@ -44,19 +44,19 @@ const wchar_t *AutoPopup::enumGroup(int n) {
   int c = 0;
   foreach(entries)
     AutoPopupEntry *e = entries.getfor();
-    if (e->getGroupId() != NULL && e->getGuid() == INVALID_GUID) {
+    if (e->getGroupId() != nullptr && e->getGuid() == INVALID_GUID) {
       if (c == n) return e->getGroupId();
       c++;
     }
   endfor;
-  return NULL;
+  return nullptr;
 }
 
 GUID AutoPopup::enumGuid(int n) {
   int c = 0;
   foreach(entries)
     AutoPopupEntry *e = entries.getfor();
-    if (e->getGroupId() == NULL && e->getGuid() != INVALID_GUID) {
+    if (e->getGroupId() == nullptr && e->getGuid() != INVALID_GUID) {
       if (c == n) return e->getGuid();
       c++;
     }
@@ -68,24 +68,24 @@ const wchar_t *AutoPopup::enumGroupDescription(int n) {
   int c = 0;
   foreach(entries)
     AutoPopupEntry *e = entries.getfor();
-    if (e->getGroupId() != NULL && e->getGuid() == INVALID_GUID) {
+    if (e->getGroupId() != nullptr && e->getGuid() == INVALID_GUID) {
       if (c == n) return e->getDescription();
       c++;
     }
   endfor;
-  return NULL;
+  return nullptr;
 }
 
 const wchar_t *AutoPopup::enumGuidDescription(int n) {
   int c = 0;
   foreach(entries)
     AutoPopupEntry *e = entries.getfor();
-    if (e->getGroupId() == NULL && e->getGuid() != INVALID_GUID) {
+    if (e->getGroupId() == nullptr && e->getGuid() != INVALID_GUID) {
       if (c == n) return e->getDescription();
       c++;
     }
   endfor;
-  return NULL;
+  return nullptr;
 }
 
 
@@ -94,16 +94,16 @@ AutoPopupEntry *AutoPopup::getByDesc(const wchar_t *desc) {
     if (!WCSICMP(desc, entries.getfor()->getDescription()))
       return entries.getfor();
   endfor;
-  return NULL;
+  return nullptr;
 }
 
 void AutoPopup::reset() { entries.deleteAll(); nid = 0; }
 
 const wchar_t *AutoPopup::getDefaultContainerParams(const wchar_t *groupid, GUID g, int *flag) {
-  if (groupid == NULL) { // guid
+  if (groupid == nullptr) { // guid
     for (int i=entries.getNumItems()-1;i>=0;i--) {
       if (entries.enumItem(i)->getGuid() == g) {
-        if (flag != NULL) *flag = entries.enumItem(i)->getContainerHow();
+        if (flag != nullptr) *flag = entries.enumItem(i)->getContainerHow();
         return entries.enumItem(i)->getPreferedContainer();
       }
     }
@@ -112,12 +112,12 @@ const wchar_t *AutoPopup::getDefaultContainerParams(const wchar_t *groupid, GUID
 		{
       if (WCSCASEEQLSAFE(entries.enumItem(i)->getGroupId(), groupid)) 
 			{
-        if (flag != NULL) *flag = entries.enumItem(i)->getContainerHow();
+        if (flag != nullptr) *flag = entries.enumItem(i)->getContainerHow();
         return entries.enumItem(i)->getPreferedContainer();
       }
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 void AutoPopup::unregister(int id) {

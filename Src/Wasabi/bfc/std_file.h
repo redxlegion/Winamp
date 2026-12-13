@@ -27,18 +27,18 @@
 #define WF_APPEND_RW L"a+"
 #define OPEN_FAILED INVALID_HANDLE_VALUE
 #elif defined(__APPLE__)
-#define WF_READONLY_BINARY "r"
-#define WF_WRITE_TEXT "w"
-#define WF_WRITE_BINARY "w"
-#define WF_APPEND "a"
-#define WF_APPEND_RW "a+"
+#define WF_READONLY_BINARY L"r"
+#define WF_WRITE_TEXT L"w"
+#define WF_WRITE_BINARY L"w"
+#define WF_APPEND L"a"
+#define WF_APPEND_RW L"a+"
 #define OPEN_FAILED 0
 #endif
 
 #ifdef _WIN32
 typedef HANDLE OSFILETYPE;
 #else
-#error port me
+typedef FILE *OSFILETYPE;
 #endif
 
 OSFILETYPE WFOPEN(const wchar_t *filename, OSFNCSTR mode, bool useFileReaders = true);

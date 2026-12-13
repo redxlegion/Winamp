@@ -18,7 +18,7 @@ public:
     return guid;
   }
   virtual void openFile(const char *filename, FOURCC droptarg=MK3CC('d','e','f'))=0;
-  virtual void openFiles(api_window *parent=NULL, const char *type=NULL, FOURCC droptarg=MK3CC('d','e','f'))=0;
+  virtual void openFiles(api_window *parent=nullptr, const char *type=nullptr, FOURCC droptarg=MK3CC('d','e','f'))=0;
 };
 
 class svc_playerI : public svc_player {

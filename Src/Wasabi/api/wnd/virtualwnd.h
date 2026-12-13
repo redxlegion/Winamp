@@ -13,17 +13,17 @@ protected:
 	VirtualWnd();
 	virtual ~VirtualWnd();
 public:
-	virtual int init( ifc_window *parent, int nochild = FALSE );
-	virtual int init( OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int nochild = FALSE );
+	virtual int init( ifc_window *parent, int nochild = FALSE ) override;
+	virtual int init( OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int nochild = FALSE ) override;
 
-	virtual void bringToFront();
-	virtual void bringToBack();
+	virtual void bringToFront() override;
+	virtual void bringToBack() override;
 	virtual void bringAbove( BaseWnd *w );
 	virtual void bringBelow( BaseWnd *w );
 
 	//NONPORTABLE--avoid prolonged use
-	virtual HWND getOsWindowHandle();
-	virtual HINSTANCE getOsModuleHandle();
+	virtual HWND getOsWindowHandle() override;
+	virtual HINSTANCE getOsModuleHandle() override;
 
 public:
 	virtual void resize( int x, int y, int w, int h, int wantcb = 1 ) override;

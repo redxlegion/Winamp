@@ -1,7 +1,7 @@
 #include <precomp.h>
 #include "gc.h"
 
-GarbageCollector *garbageCollector=NULL;
+GarbageCollector *garbageCollector=nullptr;
 
 GarbageCollector::GarbageCollector() {
   last = 0;

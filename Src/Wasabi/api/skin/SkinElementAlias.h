@@ -8,9 +8,9 @@ public:
 	SkinElementAlias(const wchar_t *_aliasname, const wchar_t *_idtarget, int _scriptid = -1, int _secondarycounter = 0)
 			: aliasname(_aliasname), idtarget(_idtarget), scriptid(_scriptid), seccount(_secondarycounter) //, rootpath(path)
 	{
-		params = NULL;
+		params = nullptr;
 		/*
-		if (p != NULL) {
+		if (p != nullptr) {
 		  params = new XmlReaderParamsI();
 		  for (int i=0;i<p->getNbItems();i++) {
 		    params->addItem(p->getItemName(i), p->getItemValue(i));

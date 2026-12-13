@@ -57,7 +57,7 @@ public:
 	void empty();
 	int isEmpty();
 	int equals(const api_region *r);
-	int enclosed(const api_region *r, api_region *outside = NULL);
+	int enclosed(const api_region *r, api_region *outside = nullptr);
 	int intersectRgn(const api_region *r, api_region *intersection);
 	int doesIntersectRgn(const api_region *r);
 	int intersectRect(const RECT *r, api_region *intersection);
@@ -75,12 +75,12 @@ public:
 
 inline OSREGIONHANDLE api_region::getOSHandle()
 {
-	return _call(REGION_GETOSHANDLE, (OSREGIONHANDLE)NULL);
+	return _call(REGION_GETOSHANDLE, (OSREGIONHANDLE)nullptr);
 }
 
 inline api_region *api_region::clone()
 {
-	return _call(REGION_CLONE, (api_region *)NULL);
+	return _call(REGION_CLONE, (api_region *)nullptr);
 }
 
 inline void api_region::disposeClone(api_region *r)
@@ -185,7 +185,7 @@ inline void api_region::debug(int async)
 
 inline OSREGIONHANDLE api_region::makeWindowRegion()
 {
-	return _call(REGION_MAKEWNDREGION, (OSREGIONHANDLE)NULL);
+	return _call(REGION_MAKEWNDREGION, (OSREGIONHANDLE)nullptr);
 }
 
 inline int api_region::getNumRects()

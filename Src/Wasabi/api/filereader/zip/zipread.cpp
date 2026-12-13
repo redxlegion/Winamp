@@ -8,10 +8,10 @@
 #define UNZIPBUFSIZE 65536
 
 int ZipRead::open(const char *filename, int mode) {
-  unzFile f=NULL;
+  unzFile f=nullptr;
   int success=0;
 
-  if (WASABI_API_SKIN == NULL) return 0;
+  if (WASABI_API_SKIN == nullptr) return 0;
   PathParser pp1(WASABI_API_SKIN->getSkinsPath());
   PathParser pp2(filename);
   int v;
@@ -89,7 +89,7 @@ int ZipRead::open(const char *filename, int mode) {
   Std::createDirectory(zDir);
   do {
     char filename[MAX_PATH];
-    unzGetCurrentFileInfo(f,NULL,filename,sizeof(filename),NULL,0,NULL,0);
+    unzGetCurrentFileInfo(f,nullptr,filename,sizeof(filename),nullptr,0,nullptr,0);
     if (unzOpenCurrentFile(f) == UNZ_OK) {
       int l;
       dirmask.printf("%s%s%s",zDir.getValue(),DIRCHARSTR,filename);

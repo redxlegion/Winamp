@@ -7,23 +7,23 @@
 
 C_DropDownList::C_DropDownList(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_DropDownList::C_DropDownList() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_DropDownList::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, dropDownListGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -53,14 +53,14 @@ C_DropDownList::~C_DropDownList() {
 }
 
 ScriptObject *C_DropDownList::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_DROPDOWNLIST_PARENT::getScriptObject();
 }
 
 const wchar_t *C_DropDownList::getItemSelected() 
 {
   ASSERT(inited);
-  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getitemselected_id, NULL));
+  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getitemselected_id, nullptr));
 }
 
 void C_DropDownList::onSelect(int id, int hover) {
@@ -80,12 +80,12 @@ void C_DropDownList::setListHeight(int h) {
 
 void C_DropDownList::openList() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), openlist_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), openlist_id, nullptr);
 }
 
 void C_DropDownList::closeList() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), closelist_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), closelist_id, nullptr);
 }
 
 void C_DropDownList::setItems(const wchar_t *lotsofitems) 
@@ -119,7 +119,7 @@ int C_DropDownList::findItem(const wchar_t *_text) {
 
 int C_DropDownList::getNumItems() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumitems_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumitems_id, nullptr));
 }
 
 void C_DropDownList::selectItem(int id, int hover) {
@@ -139,22 +139,22 @@ const wchar_t *C_DropDownList::getItemText(int id) {
 
 int C_DropDownList::getSelected() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getselected_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getselected_id, nullptr));
 }
 
 const wchar_t *C_DropDownList::getSelectedText() {
   ASSERT(inited);
-  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getselectedtext_id, NULL));
+  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getselectedtext_id, nullptr));
 }
 
 const wchar_t *C_DropDownList::getCustomText() {
   ASSERT(inited);
-  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcustomtext_id, NULL));
+  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcustomtext_id, nullptr));
 }
 
 void C_DropDownList::deleteAllItems() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), deleteallitems_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), deleteallitems_id, nullptr);
 }
 
 void C_DropDownList::setNoItemText(const wchar_t *txt) {

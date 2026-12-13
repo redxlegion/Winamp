@@ -1,5 +1,22 @@
 #include <precomp.h>
 #include "scbkgwnd.h"
+
+/*
+  The Win32 SubtractRect() helper.  The result is the first rectangle minus
+  the second one; when they overlap the result is empty.
+*/
+static void SubtractRect(RECT *out, const RECT *a, const RECT *b)
+{
+	if (!out || !a || !b)
+		return;
+	if (a->left >= b->right || a->right <= b->left || a->top >= b->bottom ||
+	    a->bottom <= b->top)
+	{
+		*out = *a;
+		return;
+	}
+	out->left = out->top = out->right = out->bottom = 0;
+}
 #include <api/wnd/notifmsg.h>
 #include <bfc/wasabi_std_wnd.h>
 #include <api/wnd/PaintCanvas.h>
@@ -13,7 +30,7 @@
 ScrlBkgWnd::ScrlBkgWnd()
 {
 	inDestroy = FALSE;
-	bmp = NULL;
+	bmp = (const wchar_t *)nullptr;
 	bgColor = DEFAULT_BGCOLOR;
 	scrollX = 0;
 	scrollY = 0;
@@ -128,7 +145,7 @@ ARGB32 ScrlBkgWnd::getBgColor(void)
 void ScrlBkgWnd::scrollToY(int y, int signal)
 {
 
-	WndCanvas *canvas = NULL;
+	WndCanvas *canvas = nullptr;
 	RECT r;
 	int offset;
 	int dor2 = 0;
@@ -138,7 +155,8 @@ void ScrlBkgWnd::scrollToY(int y, int signal)
 	if (isVirtual() || renderRatioActive())
 	{
 		scrollY = y;
-		invalidateRect(&clientRect());
+		RECT client = clientRect();
+		invalidateRect(&client);
 		onScrollY(y);
 		return ;
 	}
@@ -170,7 +188,7 @@ void ScrlBkgWnd::scrollToY(int y, int signal)
 		//if (r.bottom - r.top - lines > 0)
 //			canvas->blit(r.left, r.top + lines, canvas, r.left, r.top, r.right - r.left, r.bottom - r.top - lines - a);
 
-		canvas->selectClipRgn(NULL);
+		canvas->selectClipRgn(nullptr);
 		if (!clip.isEmpty())
 			invalidateRgn(&clip);
 
@@ -199,7 +217,7 @@ void ScrlBkgWnd::scrollToY(int y, int signal)
  	    canvas->blit(r.left, r.top+focused, canvas, r.left, r.top+lines+focused, r.right-r.left-c, r.bottom-r.top-lines-focused);
 		//canvas->blit(r.left, r.top + focused, canvas, r.left, r.top + lines + focused, r.right - r.left, r.bottom - r.top - lines - focused);
 
-		canvas->selectClipRgn(NULL);
+		canvas->selectClipRgn(nullptr);
 		if (!clip.isEmpty())
 			invalidateRgn(&clip);
 
@@ -240,7 +258,7 @@ void ScrlBkgWnd::scrollToY(int y, int signal)
 // Scroll to a specified X-pixel
 void ScrlBkgWnd::scrollToX(int x, int signal)
 {
-	WndCanvas *canvas = NULL;
+	WndCanvas *canvas = nullptr;
 	RECT r;
 	int offset;
 	int dor2 = 0;
@@ -275,7 +293,7 @@ void ScrlBkgWnd::scrollToX(int x, int signal)
  	    canvas->blit(r.left+lines, r.top, canvas, r.left, r.top, r.right-r.left-lines-focused-c, r.bottom-r.top);
 		//canvas->blit(r.left + lines, r.top, canvas, r.left, r.top, r.right - r.left - lines - focused, r.bottom - r.top);
 
-		canvas->selectClipRgn(NULL);
+		canvas->selectClipRgn(nullptr);
 		if (!reg.isEmpty())
 			invalidateRgn(&reg);
 
@@ -307,7 +325,7 @@ void ScrlBkgWnd::scrollToX(int x, int signal)
 		//int a = focused && (!vScroll->isVisible());
 //		canvas->blit(r.left + a, r.top, canvas, r.left + lines, r.top, r.right - r.left - lines - a, r.bottom - r.top);
 
-		canvas->selectClipRgn(NULL);
+		canvas->selectClipRgn(nullptr);
 		if (!reg.isEmpty())
 			invalidateRgn(&reg);
 
@@ -391,7 +409,7 @@ void ScrlBkgWnd::_setSlidersPosition()
 			if (wantsep) hSep.setVisible(TRUE);
 			onHScrollToggle(1);
 		}
-		hScroll.setNPages(((int)(getContentsWidth() / (r.right - r.left))) + 1);
+		hScroll.setNPages(((getContentsWidth() / (r.right - r.left))) + 1);
 		hScroll.setUpDownValue((int)(((float)lineHeight / (getContentsWidth() - (r.right - r.left)))*SCROLLBAR_FULL));
 		hScroll.setPosition((int)((float)scrollX / getMaxScrollX() * SCROLLBAR_FULL));
 	}
@@ -428,7 +446,7 @@ void ScrlBkgWnd::_setSlidersPosition()
 			if (wantsep) vSep.setVisible(TRUE);
 			onVScrollToggle(1);
 		}
-		vScroll.setNPages(((int)(getContentsHeight() / (r.bottom - r.top))) + 1);
+		vScroll.setNPages(((getContentsHeight() / (r.bottom - r.top))) + 1);
 		vScroll.setUpDownValue((int)(((float)lineHeight / (getContentsHeight() - (r.bottom - r.top)))*SCROLLBAR_FULL));
 		vScroll.setPosition((int)((float)scrollY / getMaxScrollY() * SCROLLBAR_FULL));
 	}
@@ -482,7 +500,7 @@ int ScrlBkgWnd::onPaint(Canvas *canvas)
 	PaintCanvas paintcanvas;
 	PaintBltCanvas paintbcanvas;
 
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (dbbuffer)
 		{
@@ -498,7 +516,7 @@ int ScrlBkgWnd::onPaint(Canvas *canvas)
 	//dbbuffer=1;
 	SCRLBKGWND_PARENT::onPaint(canvas);
 
-	RegionI *smsq = NULL;
+	RegionI *smsq = nullptr;
 
 	if (needHScroll() && needVScroll())
 	{
@@ -724,6 +742,8 @@ void ScrlBkgWnd::timerCallback(int id)
 		if (++smoothScrollXTimerCount == SMOOTH_STEPS)
 			killSmoothXTimer();
 		return ;
+		default:
+			break;
 	}
 	SCRLBKGWND_PARENT::timerCallback(id);
 }
@@ -731,9 +751,8 @@ void ScrlBkgWnd::timerCallback(int id)
 // Gets notification from sliders
 int ScrlBkgWnd::childNotify(ifc_window *child, int msg, intptr_t param1, intptr_t param2)
 {
-	switch (msg)
+	if (msg == ChildNotify::SCROLLBAR_SETPOSITION)
 	{
-	case ChildNotify::SCROLLBAR_SETPOSITION:
 		if (child == &vScroll)
 		{
 			updateScrollY(!!param1);
@@ -744,7 +763,6 @@ int ScrlBkgWnd::childNotify(ifc_window *child, int msg, intptr_t param1, intptr_
 			updateScrollX(!!param1);
 			return 1;
 		}
-		break;
 	}
 
 	return SCRLBKGWND_PARENT::childNotify(child, msg, param1, param2);
@@ -843,8 +861,7 @@ void ScrlBkgWnd::clientToScreen(POINT *p) {
 void ScrlBkgWnd::makeWindowOverlayMask(api_region *r)
 {
 
-	return ;
-#ifdef WIN32
+	#ifdef WIN32
 	// With this routine empty, I'm just nuking the code from x-plat builds < KP
 	HDC dc = GetDC(getOsWindowHandle());
 

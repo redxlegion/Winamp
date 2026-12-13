@@ -67,8 +67,8 @@ public:
   
   static void xmlReaderOnStartElementCallback(const wchar_t *xmltag, skin_xmlreaderparams *params);
 
-  static int filterBitmap(uint8_t *bits, int w, int h, int bpp, const wchar_t *element_id, const wchar_t *forcegroup=NULL);
-  static ARGB32 filterColor(ARGB32 color, const wchar_t *element_id, const wchar_t *forcegroup=NULL);
+  static int filterBitmap(uint8_t *bits, int w, int h, int bpp, const wchar_t *element_id, const wchar_t *forcegroup=nullptr);
+  static ARGB32 filterColor(ARGB32 color, const wchar_t *element_id, const wchar_t *forcegroup=nullptr);
 /*
   static void setGammaSet(const wchar_t *set);
   static int getNumGammaSets();

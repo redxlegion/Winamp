@@ -351,7 +351,7 @@ public:
 	*/
 	void purge();
 	void swap(StringW *); // swaps buffers with another string
-	void swap(StringW &); // swaps buffers with another string
+	void swap(StringW &) noexcept; // swaps buffers with another string
 	void own(wchar_t *); // take ownership of a buffer
 
 	void AppendPath(const wchar_t *path);

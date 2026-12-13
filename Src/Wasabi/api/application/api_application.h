@@ -69,7 +69,7 @@ public:
 	void           app_addAccelerators( HWND hwnd, HACCEL *phAccel, INT cAccel, UINT translateMode );
 	void           app_removeAccelerators( HWND hwnd );
 	bool           app_translateAccelerators( MSG *msg );
-	int            app_getAccelerators( HWND hwnd, HACCEL *phAccel, INT cchAccelMax, BOOL bGlobal ); // phAccel == NULL && cchAccelMax == 0 -> returns accels count
+	int            app_getAccelerators( HWND hwnd, HACCEL *phAccel, INT cchAccelMax, BOOL bGlobal ); // phAccel == nullptr && cchAccelMax == 0 -> returns accels count
 
 	/* register window as part of winamp global group (5.54+) */
 	void           app_registerGlobalWindow( HWND hwnd );
@@ -103,8 +103,8 @@ public:
 	 because calling SetCurrentDirectory locks the folder
 	Added for 5.34
 	*/
-	const wchar_t *path_getWorkingPath();                       // useful to call for populating lpstrInitialDir in GetOpenFileName
-	void           path_setWorkingPath(const wchar_t *newPath); // useful to call for populating lpstrInitialDir in GetOpenFileName
+	const wchar_t *path_getWorkingPath();                       // useful to call for populating the folder of the window of the system that opens a file
+	void           path_setWorkingPath(const wchar_t *newPath); // useful to call for populating the folder of the window of the system that opens a file
 
 	/*
 	The following three function return you unique IDs you can use if you need
@@ -211,13 +211,13 @@ inline GUID api_application::main_getGUID()
 #ifdef _WIN32
 inline HANDLE api_application::main_getMainThreadHandle()
 {
-	HANDLE __retval = _call(API_APPLICATION_MAIN_GETMAINTHREADHANDLE, (HANDLE)NULL);
+	HANDLE __retval = _call(API_APPLICATION_MAIN_GETMAINTHREADHANDLE, (HANDLE)nullptr);
 	return __retval;
 }
 
 inline HINSTANCE api_application::main_gethInstance()
 {
-	HINSTANCE __retval = _call(API_APPLICATION_MAIN_GETHINSTANCE, (HINSTANCE)NULL);
+	HINSTANCE __retval = _call(API_APPLICATION_MAIN_GETHINSTANCE, (HINSTANCE)nullptr);
 	return __retval;
 }
 #endif
@@ -344,7 +344,7 @@ inline void api_application::ActiveDialog_Unregister(HWND hwnd)
 
 inline HWND api_application::ActiveDialog_Get()
 {
-	return _call(API_APPLICATION_ACTIVEDIALOG_GET, (HWND)NULL);
+	return _call(API_APPLICATION_ACTIVEDIALOG_GET, (HWND)nullptr);
 }
 
 inline const wchar_t *api_application::getATFString()

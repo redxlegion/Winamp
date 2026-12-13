@@ -18,11 +18,11 @@ class WndMgrApi : public wndmgr_apiI {
     virtual void wndTrackEndCooperative();
     virtual int wndTrackWasCooperative();
     virtual void wndTrackInvalidateAll();
-    virtual int skinwnd_toggleByGuid(GUID g, const wchar_t *prefered_container = NULL, int container_flag = 0, RECT *sourceanimrect = NULL, int transcient = 0);
-    virtual int skinwnd_toggleByGroupId(const wchar_t *groupid, const wchar_t *prefered_container = NULL, int container_flag = 0, RECT *sourceanimrect = NULL, int transcient = 0);
-    virtual ifc_window *skinwnd_createByGuid(GUID g, const wchar_t *prefered_container = NULL, int container_flag = 0, RECT *sourceanimrect = NULL, int transcient = 0, int starthidden = 0, int *isnew=NULL);
-    virtual ifc_window *skinwnd_createByGroupId(const wchar_t *groupid, const wchar_t *prefered_container = NULL, int container_flag = 0, RECT *sourceanimrect = NULL, int transcient = 0, int starthidden = 0, int *isnew=NULL);
-    virtual void skinwnd_destroy(ifc_window *w, RECT *destanimrect = NULL);
+    virtual int skinwnd_toggleByGuid(GUID g, const wchar_t *prefered_container = nullptr, int container_flag = 0, RECT *sourceanimrect = nullptr, int transcient = 0);
+    virtual int skinwnd_toggleByGroupId(const wchar_t *groupid, const wchar_t *prefered_container = nullptr, int container_flag = 0, RECT *sourceanimrect = nullptr, int transcient = 0);
+    virtual ifc_window *skinwnd_createByGuid(GUID g, const wchar_t *prefered_container = nullptr, int container_flag = 0, RECT *sourceanimrect = nullptr, int transcient = 0, int starthidden = 0, int *isnew=nullptr);
+    virtual ifc_window *skinwnd_createByGroupId(const wchar_t *groupid, const wchar_t *prefered_container = nullptr, int container_flag = 0, RECT *sourceanimrect = nullptr, int transcient = 0, int starthidden = 0, int *isnew=nullptr);
+    virtual void skinwnd_destroy(ifc_window *w, RECT *destanimrect = nullptr);
     virtual int skinwnd_getNumByGuid(GUID g);
     virtual ifc_window *skinwnd_enumByGuid(GUID g, int n);
     virtual int skinwnd_getNumByGroupId(const wchar_t *groupid);
@@ -37,8 +37,8 @@ class WndMgrApi : public wndmgr_apiI {
     virtual void pushModalWnd(ifc_window *w = MODALWND_NOWND);
     virtual void popModalWnd(ifc_window *w = MODALWND_NOWND);
     virtual void drawAnimatedRects(const RECT *r1, const RECT *r2);
-    virtual int autopopup_registerGuid(GUID g, const wchar_t *desc, const wchar_t *prefered_container = NULL, int container_flag = 0);
-    virtual int autopopup_registerGroupId(const wchar_t *groupid, const wchar_t *desc, const wchar_t *prefered_container = NULL, int container_flag = 0);
+    virtual int autopopup_registerGuid(GUID g, const wchar_t *desc, const wchar_t *prefered_container = nullptr, int container_flag = 0);
+    virtual int autopopup_registerGroupId(const wchar_t *groupid, const wchar_t *desc, const wchar_t *prefered_container = nullptr, int container_flag = 0);
     virtual void autopopup_unregister(int id);
     virtual int autopopup_getNumGuids();
     virtual GUID autopopup_enumGuid(int n);

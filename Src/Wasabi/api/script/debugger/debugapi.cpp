@@ -3,7 +3,7 @@
 #include <api/script/debugger/jitd.h>
 #include <api/script/vcpu.h>
 
-api_makiDebugger *debugApi = NULL;
+api_makiDebugger *debugApi = nullptr;
 
 MakiDebuggerApi::MakiDebuggerApi() 
 {

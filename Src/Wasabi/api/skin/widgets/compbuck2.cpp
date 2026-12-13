@@ -318,13 +318,13 @@ void ComponentBucket2::unRegisterText(Text *t, const wchar_t *id) {
 }
 
 ComponentBucket2 *ComponentBucket2::getComponentBucket(const wchar_t *cb) {
-  if (!cb) return NULL;
+  if (!cb) return nullptr;
   for (int i=0;i<cblist.getNumItems();i++) {
     if (cblist.enumItem(i)->getGuiObject()->guiobject_getId() 
 			&& !WCSICMP(cblist.enumItem(i)->getGuiObject()->guiobject_getId(), cb))
       return cblist.enumItem(i);
   }
-  return NULL;
+  return nullptr;
 }
 
 void ComponentBucket2::setLMargin(int i) {
@@ -357,7 +357,7 @@ int ComponentBucket2::getSpacing(void) {
 void ComponentBucket2::load() {
   WindowCreateByTypeEnum wce(wndtype);
   svc_windowCreate *obj;
-  while ((obj = wce.getNext()) != NULL) {
+  while ((obj = wce.getNext()) != nullptr) {
     addItems(obj);
   }
   if (isPostOnInit())
@@ -379,7 +379,7 @@ void ComponentBucket2::addItems(svc_windowCreate *svc) {
     ASSERTPR(i < 1336, "someone is lame-o");
     ServiceWndHolder *svcwnd = new ServiceWndHolder;
     ifc_window *wnd = svc->createWindowOfType(wndtype, svcwnd, i);
-    if (wnd == NULL) {
+    if (wnd == nullptr) {
       delete svcwnd;
       if (i==0) SvcEnum::release(svc);
       break;
@@ -497,9 +497,9 @@ int ComponentBucket2::getNumChildren() {
 
 GuiObject *ComponentBucket2::enumChildren(int i) {
   ServiceWndHolder *w = myclients.enumItem(i);
-  if (!w) return NULL;
+  if (!w) return nullptr;
   ifc_window *_w = w->rootwndholder_getRootWnd();
-  if (!_w) return NULL;
+  if (!_w) return nullptr;
   return _w->getGuiObject();
 }
 
@@ -530,18 +530,18 @@ const wchar_t *CompBucketScriptController ::getAncestorClassName() {
 
 ScriptObject *CompBucketScriptController::instantiate() {
   ComponentBucket2 *cb = new ComponentBucket2;
-  ASSERT(cb != NULL);
+  ASSERT(cb != nullptr);
   return cb->getScriptObject();
 }
 
 void CompBucketScriptController::destroy(ScriptObject *o) {
   ComponentBucket2 *cb = static_cast<ComponentBucket2 *>(o->vcpu_getInterface(cbucketGuid));
-  ASSERT(cb != NULL);
+  ASSERT(cb != nullptr);
   delete cb;
 }
 
 void *CompBucketScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for componentbucket yet
+  return nullptr; // no encapsulation for componentbucket yet
 }
 
 void CompBucketScriptController::deencapsulate(void *o) {

@@ -51,7 +51,7 @@ END_DISPATCH;
 #undef CBCLASS
 
 const char *MediaRecorder::RedbookSession::enumEntry(int n) {
-  if( n>=getNumEntries()) return NULL;
+  if( n>=getNumEntries()) return nullptr;
   return m_tracks[n]->getValue(); 
 }
 

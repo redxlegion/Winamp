@@ -2,6 +2,13 @@
 #include "string.h"
 #include <bfc/nsguid.h>
 
+#ifndef WIN32
+#include <locale.h>
+#ifdef __APPLE__
+#include <xlocale.h>
+#endif
+#endif
+
 String::String(const char *initial_val)
 		: val(NULL)
 {
@@ -517,7 +524,7 @@ int String::replace(const char *find, const char *replace)
 	if ( size_diff == 0 )
 	{
 		p = val;
-		while ( p = STRSTR( p, find ) )
+		while ( (p = STRSTR( p, find )) != NULL )
 		{
 			STRNCPY( p, replace, rep_len );
 			p += find_len;
@@ -529,7 +536,7 @@ int String::replace(const char *find, const char *replace)
 		char *new_buf, *in;
 
 		p = val;
-		while ( p = STRSTR( p, find ) )
+		while ( (p = STRSTR( p, find )) != NULL )
 		{
 			find_count++;
 			p += find_len;
@@ -539,7 +546,7 @@ int String::replace(const char *find, const char *replace)
 
 		p = val;
 		in = new_buf;
-		while ( p2 = STRSTR( p, find ) )
+		while ( (p2 = STRSTR( p, find )) != NULL )
 		{
 			STRNCPY( in, p, (int)(p2 - p) );
 			in += p2 - p;
@@ -689,7 +696,8 @@ int String::va_sprintf(const char *format, va_list args)
 {
 	if (!format) return 0;
 
-	va_list saveargs = args;
+	va_list saveargs;
+	va_copy(saveargs, args);
 	// roughly evaluate size of dest string
 	const char *p = format;
 	int length = 0;
@@ -702,13 +710,10 @@ int String::va_sprintf(const char *format, va_list args)
 			for (;;)
 			{
 				const char f = *p++;
-				if (f == 'c') length++;
-				else if (f == 'i') length += 16;
-				else if (f == 'u') length += 16;
-				else if (f == 'f') length += 64;
-				else if (f == 'd' || f == 'f') length += 64;
-				else if (f == 'x') length += 32; // Hex with LC Alphas: 0x0009a64c
-				else if (f == 'X') length += 32; // Hex with UC Alphas: 0x0009A64C
+				if (f == 'c' || f == '%') length++;
+				else if (f == 'i' || f == 'u') length += 16;
+				else if (f == 'd' || f == 'f') length += 64; // f: double/float
+				else if (f == 'x' || f == 'X') length += 32; // Hex with LC Alphas: 0x0009a64c
 				else if (f == 's')
 				{ // ::vsrintf can properly handle null.
 					if (arg == NULL)
@@ -731,9 +736,7 @@ int String::va_sprintf(const char *format, va_list args)
 						length += (int)wcslen((const wchar_t *)arg);
 					}
 				}
-				else if (ISDIGIT(f)) continue;
-				else if (f == '.') continue;
-				else if (f == '%') length++;
+				else if (ISDIGIT(f) || f == '.') continue;
 				else ASSERTPR(0, "undefined format passed to stringprintf!");
 				break;
 			}
@@ -747,7 +750,9 @@ int String::va_sprintf(const char *format, va_list args)
 	else val = (char *)MALLOC(length + 1);
 
 	// now write the string in val
-	int real_len = ::vsprintf_s(val, length + 1, format, saveargs);
+	// vsnprintf reports the length the result would have had, so a
+	// truncated result is caught by the overflow assert below
+	int real_len = ::vsnprintf(val, length + 1, format, saveargs);
 	ASSERTPR(real_len <= length, "String.printf overflow");
 	return real_len;
 }
@@ -766,7 +771,7 @@ void String::swap(String *swapper)
 	val = tempChar;
 }
 
-void String::swap(String &swapper) // swaps buffers with another string
+void String::swap(String &swapper) noexcept // swaps buffers with another string
 {
 	char *tempChar = swapper.val;
 	swapper.val = val;
@@ -825,8 +830,9 @@ StringPrintf::StringPrintf(int value)
 
 StringPrintf::StringPrintf(double value)
 {
+#ifdef WIN32
 	// TODO: review to use locale variant...
-	char* locale = _strdup(setlocale(LC_NUMERIC, NULL));
+	char* locale = WASABI_STRDUP(setlocale(LC_NUMERIC, NULL));
 	setlocale(LC_NUMERIC, "C");
 	*this += StringPrintf("%f", value);
 	if (locale)
@@ -834,12 +840,26 @@ StringPrintf::StringPrintf(double value)
 		setlocale(LC_NUMERIC, locale);
 		free(locale);
 	}
+#else
+	/*
+	  The numbers are written the way the C locale writes them.  The
+	  locale of the thread is the one that is changed, for setlocale
+	  changes the locale of the whole process and the other threads would
+	  write their own numbers with it.
+	*/
+	static locale_t cLocale = newlocale(LC_NUMERIC_MASK, "C", (locale_t)0);
+
+	locale_t previous = cLocale ? uselocale(cLocale) : (locale_t)0;
+	*this += StringPrintf("%f", value);
+	if (previous)
+		uselocale(previous);
+#endif
 }
 
 StringPrintf::StringPrintf(GUID g)
 {
 	char splab[nsGUID::GUID_STRLEN + 1] = {0};
-	nsGUID::toChar(g, splab);
+	nsGUID::toChar(g, splab, sizeof(splab));
 	cat(splab);
 }
 
@@ -869,7 +889,6 @@ void _DebugString::debugPrint()
 	OutputDebugStringA(getValue());
 	if (lastChar() != '\n') OutputDebugStringA("\n");
 #else
-#warning port me
 #endif
 }
 

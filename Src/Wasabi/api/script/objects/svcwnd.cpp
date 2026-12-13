@@ -51,18 +51,18 @@ GUID SvcWndScriptController::getClassGuid() {
 
 ScriptObject *SvcWndScriptController::instantiate() {
   SvcWnd *sv = new SvcWnd();
-  ASSERT(sv != NULL);
+  ASSERT(sv != nullptr);
   return sv->getScriptObject();
 }
 
 void SvcWndScriptController::destroy(ScriptObject *o) {
   SvcWnd *obj = static_cast<SvcWnd*>(o->vcpu_getInterface(svcWndGuid));
-  ASSERT(obj != NULL);
+  ASSERT(obj != nullptr);
   delete obj;
 }
 
 void *SvcWndScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for svcwnd yet
+  return nullptr; // no encapsulation for svcwnd yet
 }
 
 void SvcWndScriptController::deencapsulate(void *o) {
@@ -78,8 +78,8 @@ SvcWnd::SvcWnd() {
   getScriptObject()->vcpu_setClassName("SvcGuiObject");
   getScriptObject()->vcpu_setController(svcWndController);
   myGUID = INVALID_GUID;
-  svcwnd = NULL;
-  svc = NULL;
+  svcwnd = nullptr;
+  svc = nullptr;
   forwarded = 0;
   xuihandle = newXuiHandle();
 
@@ -179,10 +179,10 @@ int SvcWnd::onInit() {
       svc = wce.getNext();
     if (!svc) return 0;
     svcwnd = svc->createWindowByGuid(getGUID(), this);
-    if (svcwnd != NULL) break;
-    SvcEnum::release(svc); svc = NULL;
+    if (svcwnd != nullptr) break;
+    SvcEnum::release(svc); svc = nullptr;
   }
-  if (svcwnd != NULL) 
+  if (svcwnd != nullptr) 
   {
     svcwnd->setStartHidden(1);
     if (!svcwnd->isInited())

@@ -3,10 +3,10 @@
 #include "win-amd64/types.h"
 #elif defined(_WIN32) && defined(_M_IX86)
 #include "win-x86/types.h"
-#elif defined(__APPLE__) && defined(__LP64__)
+#elif defined(__APPLE__) && (defined(__x86_64__) || defined(__amd64__) || defined(__arm64__) || defined(__aarch64__) || defined(__LP64__))
 #include "osx-amd64/types.h"
-#elif defined(__APPLE__) // TODO: && defined(__LP32__)
-#include "osx-x86/types.h"
+#elif defined(__APPLE__)
+#error 32 bit macOS is not supported - port me!
 #elif defined(__ANDROID__)
 #include "android-arm/types.h"
 #elif defined(__linux__) && defined(__x86_64)

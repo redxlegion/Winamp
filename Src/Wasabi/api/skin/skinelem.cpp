@@ -110,7 +110,7 @@ void SkinElementsMgr::_xmlReaderOnStartElementCallback(int tagid, const wchar_t 
 	// If we're loading from a buffer, there should be no rootpath prefix.
 	if (!WCSNICMP(rootpath, L"buf:", 4))
 	{
-		rootpath = NULL;
+		rootpath = nullptr;
 	}
 	if (tagid == XML_ELEMENTTAG_ELEMENTALIAS)
 	{
@@ -202,7 +202,7 @@ void SkinElementsMgr::resetSkinElements()
 	for (int i = 0;i < (int)WASABI_API_SVC->service_getNumServices(WaSvc::COLLECTION);i++)
 	{
 		waServiceFactory *f = WASABI_API_SVC->service_enumService(WaSvc::COLLECTION, i);
-		if (f != NULL)
+		if (f != nullptr)
 		{
 			svc_collection *svc = static_cast<svc_collection*>(f->getInterface(FALSE));
 			svc->removeAllElements();
@@ -222,7 +222,7 @@ void SkinElementsMgr::onBeforeLoadingScriptElements(const wchar_t *name, int scr
 	WCSCPYN(buf, name, WA_MAX_PATH);
 
 	wchar_t *ptr = const_cast<wchar_t *>(Wasabi::Std::filename(buf));
-	if (ptr != NULL) *ptr = '\0';
+	if (ptr != nullptr) *ptr = '\0';
 	rootpath = buf;
 	rootpath.AddBackslash();
 
@@ -256,7 +256,7 @@ void SkinElementsMgr::unloadScriptElements(int scriptid)
 	for (i = 0;i < (int)WASABI_API_SVC->service_getNumServices(WaSvc::COLLECTION);i++)
 	{
 		waServiceFactory *f = WASABI_API_SVC->service_enumService(WaSvc::COLLECTION, i);
-		if (f != NULL)
+		if (f != nullptr)
 		{
 			svc_collection *svc = static_cast<svc_collection*>(f->getInterface(FALSE));
 			svc->removeElement(scriptid);

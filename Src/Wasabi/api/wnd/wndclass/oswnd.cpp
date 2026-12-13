@@ -23,7 +23,7 @@ int OSWnd::onResize()
 	{
 		RECT r;
 		getClientRect(&r);
-		SetWindowPos(getOSHandle(), NULL, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
+		SetWindowPos(getOSHandle(), nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
 	}
 #endif
 	return 1;

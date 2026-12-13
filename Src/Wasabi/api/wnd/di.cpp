@@ -4,7 +4,7 @@
 
 DI::DI(ifc_window *rw)
 	{
-		if (rw == NULL) di = NULL;
+		if (rw == nullptr) di = nullptr;
 		else di = rw->getDragInterface();
 	}
 	int DI::dragEnter(ifc_window *sourceWnd)
@@ -30,7 +30,7 @@ DI::DI(ifc_window *rw)
 
 	const wchar_t *DI::dragGetSuggestedDropTitle(void)
 	{
-		return di ? di->dragGetSuggestedDropTitle() : NULL;
+		return di ? di->dragGetSuggestedDropTitle() : nullptr;
 	}
 	int DI::dragCheckData(const wchar_t *type, int *nitems )
 	{
@@ -38,9 +38,9 @@ DI::DI(ifc_window *rw)
 	}
 	void *DI::dragGetData(int slot, int itemnum)
 	{
-		return di ? di->dragGetData(slot, itemnum) : NULL;
+		return di ? di->dragGetData(slot, itemnum) : nullptr;
 	}
 	int DI::dragCheckOption(int option)
 	{
-		return di ? di->dragCheckOption(option) : NULL;
+		return di ? di->dragCheckOption(option) : 0;
 	}

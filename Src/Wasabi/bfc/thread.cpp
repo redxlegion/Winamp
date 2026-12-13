@@ -2,7 +2,7 @@
 
 #include "thread.h"
 
-#if !defined(WIN32) && !defined(LINUX)
+#if !defined(WIN32) && !defined(LINUX) && !defined(__APPLE__)
 #error port me!
 #endif
 
@@ -10,11 +10,13 @@
 #pragma warning(disable : 4229)
 
 THREADCALL Thread::ThreadProc(void *param) {
+  /* the thread that made it is given back the thread of it */
   Thread *th = static_cast<Thread*>(param);
   th->isrunning = true;
   int ret = th->threadProc();
   th->isrunning = false;
-  return (THREADCALL)ret;
+  /* the value of the thread is given back as the return of it */
+  return reinterpret_cast<THREADCALL>(static_cast<intptr_t>(ret));
 }
 
 #pragma warning(pop)
@@ -36,14 +38,16 @@ Thread::~Thread() {
     if (isrunning) {
       setKillSwitch(TRUE);
       end();
-      // FUCKO: might need to get rough here
-      // FG> this serves no purpose, end() will not return unless the thread exits nicely
       #ifdef WIN32
         CloseHandle(handle);
-      #elif defined(LINUX)
-        pthread_kill(handle, SIGTERM);
       #endif
     }
+#ifndef WIN32
+    // reap the thread so that it is fully gone before the object it runs
+    // on is destroyed
+    pthread_join(handle, NULL);
+#endif
+    handle = 0;
   }
   setParentHandle(0);
 }
@@ -52,9 +56,17 @@ int Thread::start() {
   if (running()) return 1;
 #ifdef WIN32
   return !(ResumeThread(handle) == 0xffffffff);
-#endif
-#ifdef LINUX
-  pthread_create(&handle, NULL, ThreadProc, (LPVOID)this);
+#else
+  // mark the thread as running before it is created: the thread body only
+  // clears the flag when it finishes, so end() is guaranteed to wait for a
+  // thread that has been started
+  isrunning = true;
+  if (pthread_create(&handle, NULL, ThreadProc, (void *)this) != 0) {
+    handle = 0;
+    isrunning = false;
+    return 0;
+  }
+  threadid = handle;
   return 1;
 #endif
 }
@@ -71,8 +83,8 @@ int Thread::end() {
 int Thread::kill() {
 #ifdef WIN32
   CloseHandle(handle);
-#elif defined(LINUX)
-  pthread_kill(handle, SIGTERM);
+#else
+  if (handle != 0) pthread_cancel(handle);
 #endif
   handle = 0;
   isrunning = false;
@@ -98,8 +110,8 @@ void Thread::setParentHandle(HANDLE _parent_handle, int _auto_close) {
 #ifdef WIN32
     CloseHandle(parent_handle);
 #else
-//#error port me!
-  DebugString("setParentHandle???\n");
+    // POSIX thread handles are not owned resources, so there is nothing to
+    // release here.
 #endif
   }
   parent_handle = _parent_handle;
@@ -114,8 +126,10 @@ int Thread::parentRunning() {
   if (r == 0 || exitcode != STILL_ACTIVE) return 0;
   return 1;
 #else
-//#error port me!
-  DebugString("parentRunning???\n");
+  // POSIX has no "is this thread still alive" query, but signalling a thread
+  // with signal 0 fails with ESRCH once it is gone.
+  if (pthread_kill(parent_handle, 0) != 0) return 0;
+  return 1;
 #endif
 }
 

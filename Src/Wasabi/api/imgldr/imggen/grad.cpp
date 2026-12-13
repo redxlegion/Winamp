@@ -29,7 +29,7 @@ ARGB32 *GradientImage::genImage(const wchar_t *desc, int *has_alpha, int *w, int
   if (_w == 0) _w = 1;
   int _h = params->getItemValueInt(L"h",1);
   if (_h == 0) _h = 1;
-  if (_w <= 0 || _h <= 0) return NULL;
+  if (_w <= 0 || _h <= 0) return nullptr;
 
 #ifdef WASABI_COMPILE_MEMMGR
   ARGB32 *ret = (ARGB32*)WASABI_API_MEMMGR->sysMalloc(_w * _h * sizeof(ARGB32));

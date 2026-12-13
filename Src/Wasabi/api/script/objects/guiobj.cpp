@@ -37,9 +37,9 @@ static wchar_t txt[4096];
 GuiObjectI::GuiObjectI(ScriptObject *o) {
 	translate = 1;
   my_script_object = o;
-  my_root_wnd = NULL;
+  my_root_wnd = nullptr;
 
-  redock.l = NULL;
+  redock.l = nullptr;
   MEMSET(&redock.original_rect, 0, sizeof(RECT));
   targetstatus = TARGET_FROZEN;
   targetspeed = 4;
@@ -54,7 +54,7 @@ GuiObjectI::GuiObjectI(ScriptObject *o) {
   gui_y = 0;
   gui_w = AUTOWH;
   gui_h = AUTOWH;
-  p_group = NULL;
+  p_group = nullptr;
   targetx = AUTOWH;
   targety = AUTOWH;
   targetw = AUTOWH;
@@ -66,13 +66,13 @@ GuiObjectI::GuiObjectI(ScriptObject *o) {
   autosysmetricsy = 0;
   autosysmetricsw = 0;
   autosysmetricsh = 0;
-  xuisvc = NULL;
-  xuifac = NULL;
+  xuisvc = nullptr;
+  xuifac = nullptr;
   mover = 0;
   moving = 0;
   droptarget = 0;
 #ifdef WASABI_COMPILE_CONFIG
-  cfgitem = NULL;
+  cfgitem = nullptr;
 #endif
   timer.setGuiObjectI(this);
   wantfocus = 0;
@@ -80,7 +80,7 @@ GuiObjectI::GuiObjectI(ScriptObject *o) {
   anchor_x1 = anchor_x2 = anchor_y1 = anchor_y2 = 0;
   anchorage_invalidated = 0;
   anchorage = ANCHOR_LEFT|ANCHOR_TOP;
-  cursor = NULL;
+  cursor = nullptr;
 #ifdef USEAPPBAR
   m_dock_side = APPBAR_NOTDOCKED;
 #endif
@@ -114,7 +114,7 @@ void GuiObjectI::guiobject_setId(const wchar_t *id)
 const wchar_t *GuiObjectI::guiobject_getId() 
 {
   if (guiobject_id.isempty()) return L"";
-  return guiobject_id; //FG> avoid returning NULL
+  return guiobject_id; //FG> avoid returning nullptr
 } 
 
 int GuiObjectI::guiobject_setXmlParam(const wchar_t *paramname, const wchar_t *strvalue) 
@@ -122,17 +122,17 @@ int GuiObjectI::guiobject_setXmlParam(const wchar_t *paramname, const wchar_t *s
   int r = 0;
   //ifc_window *w = guiobject_getRootWnd();
   XmlObject *xo = static_cast<XmlObject *>(guiobject_getScriptObject()->vcpu_getInterface(xmlObjectGuid));
-  if (xo != NULL) {
+  if (xo != nullptr) {
     r = xo->setXmlParam(paramname, strvalue);
   }
   return r;
 }
 
 const wchar_t *GuiObjectI::guiobject_getXmlParam(const wchar_t *paramname) {
-  const wchar_t *rt = NULL;
+  const wchar_t *rt = nullptr;
   //ifc_window *w = guiobject_getRootWnd();
   XmlObject *xo = static_cast<XmlObject *>(guiobject_getScriptObject()->vcpu_getInterface(xmlObjectGuid));
-  if (xo != NULL) {
+  if (xo != nullptr) {
     int r = xo->getXmlParam(paramname);
     rt = xo->getXmlParamValue(r);
   }
@@ -201,30 +201,30 @@ int GuiObjectI::guiobject_setXmlParamById(int id, const wchar_t *strvalue)
       break;
     case GuiObjectWnd::GUIOBJECT_X: {
       a = WTOI(strvalue);
-      guiobject_setGuiPosition(&a, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+      guiobject_setGuiPosition(&a, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; }
     case GuiObjectWnd::GUIOBJECT_Y: {
       a = WTOI(strvalue);
-      guiobject_setGuiPosition(NULL, &a, NULL, NULL, NULL, NULL, NULL, NULL);
+      guiobject_setGuiPosition(nullptr, &a, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; }
     case GuiObjectWnd::GUIOBJECT_W: {
       a = WTOI(strvalue);
-      guiobject_setGuiPosition(NULL, NULL, &a, NULL, NULL, NULL, NULL, NULL);
+      guiobject_setGuiPosition(nullptr, nullptr, &a, nullptr, nullptr, nullptr, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; }
     case GuiObjectWnd::GUIOBJECT_H: {
       a = WTOI(strvalue);
-      guiobject_setGuiPosition(NULL, NULL, NULL, &a, NULL, NULL, NULL, NULL);
+      guiobject_setGuiPosition(nullptr, nullptr, nullptr, &a, nullptr, nullptr, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; }
     case GuiObjectWnd::GUIOBJECT_FITTOPARENT: {
@@ -239,9 +239,9 @@ int GuiObjectI::guiobject_setXmlParamById(int id, const wchar_t *strvalue)
           w -= v * 2;
           h -= v * 2;
         }
-        guiobject_setGuiPosition(&x, &y, &w, &h, NULL, NULL, &one, &one);
+        guiobject_setGuiPosition(&x, &y, &w, &h, nullptr, nullptr, &one, &one);
         Group *g = guiobject_getParentGroup();
-        if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+        if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
           g->updatePos(this);
       }
       break; }
@@ -270,9 +270,9 @@ int GuiObjectI::guiobject_setXmlParamById(int id, const wchar_t *strvalue)
         a = 2;
       else
         a = WTOI(strvalue);
-      guiobject_setGuiPosition(NULL, NULL, NULL, NULL, &a, NULL, NULL, NULL);
+      guiobject_setGuiPosition(nullptr, nullptr, nullptr, nullptr, &a, nullptr, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; }
     case GuiObjectWnd::GUIOBJECT_RELATY: {
@@ -280,9 +280,9 @@ int GuiObjectI::guiobject_setXmlParamById(int id, const wchar_t *strvalue)
         a = 2;
       else
         a = WTOI(strvalue);
-      guiobject_setGuiPosition(NULL, NULL, NULL, NULL, NULL, &a, NULL, NULL);
+      guiobject_setGuiPosition(nullptr, nullptr, nullptr, nullptr, nullptr, &a, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; }
     case GuiObjectWnd::GUIOBJECT_RELATW: {
@@ -290,9 +290,9 @@ int GuiObjectI::guiobject_setXmlParamById(int id, const wchar_t *strvalue)
         a = 2;
       else
         a = WTOI(strvalue);
-      guiobject_setGuiPosition(NULL, NULL, NULL, NULL, NULL, NULL, &a, NULL);
+      guiobject_setGuiPosition(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &a, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; }
     case GuiObjectWnd::GUIOBJECT_RELATH: {
@@ -300,9 +300,9 @@ int GuiObjectI::guiobject_setXmlParamById(int id, const wchar_t *strvalue)
         a = 2;
       else
         a = WTOI(strvalue);
-      guiobject_setGuiPosition(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &a);
+      guiobject_setGuiPosition(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &a);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; }
     case GuiObjectWnd::GUIOBJECT_DROPTARGET:
@@ -328,33 +328,33 @@ int GuiObjectI::guiobject_setXmlParamById(int id, const wchar_t *strvalue)
       break;
     case GuiObjectWnd::GUIOBJECT_SETX1: {
       a = WTOI(strvalue);
-      guiobject_setAnchoragePosition(&a, NULL, NULL, NULL, NULL);
+      guiobject_setAnchoragePosition(&a, nullptr, nullptr, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; 
       }
     case GuiObjectWnd::GUIOBJECT_SETY1:{
       a = WTOI(strvalue);
-      guiobject_setAnchoragePosition(NULL, &a, NULL, NULL, NULL);
+      guiobject_setAnchoragePosition(nullptr, &a, nullptr, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; 
       }
     case GuiObjectWnd::GUIOBJECT_SETX2:{
       a = WTOI(strvalue);
-      guiobject_setAnchoragePosition(NULL, NULL, &a, NULL, NULL);
+      guiobject_setAnchoragePosition(nullptr, nullptr, &a, nullptr, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; 
       }
     case GuiObjectWnd::GUIOBJECT_SETY2:{
       a = WTOI(strvalue);
-      guiobject_setAnchoragePosition(NULL, NULL, NULL, &a, NULL);
+      guiobject_setAnchoragePosition(nullptr, nullptr, nullptr, &a, nullptr);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
       break; 
       }
@@ -369,9 +369,9 @@ int GuiObjectI::guiobject_setXmlParamById(int id, const wchar_t *strvalue)
         else if (!WCSICMP(s, L"right")) anchorage |= ANCHOR_RIGHT;
         else if (!WCSICMP(s, L"bottom")) anchorage |= ANCHOR_BOTTOM;
       }
-      guiobject_setAnchoragePosition(NULL, NULL, NULL, NULL, &anchorage);
+      guiobject_setAnchoragePosition(nullptr, nullptr, nullptr, nullptr, &anchorage);
       Group *g = guiobject_getParentGroup();
-      if (g != NULL && guiobject_getRootWnd()->isPostOnInit())
+      if (g != nullptr && guiobject_getRootWnd()->isPostOnInit())
         g->updatePos(this);
     }
     break;
@@ -481,7 +481,7 @@ FOURCC GuiObjectI::guiobject_getDropTarget() {
 
 void GuiObjectI::guiobject_setDropTarget(const wchar_t *strval) 
 {
-  if (strval == NULL)
+  if (strval == nullptr)
     droptarget = 0;
   else
 	{
@@ -502,27 +502,27 @@ int GuiObjectI::guiobject_isClickThrough() {
 }
 
 void GuiObjectI::guiobject_setParentGroup(Group *l) {
-  if (!l) { p_group = NULL; return; }
+  if (!l) { p_group = nullptr; return; }
   p_group = l;
 }
 
 Group *GuiObjectI::guiobject_getParentGroup() {
-  if (!p_group) return NULL;
+  if (!p_group) return nullptr;
   return p_group;
 }
 
 GuiObject *GuiObjectI::guiobject_getParent() {
   ifc_window *grw = guiobject_getRootWnd();
-  if (!grw) return NULL;
+  if (!grw) return nullptr;
   ifc_window *w = grw->getParent();
-  if (!w) return NULL;
+  if (!w) return nullptr;
   return static_cast<GuiObject *>(w->getInterface(guiObjectGuid));
 }
 
 #ifdef WASABI_COMPILE_WNDMGR
 Layout *GuiObjectI::guiobject_getParentLayout() {
   Group *m = p_group;
-  Layout *l = NULL;
+  Layout *l = nullptr;
   while (m) {
     if (m->isLayout()) {
       l = static_cast<Layout *>(m);
@@ -535,7 +535,7 @@ Layout *GuiObjectI::guiobject_getParentLayout() {
     if (w)
       l = static_cast<Layout *>(w->getInterface(layoutGuid));
   }
-  if (l && l->isDeleting()) return NULL;
+  if (l && l->isDeleting()) return nullptr;
   return l;
 }
 #endif
@@ -544,11 +544,11 @@ GuiObject *GuiObjectI::guiobject_getTopParent() {
   ifc_window *m = guiobject_getRootWnd();
   GuiObject *top = this;
 
-  while (m != NULL) {
+  while (m != nullptr) {
     m = m->getParent();
-    if (m != NULL) {
+    if (m != nullptr) {
       GuiObject *g = m->getGuiObject();
-      if (g != NULL)                   
+      if (g != nullptr)                   
         top = g;
     }
   }
@@ -577,7 +577,7 @@ void GuiObjectI::guiobject_bringToBack() {
 }
 
 void GuiObjectI::guiobject_bringAbove(GuiObject *o) {
-  ASSERT(o != NULL);
+  ASSERT(o != nullptr);
   ifc_window *b = guiobject_getRootWnd();
   ifc_window *c = o->guiobject_getRootWnd();
   if (b && c) {
@@ -587,7 +587,7 @@ void GuiObjectI::guiobject_bringAbove(GuiObject *o) {
 }
 
 void GuiObjectI::guiobject_bringBelow(GuiObject *o) {
-  ASSERT(o != NULL);
+  ASSERT(o != nullptr);
   ifc_window *b = guiobject_getRootWnd();
   ifc_window *c = o->guiobject_getRootWnd();
   if (b && c) {
@@ -633,7 +633,7 @@ void GuiObjectI::guiobject_setTargetA(int a) {
 void GuiObjectI::guiobject_gotoTarget() {
   if (!guiobject_getRootWnd()) return;
   start_time=0;
-  guiobject_getGuiPosition(&startx, &starty, &startw, &starth, NULL, NULL, NULL, NULL);
+  guiobject_getGuiPosition(&startx, &starty, &startw, &starth, nullptr, nullptr, nullptr, nullptr);
   starta = guiobject_getAlpha();
   if (targetx == AUTOWH || targetx == NOCHANGE)
     targetx = startx;
@@ -700,7 +700,7 @@ void GuiObjectI::onTargetTimer() {
   float na = ((float)(targeta - starta) * sintrans) + starta;
 
   Layout *l = static_cast<Layout *>(guiobject_getScriptObject()->vcpu_getInterface(layoutGuid));
-  int islayout = l != NULL && static_cast<ifc_window*>(l) == guiobject_getRootWnd();
+  int islayout = l != nullptr && static_cast<ifc_window*>(l) == guiobject_getRootWnd();
 
   float rat = 1.0f;
   if (islayout) rat = (float)l->getRenderRatio();
@@ -744,14 +744,14 @@ void GuiObjectI::onTargetTimer() {
 #warning port me
 #endif
   }
-  guiobject_setGuiPosition(&zx, &zy, &zw, &zh, NULL, NULL, NULL, NULL);
+  guiobject_setGuiPosition(&zx, &zy, &zw, &zh, nullptr, nullptr, nullptr, nullptr);
   guiobject_getRootWnd()->cascadeRepaint(0);
   guiobject_setAlpha((int)na);
   if (n==255) {
     stopTargetTimer();
     guiobject_onTargetReached();
   }
-  if (l != NULL) l->savePosition();
+  if (l != nullptr) l->savePosition();
   if (oldredraw != -1 && l) { 
     l->setWantRedrawOnResize(oldredraw);
   }
@@ -892,7 +892,7 @@ void GuiObjectI::guiobject_onRightButtonUp(int x, int y) {
       Std::keyModifier(STDKEY_SHIFT)) {
     GuiObjectI::infoMenu(this, x, y);
   } else {
-    if (w && w->wantAutoContextMenu() && !VCPU::getComplete() && WASABI_API_WNDMGR->getModalWnd() == NULL) {
+    if (w && w->wantAutoContextMenu() && !VCPU::getComplete() && WASABI_API_WNDMGR->getModalWnd() == nullptr) {
       ifc_window *par = w->getParent();
       if (par && guiobject_getParentLayout()) {
         if (!Std::keyModifier(STDKEY_CONTROL)) {
@@ -903,7 +903,7 @@ void GuiObjectI::guiobject_onRightButtonUp(int x, int y) {
 #endif
         } else {
           Layout *l = guiobject_getParentLayout();
-          if (l->getParent() == NULL) {
+          if (l->getParent() == nullptr) {
 #if defined(WA3COMPATIBILITY)
             l->controlMenu();
 #elif defined(WASABI_CUSTOM_CONTEXTMENUS)
@@ -913,7 +913,7 @@ void GuiObjectI::guiobject_onRightButtonUp(int x, int y) {
         }
       } else {
         Layout *l = static_cast<Layout *>(w->getInterface(layoutGuid));
-        if (l != NULL) {
+        if (l != nullptr) {
           if (!Std::keyModifier(STDKEY_CONTROL)) {
 #if defined(WA3COMPATIBILITY)
             Main::appContextMenu(w, TRUE, l->isTransparencySafe());
@@ -1175,9 +1175,9 @@ void GuiObjectI::setAppBar(const wchar_t *en)
 
 const wchar_t *GuiObjectI::guiobject_getName() 
 {
-  const wchar_t *ret = NULL;
+  const wchar_t *ret = nullptr;
   ifc_window *w = guiobject_getRootWnd();
-  if (w != NULL) 
+  if (w != nullptr) 
 		ret = w->getRootWndName();
   return ret;
 }
@@ -1223,7 +1223,7 @@ void GuiObjectI::guiobject_setRootWnd(ifc_window *r) {
 
 RootObject *GuiObjectI::guiobject_getRootObject() {
   ScriptObject *o = guiobject_getScriptObject();
-  if (!o) return NULL;
+  if (!o) return nullptr;
   return static_cast<RootObject *>(o->vcpu_getInterface(rootObjectGuid));
 }
 
@@ -1276,7 +1276,7 @@ int GuiObjectI::guiobject_getAlpha() {
 void GuiObjectI::guiobject_setActiveAlpha(int a) {
   if (my_root_wnd) {
     int i;
-    my_root_wnd->getAlpha(NULL, &i);
+    my_root_wnd->getAlpha(nullptr, &i);
     my_root_wnd->setAlpha(a, i);
   }
 }
@@ -1298,7 +1298,7 @@ void GuiObjectI::guiobject_setInactiveAlpha(int a) {
 int GuiObjectI::guiobject_getInactiveAlpha() {
   if (my_root_wnd) {
     int i;
-    my_root_wnd->getAlpha(NULL, &i);
+    my_root_wnd->getAlpha(nullptr, &i);
     return i;
   }
   return 255;
@@ -1484,7 +1484,7 @@ void GuiObjectI::guiobject_setCfgAttrib(CfgItem *item, const wchar_t *name)
     viewer_addViewItem(cfgitem);
   }
   ifc_window *mw = guiobject_getRootWnd();
-  if (mw != NULL) {
+  if (mw != nullptr) {
     if (mw->isPostOnInit())
       dataChanged();
   }
@@ -1498,8 +1498,8 @@ int GuiObjectI::viewer_onEvent(CfgItem *item, int event, intptr_t param, void *p
 
 void GuiObjectI::dataChanged() {
   ifc_window *w = guiobject_getRootWnd();
-  if (w != NULL) {
-    w->onAction(L"reload_config", NULL, -1, -1, 0, 0, NULL, 0, w);
+  if (w != nullptr) {
+    w->onAction(L"reload_config", nullptr, -1, -1, 0, 0, nullptr, 0, w);
   }
   GuiObject_ScriptMethods::onCfgChanged(SCRIPT_CALL, guiobject_getScriptObject());
 }
@@ -1534,7 +1534,7 @@ void GuiObjectI::guiobject_setCursor(const wchar_t *c)
 {
   ifc_window *w = guiobject_getRootWnd();
 #ifdef _WIN32
-  if (w != NULL) {
+  if (w != nullptr) {
     delete cursor;
     cursor = new SkinCursor(c);
     w->setDefaultCursor(cursor);
@@ -1546,7 +1546,7 @@ void GuiObjectI::guiobject_setCursor(const wchar_t *c)
 
 void GuiObjectI::guiobject_setEnabled(int en) {
   ifc_window *w = guiobject_getRootWnd();
-  if (w != NULL) w->setEnabled(en);
+  if (w != nullptr) w->setEnabled(en);
 }
 
 int GuiObjectI::guiobject_wantTranslation()
@@ -1714,13 +1714,13 @@ int GuiObjectScriptController::getInstantiable() {
 
 ScriptObject *GuiObjectScriptController::instantiate() {
   GuiObjectWnd *w = new GuiObjectWnd;
-  ASSERT(w != NULL);
+  ASSERT(w != nullptr);
   return w->getScriptObject();
 }
 
 void GuiObjectScriptController::destroy(ScriptObject *o) {
   GuiObjectWnd *w = static_cast<GuiObjectWnd *>(o->vcpu_getInterface(guiObjectWndGuid));
-  ASSERT(w != NULL);
+  ASSERT(w != nullptr);
   delete w;
 }
 
@@ -1953,7 +1953,7 @@ scriptVar GuiObject_ScriptMethods::resize(SCRIPT_FUNCTION_PARAMS, ScriptObject *
     int _h = SOM::makeInt(&h);
     ifc_window *b = go->guiobject_getRootWnd();
     if (b) b->resize(_x, _y, _w, _h);
-    go->guiobject_setGuiPosition(_x == NOCHANGE ? &_x : NULL, _y == NOCHANGE ? &_y : NULL, _w == NOCHANGE ? &_w : NULL, _h == NOCHANGE ? &_h : NULL, NULL, NULL, NULL, NULL);
+    go->guiobject_setGuiPosition(_x == NOCHANGE ? &_x : nullptr, _y == NOCHANGE ? &_y : nullptr, _w == NOCHANGE ? &_w : nullptr, _h == NOCHANGE ? &_h : nullptr, nullptr, nullptr, nullptr, nullptr);
     if (b && b->getInterface(layoutGuid)) {
       b->cascadeRepaint();
       ((Layout *)b->getInterface(layoutGuid))->savePosition();
@@ -1986,7 +1986,7 @@ scriptVar GuiObject_ScriptMethods::getLeft(SCRIPT_FUNCTION_PARAMS, ScriptObject 
     b->getPosition(&pt);
     r = pt.x;
   } else if (b && !b->isInited()) {
-    go->guiobject_getGuiPosition(&r, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+    go->guiobject_getGuiPosition(&r, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
   }
   return MAKE_SCRIPT_INT(r);
 }
@@ -2022,7 +2022,7 @@ scriptVar GuiObject_ScriptMethods::getTop(SCRIPT_FUNCTION_PARAMS, ScriptObject *
     b->getPosition(&pt);
     r = pt.y;
   } else if (b && !b->isInited()) {
-    go->guiobject_getGuiPosition(NULL, &r, NULL, NULL, NULL, NULL, NULL, NULL);
+    go->guiobject_getGuiPosition(nullptr, &r, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
   }
   return MAKE_SCRIPT_INT(r);
 }
@@ -2037,7 +2037,7 @@ scriptVar GuiObject_ScriptMethods::getWidth(SCRIPT_FUNCTION_PARAMS, ScriptObject
     b->getClientRect(&rc);
     r = rc.right-rc.left;
   } else if (b && !b->isInited()) {
-    go->guiobject_getGuiPosition(NULL, NULL, &r, NULL, NULL, NULL, NULL, NULL);
+    go->guiobject_getGuiPosition(nullptr, nullptr, &r, nullptr, nullptr, nullptr, nullptr, nullptr);
   }
   return MAKE_SCRIPT_INT(r);
 }
@@ -2052,7 +2052,7 @@ scriptVar GuiObject_ScriptMethods::getHeight(SCRIPT_FUNCTION_PARAMS, ScriptObjec
     b->getClientRect(&rc);
     r = rc.bottom-rc.top;
   } else if (b && !b->isInited()) {
-    go->guiobject_getGuiPosition(NULL, NULL, NULL, &r, NULL, NULL, NULL, NULL);
+    go->guiobject_getGuiPosition(nullptr, nullptr, nullptr, &r, nullptr, nullptr, nullptr, nullptr);
   }
   return MAKE_SCRIPT_INT(r);
 }
@@ -2128,7 +2128,7 @@ scriptVar GuiObject_ScriptMethods::bringToBack(SCRIPT_FUNCTION_PARAMS, ScriptObj
 
 scriptVar GuiObject_ScriptMethods::bringAbove(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar obj) {
   SCRIPT_FUNCTION_INIT; 
-  ASSERT(obj.data.odata != NULL);
+  ASSERT(obj.data.odata != nullptr);
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) g->guiobject_bringAbove((static_cast<GuiObject *>(GET_SCRIPT_OBJECT_AS(obj, guiObjectGuid))));
   RETURN_SCRIPT_VOID;
@@ -2136,7 +2136,7 @@ scriptVar GuiObject_ScriptMethods::bringAbove(SCRIPT_FUNCTION_PARAMS, ScriptObje
 
 scriptVar GuiObject_ScriptMethods::bringBelow(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar obj) {
   SCRIPT_FUNCTION_INIT; 
-  ASSERT(obj.data.odata != NULL);
+  ASSERT(obj.data.odata != nullptr);
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) g->guiobject_bringBelow((static_cast<GuiObject *>(GET_SCRIPT_OBJECT_AS(obj, guiObjectGuid))));
   RETURN_SCRIPT_VOID;
@@ -2161,14 +2161,14 @@ scriptVar GuiObject_ScriptMethods::setXmlParam(SCRIPT_FUNCTION_PARAMS, ScriptObj
 
 scriptVar GuiObject_ScriptMethods::getXmlParam(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar param) {
   SCRIPT_FUNCTION_INIT; 
-  const wchar_t *rt = NULL;
+  const wchar_t *rt = nullptr;
   XmlObject *x = static_cast<XmlObject*>(o->vcpu_getInterface(xmlObjectGuid));
   if (x) {
     int r = x->getXmlParam(GET_SCRIPT_STRING(param));
     if (r != -1)
       rt = x->getXmlParamValue(r);
   }
-  if (rt == NULL)
+  if (rt == nullptr)
 		rt = L"";  // returning null in a string is kinda bad, y'know?
 	
   return MAKE_SCRIPT_STRING(rt);
@@ -2185,7 +2185,7 @@ scriptVar GuiObject_ScriptMethods::getGuiX(SCRIPT_FUNCTION_PARAMS, ScriptObject 
   SCRIPT_FUNCTION_INIT; 
   int v=0;
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  if (g) g->guiobject_getGuiPosition(&v, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+  if (g) g->guiobject_getGuiPosition(&v, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
   return MAKE_SCRIPT_INT(v);
 }
 
@@ -2193,7 +2193,7 @@ scriptVar GuiObject_ScriptMethods::getGuiY(SCRIPT_FUNCTION_PARAMS, ScriptObject 
   SCRIPT_FUNCTION_INIT; 
   int v=0;
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  if (g) g->guiobject_getGuiPosition(NULL, &v, NULL, NULL, NULL, NULL, NULL, NULL);
+  if (g) g->guiobject_getGuiPosition(nullptr, &v, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
   return MAKE_SCRIPT_INT(v);
 }
 
@@ -2201,7 +2201,7 @@ scriptVar GuiObject_ScriptMethods::getGuiW(SCRIPT_FUNCTION_PARAMS, ScriptObject 
   SCRIPT_FUNCTION_INIT; 
   int v=0;
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  if (g) g->guiobject_getGuiPosition(NULL, NULL, &v, NULL, NULL, NULL, NULL, NULL);
+  if (g) g->guiobject_getGuiPosition(nullptr, nullptr, &v, nullptr, nullptr, nullptr, nullptr, nullptr);
   return MAKE_SCRIPT_INT(v);
 }
 
@@ -2209,7 +2209,7 @@ scriptVar GuiObject_ScriptMethods::getGuiH(SCRIPT_FUNCTION_PARAMS, ScriptObject 
   SCRIPT_FUNCTION_INIT; 
   int v=0;
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  if (g) g->guiobject_getGuiPosition(NULL, NULL, NULL, &v, NULL, NULL, NULL, NULL);
+  if (g) g->guiobject_getGuiPosition(nullptr, nullptr, nullptr, &v, nullptr, nullptr, nullptr, nullptr);
   return MAKE_SCRIPT_INT(v);
 }
 
@@ -2217,7 +2217,7 @@ scriptVar GuiObject_ScriptMethods::getGuiRelatX(SCRIPT_FUNCTION_PARAMS, ScriptOb
   SCRIPT_FUNCTION_INIT; 
   int v=0;
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  if (g) g->guiobject_getGuiPosition(NULL, NULL, NULL, NULL, &v, NULL, NULL, NULL);
+  if (g) g->guiobject_getGuiPosition(nullptr, nullptr, nullptr, nullptr, &v, nullptr, nullptr, nullptr);
   return MAKE_SCRIPT_INT(v);
 }
 
@@ -2225,7 +2225,7 @@ scriptVar GuiObject_ScriptMethods::getGuiRelatY(SCRIPT_FUNCTION_PARAMS, ScriptOb
   SCRIPT_FUNCTION_INIT; 
   int v=0;
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  if (g) g->guiobject_getGuiPosition(NULL, NULL, NULL, NULL, NULL, &v, NULL, NULL);
+  if (g) g->guiobject_getGuiPosition(nullptr, nullptr, nullptr, nullptr, nullptr, &v, nullptr, nullptr);
   return MAKE_SCRIPT_INT(v);
 }
 
@@ -2233,7 +2233,7 @@ scriptVar GuiObject_ScriptMethods::getGuiRelatW(SCRIPT_FUNCTION_PARAMS, ScriptOb
   SCRIPT_FUNCTION_INIT; 
   int v=0;
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  if (g) g->guiobject_getGuiPosition(NULL, NULL, NULL, NULL, NULL, NULL, &v, NULL);
+  if (g) g->guiobject_getGuiPosition(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &v, nullptr);
   return MAKE_SCRIPT_INT(v);
 }
 
@@ -2241,7 +2241,7 @@ scriptVar GuiObject_ScriptMethods::getGuiRelatH(SCRIPT_FUNCTION_PARAMS, ScriptOb
   SCRIPT_FUNCTION_INIT; 
   int v=0;
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  if (g) g->guiobject_getGuiPosition(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &v);
+  if (g) g->guiobject_getGuiPosition(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &v);
   return MAKE_SCRIPT_INT(v);
 }
 
@@ -2251,9 +2251,9 @@ scriptVar GuiObject_ScriptMethods::clientToScreenX(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *w = g->guiobject_getRootWnd();
-    if (w != NULL) {
+    if (w != nullptr) {
       v = GET_SCRIPT_INT(x);
-      w->clientToScreen(&v, NULL);
+      w->clientToScreen(&v, nullptr);
     }
   }
   return MAKE_SCRIPT_INT(v);
@@ -2265,9 +2265,9 @@ scriptVar GuiObject_ScriptMethods::clientToScreenY(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *w = g->guiobject_getRootWnd();
-    if (w != NULL) {
+    if (w != nullptr) {
       v = GET_SCRIPT_INT(y);
-      w->clientToScreen(NULL, &v);
+      w->clientToScreen(nullptr, &v);
     }
   }
   return MAKE_SCRIPT_INT(v);
@@ -2279,7 +2279,7 @@ scriptVar GuiObject_ScriptMethods::clientToScreenW(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *wn = g->guiobject_getRootWnd();
-    if (wn != NULL) {
+    if (wn != nullptr) {
       v = GET_SCRIPT_INT(w);
       double rr = wn->getRenderRatio();
       v = (int)((double)(v) * rr);
@@ -2294,7 +2294,7 @@ scriptVar GuiObject_ScriptMethods::clientToScreenH(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *w = g->guiobject_getRootWnd();
-    if (w != NULL) {
+    if (w != nullptr) {
       v = GET_SCRIPT_INT(h);
       double rr = w->getRenderRatio();
       v = (int)((double)(v) * rr);
@@ -2310,9 +2310,9 @@ scriptVar GuiObject_ScriptMethods::screenToClientX(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *w = g->guiobject_getRootWnd();
-    if (w != NULL) {
+    if (w != nullptr) {
       v = GET_SCRIPT_INT(x);
-      w->screenToClient(&v, NULL);
+      w->screenToClient(&v, nullptr);
     }
   }
   return MAKE_SCRIPT_INT(v);
@@ -2324,9 +2324,9 @@ scriptVar GuiObject_ScriptMethods::screenToClientY(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *w = g->guiobject_getRootWnd();
-    if (w != NULL) {
+    if (w != nullptr) {
       v = GET_SCRIPT_INT(y);
-      w->screenToClient(NULL, &v);
+      w->screenToClient(nullptr, &v);
     }
   }
   return MAKE_SCRIPT_INT(v);
@@ -2338,7 +2338,7 @@ scriptVar GuiObject_ScriptMethods::screenToClientW(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *wn = g->guiobject_getRootWnd();
-    if (wn != NULL) {
+    if (wn != nullptr) {
       v = GET_SCRIPT_INT(w);
       double rr = wn->getRenderRatio();
       v = (int)((double)(v) / rr);
@@ -2353,7 +2353,7 @@ scriptVar GuiObject_ScriptMethods::screenToClientH(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *w = g->guiobject_getRootWnd();
-    if (w != NULL) {
+    if (w != nullptr) {
       v = GET_SCRIPT_INT(h);
       double rr = w->getRenderRatio();
       v = (int)((double)(v) / rr);
@@ -2377,8 +2377,8 @@ scriptVar GuiObject_ScriptMethods::getParent(SCRIPT_FUNCTION_PARAMS, ScriptObjec
   GuiObject *go = (static_cast<GuiObject *>(o->vcpu_getInterface(guiObjectGuid)));
   if (go) {
     GuiObject *g = go->guiobject_getParent();
-    ScriptObject *so = NULL;
-    if (g != NULL)
+    ScriptObject *so = nullptr;
+    if (g != nullptr)
       so = g->guiobject_getScriptObject();
     return MAKE_SCRIPT_OBJECT(so);
   }
@@ -2391,7 +2391,7 @@ scriptVar GuiObject_ScriptMethods::getParentLayout(SCRIPT_FUNCTION_PARAMS, Scrip
   GuiObject *go = (static_cast<GuiObject *>(o->vcpu_getInterface(guiObjectGuid)));
   if (go) {
     Layout *l = go->guiobject_getParentLayout();
-    return MAKE_SCRIPT_OBJECT(l ? l->getGuiObject()->guiobject_getScriptObject() : NULL);
+    return MAKE_SCRIPT_OBJECT(l ? l->getGuiObject()->guiobject_getScriptObject() : nullptr);
   }
   RETURN_SCRIPT_VOID;
 }
@@ -2402,7 +2402,7 @@ scriptVar GuiObject_ScriptMethods::getTopParent(SCRIPT_FUNCTION_PARAMS, ScriptOb
   GuiObject *go = (static_cast<GuiObject *>(o->vcpu_getInterface(guiObjectGuid)));
   if (go) {
     GuiObject *l = go->guiobject_getTopParent();
-    return MAKE_SCRIPT_OBJECT(l ? l->guiobject_getScriptObject() : NULL);
+    return MAKE_SCRIPT_OBJECT(l ? l->guiobject_getScriptObject() : nullptr);
   }
   RETURN_SCRIPT_VOID;
 }
@@ -2425,7 +2425,7 @@ scriptVar GuiObject_ScriptMethods::getAutoHeight(SCRIPT_FUNCTION_PARAMS, ScriptO
 
 scriptVar GuiObject_ScriptMethods::init(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar parentGroup) {
   SCRIPT_FUNCTION_INIT; 
-  ASSERT(parentGroup.data.odata != NULL);
+  ASSERT(parentGroup.data.odata != nullptr);
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     Group *pg = static_cast<Group *>(GET_SCRIPT_OBJECT_AS(parentGroup, groupGuid));
@@ -2458,7 +2458,7 @@ scriptVar GuiObject_ScriptMethods::setFocus(SCRIPT_FUNCTION_PARAMS, ScriptObject
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
   if (g) {
     ifc_window *w = g->guiobject_getRootWnd();
-    if (w != NULL) {
+    if (w != nullptr) {
       w->setFocus();
     }
   }
@@ -2485,10 +2485,10 @@ scriptVar GuiObject_ScriptMethods::setStatusText(SCRIPT_FUNCTION_PARAMS, ScriptO
 scriptVar GuiObject_ScriptMethods::findObject(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar id) {
   SCRIPT_FUNCTION_INIT; 
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  ScriptObject *s = NULL;
+  ScriptObject *s = nullptr;
   if (g) {
     GuiObject *o = g->guiobject_findObject(GET_SCRIPT_STRING(id));
-    if (o != NULL) s = o->guiobject_getScriptObject();
+    if (o != nullptr) s = o->guiobject_getScriptObject();
   }
   return MAKE_SCRIPT_OBJECT(s);
 }
@@ -2496,10 +2496,10 @@ scriptVar GuiObject_ScriptMethods::findObject(SCRIPT_FUNCTION_PARAMS, ScriptObje
 scriptVar GuiObject_ScriptMethods::findObjectXY(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar x, scriptVar y) {
   SCRIPT_FUNCTION_INIT; 
   GuiObject *g = static_cast<GuiObject*>(o->vcpu_getInterface(guiObjectGuid));
-  ScriptObject *s = NULL;
+  ScriptObject *s = nullptr;
   if (g) {
     GuiObject *o = g->guiobject_findObjectXY(GET_SCRIPT_INT(x), GET_SCRIPT_INT(y));
-    if (o != NULL) s = o->guiobject_getScriptObject();
+    if (o != nullptr) s = o->guiobject_getScriptObject();
   }
   return MAKE_SCRIPT_OBJECT(s);
 }
@@ -2589,7 +2589,7 @@ scriptVar GuiObject_ScriptMethods::cfgGetGuid(SCRIPT_FUNCTION_PARAMS, ScriptObje
   GuiObject *go = static_cast<GuiObject *>(o->vcpu_getInterface(guiObjectGuid));
   if (go) {
     CfgItem *i = go->guiobject_getCfgItem();
-    if (i != NULL) 
+    if (i != nullptr) 
 		{
       GUID guid = i->getGuid();
       nsGUID::toCharW(guid, txt);
@@ -2616,7 +2616,7 @@ scriptVar GuiObject_ScriptMethods::isMouseOverRect(SCRIPT_FUNCTION_PARAMS, Scrip
   int r = 0;
   if (go) {
     ifc_window *w = go->guiobject_getRootWnd();
-    if (w != NULL) {
+    if (w != nullptr) {
       RECT rc;
       int x, y;
       w->getWindowRect(&rc);
@@ -2677,7 +2677,7 @@ scriptVar GuiObject_ScriptMethods::sendAction(SCRIPT_FUNCTION_PARAMS, ScriptObje
   int a = 0;
   if (go) {
     ifc_window *w = go->guiobject_getRootWnd();
-    if (w!=NULL) {
+    if (w!=nullptr) {
       a = w->onAction(GET_SCRIPT_STRING(action), GET_SCRIPT_STRING(param), GET_SCRIPT_INT(x), GET_SCRIPT_INT(y), GET_SCRIPT_INT(p1), GET_SCRIPT_INT(p2));
     }
   }
@@ -2745,7 +2745,7 @@ void GuiObjectI::setCfgAttr(const wchar_t *strvalue)
   GUID g = nsGUID::fromCharW(pp.enumItem(0));
   if (g == INVALID_GUID) return;
   CfgItem *i = WASABI_API_CONFIG->config_getCfgItemByGuid(g);
-  if (i == NULL) return;
+  if (i == nullptr) return;
   cfgattrname = pp.enumItem(1);
   guiobject_setCfgAttrib(i, cfgattrname);
 }
@@ -2759,8 +2759,8 @@ GuiObject *GuiObjectI::guiobject_findObject(const wchar_t *id)
 {
   ifc_window *me = guiobject_getRootWnd();
   ifc_window *w = me->findWindow(id);
-  if (w != NULL) return w->getGuiObject();
-  return NULL;
+  if (w != nullptr) return w->getGuiObject();
+  return nullptr;
 }
 
 GuiObject *GuiObjectI::guiobject_findObjectXY(int x, int y) {
@@ -2768,22 +2768,22 @@ GuiObject *GuiObjectI::guiobject_findObjectXY(int x, int y) {
   POINT pt={x,y};
   me->clientToScreen((int *)&pt.x, (int *)&pt.y);
   ifc_window *w = WASABI_API_WND->rootWndFromPoint(&pt);
-  if (w != NULL) return w->getGuiObject();
-  return NULL;
+  if (w != nullptr) return w->getGuiObject();
+  return nullptr;
 }
 
 GuiObject *GuiObjectI::guiobject_findObjectByInterface(GUID interface_guid) {
   ifc_window *me = guiobject_getRootWnd();
   ifc_window *w = me->findWindowByInterface(interface_guid);
-  if (w != NULL) return w->getGuiObject();
-  return NULL;
+  if (w != nullptr) return w->getGuiObject();
+  return nullptr;
 }
 
 GuiObject *GuiObjectI::guiobject_findObjectByCallback(FindObjectCallback *cb) {
   ifc_window *me = guiobject_getRootWnd();
   ifc_window *w = me->findWindowByCallback(cb);
-  if (w != NULL) return w->getGuiObject();
-  return NULL;
+  if (w != nullptr) return w->getGuiObject();
+  return nullptr;
 }
 
 void GuiObjectI::guiobject_onAccelerator(const wchar_t *accel) 
@@ -2793,8 +2793,8 @@ void GuiObjectI::guiobject_onAccelerator(const wchar_t *accel)
 
 int GuiObjectI::guiobject_onAction(const wchar_t *action, const wchar_t *param, int x, int y, intptr_t p1, intptr_t p2, void *data, size_t datalen, ifc_window *source) 
 {
-  GuiObject *gsourceobj = (source == NULL) ? NULL : source->getGuiObject();
-  ScriptObject *sourceobj = (gsourceobj == NULL) ? NULL : gsourceobj->guiobject_getScriptObject();
+  GuiObject *gsourceobj = (source == nullptr) ? nullptr : source->getGuiObject();
+  ScriptObject *sourceobj = (gsourceobj == nullptr) ? nullptr : gsourceobj->guiobject_getScriptObject();
   GuiObject_ScriptMethods::onAction(SCRIPT_CALL, guiobject_getScriptObject(), MAKE_SCRIPT_STRING(action), MAKE_SCRIPT_STRING(param), MAKE_SCRIPT_INT(x), MAKE_SCRIPT_INT(y), MAKE_SCRIPT_INT(p1), MAKE_SCRIPT_INT(p2), MAKE_SCRIPT_OBJECT(sourceobj));
   return 1;
 }
@@ -2816,31 +2816,31 @@ int GuiObjectI::guiobject_wantFocus() {
 
 void GuiObjectI::guiobject_setNoDoubleClick(int no) {
   ifc_window *w = guiobject_getRootWnd();
-  if (w != NULL) 
+  if (w != nullptr) 
     w->setNoDoubleClicks(no);
 }
 
 void GuiObjectI::guiobject_setNoLeftClick(int no) {
   ifc_window *w = guiobject_getRootWnd();
-  if (w != NULL) 
+  if (w != nullptr) 
     w->setNoLeftClicks(no);
 }
 
 void GuiObjectI::guiobject_setNoRightClick(int no) {
   ifc_window *w = guiobject_getRootWnd();
-  if (w != NULL) 
+  if (w != nullptr) 
     w->setNoRightClicks(no);
 }
 
 void GuiObjectI::guiobject_setNoMouseMove(int no) {
   ifc_window *w = guiobject_getRootWnd();
-  if (w != NULL) 
+  if (w != nullptr) 
     w->setNoMouseMoves(no);
 }
 
 void GuiObjectI::guiobject_setNoContextMenu(int no) {
   ifc_window *w = guiobject_getRootWnd();
-  if (w != NULL) 
+  if (w != nullptr) 
     w->setNoContextMenus(no);
 }
 
@@ -2849,7 +2849,7 @@ scriptVar GuiObject_ScriptMethods::getInterface(SCRIPT_FUNCTION_PARAMS, ScriptOb
   int type=-1;
   GUID _g = nsGUID::fromCharW(GET_SCRIPT_STRING(guid));
   void *i = o->vcpu_getInterface(_g, &type);
-  if (i != NULL && type == INTERFACE_SCRIPTOBJECT) {
+  if (i != nullptr && type == INTERFACE_SCRIPTOBJECT) {
     return MAKE_SCRIPT_OBJECT(reinterpret_cast<ScriptObject*>(i));
   }
   RETURN_SCRIPT_VOID;

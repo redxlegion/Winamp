@@ -20,7 +20,7 @@ QueryDrag::QueryDrag() {
 	hintNumberOfParams(numParams);
 	for (int i = 0;i < numParams;i++)
 		addParam(myxuihandle, params[i], XUI_ATTRIBUTE_IMPLIED);
-  fn = NULL;
+  fn = nullptr;
 }
 
 QueryDrag::~QueryDrag() {
@@ -84,7 +84,7 @@ int QueryDrag::onMouseMove(int x, int y) {
 }
 
 void QueryDrag::onBeginDrag() {
-  api_window *mqsw = NULL;
+  api_window *mqsw = nullptr;
   if (source.isempty()) mqsw = findWindowByInterface(multiQueryServerGuid);
   else mqsw = findWindow(source);
   if (!mqsw) return;
@@ -97,7 +97,7 @@ void QueryDrag::onBeginDrag() {
 }
 
 int QueryDrag::dragComplete(int success) {
-  ASSERT(fn != NULL);
-  delete fn; fn = NULL;
+  ASSERT(fn != nullptr);
+  delete fn; fn = nullptr;
   return 1;
 }

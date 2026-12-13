@@ -83,7 +83,7 @@ typedef struct {
 /* COPYDATASTRUCT cds = {0};
 ** fileinfo f = {0};
 **
-**   lstrcpyn(f.file, file,MAX_PATH);	// path to the file
+**   strncpy_s(f.file, MAX_PATH, file, _TRUNCATE);	// path to the file
 **   f.index = position;			// insert file position
 **
 **   cds.dwData = IPC_PE_INSERTFILENAME;

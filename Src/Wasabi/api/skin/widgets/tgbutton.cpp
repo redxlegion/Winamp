@@ -109,18 +109,18 @@ const wchar_t *TgButtonScriptController::getAncestorClassName() {
 
 ScriptObject *TgButtonScriptController::instantiate() {
   ToggleButton *tb = new ToggleButton;
-  ASSERT(tb != NULL);
+  ASSERT(tb != nullptr);
   return tb->getScriptObject();
 }
 
 void TgButtonScriptController::destroy(ScriptObject *o) {
   ToggleButton *tb = static_cast<ToggleButton *>(o->vcpu_getInterface(toggleButtonGuid));
-  ASSERT(tb != NULL);
+  ASSERT(tb != nullptr);
   delete tb;
 }
 
 void *TgButtonScriptController::encapsulate(ScriptObject *o) {
-  return NULL;
+  return nullptr;
 }
 
 void TgButtonScriptController::deencapsulate(void *o) {
@@ -234,7 +234,7 @@ void NStatesTgButton::setState(int n) {
   if (!cfgvals.isempty()) {
     ParamParser pp(cfgvals);
     const wchar_t *p = pp.enumItem(state);
-    if (p != NULL)
+    if (p != nullptr)
       setXmlParam(L"cfgval", p);
   } else {
     // if the skinner doesn't ask for custom config values,

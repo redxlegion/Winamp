@@ -6,7 +6,7 @@
 
 int AppDeactivationMgr::is_deactivation_allowed(ifc_window *w) {
 #ifdef WIN32
-  if (FindAtomA(BYPASS_DEACTIVATE_ATOM) != NULL) return 1; // so people don't _need_ an api pointer to bypass us, however, if you can please call api->appdeactivation_setbypass
+  if (FindAtomA(BYPASS_DEACTIVATE_ATOM) != nullptr) return 1; // so people don't _need_ an api pointer to bypass us, however, if you can please call api->appdeactivation_setbypass
 #else
   DebugString( "portme -- AppDeactivationMgr::is_deactivation_allowed\n");
 #endif
@@ -14,13 +14,13 @@ int AppDeactivationMgr::is_deactivation_allowed(ifc_window *w) {
 }
 
 void AppDeactivationMgr::push_disallow(ifc_window *w) {
-  if (w == NULL)
+  if (w == nullptr)
     w = FAKE_PTR;
   list.addItem(w);
 }
 
 void AppDeactivationMgr::pop_disallow(ifc_window *w) {
-  if (w == NULL)
+  if (w == nullptr)
     w = FAKE_PTR;
   if (list.getNumItems() == 0) {
     return;
@@ -37,11 +37,11 @@ void AppDeactivationMgr::setbypass(int i) {
 #ifdef WIN32
   if (i) {
     ATOM a = FindAtomA(BYPASS_DEACTIVATE_ATOM);
-    if (a != NULL) return;
+    if (a != nullptr) return;
     AddAtomA(BYPASS_DEACTIVATE_ATOM);
   } else {
     ATOM a = FindAtomA(BYPASS_DEACTIVATE_ATOM);
-    if (a != NULL) {
+    if (a != nullptr) {
       DeleteAtom(a);
       return;
     }

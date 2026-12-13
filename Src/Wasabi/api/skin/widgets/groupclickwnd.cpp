@@ -4,7 +4,7 @@
 #include <api/wnd/notifmsg.h>
 
 GroupClickWnd::GroupClickWnd() {
-  trap = NULL;
+  trap = nullptr;
   inarea = 0;
 }
 
@@ -14,13 +14,13 @@ GroupClickWnd::~GroupClickWnd() {
 
 void GroupClickWnd::abstract_onNewContent() {
   delete trap;
-  trap = NULL;
+  trap = nullptr;
 
   if (!abstract_getContent()) return;
 
   GuiObject *mousetrap = abstract_getContent()->guiobject_findObject(L"mousetrap");
 
-  if (mousetrap != NULL)
+  if (mousetrap != nullptr)
     trap = new MouseTrap(this, mousetrap->guiobject_getScriptObject());
 }
 

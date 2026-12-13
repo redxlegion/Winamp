@@ -25,7 +25,7 @@ ScriptObjectController *CoreScriptObjectSvc::getController(int n) {
     case 0:
       return coreController;
   }
-  return NULL;
+  return nullptr;
 }
 
 ScriptObjectController *CoreAdminScriptObjectSvc::getController(int n) {
@@ -33,6 +33,6 @@ ScriptObjectController *CoreAdminScriptObjectSvc::getController(int n) {
     case 0:
       return coreAdminController;
   }
-  return NULL;
+  return nullptr;
 }
 

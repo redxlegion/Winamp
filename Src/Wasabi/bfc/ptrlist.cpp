@@ -57,12 +57,11 @@ void PtrListRoot::appendFrom( const PtrListRoot *from )
     if ( n <= 0 )
         return;
 
-    void **mem = from->getItemList();
-
-    ASSERT( mem != NULL );	// can't be NULL if getNumItems() >= 1
+    // the list of the items is not nothing, for it has at least one item
+    ASSERT( from->getItemList() != NULL );
 
     setMinimumSize( getNumItems() + n );
-    MEMCPY( items + getNumItems(), from->getItemList(), sizeof( void * ) * n );
+    MEMCPY( (void *)(items + getNumItems()), (const void *)from->getItemList(), sizeof( void * ) * n );
     nitems += n;
 #ifdef _DEBUG
     ptrlist_totalnitems += n;
@@ -77,7 +76,7 @@ void PtrListRoot::setMinimumSize( int _nslots )
     if ( _nslots + 2 * DEF_PTRLIST_INCREMENT < nslots )
     {
         nslots = ( ( _nslots / DEF_PTRLIST_INCREMENT ) + 2 ) * DEF_PTRLIST_INCREMENT;
-        items = (void **) REALLOC( items, sizeof( void * ) * nslots );
+        items = (void **) REALLOC( (void *)items, sizeof( void * ) * nslots );
     }
 #endif
     if ( _nslots == 0 || _nslots <= nslots )
@@ -86,7 +85,7 @@ void PtrListRoot::setMinimumSize( int _nslots )
     nslots = _nslots;
 
     if ( items )
-        items = (void **) REALLOC( items, sizeof( void * ) * nslots );
+        items = (void **) REALLOC( (void *)items, sizeof( void * ) * nslots );
     else
         items = (void **) MALLOC( sizeof( void * ) * nslots );
 
@@ -123,6 +122,9 @@ void *PtrListRoot::addItem( void *item, int pos, int increment )
     if ( items == NULL || nslots == nitems )
         setMinimumSize( nslots + increment );
 #endif
+
+    if ( items == NULL )
+        return NULL;
 
     items[ nitems++ ] = item;
 
@@ -171,14 +173,14 @@ void PtrListRoot::moveItem( int from, int to )
     if ( nitems > from + 1 ) // if moving from the end, there is nothing to shift behind our src position
     {
         //IMPORTANT note for future ports: This assumes MEMCPY accepts overlapping segments.
-        MEMCPY( &items[ from ], &items[ from + 1 ], ( nitems - from ) * sizeof( void * ) );
+        MEMCPY( (void *)&items[ from ], (const void *)&items[ from + 1 ], ( nitems - from ) * sizeof( void * ) );
     }
 
     if ( to > from )
         to--;
 
     if ( nitems > to ) // if moving to the end, there is nothing to shift behind our target position
-        MEMCPY( &items[ to + 1 ], &items[ to ], ( nitems - to - 1 ) * sizeof( void * ) );
+        MEMCPY( (void *)&items[ to + 1 ], (const void *)&items[ to ], ( nitems - to - 1 ) * sizeof( void * ) );
 
     items[ to ] = ptr;
     VERIFY_PTRLIST;
@@ -218,7 +220,9 @@ int PtrListRoot::removeItem( void *item )
 
 void PtrListRoot::removeEveryItem( void *item )
 {
-    while ( removeItem( item ) );
+    /* the items are taken away one by one, until there is none left */
+    while ( removeItem( item ) )
+      ;
     VERIFY_PTRLIST;
 }
 
@@ -235,7 +239,7 @@ void PtrListRoot::removeByPos( int pos )
     if ( pos == nitems )
         return;	// last one? nothing to copy over
 
-    MEMCPY( items + pos, items + ( pos + 1 ), sizeof( void * ) * ( nitems - pos ) );  // CT:not (nitems-(pos+1)) as nitems has been decremented earlier
+    MEMCPY( (void *)(items + pos), (const void *)(items + ( pos + 1 )), sizeof( void * ) * ( nitems - pos ) );  // CT:not (nitems-(pos+1)) as nitems has been decremented earlier
 #ifdef DECREASE_PTRLISTS_SIZE
   // shrink if necessary
     setMinimumSize( nitems );
@@ -259,7 +263,7 @@ void PtrListRoot::removeLastItem()
 
 void PtrListRoot::removeAll()
 {
-    FREE( items ); items = NULL;
+    FREE( (void *)items ); items = NULL;
 #ifdef _DEBUG
     ptrlist_totalnitems -= nitems;
 #endif
@@ -298,33 +302,13 @@ void PtrListRoot::verify()
 #endif
 }
 
-#if 0
-int PtrListRoot::bsearchItem( void *item ) const
-{
-    // do binary search
-    if ( nitems == 0 || items == NULL ) return -1;
-
-    int bot = 0, top = nitems - 1, mid;
-
-    for ( int c = 0; c < nitems + 16; c++ )
-    {
-        if ( bot > top ) return -1;
-        mid = ( bot + top ) / 2;
-        if ( item == items[ mid ] ) return mid;
-        if ( item < items[ mid ] ) top = mid - 1;
-        else bot = mid + 1;
-    }
-    ASSERTPR( 0, "binary search fucked up" );
-    return -1;
-}
-#endif
 
 void PtrListRoot::purge()
 {
     ASSERT( nitems == 0 );
     if ( items != NULL )
     {
-        FREE( items );
+        FREE( (void *)items );
         items = NULL;
     }
 }

@@ -82,8 +82,8 @@ extern HINSTANCE hInstance;
 #endif
 
 extern StringW g_resourcepath;
-api_application *applicationApi = NULL;
-timer_api *timerApi = NULL;
+api_application *applicationApi = nullptr;
+timer_api *timerApi = nullptr;
 
 int ApiInit::init(OSMODULEHANDLE hinstance,  OSWINDOWHANDLE mainwnd, api_service *wa5_svc)
 {
@@ -194,7 +194,7 @@ g_resourcepath = StringPathCombine(WASABI_API_APP->path_getAppPath(), WASABI_RES
 	wnd = new WndApi();
 	wndApi = wnd;
 #ifdef _WIN32
-	if (mainwnd != NULL)
+	if (mainwnd != nullptr)
 	{
 		mainWnd = new ForeignWnd(mainwnd, hInstance);
 		DebugStringW(L"main wnd handle is %x\n", mainWnd->gethWnd());
@@ -203,7 +203,7 @@ g_resourcepath = StringPathCombine(WASABI_API_APP->path_getAppPath(), WASABI_RES
 	else
 	{
 		default_mainWnd = new ClickWnd();
-		default_mainWnd->init(hInstance, NULL, TRUE);
+		default_mainWnd->init(hInstance, nullptr, TRUE);
 		wnd->main_setRootWnd(default_mainWnd);
 	}
   #endif
@@ -316,7 +316,7 @@ int ApiInit::shutdown()
 
 	WASABI_API_SVC->service_deregister(skinapisvc);
 	delete skin;
-	skinApi = NULL;
+	skinApi = nullptr;
 	
 	delete skinapisvc;
 	skinapisvc = 0;
@@ -327,11 +327,11 @@ int ApiInit::shutdown()
 
 #ifdef WASABI_COMPILE_SKIN
 	delete widgets;
-	widgets = NULL;
+	widgets = nullptr;
 #endif
 	WASABI_API_SVC->service_deregister(makiapisvc);
 	delete maki;
-	makiApi = NULL;
+	makiApi = nullptr;
 	
 	delete makiapisvc;
 	makiapisvc = 0;
@@ -364,7 +364,7 @@ int ApiInit::shutdown()
 
 	WASABI_API_SVC->service_deregister(wndmgrapisvc);
 	delete wndmgr;
-	wndManagerApi = NULL;
+	wndManagerApi = nullptr;
 
 	
 	delete wndmgrapisvc;
@@ -372,7 +372,7 @@ int ApiInit::shutdown()
 
 
 	delete loc;
-	localesApi = NULL;
+	localesApi = nullptr;
 
 	WASABI_API_SVC->service_deregister(localesapisvc);
 	delete localesapisvc;
@@ -387,7 +387,7 @@ int ApiInit::shutdown()
 
 
 	delete fr;
-	fileApi = NULL;
+	fileApi = nullptr;
 
 	WASABI_API_SVC->service_deregister(frapisvc);
 	delete frapisvc;
@@ -397,12 +397,12 @@ int ApiInit::shutdown()
 #endif
 
 	delete mainWnd;
-	mainWnd = NULL;
+	mainWnd = nullptr;
 	delete default_mainWnd;
-	default_mainWnd = NULL;
+	default_mainWnd = nullptr;
 	WASABI_API_SVC->service_deregister(wndapisvc);
 	delete wnd;
-	wndApi = NULL;
+	wndApi = nullptr;
 	
 	delete wndapisvc;
 	wndapisvc = 0;
@@ -410,7 +410,7 @@ int ApiInit::shutdown()
 #ifdef WASABI_COMPILE_FONTS
 	WASABI_API_SVC->service_deregister(fontapisvc);
 	delete font;
-	fontApi = NULL;
+	fontApi = nullptr;
 
 	delete fontapisvc;
 	fontapisvc = 0;
@@ -420,7 +420,7 @@ int ApiInit::shutdown()
 
 
 	delete img;
-	imgLoaderApi = NULL;
+	imgLoaderApi = nullptr;
 
 	WASABI_API_SVC->service_deregister(imgldrapisvc);
 	delete imgldrapisvc;
@@ -429,7 +429,7 @@ int ApiInit::shutdown()
 #ifdef WASABI_COMPILE_CONFIG
 	WASABI_API_SVC->service_deregister(cfgapisvc);
 	delete cfg;
-	configApi = NULL;
+	configApi = nullptr;
 	
 	delete cfgapisvc;
 	cfgapisvc = 0;
@@ -437,14 +437,14 @@ int ApiInit::shutdown()
 
 	MODULE_SVCMGR_ONSHUTDOWN2();
 
-	WASABI_API_MEMMGR = NULL;
+	WASABI_API_MEMMGR = nullptr;
 
-applicationApi=NULL;
+applicationApi=nullptr;
 #endif //wa3compatibility
 
 #ifdef WASABI_COMPILE_MAKIDEBUG
 	delete debug;
-	debugApi = NULL;
+	debugApi = nullptr;
 
 	WASABI_API_SVC->service_deregister(makidebugapisvc);
 	delete makidebugapisvc;
@@ -456,10 +456,10 @@ applicationApi=NULL;
 	alphaMgr=0;
 
 	// TODO: releaseInterface
-	timerApi = NULL;
+	timerApi = nullptr;
 
 	Tataki::Quit();
-	sysCallbackApi = NULL;
+	sysCallbackApi = nullptr;
 
 	return 1; // success
 }
@@ -471,78 +471,78 @@ int ApiInit::getInitCount()
 
 #ifdef WASABI_COMPILE_SKIN
 #ifdef WASABI_COMPILE_COMPONENTS
-waServiceFactoryI * ApiInit::groupcreate = NULL;
+waServiceFactoryI * ApiInit::groupcreate = nullptr;
 #endif
 #endif //WASABI_COMPILE_SKIN
 
 #ifdef WASABI_COMPILE_FONTS
-waServiceFactoryI * ApiInit::win32Font = NULL;
-FontApiService *ApiInit::fontapisvc = NULL;
+waServiceFactoryI * ApiInit::win32Font = nullptr;
+FontApiService *ApiInit::fontapisvc = nullptr;
 #endif //WASABI_COMPILE_FONTS
 
 #ifdef WASABI_COMPILE_SKIN
-Widgets * ApiInit::widgets = NULL;
-SkinApiService *ApiInit::skinapisvc = NULL;
+Widgets * ApiInit::widgets = nullptr;
+SkinApiService *ApiInit::skinapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_CONFIG
-api_configI * ApiInit::cfg = NULL;
-ConfigApiService *ApiInit::cfgapisvc = NULL;
+api_configI * ApiInit::cfg = nullptr;
+ConfigApiService *ApiInit::cfgapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_IMGLDR
-ImgLdrApi * ApiInit::img = NULL;
-ImgLdrApiService *ApiInit::imgldrapisvc = NULL;
+ImgLdrApi * ApiInit::img = nullptr;
+ImgLdrApiService *ApiInit::imgldrapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_FONTS
-FontApi * ApiInit::font = NULL;
+FontApi * ApiInit::font = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_FILEREADER
-FileReaderApi * ApiInit::fr = NULL;
+FileReaderApi * ApiInit::fr = nullptr;
 #ifdef WASABI_COMPILE_ZIPREADER
-waServiceFactoryI * ApiInit::zipRead = NULL;
+waServiceFactoryI * ApiInit::zipRead = nullptr;
 #endif
-FileReaderApiService *ApiInit::frapisvc = NULL;
+FileReaderApiService *ApiInit::frapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_LOCALES
-api_localesI * ApiInit::loc = NULL;
-LocalesApiService *ApiInit::localesapisvc = NULL;
+api_localesI * ApiInit::loc = nullptr;
+LocalesApiService *ApiInit::localesapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_WND
-WndApi * ApiInit::wnd = NULL;
-ForeignWnd * ApiInit::mainWnd = NULL;
-ClickWnd * ApiInit::default_mainWnd = NULL;
-WndApiService *ApiInit::wndapisvc = NULL;
+WndApi * ApiInit::wnd = nullptr;
+ForeignWnd * ApiInit::mainWnd = nullptr;
+ClickWnd * ApiInit::default_mainWnd = nullptr;
+WndApiService *ApiInit::wndapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_WNDMGR
-WndMgrApi * ApiInit::wndmgr = NULL;
-WndMgrApiService *ApiInit::wndmgrapisvc = NULL;
+WndMgrApi * ApiInit::wndmgr = nullptr;
+WndMgrApiService *ApiInit::wndmgrapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_SCRIPT
-api_makiI * ApiInit::maki = NULL;
-MakiApiService *ApiInit::makiapisvc = NULL;
+api_makiI * ApiInit::maki = nullptr;
+MakiApiService *ApiInit::makiapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_SKIN
-SkinApi * ApiInit::skin = NULL;
+SkinApi * ApiInit::skin = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_MAKIDEBUG
-MakiDebuggerApi * ApiInit::debug = NULL;
-MakiDebugApiService *ApiInit::makidebugapisvc = NULL;
+MakiDebuggerApi * ApiInit::debug = nullptr;
+MakiDebugApiService *ApiInit::makidebugapisvc = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_MEDIACORE
-CoreApiService *ApiInit::coreapisvc = NULL;
+CoreApiService *ApiInit::coreapisvc = nullptr;
 #endif
 
 
 int ApiInit::initcount = 0;
 
-api_memmgr *memmgrApi = NULL;
+api_memmgr *memmgrApi = nullptr;

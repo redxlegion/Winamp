@@ -102,7 +102,7 @@ public:
   static const char *getServiceName() { return "Slider xui object"; }
   static const wchar_t *xuisvc_getXmlTag() { return L"Slider"; }
   virtual int testTag(const wchar_t *xmltag) { return !WCSICMP(xmltag, L"Slider"); }
-  virtual GuiObject *instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params=NULL);
+  virtual GuiObject *instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params=nullptr);
   virtual void destroy(GuiObject *g);
 };       
 

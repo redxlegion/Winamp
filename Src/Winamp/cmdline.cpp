@@ -7,6 +7,7 @@
 **/
 
 #include "main.h"
+#include <wchar.h>
 #include "resource.h"
 #include "strutil.h"
 #include "../nu/AutoChar.h"
@@ -961,7 +962,7 @@ void parseCmdLine(wchar_t *cmdline, HWND hwnd)
 		SendMessageW(hwnd, WM_COPYDATA, (WPARAM)NULL, (LPARAM)&cds);
 		return ;
 	}
-	lstrcpynW(buf, cmdline, MAX_PATH*4);
+	wcsncpy_s(buf, MAX_PATH*4, cmdline, _TRUNCATE);
 	p = buf;
 
 	wchar_t param[1024] = {0};
@@ -1001,7 +1002,7 @@ wchar_t *CheckFileBase(wchar_t *lpszCmdParam, HWND hwnd_other, int *exit, int mo
 { 
 	wchar_t buf[32] = {0};
 	*exit=0;
-	lstrcpynW(buf, extensionW(lpszCmdParam), 32);
+	wcsncpy_s(buf, 32, extensionW(lpszCmdParam), _TRUNCATE);
 	if (wcsstr(buf, L"\"")) wcsstr(buf, L"\"")[0] = 0;
 
 	// process .wsz/.wal file or .wlz (depending on the mode enabled)

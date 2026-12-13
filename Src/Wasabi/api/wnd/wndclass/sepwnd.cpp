@@ -7,18 +7,18 @@
 #include <api/wnd/PaintCanvas.h>
 
 SepWnd::SepWnd() {
-  bitmap = NULL;
+  bitmap = nullptr;
   orientation = SEP_UNKNOWN;
 }
 
 SepWnd::~SepWnd() {
-  if (bitmap) delete bitmap;
+  delete bitmap;
 }
 
 int SepWnd::onPaint(Canvas *canvas) {
 
   PaintBltCanvas paintcanvas;
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (!paintcanvas.beginPaintNC(this)) return 0;
     canvas = &paintcanvas;
   }
@@ -35,7 +35,7 @@ int SepWnd::onPaint(Canvas *canvas) {
       case SEP_UNKNOWN:
         return 1;
     }
-    ASSERT(bitmap != NULL);
+    ASSERT(bitmap != nullptr);
   }
   RECT r;
   getClientRect(&r);
@@ -58,6 +58,6 @@ int SepWnd::onInit() {
 
 void SepWnd::freeResources() {
   SEPWND_PARENT::freeResources();
-  if (bitmap) delete bitmap;
-  bitmap = NULL;
+  delete bitmap;
+  bitmap = nullptr;
 }

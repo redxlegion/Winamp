@@ -42,18 +42,18 @@ ScriptObjectController *GammagroupScriptController::getAncestorController() { re
 
 ScriptObject *GammagroupScriptController::instantiate() {
   SGammagroup *xd = new SGammagroup;
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   return xd->getScriptObject();
 }
 
 void GammagroupScriptController::destroy(ScriptObject *o) {
   SGammagroup *xd = static_cast<SGammagroup *>(o->vcpu_getInterface(gammagroupSoGuid));
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   delete xd;
 }
 
 void *GammagroupScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for now
+  return nullptr; // no encapsulation for now
 }
 
 void GammagroupScriptController::deencapsulate(void *o) {
@@ -76,7 +76,7 @@ void SGammagroup::__construct()
   getScriptObject()->vcpu_setInterface(gammagroupSoGuid, (void *)static_cast<SGammagroup *>(this));
   getScriptObject()->vcpu_setClassName(L"Gammagroup");
   getScriptObject()->vcpu_setController(gammagroupController);
-  this->grp = NULL;
+  this->grp = nullptr;
 }
 
 SGammagroup::SGammagroup()

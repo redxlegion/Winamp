@@ -9,8 +9,7 @@ START_DISPATCH;
   CB(EVENTCALLBACK,    eventCallback);
 END_DISPATCH;
 
-ScriptHookI::ScriptHookI() {
-}
+ScriptHookI::ScriptHookI() = default;
 
 ScriptHookI::~ScriptHookI() {
   WASABI_API_MAKI->maki_remDlfRef(this);
@@ -24,7 +23,7 @@ ScriptHookI::~ScriptHookI() {
 void ScriptHookI::addMonitorObject(ScriptObject *o, const GUID *hookedclass) {
   WASABI_API_MAKI->maki_addDlfClassRef(o->vcpu_getController(), this);
   ScriptObjectController *cont = o->vcpu_getController();
-  if (hookedclass == NULL) {
+  if (hookedclass == nullptr) {
     cont->addObjectHook(this, o);
   } else {
     while (cont) {
@@ -35,7 +34,7 @@ void ScriptHookI::addMonitorObject(ScriptObject *o, const GUID *hookedclass) {
       cont = cont->getAncestorController();
     }
   }
-  if (cont == NULL) // guid not found
+  if (cont == nullptr) // guid not found
     return;
   controllers.addItem(cont);
 }

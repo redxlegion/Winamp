@@ -34,18 +34,18 @@ ScriptObjectController *MapScriptController::getAncestorController() { return ro
 
 ScriptObject *MapScriptController::instantiate() {
   SMap *m = new SMap;
-  ASSERT(m != NULL);
+  ASSERT(m != nullptr);
   return m->getScriptObject();
 }
 
 void MapScriptController::destroy(ScriptObject *o) {
   SMap *m = static_cast<SMap *>(o->vcpu_getInterface(mapGuid));
-  ASSERT(m != NULL);
+  ASSERT(m != nullptr);
   delete m;
 }
 
 void *MapScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for maps for now
+  return nullptr; // no encapsulation for maps for now
 }
 
 void MapScriptController::deencapsulate(void *o) {
@@ -69,7 +69,7 @@ SMap::SMap() {
   getScriptObject()->vcpu_setInterface(mapGuid, (void *)static_cast<SMap *>(this));
   getScriptObject()->vcpu_setClassName(L"Map");
   getScriptObject()->vcpu_setController(mapController);
-  bmp = NULL;
+  bmp = nullptr;
   region_so = ObjectTable::instantiate(ObjectTable::getClassFromName(L"Region"));
   reg = static_cast<SRegion *>(region_so->vcpu_getInterface(regionGuid));
 }

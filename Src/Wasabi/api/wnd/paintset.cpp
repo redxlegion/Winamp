@@ -441,57 +441,57 @@ public:
 
 int paintset_present(int set)
 {
-	return paintset_renderPaintSet(set, NULL, NULL, 255, TRUE);
+	return paintset_renderPaintSet(set, nullptr, nullptr, 255, TRUE);
 }
 
 int paintset_renderPaintSet(int type, ifc_canvas *c, const RECT *r, int alpha, int checkonly)
 {
-	PaintSet *ret = NULL;
+	PaintSet *ret = nullptr;
 	switch (type)
 	{
 		case BUTTONUP:
 			ret = sets[BUTTONUP];
-			if (ret == NULL) ret = new PaintSetButtonUp();
+			if (ret == nullptr) ret = new PaintSetButtonUp();
 			sets[BUTTONUP] = ret;
 			break;
 		case BUTTONDOWN:
 			ret = sets[BUTTONDOWN];
-			if (ret == NULL) ret = new PaintSetButtonDown();
+			if (ret == nullptr) ret = new PaintSetButtonDown();
 			sets[BUTTONDOWN] = ret;
 			break;
 		case TRAY:
 			ret = sets[BUTTONDOWN];
-			if (ret == NULL) ret = new PaintSetButtonDown();
+			if (ret == nullptr) ret = new PaintSetButtonDown();
 			sets[BUTTONDOWN] = ret;
 			break;
 		case APPFRAME:
 			ret = sets[APPFRAME];
-			if (ret == NULL) ret = new PaintSetAppFrame();
+			if (ret == nullptr) ret = new PaintSetAppFrame();
 			sets[APPFRAME] = ret;
 			break;
 		case BUTTONDISABLED:
 			ret = sets[BUTTONDISABLED];
-			if (ret == NULL) ret = new PaintSetButtonDisabled();
+			if (ret == nullptr) ret = new PaintSetButtonDisabled();
 			sets[BUTTONDISABLED] = ret;
 			break;
 		case TITLESTREAK:
 			ret = sets[TITLESTREAK];
-			if (ret == NULL) ret = new PaintSetTitleStreak();
+			if (ret == nullptr) ret = new PaintSetTitleStreak();
 			sets[TITLESTREAK] = ret;
 			break;
 		case LABEL:
 			ret = sets[LABEL];
-			if (ret == NULL) ret = new PaintSetLabel();
+			if (ret == nullptr) ret = new PaintSetLabel();
 			sets[LABEL] = ret;
 			break;
 		case FOCUSRECT:
 			ret = sets[FOCUSRECT];
-			if (ret == NULL) ret = new PaintSetFocusRect();
+			if (ret == nullptr) ret = new PaintSetFocusRect();
 			sets[FOCUSRECT] = ret;
 			break;
 	}
 
-	if (ret != NULL)
+	if (ret != nullptr)
 	{
 		if (!checkonly) ret->render(c, r, alpha);
 		return TRUE;
@@ -597,7 +597,7 @@ void paintset_reset()
 	for (int i = 0; i < NUM_PAINTSETS; i++)
 	{
 		delete sets[i];
-		sets[i] = NULL;
+		sets[i] = nullptr;
 	}
 }
 

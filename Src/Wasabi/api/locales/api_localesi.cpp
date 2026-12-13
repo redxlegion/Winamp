@@ -6,7 +6,7 @@
 #include <api/locales/localesmgr.h>
 #include <api/wnd/keyboard.h>
 
-api_locales *localesApi = NULL;
+api_locales *localesApi = nullptr;
 
 api_localesI::api_localesI() {
 	LocalesManager::init();

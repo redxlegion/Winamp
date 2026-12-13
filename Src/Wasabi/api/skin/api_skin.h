@@ -30,12 +30,12 @@ class NOVTABLE api_skin : public Dispatchable
 {
   public:
     // skin colors
-    ARGB32 skin_getColorElement(const wchar_t *type, const wchar_t **color_group = NULL);
-    const ARGB32 *skin_getColorElementRef(const wchar_t *type, const wchar_t **color_group = NULL);
+    ARGB32 skin_getColorElement(const wchar_t *type, const wchar_t **color_group = nullptr);
+    const ARGB32 *skin_getColorElementRef(const wchar_t *type, const wchar_t **color_group = nullptr);
     const int *skin_getIterator();
 
     // possibly make a svc_skinloader
-    void skin_switchSkin(const wchar_t *skin_name, const wchar_t *skin_path=NULL);
+    void skin_switchSkin(const wchar_t *skin_name, const wchar_t *skin_path=nullptr);
     void skin_unloadSkin();
     int loadSkinFile(const wchar_t *xmlfile);
     int loadGroupDefData(const wchar_t *groupdef, SkinItem **lastgroupitem);
@@ -152,11 +152,11 @@ class NOVTABLE api_skin : public Dispatchable
 };
 
 inline ARGB32 api_skin::skin_getColorElement(const wchar_t *type, const wchar_t **color_group) {
-  return _call(API_SKIN_SKIN_GETCOLORELEMENT, (ARGB32)NULL, type, color_group);
+  return _call(API_SKIN_SKIN_GETCOLORELEMENT, (ARGB32)0, type, color_group);
 }
 
 inline const ARGB32 *api_skin::skin_getColorElementRef(const wchar_t *type, const wchar_t **color_group) {
-  return _call(API_SKIN_SKIN_GETCOLORELEMENTREF, (ARGB32 *)NULL, type, color_group);
+  return _call(API_SKIN_SKIN_GETCOLORELEMENTREF, (ARGB32 *)nullptr, type, color_group);
 }
 
 inline const int *api_skin::skin_getIterator() {
@@ -188,7 +188,7 @@ inline const wchar_t *api_skin::getDefaultSkinPath() {
 }
 
 inline ARGB32 *api_skin::imgldr_requestSkinBitmap(const wchar_t *file, int *has_alpha, int *x, int *y, int *subw, int *subh, int *w, int *h, int cached) {
-  return _call(API_SKIN_IMGLDR_REQUESTSKINBITMAP, (ARGB32 *)NULL, file, has_alpha, x, y, subw, subh, w, h, cached);
+  return _call(API_SKIN_IMGLDR_REQUESTSKINBITMAP, (ARGB32 *)nullptr, file, has_alpha, x, y, subw, subh, w, h, cached);
 }
 
 inline void api_skin::imgldr_releaseSkinBitmap(ARGB32 *bmpbits) {
@@ -196,7 +196,7 @@ inline void api_skin::imgldr_releaseSkinBitmap(ARGB32 *bmpbits) {
 }
 
 inline ARGB32 api_skin::filterSkinColor(ARGB32 color, const wchar_t *elementid, const wchar_t *groupname) {
-  return _call(API_SKIN_FILTERSKINCOLOR, (ARGB32)NULL, color, elementid, groupname);
+  return _call(API_SKIN_FILTERSKINCOLOR, (ARGB32)0, color, elementid, groupname);
 }
 
 inline void api_skin::reapplySkinFilters() {
@@ -220,11 +220,11 @@ inline const wchar_t *api_skin::colortheme_enumColorGroupName(const wchar_t *col
 }
 
 inline ColorThemeGroup *api_skin::colortheme_enumColorGroup(int colorset, int n) {
-  return _call(API_SKIN_COLORTHEME_ENUMCOLORGROUP, (ColorThemeGroup *)NULL, colorset, n);
+  return _call(API_SKIN_COLORTHEME_ENUMCOLORGROUP, (ColorThemeGroup *)nullptr, colorset, n);
 }
 
 inline ColorThemeGroup *api_skin::colortheme_getColorGroup(const wchar_t *colorset, const wchar_t *group) {
-  return _call(API_SKIN_COLORTHEME_GETCOLORGROUP, (ColorThemeGroup *)NULL, colorset, group);
+  return _call(API_SKIN_COLORTHEME_GETCOLORGROUP, (ColorThemeGroup *)nullptr, colorset, group);
 }
 
 inline void api_skin::colortheme_setColorSet(const wchar_t *colorset) 
@@ -263,7 +263,7 @@ inline void api_skin::unloadSkinPart(int skinpartid) {
 }
 
 inline ifc_window *api_skin::group_create(const wchar_t *groupid, int scripts_enabled) {
-  return _call(API_SKIN_GROUP_CREATE, (ifc_window *)NULL, groupid, scripts_enabled);
+  return _call(API_SKIN_GROUP_CREATE, (ifc_window *)nullptr, groupid, scripts_enabled);
 }
 
 inline int api_skin::group_exists(const wchar_t *groupid) {
@@ -272,13 +272,13 @@ inline int api_skin::group_exists(const wchar_t *groupid) {
 
 #ifdef WASABI_COMPILE_CONFIG
 inline ifc_window *api_skin::group_create_cfg(const wchar_t *groupid, CfgItem *cfgitem, const wchar_t *attributename, int scripts_enabled) {
-  return _call(API_SKIN_GROUP_CREATE_CFG, (ifc_window *)NULL, groupid, cfgitem, attributename, scripts_enabled);
+  return _call(API_SKIN_GROUP_CREATE_CFG, (ifc_window *)nullptr, groupid, cfgitem, attributename, scripts_enabled);
 }
 #endif // WASABI_COMPILE_CONFIG
 
 #ifdef WASABI_COMPILE_WNDMGR
 inline ifc_window *api_skin::group_create_layout(const wchar_t *groupid, int scripts_enabled) {
-  return _call(API_SKIN_GROUP_CREATE_LAYOUT, (ifc_window *)NULL, groupid, scripts_enabled);
+  return _call(API_SKIN_GROUP_CREATE_LAYOUT, (ifc_window *)nullptr, groupid, scripts_enabled);
 }
 #endif //WASABI_COMPILE_WNDMGR
 
@@ -291,7 +291,7 @@ inline int api_skin::parse(const wchar_t *str, const wchar_t *how) {
 }
 
 inline GuiObject *api_skin::xui_new(const wchar_t *classname) {
-  return _call(API_SKIN_XUI_NEW, (GuiObject *)NULL, classname);
+  return _call(API_SKIN_XUI_NEW, (GuiObject *)nullptr, classname);
 }
 
 inline void api_skin::xui_delete(GuiObject *o) {
@@ -300,7 +300,7 @@ inline void api_skin::xui_delete(GuiObject *o) {
 
 inline OSCURSOR api_skin::cursor_request(const wchar_t *id) 
 {
-  return _call(API_SKIN_CURSOR_REQUEST, (OSCURSOR)NULL, id);
+  return _call(API_SKIN_CURSOR_REQUEST, (OSCURSOR)nullptr, id);
 }
 
 inline int api_skin::getNumGroupDefs() {
@@ -308,15 +308,15 @@ inline int api_skin::getNumGroupDefs() {
 }
 
 inline SkinItem *api_skin::enumGroupDef(int n) {
-  return _call(API_SKIN_ENUMGROUP, (SkinItem *)NULL, n);
+  return _call(API_SKIN_ENUMGROUP, (SkinItem *)nullptr, n);
 }
 
 inline ifc_window *api_skin::group_createBySkinItem(SkinItem *item, int scripts_enabled) {
-  return _call(API_SKIN_GROUP_CREATEBYITEM, (ifc_window *)NULL, item, scripts_enabled);
+  return _call(API_SKIN_GROUP_CREATEBYITEM, (ifc_window *)nullptr, item, scripts_enabled);
 }
 
 inline SkinItem *api_skin::getGroupDefAncestor(SkinItem *item) {
-  return _call(API_SKIN_GETGROUPANCESTOR, (SkinItem *)NULL, item);
+  return _call(API_SKIN_GETGROUPANCESTOR, (SkinItem *)nullptr, item);
 }
 
 inline int api_skin::groupdef_getNumObjects(SkinItem *groupitem) {
@@ -324,7 +324,7 @@ inline int api_skin::groupdef_getNumObjects(SkinItem *groupitem) {
 }
 
 inline SkinItem *api_skin::groupdef_enumObject(SkinItem *item, int n) {
-  return _call(API_SKIN_GROUPDEF_ENUMOBJECT, (SkinItem *)NULL, item, n);
+  return _call(API_SKIN_GROUPDEF_ENUMOBJECT, (SkinItem *)nullptr, item, n);
 }
 
 inline int api_skin::loadGroupDefData(const wchar_t *groupdef, SkinItem **lastgroupitem) {
@@ -361,10 +361,10 @@ class api_skinI : public api_skin
     virtual ~api_skinI() {}
 
   public:
-    virtual ARGB32 skin_getColorElement(const wchar_t *type, const wchar_t **color_group = NULL)=0;
-    virtual const ARGB32 *skin_getColorElementRef(const wchar_t *type, const wchar_t **color_group = NULL)=0;
+    virtual ARGB32 skin_getColorElement(const wchar_t *type, const wchar_t **color_group = nullptr)=0;
+    virtual const ARGB32 *skin_getColorElementRef(const wchar_t *type, const wchar_t **color_group = nullptr)=0;
     virtual const int *skin_getIterator()=0;
-    virtual void skin_switchSkin(const wchar_t *skin_name, const wchar_t *skin_path=NULL)=0;
+    virtual void skin_switchSkin(const wchar_t *skin_name, const wchar_t *skin_path=nullptr)=0;
     virtual void skin_unloadSkin()=0;
     virtual const wchar_t *getSkinName()=0;
     virtual const wchar_t *getSkinPath()=0;

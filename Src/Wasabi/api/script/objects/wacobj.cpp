@@ -59,14 +59,14 @@ GUID WacScriptController::getClassGuid() {
 }
 
 ScriptObject *WacScriptController::instantiate() {
-  return NULL;
+  return nullptr;
 }
 
 void WacScriptController::destroy(ScriptObject *o) {
 }
 
 void *WacScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for wacobject yet
+  return nullptr; // no encapsulation for wacobject yet
 }
  
 void WacScriptController::deencapsulate(void *o ) {

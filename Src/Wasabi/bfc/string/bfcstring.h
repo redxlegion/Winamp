@@ -353,7 +353,7 @@ public:
 	*/
 	void purge();
 	void swap(String *); // swaps buffers with another string
-	void swap(String &); // swaps buffers with another string
+	void swap(String &) noexcept; // swaps buffers with another string
 	void own(char *); // take ownership of a buffer
   
   void AppendPath(const char *path);

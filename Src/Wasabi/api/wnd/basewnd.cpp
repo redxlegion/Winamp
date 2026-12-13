@@ -1,4 +1,5 @@
 #include <precomp.h>
+#include <cmath>
 
 #include <bfc/wasabi_std.h>
 #include <bfc/wasabi_std_wnd.h>
@@ -13,7 +14,9 @@
 #include <api/wnd/PaintCanvas.h>
 
 #ifdef _WIN32
+#ifdef _WIN32
 #include <shellapi.h>	// for HDROP
+#endif
 #endif
 #include <tataki/canvas/bltcanvas.h>
 
@@ -60,10 +63,16 @@ namespace Agave
 #define DEFERREDCB_FOCUSFIRST   0x202 // move to .h
 #define DC_KILLGHOST            0x204
 
-#ifdef _WIN32
 #define WM_DEFER_CALLBACK (WM_USER+0x333)
-#endif
-class DragSet : public PtrList<void>, public NamedW {};
+class DragSet : public NamedW
+{
+public:
+	void addItem(void *item) { items.addItem(item); }
+	void *enumItem(int i) { return items.enumItem(i); }
+	int getNumItems() const { return items.getNumItems(); }
+private:
+	PtrList<void> items;
+};
 
 //CUT? static void register_wndClass(HINSTANCE);
 
@@ -89,11 +98,11 @@ static UINT WINAMP_WM_DIRECT_MOUSE_WHEEL = WM_NULL;
 api_window *api_window::rootwndFromRootWnd(api_window *wnd, int level, POINT *point) {
 
   for (;;) {
-    if (wnd == NULL || level < 0) return NULL;
+    if (wnd == nullptr || level < 0) return nullptr;
     if (point) {
       RECT r;
       wnd->getWindowRect(&r);
-      if (!PtInRect(&r, *point)) return NULL; // PORT ME
+      if (!PtInRect(&r, *point)) return nullptr; // PORT ME
     }
     if (level == 0) return wnd;
     wnd = wnd->getRootWndParent();
@@ -102,6 +111,7 @@ api_window *api_window::rootwndFromRootWnd(api_window *wnd, int level, POINT *po
   // should never get here
 }*/
 
+#ifdef _WIN32
 static BOOL DisabledWindow_OnMouseClick(HWND hwnd)
 {
 	DWORD windowStyle = (DWORD)GetWindowLongPtrW(hwnd, GWL_STYLE);
@@ -112,12 +122,12 @@ static BOOL DisabledWindow_OnMouseClick(HWND hwnd)
 	HWND hPopup = GetWindow(hwnd, GW_ENABLEDPOPUP);
 
 	BOOL beepOk = (hPopup == hActive || hwnd == GetWindow(hActive, GW_OWNER));
-	if (!beepOk && NULL == hPopup)
+	if (!beepOk && nullptr == hPopup)
 	{
 		for (HWND hWalker = hwnd; ;)
 		{											
 			hWalker = GetWindow(hWalker, GW_OWNER);
-			if (NULL == hWalker || (0 != (WS_CHILD & GetWindowLongPtrW(hWalker, GWL_STYLE))))
+			if (nullptr == hWalker || (0 != (WS_CHILD & GetWindowLongPtrW(hWalker, GWL_STYLE))))
 				break;
 			if (hActive == GetWindow(hWalker, GW_ENABLEDPOPUP))
 			{
@@ -133,11 +143,11 @@ static BOOL DisabledWindow_OnMouseClick(HWND hwnd)
 		{ 0xe2e7f4a, 0x7c51, 0x478f, { 0x87, 0x74, 0xab, 0xbc, 0xf6, 0xd5, 0xa8, 0x57 } };
 
 		#define GetBoolConfig(__group, __itemName, __default)\
-			((NULL != (__group)) && NULL != (item = group->GetItem(__itemName)) ? item->GetBool() : (__default))
+			((nullptr != (__group)) && nullptr != (item = group->GetItem(__itemName)) ? item->GetBool() : (__default))
 
 		waServiceFactory *serviceFactory = WASABI_API_SVC->service_getServiceByGuid(Agave::AgaveConfigGUID);
-		Agave::api_config *config = (NULL != serviceFactory) ? (Agave::api_config *)serviceFactory->getInterface() : NULL;
-		Agave::ifc_configgroup *group = (NULL != config) ? config->GetGroup(accessibilityConfigGroupGUID) : NULL;
+		Agave::api_config *config = (nullptr != serviceFactory) ? (Agave::api_config *)serviceFactory->getInterface() : nullptr;
+		Agave::ifc_configgroup *group = (nullptr != config) ? config->GetGroup(accessibilityConfigGroupGUID) : nullptr;
 		Agave::ifc_configitem *item;
 				
 		if (GetBoolConfig(group, L"modalflash", true))
@@ -154,21 +164,21 @@ static BOOL DisabledWindow_OnMouseClick(HWND hwnd)
 		if (GetBoolConfig(group, L"modalbeep", false))
 			MessageBeep(MB_OK);
 
-		if (NULL != config)
+		if (nullptr != config)
 			serviceFactory->releaseInterface(config);
 	}
 	else
 	{		
-		for (HWND hWalker = hwnd; NULL == hPopup;)
+		for (HWND hWalker = hwnd; nullptr == hPopup;)
 		{											
 			hWalker = GetWindow(hWalker, GW_OWNER);
-			if (NULL == hWalker || (0 != (WS_CHILD & GetWindowLongPtrW(hWalker, GWL_STYLE))))
+			if (nullptr == hWalker || (0 != (WS_CHILD & GetWindowLongPtrW(hWalker, GWL_STYLE))))
 				break;
 			hPopup = GetWindow(hWalker, GW_ENABLEDPOPUP);
 		}
 
 		SetWindowPos(hwnd, HWND_TOP, 0, 0, 0, 0, SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOMOVE);
-		if (NULL != hPopup && hPopup != hwnd)
+		if (nullptr != hPopup && hPopup != hwnd)
 		{
 			BringWindowToTop(hPopup);
 			SetActiveWindow(hPopup);
@@ -177,13 +187,15 @@ static BOOL DisabledWindow_OnMouseClick(HWND hwnd)
 
 	return TRUE;
 }
+#endif // _WIN32
+
 int WndWatcher::viewer_onItemDeleted(ifc_dependent *item)
 {
 	if (item == dep)
 	{
-		dep = NULL;
+		dep = nullptr;
 		watcher->wndwatcher_onDeleteWindow(watched);
-		watched = NULL;
+		watched = nullptr;
 	}
 	return 1;
 }
@@ -192,33 +204,33 @@ BaseWnd::BaseWnd()
 {
 	uiwaslocked = 0;
 	m_takenOver = 0;
-	rootfocus = NULL;
+	rootfocus = nullptr;
 	rootfocuswatcher.setWatcher(this);
 	alwaysontop = 0;
-	customdefaultcursor = NULL;
+	customdefaultcursor = nullptr;
 	preventcancelcapture = 0;
 	ratiolinked = 1;
 	deleting = 0;
-	hinstance = NULL;
-	hwnd = NULL;
-	parentWnd = NULL;
+	hinstance = nullptr;
+	hwnd = nullptr;
+	parentWnd = nullptr;
 	dragging = 0;
-	prevtarg = NULL;
+	prevtarg = nullptr;
 	inputCaptured = 0;
-	btexture = NULL;
+	btexture = nullptr;
 	postoninit = 0;
 	inited = 0;
 	skipnextfocus = 0;
 	ncb = FALSE;
-	accessible = NULL;
+	accessible = nullptr;
 
-	tooltip = NULL;
+	tooltip = nullptr;
 	tip_done = FALSE;
 	tipshowtimer = FALSE;
 	tipawaytimer = FALSE;
 	tipdestroytimer = FALSE;
 	start_hidden = 0;
-	notifyWindow = NULL;
+	notifyWindow = nullptr;
 	lastClick[0] = 0;
 	lastClick[1] = 0;
 	lastClickP[0].x = 0;
@@ -227,11 +239,11 @@ BaseWnd::BaseWnd()
 	lastClickP[1].y = 0;
 	destroying = FALSE;
 
-	curVirtualChildCaptured = NULL;
-	curVirtualChildFocus = NULL;
+	curVirtualChildCaptured = nullptr;
+	curVirtualChildFocus = nullptr;
 
-	virtualCanvas = NULL; virtualCanvasH = virtualCanvasW = 0;
-	deferedInvalidRgn = NULL;
+	virtualCanvas = nullptr; virtualCanvasH = virtualCanvasW = 0;
+	deferedInvalidRgn = nullptr;
 
 	hasfocus = 0;
 	focus_on_click = 1;
@@ -244,7 +256,7 @@ BaseWnd::BaseWnd()
 	activealpha = 255;
 	inactivealpha = 255;
 	w2k_alpha = 0; //FUCKO
-	scalecanvas = NULL;
+	scalecanvas = nullptr;
 	clickthrough = 0;
 
 	mustquit = 0;
@@ -253,18 +265,18 @@ BaseWnd::BaseWnd()
 	cloaked = 0;
 	disable_tooltip_til_recapture = 0;
 
-	subtractorrgn = NULL;
-	composedrgn = NULL;
+	subtractorrgn = nullptr;
+	composedrgn = nullptr;
 	wndregioninvalid = 1;
 	regionop = REGIONOP_NONE;
 	rectrgn = 1;
 	need_flush_cascaderepaint = 0;
-	deferedCascadeRepaintRgn = NULL;
+	deferedCascadeRepaintRgn = nullptr;
 	this_visible = 0;
 	this_enabled = 1;
 	renderbasetexture = 0;
-	oldCapture = NULL;
-	my_guiobject = NULL;
+	oldCapture = nullptr;
+	my_guiobject = nullptr;
 	want_autoresize_after_init = 0;
 	resizecount = 0;
 	suggested_w = 320;
@@ -279,7 +291,7 @@ BaseWnd::BaseWnd()
 	minimized = 0;
 	inonresize = 0;
 #ifndef WA3COMPATIBILITY
-	m_target = NULL;
+	m_target = nullptr;
 #endif
 
 	nodoubleclick = noleftclick = norightclick = nomousemove = nocontextmnu = 0;
@@ -288,7 +300,7 @@ BaseWnd::BaseWnd()
 	MEMSET(&restore_rect, 0, sizeof(RECT));
 	ghostbust = 0;
 
-	lastActiveWnd = NULL;
+	lastActiveWnd = nullptr;
 }
 
 BaseWnd::~BaseWnd()
@@ -297,23 +309,23 @@ BaseWnd::~BaseWnd()
 	childtabs.deleteAll();
 	if (WASABI_API_WND && WASABI_API_WND->getModalWnd() == this) WASABI_API_WND->popModalWnd(this);
 	destroying = TRUE;
-	curVirtualChildFocus = NULL;
+	curVirtualChildFocus = nullptr;
 #ifdef _WIN32
 	if (inputCaptured && GetCapture() == getOsWindowHandle()) ReleaseCapture();
 #else
-#warning port me
+	/* the capture of the mouse is a thing of the client of windows */
 #endif
 
 	for (int i = 0;i < ghosthwnd.getNumItems();i++)
 		Wasabi::Std::Wnd::destroyWnd(ghosthwnd.enumItem(i));
 
-	if (hwnd != NULL && !m_takenOver)
+	if (hwnd != nullptr && !m_takenOver)
 	{
 #ifdef URLDROPS
 		if (acceptExternalDrops()) Wasabi::Std::Wnd::revokeDragNDrop(hwnd /*, &m_target*/);
 #else
 #ifndef WA3COMPATIBILITY
-		if (m_target != NULL)
+		if (m_target != nullptr)
 		{
 			Wasabi::Std::Wnd::revokeDragNDrop(hwnd);
 		}
@@ -328,9 +340,9 @@ BaseWnd::~BaseWnd()
 	}
 
 	deleteFrameBuffer(virtualCanvas);
-	virtualCanvas = NULL;
+	virtualCanvas = nullptr;
 	delete scalecanvas;
-	scalecanvas = NULL;
+	scalecanvas = nullptr;
 
 	resetDragSet();
 
@@ -339,7 +351,10 @@ BaseWnd::~BaseWnd()
 		killTimer(TIP_DESTROYTIMER_ID);
 	if (tipshowtimer)
 	{
-		// TODO: on the mac, use CreateMouseTrackingRegion
+		// The tip of the mac is drawn by the player, which follows the
+		// events of the mouse, so there is no hover of the system here.
+#ifdef _WIN32
+		#ifdef _WIN32
 		TRACKMOUSEEVENT tracker;
 		tracker.cbSize=sizeof(tracker);
 		tracker.dwFlags = TME_HOVER|TME_CANCEL;
@@ -347,6 +362,8 @@ BaseWnd::~BaseWnd()
 		tracker.dwHoverTime = TIP_TIMER_THRESHOLD;
 
 		TrackMouseEvent(&tracker);
+		#endif
+#endif
 
 	}
 	if (tipawaytimer)
@@ -359,33 +376,32 @@ BaseWnd::~BaseWnd()
 	if (uiwaslocked)
 		killTimer(BUFFEREDMSG_TIMER_ID);
 
-	if (deferedInvalidRgn)
-		delete deferedInvalidRgn;
+	delete deferedInvalidRgn;
 
 	delete composedrgn;
 	delete subtractorrgn;
 	delete deferedCascadeRepaintRgn;
 
-	if (parentWnd != NULL)
+	if (parentWnd != nullptr)
 		parentWnd->unregisterRootWndChild(this);
 
 	if (!m_takenOver && WASABI_API_WND) WASABI_API_WND->unregisterRootWnd(this);
-	hwnd = NULL;
+	hwnd = nullptr;
 }
 
 int BaseWnd::init(ifc_window *parWnd, int nochild)
 {
-	if (parWnd == NULL)
+	if (parWnd == nullptr)
 		return 0;
 
 	OSWINDOWHANDLE phwnd = parWnd->getOsWindowHandle();
-	ASSERT(phwnd != NULL);
+	ASSERT(phwnd != nullptr);
 
 	parentWnd = parWnd;	// set default parent wnd
 	int ret = init(parWnd->getOsModuleHandle(), phwnd, nochild);
 
 	if (!ret)
-		parentWnd = NULL;	// abort
+		parentWnd = nullptr;	// abort
 
 	return ret;
 }
@@ -395,17 +411,17 @@ int BaseWnd::init(OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int nochil
 	RECT r;
 	int w, h;
 
-	ASSERTPR(getOsWindowHandle() == NULL, "don't you double init you gaybag");
+	ASSERTPR(getOsWindowHandle() == nullptr, "don't you double init you gaybag");
 
 	hinstance = moduleHandle;
 
 #ifdef _WIN32
-	ASSERT(hinstance != NULL);
+	ASSERT(hinstance != nullptr);
 #endif
 
 	//CUT  register_wndClass(hinstance);
 
-	if (parent != NULL)
+	if (parent != nullptr)
 	{
 		Wasabi::Std::Wnd::getClientRect(parent, &r);
 	}
@@ -428,14 +444,13 @@ int BaseWnd::init(OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int nochil
 	//CUThwnd = createWindow(r.left, r.top, w, h, nochild, parent, hinstance);
 	hwnd = Wasabi::Std::Wnd::createWnd(&r, nochild, acceptExternalDrops(), parent, hinstance, static_cast<ifc_window*>(this));
 #ifdef __APPLE__
-#warning remove me
 	Wasabi::Std::Wnd::showWnd(hwnd);
 #endif
 
 	if (popact) WASABI_API_WND->appdeactivation_pop_disallow(this);
 
-	//ASSERT(hwnd != NULL); // lets fail nicely, this could happen for some win32 reason, we don't want to fail the whole app for it, so lets just fail the wnd
-	if (hwnd == NULL) return 0;
+	//ASSERT(hwnd != nullptr); // lets fail nicely, this could happen for some win32 reason, we don't want to fail the whole app for it, so lets just fail the wnd
+	if (hwnd == nullptr) return 0;
 
 	if (wantActivation()) bringToFront();
 
@@ -447,9 +462,9 @@ int BaseWnd::init(OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int nochil
 	if (acceptExternalDrops()) RegisterDragDrop(hwnd, &m_target);
 #else
 #ifndef WA3COMPATIBILITY
-	if (!m_target && WASABI_API_WND != NULL)
+	if (!m_target && WASABI_API_WND != nullptr)
 		m_target = WASABI_API_WND->getDefaultDropTarget();
-	if (m_target != NULL)
+	if (m_target != nullptr)
 	{
 		RegisterDragDrop(hwnd, (IDropTarget *)m_target);
 	}
@@ -473,18 +488,18 @@ void BaseWnd::setDropTarget(void *dt)
 {
 #ifdef _WIN32
 	if (isVirtual()) return ;
-	if (isInited() && m_target != NULL)
+	if (isInited() && m_target != nullptr)
 	{
 		Wasabi::Std::Wnd::revokeDragNDrop(getOsWindowHandle());
-		m_target = NULL;
+		m_target = nullptr;
 	}
 	m_target = dt;
-	if (m_target != NULL && isInited())
+	if (m_target != nullptr && isInited())
 	{
 		RegisterDragDrop(gethWnd(), (IDropTarget *)m_target);
 	}
 #else
-#warning port me
+	/* the capture of the mouse is a thing of the client of windows */
 #endif
 }
 
@@ -498,7 +513,7 @@ int BaseWnd::onInit()
 {
 
 	const wchar_t *s = getName();
-	if (s != NULL)
+	if (s != nullptr)
 		setOSWndName(s);
 
 	inited = 1;
@@ -506,7 +521,7 @@ int BaseWnd::onInit()
 	if (getParent())
 		getParent()->registerRootWndChild(this);
 
-	if (WASABI_API_WND != NULL)
+	if (WASABI_API_WND != nullptr)
 		WASABI_API_WND->registerRootWnd(this);
 
 #ifdef _WIN32
@@ -534,7 +549,7 @@ int BaseWnd::onPostOnInit()
 	if (isVisible()) onSetVisible(1);
 	if (getTabOrder() == -1) setAutoTabOrder();
 	ifc_window *dp = getDesktopParent();
-	if ((dp == NULL || dp == this) && WASABI_API_TIMER != NULL)
+	if ((dp == nullptr || dp == this) && WASABI_API_TIMER != nullptr)
 		postDeferredCallback(DEFERREDCB_FOCUSFIRST, 0, 500);
 	return 0;
 }
@@ -544,17 +559,6 @@ void BaseWnd::setLayeredWindow(int i)
 	if (!Wasabi::Std::Wnd::isValidWnd(getOsWindowHandle())) return ;
 	if (!isInited()) return ;
 	Wasabi::Std::Wnd::setLayeredWnd(getOsWindowHandle(), i);
-#if 0//CUT
-	if (i)
-	{
-		SetWindowLong(getOsWindowHandle(), GWL_EXSTYLE, GetWindowLong(getOsWindowHandle(), GWL_EXSTYLE) & ~WS_EX_LAYERED);
-		SetWindowLong(getOsWindowHandle(), GWL_EXSTYLE, GetWindowLong(getOsWindowHandle(), GWL_EXSTYLE) | WS_EX_LAYERED);
-	}
-	else
-	{
-		SetWindowLong(getOsWindowHandle(), GWL_EXSTYLE, GetWindowLong(getOsWindowHandle(), GWL_EXSTYLE) & ~WS_EX_LAYERED);
-	}
-#endif
 	setTransparency(-1);
 }
 
@@ -629,6 +633,7 @@ void BaseWnd::timerCallback(int id)
 	case TIP_AWAY_ID:
 		onTipMouseMove();
 		break;
+	default: break;
 	}
 }
 
@@ -704,7 +709,7 @@ void BaseWnd::resize(int x, int y, int w, int h, int wantcb)
 	}
 
 	RECT oldsize, newsize = Wasabi::Std::makeRect(x, y, w, h);
-	if (hwnd != NULL)
+	if (hwnd != nullptr)
 		BaseWnd::getNonClientRect(&oldsize);
 	else
 		oldsize = newsize;
@@ -714,7 +719,7 @@ void BaseWnd::resize(int x, int y, int w, int h, int wantcb)
 	if (handleRatio() && renderRatioActive())
 	{
 		multRatio(&w, &h);
-		if (getParent() != NULL)
+		if (getParent() != nullptr)
 		{
 			multRatio(&x, &y);
 		}
@@ -733,7 +738,7 @@ void BaseWnd::resize(int x, int y, int w, int h, int wantcb)
 		}
 	}
 
-	if (getOsWindowHandle() != NULL)
+	if (getOsWindowHandle() != nullptr)
 	{
 
 		RECT oldsizescaled;
@@ -741,7 +746,7 @@ void BaseWnd::resize(int x, int y, int w, int h, int wantcb)
 		RECT newsizescaled = {x, y, x + w, y + h};
 		if (MEMCMP(&newsizescaled, &oldsizescaled, sizeof(RECT)))
 		{
-			//CUT      SetWindowPos(getOsWindowHandle(), NULL, x, y, w, h,
+			//CUT      SetWindowPos(getOsWindowHandle(), nullptr, x, y, w, h,
 			//CUT      SWP_NOZORDER |
 			//CUT      SWP_NOACTIVATE |
 			//CUT      (!wantRedrawOnResize() ? SWP_NOCOPYBITS: 0) |
@@ -749,7 +754,7 @@ void BaseWnd::resize(int x, int y, int w, int h, int wantcb)
 			//CUT      ( nomove ? SWP_NOMOVE : 0) |
 			//CUT      ( noresize ? SWP_NOSIZE : 0) |
 			//CUT      0);
-			Wasabi::Std::Wnd::setWndPos( getOsWindowHandle(), NULL, x, y, w, h, TRUE, TRUE, !wantRedrawOnResize() || ncb, nomove, noresize );
+			Wasabi::Std::Wnd::setWndPos( getOsWindowHandle(), nullptr, x, y, w, h, TRUE, TRUE, !wantRedrawOnResize() || ncb, nomove, noresize );
 		}
 		//else
 		//{
@@ -763,7 +768,7 @@ void BaseWnd::resize(int x, int y, int w, int h, int wantcb)
 		else
 		{
 			RECT r;
-			if (hwnd != NULL)
+			if (hwnd != nullptr)
 			{
 				if (newsize.left == oldsize.left && newsize.top == oldsize.top)
 				{
@@ -787,15 +792,12 @@ void BaseWnd::resize(int x, int y, int w, int h, int wantcb)
 					}
 					else if (newsize.bottom > oldsize.bottom)
 					{
-						if (newsize.bottom > oldsize.bottom)
-						{
-							// growing in height
-							r.left = oldsize.left;
-							r.right = newsize.right;
-							r.top = oldsize.bottom;
-							r.bottom = newsize.bottom;
-							invalidateRect(&r);
-						}
+						// growing in height
+						r.left = oldsize.left;
+						r.right = newsize.right;
+						r.top = oldsize.bottom;
+						r.bottom = newsize.bottom;
+						invalidateRect(&r);
 					}
 				}
 			}
@@ -845,8 +847,11 @@ int BaseWnd::onResize()
 
 void BaseWnd::resizeToClient(BaseWnd *wnd)
 {
-	if (wnd != NULL)
-		wnd->resize(&clientRect());
+	if (wnd != nullptr)
+	{
+		RECT r = clientRect();
+		wnd->resize(&r);
+	}
 }
 
 int BaseWnd::onPostedMove()
@@ -871,11 +876,11 @@ void BaseWnd::move(int x, int y)
 	//DebugStringW( L"BaseWnd::move( x = %d, y = %d )\n", x, y );
 
 	setRSize(x, y, rwidth, rheight);
-	Wasabi::Std::Wnd::setWndPos( getOsWindowHandle(), NULL, x, y, 0, 0, TRUE, TRUE, ncb, FALSE, TRUE );
+	Wasabi::Std::Wnd::setWndPos( getOsWindowHandle(), nullptr, x, y, 0, 0, TRUE, TRUE, ncb, FALSE, TRUE );
 	//CUT  if (!ncb)
-	//CUT    SetWindowPos(getOsWindowHandle(), NULL, x, y, 0, 0, SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE|SWP_DEFERERASE);
+	//CUT    SetWindowPos(getOsWindowHandle(), nullptr, x, y, 0, 0, SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE|SWP_DEFERERASE);
 	//CUT  else
-	//CUT    SetWindowPos(getOsWindowHandle(), NULL, x, y, 0, 0, SWP_NOSIZE|SWP_NOZORDER|SWP_NOCOPYBITS|SWP_NOACTIVATE|SWP_DEFERERASE);
+	//CUT    SetWindowPos(getOsWindowHandle(), nullptr, x, y, 0, 0, SWP_NOSIZE|SWP_NOZORDER|SWP_NOCOPYBITS|SWP_NOACTIVATE|SWP_DEFERERASE);
 }
 
 #ifdef EXPERIMENTAL_INDEPENDENT_AOT
@@ -885,7 +890,7 @@ BOOL CALLBACK EnumOwnedTopMostWindows(HWND hwnd, LPARAM lParam)
 	if (hwnd != st->hthis && GetWindow(hwnd, GW_OWNER) == st->owner)
 	{
 		ifc_window *w = (ifc_window*)GetWindowLong(hwnd, GWL_USERDATA);
-		if (w != NULL && w->getAlwaysOnTop())
+		if (w != nullptr && w->getAlwaysOnTop())
 			st->hlist->addItem(w);
 	}
 	return TRUE;
@@ -896,7 +901,7 @@ void BaseWnd::saveTopMosts()
 	HWND owner = GetWindow(getOsWindowHandle(), GW_OWNER);
 	enumownedstruct st;
 	ontoplist.removeAll();
-	if (owner != NULL)
+	if (owner != nullptr)
 	{
 		st.owner = owner;
 		st.hlist = &ontoplist;
@@ -908,7 +913,7 @@ void BaseWnd::saveTopMosts()
 void BaseWnd::restoreTopMosts()
 {
 	HWND owner = GetWindow(getOsWindowHandle(), GW_OWNER);
-	if (owner != NULL)
+	if (owner != nullptr)
 	{
 		for (int i = 0;i < ontoplist.getNumItems();i++)
 		{
@@ -1003,10 +1008,10 @@ void BaseWnd::onSetVisible(int show)
 	    }
 	  }*/
 	if (!isVirtual())
-		if (hwnd != NULL)
+		if (hwnd != nullptr)
 			if (!cloaked)
 			{
-				//CUT //      SetWindowPos(getOsWindowHandle(),NULL,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE|SWP_NOZORDER|SWP_SHOWWINDOW);
+				//CUT //      SetWindowPos(getOsWindowHandle(),nullptr,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE|SWP_NOZORDER|SWP_SHOWWINDOW);
 				//CUT        ShowWindow(getOsWindowHandle(), show ? SW_SHOWNA : SW_HIDE);
 				if (show)
 					Wasabi::Std::Wnd::showWnd(getOsWindowHandle(), TRUE);
@@ -1030,7 +1035,7 @@ void BaseWnd::onSetVisible(int show)
 	/*#ifdef WIN32 // os-specific non virtual child wnd support
 	  if (!isVirtual()) {
 	    HWND w = GetWindow(getOsWindowHandle(), GW_CHILD);
-	    while (w != NULL) {
+	    while (w != nullptr) {
 	      api_window *rootwnd = (api_window*)GetWindowLong(w, GWL_USERDATA);
 	      if (rootwnd && rootwnd != this)
 	        if (rootwnd->isInited())
@@ -1045,7 +1050,7 @@ void BaseWnd::onSetVisible(int show)
 		{
 			deferedInvalidate();
 			delete virtualCanvas;
-			virtualCanvas = NULL;
+			virtualCanvas = nullptr;
 		}
 	}
 	invalidateWindowRegion();
@@ -1071,10 +1076,12 @@ int BaseWnd::isEnabled(int within)
 	if (within) return this_enabled; // whatever, local
 
 	if (isVirtual()) // virtual, global
+	{
 		if (getParent())
 			return getParent()->isEnabled();
 		else
 			return 0;
+	}
 
 	// non virtual, global
 	//CUT  if (GetWindowLong(getOsWindowHandle(), GWL_STYLE) & WS_POPUP) return this_enabled;
@@ -1089,7 +1096,7 @@ int BaseWnd::onEnable(int en)
 {
 	if (!isVirtual())
 	{
-		if (hwnd != NULL)
+		if (hwnd != nullptr)
 			//CUT      EnableWindow(getOsWindowHandle(), en);
 			Wasabi::Std::Wnd::setEnabled(getOsWindowHandle(), en);
 		foreach(rootwndchildren)
@@ -1103,10 +1110,10 @@ int BaseWnd::onEnable(int en)
 
 void BaseWnd::setFocus()
 {
-	if (curVirtualChildFocus != NULL)
+	if (curVirtualChildFocus != nullptr)
 	{
 		curVirtualChildFocus->onKillFocus();
-		curVirtualChildFocus = NULL;
+		curVirtualChildFocus = nullptr;
 	}
 	onSetRootFocus(this);
 	//CUT  SetFocus(getOsWindowHandle());
@@ -1185,8 +1192,8 @@ void BaseWnd::invalidate()
 void BaseWnd::invalidateFrom(ifc_window *who)
 {
 	if (hasVirtualChildren()) deferedInvalidate();
-	//CUT  if (hwnd != NULL && isVisible(1)) InvalidateRect(getOsWindowHandle(), NULL, FALSE);
-	if (hwnd != NULL && isVisible(1))
+	//CUT  if (hwnd != nullptr && isVisible(1)) InvalidateRect(getOsWindowHandle(), nullptr, FALSE);
+	if (hwnd != nullptr && isVisible(1))
 		Wasabi::Std::Wnd::invalidateRect(getOsWindowHandle());
 }
 
@@ -1210,9 +1217,9 @@ void BaseWnd::invalidateRect(RECT *r)
 void BaseWnd::invalidateRgnFrom(api_region *r, ifc_window *who)
 {
 	if (parentWnd) parentWnd->onChildInvalidate(r, who);
-	PaintCallbackInfoI pc(NULL, r);
+	PaintCallbackInfoI pc(nullptr, r);
 	dependent_sendEvent(BaseWnd::depend_getClassGuid(), Event_ONINVALIDATE, 0, &pc);
-	if (hwnd != NULL && isVisible(1))
+	if (hwnd != nullptr && isVisible(1))
 	{
 		if (hasVirtualChildren())
 		{
@@ -1239,7 +1246,7 @@ void BaseWnd::invalidateRgnFrom(api_region *r, ifc_window *who)
 
 void BaseWnd::physicalInvalidateRgn(api_region *r)
 {
-	if (hwnd != NULL && isVisible(1))
+	if (hwnd != nullptr && isVisible(1))
 	{
 		if (renderRatioActive())
 		{
@@ -1257,14 +1264,14 @@ void BaseWnd::physicalInvalidateRgn(api_region *r)
 
 void BaseWnd::validate()
 {
-	//CUT  if (hwnd != NULL) ValidateRect(getOsWindowHandle(), NULL);
-	if (hwnd != NULL)
+	//CUT  if (hwnd != nullptr) ValidateRect(getOsWindowHandle(), nullptr);
+	if (hwnd != nullptr)
 		Wasabi::Std::Wnd::validateRect(getOsWindowHandle());
 }
 
 void BaseWnd::validateRect(RECT *r)
 {
-	if (hwnd != NULL)
+	if (hwnd != nullptr)
 	{
 		if (renderRatioActive())
 		{
@@ -1281,7 +1288,7 @@ void BaseWnd::validateRect(RECT *r)
 
 void BaseWnd::validateRgn(api_region *reg)
 {
-	if (hwnd != NULL)
+	if (hwnd != nullptr)
 	{
 		if (renderRatioActive())
 		{
@@ -1307,8 +1314,8 @@ void BaseWnd::repaint()
 		  }
 		  delete h;
 		}*/
-	//CUTif (hwnd != NULL) UpdateWindow(getOsWindowHandle());
-	if (hwnd != NULL)
+	//CUTif (hwnd != nullptr) UpdateWindow(getOsWindowHandle());
+	if (hwnd != nullptr)
 		Wasabi::Std::Wnd::update(getOsWindowHandle());
 }
 
@@ -1318,15 +1325,14 @@ void BaseWnd::getClientRect(RECT *rect)
 	  rect->right = rx + rwidth;
 	  rect->top = ry;
 	  rect->bottom = ry + rheight;*/
-	//ASSERT(hwnd != NULL);
+	//ASSERT(hwnd != nullptr);
 	if (!Wasabi::Std::Wnd::isValidWnd(hwnd))
 	{
 		MEMSET(rect, 0, sizeof(RECT));
 		return ;
 	}
 
-	GetClientRect(getOsWindowHandle(), rect);
-	////Wasabi::Std::Wnd::getClientRect(getOsWindowHandle(), rect);
+	Wasabi::Std::Wnd::getClientRect(getOsWindowHandle(), rect);
 	rect->right = rect->left + rwidth;
 	rect->bottom = rect->top + rheight;
 }
@@ -1340,7 +1346,7 @@ RECT BaseWnd::clientRect()
 
 void BaseWnd::getNonClientRect(RECT *rect)
 {
-	//  ASSERT(hwnd != NULL);
+	//  ASSERT(hwnd != nullptr);
 	if (!hwnd)
 		getClientRect(rect);
 	else
@@ -1368,7 +1374,7 @@ RECT BaseWnd::nonClientRect()
 void BaseWnd::getWindowRect(RECT *rect)
 {
 	//CUT#ifdef WIN32
-	//CUT  ASSERT(hwnd != NULL);
+	//CUT  ASSERT(hwnd != nullptr);
 	//CUT  GetWindowRect(getOsWindowHandle(), rect);
 	//CUT#else
 	//CUT#error port me
@@ -1387,7 +1393,7 @@ void *BaseWnd::dependent_getInterface(const GUID *classguid)
 {
 	HANDLEGETINTERFACE(ifc_window);
 	//CUT  HANDLEGETINTERFACE(api_window);
-	return NULL;
+	return nullptr;
 }
 
 RECT BaseWnd::windowRect()
@@ -1414,13 +1420,13 @@ void BaseWnd::clientToScreen(int *x, int *y)
 
 void BaseWnd::clientToScreen(RECT *r)
 {
-	clientToScreen((int*)&r->left, (int*)&r->top);
-	clientToScreen((int*)&r->right, (int*)&r->bottom);
+	clientToScreen(&r->left, &r->top);
+	clientToScreen(&r->right, &r->bottom);
 }
 
 void BaseWnd::clientToScreen(POINT *p)
 {
-	clientToScreen((int *)&p->x, (int *)&p->y);
+	clientToScreen(&p->x, &p->y);
 }
 
 void BaseWnd::screenToClient(int *x, int *y)
@@ -1441,19 +1447,19 @@ void BaseWnd::screenToClient(int *x, int *y)
 
 void BaseWnd::screenToClient(RECT *r)
 {
-	screenToClient((int*)&r->left, (int*)&r->top);
-	screenToClient((int*)&r->right, (int*)&r->bottom);
+	screenToClient(&r->left, &r->top);
+	screenToClient(&r->right, &r->bottom);
 }
 
 void BaseWnd::screenToClient(POINT *p)
 {
-	screenToClient((int *)&p->x, (int *)&p->y);
+	screenToClient(&p->x, &p->y);
 }
 
 void BaseWnd::setParent(ifc_window *newparent)
 {
-	ASSERTPR(newparent != NULL, "quit being a weeny");
-	ASSERTPR(parentWnd == NULL || newparent == parentWnd, "can't reset parent");
+	ASSERTPR(newparent != nullptr, "quit being a weeny");
+	ASSERTPR(parentWnd == nullptr || newparent == parentWnd, "can't reset parent");
 	parentWnd = newparent;
 	if (isInited())
 	{
@@ -1484,11 +1490,11 @@ int BaseWnd::reparent(ifc_window *newparent)
 			{
 				SetWindowLong(getOsWindowHandle() , GWL_STYLE, GetWindowLong(getOsWindowHandle(), GWL_STYLE) & ~WS_CHILD);
 				SetWindowLong(getOsWindowHandle() , GWL_STYLE, GetWindowLong(getOsWindowHandle(), GWL_STYLE) | WS_POPUP);
-				::SetParent(getOsWindowHandle(), NULL);
+				::SetParent(getOsWindowHandle(), nullptr);
 			}
 			else
 			{
-				::SetParent(getOsWindowHandle(), newparent ? newparent->getOsWindowHandle() : NULL);
+				::SetParent(getOsWindowHandle(), newparent ? newparent->getOsWindowHandle() : nullptr);
 			}
 		}
 	}
@@ -1500,7 +1506,7 @@ int BaseWnd::reparent(ifc_window *newparent)
 	WASABI_ON_REPARENT(getOsWindowHandle());
 #endif
 #else
-#warning port me
+	/* the capture of the mouse is a thing of the client of windows */
 #endif
 	return 1;
 }
@@ -1522,7 +1528,7 @@ ifc_window *BaseWnd::getDesktopParent()
 	// NONPORTABLE
 	HWND w = getOsWindowHandle();
 	HWND last = w;
-	if (!w) return NULL;
+	if (!w) return nullptr;
 	HWND p = w;
 	wchar_t cn[256] = {0};
 	while (p && !(GetWindowLong(p, GWL_STYLE) & WS_POPUP))
@@ -1537,21 +1543,21 @@ ifc_window *BaseWnd::getDesktopParent()
 		GetClassNameW(p, cn, 255); cn[255] = 0;
 		if (!wcscmp(cn, BASEWNDCLASSNAME))
 			return (ifc_window*)GetWindowLongPtrW(p, GWLP_USERDATA);
-		else if (last != NULL)
+		else if (last != nullptr)
 			return (ifc_window*)GetWindowLongPtrW(last, GWLP_USERDATA);
 	}
 #else
-#warning port me
+	/* the capture of the mouse is a thing of the client of windows */
 #endif
-	return NULL;
+	return nullptr;
 }
 
 int BaseWnd::notifyParent(int msg, int param1, int param2)
 {
 	ifc_window *notifywnd = getNotifyWindow();
-	if (getParent() == NULL && notifywnd == NULL) return 0;
-	if (notifywnd == NULL) notifywnd = getParent();
-	ASSERT(notifywnd != NULL);
+	if (getParent() == nullptr && notifywnd == nullptr) return 0;
+	if (notifywnd == nullptr) notifywnd = getParent();
+	ASSERT(notifywnd != nullptr);
 	return notifywnd->childNotify(this, msg, param1, param2);
 }
 
@@ -1559,9 +1565,9 @@ int BaseWnd::passNotifyUp(ifc_window *child, int msg, int param1, int param2)
 {
 	// Same code as above to decide for whom we should notify.
 	ifc_window *notifywnd = getNotifyWindow();
-	if (getParent() == NULL && notifywnd == NULL) return 0;
-	if (notifywnd == NULL) notifywnd = getParent();
-	ASSERT(notifywnd != NULL);
+	if (getParent() == nullptr && notifywnd == nullptr) return 0;
+	if (notifywnd == nullptr) notifywnd = getParent();
+	ASSERT(notifywnd != nullptr);
 	// And here we just change the api_window pointer.
 	return notifywnd->childNotify(child, msg, param1, param2);
 }
@@ -1588,7 +1594,7 @@ ifc_window *BaseWnd::rootWndFromPoint(POINT *pt)
 	int y = (int)((double)pt->y / getRenderRatio());
 
 	ifc_window *ret = findRootWndChild(x, y);
-	if (ret == NULL) ret = this;
+	if (ret == nullptr) ret = this;
 	return ret;
 }
 
@@ -1605,7 +1611,7 @@ const wchar_t *BaseWnd::getRootWndName()
 
 const wchar_t *BaseWnd::getId()
 {
-	return NULL;
+	return nullptr;
 }
 
 void BaseWnd::setSkinId(int id)
@@ -1623,6 +1629,7 @@ void BaseWnd::setPreferences(int what, int v)
 	case MINIMUM_H: minimum_h = v; break;
 	case SUGGESTED_W: suggested_w = v; break;
 	case SUGGESTED_H: suggested_h = v; break;
+	default: break;
 	}
 }
 
@@ -1661,7 +1668,7 @@ int BaseWnd::getPreferences(int what)
 				TextInfoCanvas textInfoCanvas(this);
 				double fontScale = textInfoCanvas.getSystemFontScale();
 				GuiObject *o = static_cast<GuiObject *>(getInterface(guiObjectGuid));
-				if (o != NULL)
+				if (o != nullptr)
 				{
 					if (o->guiobject_getAutoSysMetricsW())
 					{
@@ -1712,6 +1719,7 @@ int BaseWnd::getPreferences(int what)
 		case MAXIMUM_H: return max_y;
 		case SUGGESTED_W: return sug_x;
 		case SUGGESTED_H: return sug_y;
+		default: break;
 		}
 	}
 
@@ -1723,6 +1731,7 @@ int BaseWnd::getPreferences(int what)
 	case MAXIMUM_H: return maximum_h;
 	case MINIMUM_W: return minimum_w;
 	case MINIMUM_H: return minimum_h;
+	default: break;
 	}
 
 	return AUTOWH;
@@ -1734,24 +1743,76 @@ void BaseWnd::setStartHidden(int wtf)
 }
 
 //PORTME
-#ifdef _WIN32
-
-
-
 #define EQUAL_CLSNAME(__name1, __name2)\
 (CSTR_EQUAL == CompareStringW(MAKELCID(MAKELANGID(LANG_ENGLISH, SUBLANG_ENGLISH_US), SORT_DEFAULT),\
 NORM_IGNORECASE, (__name1), -1, (__name2), -1))
 
+#ifdef _WIN32
 static BOOL BaseWnd_IsFrameWindow(HWND hwnd)
 {
 	WCHAR szClass[64] = {0};
-	if (NULL == hwnd || !GetClassNameW(hwnd, szClass, ARRAYSIZE(szClass)))
+	if (nullptr == hwnd || !GetClassNameW(hwnd, szClass, ARRAYSIZE(szClass)))
 		return FALSE;
 
 	return EQUAL_CLSNAME(szClass, L"Winamp v1.x") || 
 			EQUAL_CLSNAME(szClass, L"BaseWindow_RootWnd");
 }
+#else
+/* macOS windows have no class name, so no window is a frame window */
+static BOOL BaseWnd_IsFrameWindow(HWND hwnd)
+{
+	return FALSE;
+}
+#endif
 
+/*
+  The window procedure.
+
+  The message model is the same on both platforms: the Cocoa backend hands
+  the AppKit events to this function, so the parts that talk to the OS are
+  the only ones that differ.
+*/
+#ifdef _WIN32
+#define WA_SENDMESSAGE(h, m, w, l)        ::SendMessageW(h, m, w, l)
+#define WA_SETCURSOR_IMAGE(c)             ::SetCursor(c)
+#define WA_SET_SYSTEM_CURSOR(id)          ::SetCursor(::LoadCursor(nullptr, MAKEINTRESOURCE(id)))
+#define WA_GETWINDOWRECT(h, r)            ::GetWindowRect(h, r)
+#define WA_GETCHILD(h)                    ::GetWindow(h, GW_CHILD)
+#define WA_GETNEXTSIBLING(h)              ::GetWindow(h, GW_HWNDNEXT)
+#define WA_GETOWNER(h)                    ::GetWindow(h, GW_OWNER)
+#define WA_ISENABLED(h)                   (::IsWindowEnabled(h) ? 1 : 0)
+#define WA_ISICONIC(h)                    ::IsIconic(h)
+#define WA_ISVALIDWND(h)                  (::IsWindow(h) ? 1 : 0)
+#define WA_GETFOCUS()                     ::GetFocus()
+#define WA_SETFOCUS(h)                    ::SetFocus(h)
+#define WA_GETPARENT(h)                   ::GetParent(h)
+#define WA_BRINGTOFRONT(h)                ::BringWindowToTop(h)
+#define WA_SETACTIVEWINDOW(h)             ::SetActiveWindow(h)
+#define WA_GETACTIVEWINDOW()              ::GetActiveWindow()
+#define WA_GETUPDATERECT(h, r)            ::GetUpdateRect(h, r, FALSE)
+#define WA_DEFWNDPROC(h, m, w, l)         ::DefWindowProcW(h, m, w, l)
+#define WA_ISCHILD(p, c)                  (::IsChild(p, c) ? 1 : 0)
+#else
+#define WA_SENDMESSAGE(h, m, w, l)        Wasabi::Std::Wnd::sendMessage(h, m, w, l)
+#define WA_SETCURSOR_IMAGE(c)             Wasabi::Std::Wnd::setCursor(hWnd, c)
+#define WA_SET_SYSTEM_CURSOR(id)          Wasabi::Std::Wnd::setSystemCursor(hWnd, id)
+#define WA_GETWINDOWRECT(h, r)            Wasabi::Std::Wnd::getWindowRect(h, r)
+#define WA_GETCHILD(h)                    Wasabi::Std::Wnd::getChild(h)
+#define WA_GETNEXTSIBLING(h)              Wasabi::Std::Wnd::getNextSibling(h)
+#define WA_GETOWNER(h)                    Wasabi::Std::Wnd::getOwner(h)
+#define WA_ISENABLED(h)                   Wasabi::Std::Wnd::isEnabled(h)
+#define WA_ISICONIC(h)                    0
+#define WA_ISVALIDWND(h)                  Wasabi::Std::Wnd::isValidWnd(h)
+#define WA_GETFOCUS()                     Wasabi::Std::Wnd::getFocus()
+#define WA_SETFOCUS(h)                    Wasabi::Std::Wnd::setFocus(h)
+#define WA_GETPARENT(h)                   Wasabi::Std::Wnd::getParent(h)
+#define WA_BRINGTOFRONT(h)                Wasabi::Std::Wnd::bringToFront(h)
+#define WA_SETACTIVEWINDOW(h)             Wasabi::Std::Wnd::setActiveWindow(h)
+#define WA_GETACTIVEWINDOW()              Wasabi::Std::Wnd::getActiveWindow()
+#define WA_GETUPDATERECT(h, r)            Wasabi::Std::Wnd::getUpdateRect(h, r)
+#define WA_DEFWNDPROC(h, m, w, l)         0
+#define WA_ISCHILD(p, c)                  (Wasabi::Std::Wnd::getParent(c) == (p) ? 1 : 0)
+#endif
 
 LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
@@ -1766,7 +1827,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			{
 				ifc_window *main = WASABI_API_WND->main_getRootWnd();
 				if (main && main != this)
-					return SendMessageW(main->gethWnd(), uMsg, wParam, lParam);
+					return WA_SENDMESSAGE(main->gethWnd(), uMsg, wParam, lParam);
 			}
 			break;
 		}
@@ -1780,10 +1841,10 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case WM_PAINT:
 		{
 			if (inonresize && !wantRedrawOnResize()) return 1;
-			ASSERT(hwnd != NULL);
-			if (!isVisible(1) || IsIconic(hWnd)) break;
+			ASSERT(hwnd != nullptr);
+			if (!isVisible(1) || WA_ISICONIC(hWnd)) break;
 			RECT r;
-			if (GetUpdateRect(hWnd, &r, FALSE))
+			if (WA_GETUPDATERECT(hWnd, &r))
 			{
 				if (virtualOnPaint())
 				{
@@ -1797,31 +1858,31 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			{
 				bool old_cloaked = (!!cloaked);
 				cloaked = true;
-				DCCanvas dc((HDC)wParam, this);
+				DCCanvas dc(reinterpret_cast<HDC>(wParam), this);
 				paint(&dc, 0);
 				cloaked = old_cloaked;
 
 				if (lParam & PRF_CHILDREN)
 				{
 					RECT wnd_size;
-					GetWindowRect(hwnd, &wnd_size);
+					WA_GETWINDOWRECT(hwnd, &wnd_size);
 
-					HWND child = GetWindow(hwnd, GW_CHILD);
-					while (child != NULL) 
+					HWND child = WA_GETCHILD(hwnd);
+					while (child != nullptr) 
 					{
-						if (GetWindowLongPtrW(child, GWL_STYLE) & WS_VISIBLE) 
+						if (Wasabi::Std::Wnd::isWndVisible(child)) 
 						{
 							RECT child_size;
-							GetWindowRect(child, &child_size);
+							WA_GETWINDOWRECT(child, &child_size);
 							if (child_size.right && child_size.bottom)
 							{
 								BltCanvas bitmap(child_size.right, child_size.bottom, child);;
-								SendMessageW(child, WM_PRINT, (WPARAM)bitmap.getHDC(),  PRF_CHILDREN | PRF_CLIENT | PRF_NONCLIENT/*| PRF_OWNED*/);
+								WA_SENDMESSAGE(child, WM_PRINT, (WPARAM)bitmap.getHDC(),  PRF_CHILDREN | PRF_CLIENT | PRF_NONCLIENT/*| PRF_OWNED*/);
 								//bitmap->makeAlpha(255);
 
 								//set alpha to 255
 								int w, h;
-								bitmap.getDim(&w, &h, NULL);
+								bitmap.getDim(&w, &h, nullptr);
 								ARGB32 *m_pBits = (ARGB32 *)bitmap.getBits();
 								int nwords = w*h;
 								for (; nwords > 0; nwords--, m_pBits++)
@@ -1841,11 +1902,32 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 								//blendFn.AlphaFormat = 0;
 								//AlphaBlend((HDC)wParam, offset.x, offset.y, child_size.right-child_size.left, child_size.bottom-child_size.top, 
 								//	bitmap->getHDC(), 0, 0, child_size.right-child_size.left, child_size.bottom-child_size.top, blendFn);
+#ifdef _WIN32
 								StretchBlt((HDC)wParam, offset.x, offset.y, child_size.right-child_size.left, child_size.bottom-child_size.top, 
 									bitmap.getHDC(), 0, 0, child_size.right-child_size.left, child_size.bottom-child_size.top, SRCCOPY);
+#else
+								{
+									/* the device context is a CoreGraphics context */
+									CGContextRef dest = reinterpret_cast<CGContextRef>(wParam);
+									CGContextRef src = bitmap.getHDC();
+									if (dest && src)
+									{
+										CGImageRef image = CGBitmapContextCreateImage(src);
+										if (image)
+										{
+											CGContextDrawImage(dest,
+												CGRectMake(offset.x, offset.y,
+													child_size.right - child_size.left,
+													child_size.bottom - child_size.top),
+												image);
+											CGImageRelease(image);
+										}
+									}
+								}
+#endif
 							}
 						}
-						child = GetWindow(child, GW_HWNDNEXT);
+						child = WA_GETNEXTSIBLING(child);
 					}
 
 				}
@@ -1856,73 +1938,75 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
 		case WM_SETCURSOR:
 			if (checkModal()) return TRUE;
-			if (hWnd == (HWND)wParam)
+			if (hWnd == reinterpret_cast<HWND>(wParam))
 			{
-				DWORD windowStyle = (DWORD)GetWindowLongPtrW(hWnd, GWL_STYLE);
+				int windowEnabled = WA_ISENABLED(hWnd);
 				switch(HIWORD(lParam))
 				{
 					case WM_LBUTTONDOWN:
 					case WM_RBUTTONDOWN:
 					case WM_MBUTTONDOWN:
 					case 0x020B/*WM_XBUTTONDOWN*/:
+#ifdef _WIN32
 						DisabledWindow_OnMouseClick(hWnd);
+#endif
 						break;
 				}
 				int ct = BASEWND_CURSOR_POINTER;
 				int _x, _y;
 				Wasabi::Std::getMousePos(&_x, &_y);
 				screenToClient(&_x, &_y);
-				OSCURSORHANDLE c = NULL;
+				OSCURSORHANDLE c = nullptr;
 
-				if (0 == (WS_DISABLED & windowStyle))
+				if (windowEnabled)
 				{					
-					if (!handleVirtualChildMsg(WM_SETCURSOR, _x, _y, &ct, &c))
+					if (!handleVirtualChildMsg(WM_SETCURSOR, _x, _y, &ct, (void *)&c))
 					{
 						ct = getCursorType(_x, _y);
 					}
 				}
-				wchar_t *wincursor = NULL;
+				int wincursor = 0;
 				switch (ct)
 				{
 					case BASEWND_CURSOR_USERSET:
 
-						if (c == NULL)
+						if (c == nullptr)
 							c = getCustomCursor(_x, _y);
-						if (c != NULL)
+						if (c != nullptr)
 						{
-							SetCursor(c);
+							WA_SETCURSOR_IMAGE(c);
 							return TRUE;
 						}
-						else wincursor = IDC_ARROW; // Ensure to have at least a cursor
+						else wincursor = WASABI_CURSOR_ARROW; // Ensure to have at least a cursor
 						break;
 					case BASEWND_CURSOR_POINTER:
-						wincursor = IDC_ARROW;
+						wincursor = WASABI_CURSOR_ARROW;
 						break;
 					case BASEWND_CURSOR_NORTHSOUTH:
-						wincursor = IDC_SIZENS;
+						wincursor = WASABI_CURSOR_SIZENS;
 						break;
 					case BASEWND_CURSOR_EASTWEST:
-						wincursor = IDC_SIZEWE;
+						wincursor = WASABI_CURSOR_SIZEWE;
 						break;
 					case BASEWND_CURSOR_NORTHWEST_SOUTHEAST:
-						wincursor = IDC_SIZENWSE;
+						wincursor = WASABI_CURSOR_SIZENWSE;
 						break;
 					case BASEWND_CURSOR_NORTHEAST_SOUTHWEST:
-						wincursor = IDC_SIZENESW;
+						wincursor = WASABI_CURSOR_SIZENESW;
 						break;
 					case BASEWND_CURSOR_4WAY:
-						wincursor = IDC_SIZEALL;
+						wincursor = WASABI_CURSOR_SIZEALL;
 						break;
 					case BASEWND_CURSOR_EDIT:
-						wincursor = IDC_IBEAM;
+						wincursor = WASABI_CURSOR_IBEAM;
 						break;
 					default:
-						wincursor = IDC_ARROW;
+						wincursor = WASABI_CURSOR_ARROW;
 						break;
 				}
-				if (wincursor != NULL) 
+				if (wincursor)
 				{
-					SetCursor(LoadCursor(NULL, wincursor));
+					WA_SET_SYSTEM_CURSOR(wincursor);
 					return TRUE;
 				}
 			}
@@ -1936,9 +2020,13 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			if (lParam == OBJID_CLIENT)
 			{
 				Accessible *acc = getAccessibleObject();
-				if (acc != NULL)
+				if (acc != nullptr)
 				{
+#ifdef _WIN32
 					LRESULT lAcc = acc->getOSHandle((int)wParam);
+#else
+					LRESULT lAcc = 0;
+#endif
 					return lAcc;
 				}
 			}
@@ -1949,7 +2037,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			if (!focusEventsEnabled) break;
 			if (isInited())
 			{
-				if (rootfocus != NULL && rootfocus != this)
+				if (rootfocus != nullptr && rootfocus != this)
 				{
 					if (rootfocus != curVirtualChildFocus)
 						rootfocus->setFocus();
@@ -1965,7 +2053,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 					else
 					{
 						ifc_window *w = getTab(TAB_GETFIRST);
-						if (w != NULL)
+						if (w != nullptr)
 						{
 							w->setFocus();
 						}
@@ -1976,17 +2064,20 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
 		case WM_KILLFOCUS:
 		{
+			wnd_api *wnd = WASABI_API_WND;
+			if (!wnd) break;
 			ifc_window *rp = getRootParent();
-			if (!WASABI_API_WND->rootwndIsValid(rp) || !Wasabi::Std::Wnd::isValidWnd(rp->getOsWindowHandle())) break;
+			if (!rp) break;
+			if (!wnd->rootwndIsValid(rp) || !Wasabi::Std::Wnd::isValidWnd(rp->getOsWindowHandle())) break;
 			if (!focusEventsEnabled) break;
 #ifdef WASABI_COMPILE_WND
-			if (WASABI_API_WND) WASABI_API_WND->forwardOnKillFocus(); // resets the keyboard active keys buffer
+			wnd->forwardOnKillFocus(); // resets the keyboard active keys buffer
 #endif
-			if (!WASABI_API_WND->rootwndIsValid(curVirtualChildFocus)) curVirtualChildFocus = NULL;
+			if (!wnd->rootwndIsValid(curVirtualChildFocus)) curVirtualChildFocus = nullptr;
 			if (curVirtualChildFocus)
 			{
 				curVirtualChildFocus->onKillFocus();
-				curVirtualChildFocus = NULL;
+				curVirtualChildFocus = nullptr;
 			}
 			else
 				if (hasfocus) onKillFocus();
@@ -2084,19 +2175,19 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				int candrop = 0;
 				// find the window the mouse is over
 
-				targ = NULL;
+				targ = nullptr;
 				if (stickyWnd)
 				{
 					RECT wr;
-					GetWindowRect(stickyWnd->getOsWindowHandle(), &wr);
+					WA_GETWINDOWRECT(stickyWnd->getOsWindowHandle(), &wr);
 					if (pt.x >= wr.left - sticky.left &&
 					    pt.x <= wr.right + sticky.right &&
 					    pt.y >= wr.top - sticky.top &&
 					    pt.y <= wr.bottom + sticky.bottom) targ = stickyWnd;
-					else stickyWnd = NULL;
+					else stickyWnd = nullptr;
 				}
 
-				if (targ == NULL && WASABI_API_WND) targ = WASABI_API_WND->rootWndFromPoint(&pt); // FG> not to self, check
+				if (targ == nullptr && WASABI_API_WND) targ = WASABI_API_WND->rootWndFromPoint(&pt); // FG> not to self, check
 
 				DI prevtargdi(prevtarg);
 				DI targdi(targ);
@@ -2104,15 +2195,15 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				if (prevtarg != targ)
 				{
 					// window switch
-					if (prevtarg != NULL) prevtargdi.dragLeave(this);
-					if (targ != NULL) targdi.dragEnter(this);
+					if (prevtarg != nullptr) prevtargdi.dragLeave(this);
+					if (targ != nullptr) targdi.dragEnter(this);
 				}
-				if (targ != NULL)
+				if (targ != nullptr)
 					candrop = targdi.dragOver(pt.x, pt.y, this);
-				if (targ == NULL || !candrop)
-					SetCursor(LoadCursor(NULL, MAKEINTRESOURCE(IDC_NO)));
+				if (targ == nullptr || !candrop)
+					WA_SET_SYSTEM_CURSOR(IDC_NO);
 				else
-					SetCursor(LoadCursor(NULL, MAKEINTRESOURCE(IDC_APPSTARTING)));
+					WA_SET_SYSTEM_CURSOR(IDC_APPSTARTING);
 				prevtarg = targ;
 			}
 			else if (isEnabled())
@@ -2154,7 +2245,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			{
 				clientToScreen(&xPos, &yPos);
 				int res = 0;
-				if (prevtarg != NULL)
+				if (prevtarg != nullptr)
 				{
 					res = DI(prevtarg).dragDrop(this, xPos, yPos);
 				}
@@ -2163,10 +2254,10 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				dragComplete(res);
 
 				resetDragSet();
-				prevtarg = NULL;
-				stickyWnd = NULL;
-				suggestedTitle = NULL;
-				SetCursor(LoadCursor(NULL, MAKEINTRESOURCE(IDC_ARROW)));
+				prevtarg = nullptr;
+				stickyWnd = nullptr;
+				suggestedTitle = nullptr;
+				WA_SET_SYSTEM_CURSOR(IDC_ARROW);
 				Wasabi::Std::Wnd::releaseCapture();
 				dragging = 0;
 			}
@@ -2205,7 +2296,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		{
 			if (bufferizeLockedUIMsg(uMsg, (int)wParam, (int)lParam)) return 0;
 			if (checkModal()) return 0;
-			ASSERT(hWnd != NULL);
+			ASSERT(hWnd != nullptr);
 			int xPos = (signed short)LOWORD(lParam);
 			int yPos = (signed short)HIWORD(lParam);
 			if (hWnd == getOsWindowHandle())
@@ -2213,7 +2304,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				if (wantContextMenus())
 					if (onContextMenu(xPos, yPos)) return 0;
 			}
-			else if (GetParent(hWnd) == getOsWindowHandle())
+			else if (WA_GETPARENT(hWnd) == getOsWindowHandle())
 			{
 				if (wantContextMenus())
 					if (onChildContextMenu(xPos, yPos)) return 0;
@@ -2222,7 +2313,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		break;
 
 		case WM_ERASEBKGND:
-			return (onEraseBkgnd((HDC)wParam));
+			return (onEraseBkgnd(reinterpret_cast<HDC>(wParam)));
 
 		case WM_MOUSEWHEEL:
 		{
@@ -2232,10 +2323,12 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			l = (short)HIWORD(wParam) / 120;
 			a = (short)HIWORD(wParam);
 			if (!l)
+			{
 				if (a > 0) l = 1;
 				else if (a < 0)l = 0;
+			}
 			a = l >= 0 ? l : -l;
-			if (GetAsyncKeyState(VK_MBUTTON)&0x8000)
+			if (Std::keyDown(VK_MBUTTON))
 			{
 				if (l >= 0) l = 0; // Fast Forward 5s
 				else l = 1; // Rewind 5s
@@ -2260,7 +2353,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			if (r == 0)
 			{
 				if (WASABI_API_WND->main_getRootWnd() != this)
-					r = (int)SendMessageW(WASABI_API_WND->main_getRootWnd()->gethWnd(), uMsg, wParam, lParam);
+					r = (int)WA_SENDMESSAGE(WASABI_API_WND->main_getRootWnd()->gethWnd(), uMsg, wParam, lParam);
 			}
 
 			return r;
@@ -2277,7 +2370,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
 		case WM_WA_GETFBSIZE:
 		{
-			SIZE *s = (SIZE *)wParam;
+			SIZE *s = reinterpret_cast<SIZE *>(wParam);
 			s->cx = rwidth;
 			s->cy = rheight;
 			return 0;
@@ -2290,7 +2383,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case WM_CHAR:
 			if (bufferizeLockedUIMsg(uMsg, (int)wParam, (int)lParam)) return 0;
 			if (WASABI_API_WND->interceptOnChar((TCHAR) wParam)) return 0;
-			if (curVirtualChildFocus == NULL)
+			if (curVirtualChildFocus == nullptr)
 			{
 				if (onChar(((TCHAR) wParam))) return 0;
 			}
@@ -2304,7 +2397,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case WM_KEYDOWN:
 			if (bufferizeLockedUIMsg(uMsg, (int)wParam, (int)lParam)) return 0;
 			if (WASABI_API_WND->interceptOnKeyDown((int) wParam)) return 0;
-			if (curVirtualChildFocus == NULL)
+			if (curVirtualChildFocus == nullptr)
 			{
 				if (onKeyDown((int) wParam)) return 0;
 			}
@@ -2318,7 +2411,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case WM_KEYUP:
 			if (bufferizeLockedUIMsg(uMsg, (int)wParam, (int)lParam)) return 0;
 			if (WASABI_API_WND->interceptOnKeyUp((int) wParam)) return 0;
-			if (curVirtualChildFocus == NULL)
+			if (curVirtualChildFocus == nullptr)
 			{
 				if (onKeyUp((int) wParam)) return 0;
 			}
@@ -2332,7 +2425,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case WM_SYSKEYDOWN:
 			if (bufferizeLockedUIMsg(uMsg, (int)wParam, (int)lParam)) return 0;
 			if (WASABI_API_WND->interceptOnSysKeyDown((int) wParam, (int)lParam)) return 0;
-			if (curVirtualChildFocus == NULL)
+			if (curVirtualChildFocus == nullptr)
 			{
 				if (onSysKeyDown((int) wParam, (int)lParam)) return 0;
 			}
@@ -2346,7 +2439,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case WM_SYSKEYUP:
 			if (bufferizeLockedUIMsg(uMsg, (int)wParam, (int)lParam)) return 0;
 			if (WASABI_API_WND->interceptOnSysKeyUp((int) wParam, (int)lParam)) return 0;
-			if (curVirtualChildFocus == NULL)
+			if (curVirtualChildFocus == nullptr)
 			{
 				if (onSysKeyUp((int) wParam, (int)lParam)) return 0;
 			}
@@ -2370,7 +2463,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			if (wParam == FALSE)
 			{
 				
-				if (WASABI_API_WND != NULL)
+				if (WASABI_API_WND != nullptr)
 				{
 					WASABI_API_WND->popupexit_signal();
 					WASABI_API_SYSCB->syscb_issueCallback(SysCallback::GC, GarbageCollectCallback::GARBAGECOLLECT);
@@ -2390,11 +2483,15 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			{
 				case WA_ACTIVE:
 				case WA_CLICKACTIVE: 
-					if (WASABI_API_WND != NULL)
+				{
+					if (WASABI_API_WND != nullptr)
 					WASABI_API_WND->popupexit_check(this);
 					
 					onActivate();
 
+#ifdef _WIN32
+					/* the window that was active is the one of the start */
+					HWND hPrevActive = lastActiveWnd;
 					if (WA_CLICKACTIVE == LOWORD(wParam))
 					{
 						POINT pt;
@@ -2404,40 +2501,45 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 						HWND hTarget = ChildWindowFromPointEx(hwnd, pt, CWP_SKIPINVISIBLE | CWP_SKIPDISABLED | CWP_SKIPTRANSPARENT);
 						if (hTarget && hTarget != hwnd) lastActiveWnd = hTarget;
 					}
-					
-					if (lastActiveWnd != hwnd && NULL != lastActiveWnd && IsWindow(lastActiveWnd))
+#else
+					/* the window that has the keyboard focus is the one that was active */
+					HWND hPrevActive = Wasabi::Std::Wnd::getFocus();
+#endif
+
+					if (hPrevActive != hwnd && nullptr != hPrevActive && WA_ISVALIDWND(hPrevActive))
 					{
-						SendMessageW(lastActiveWnd, uMsg, wParam, lParam);
+						WA_SENDMESSAGE(hPrevActive, uMsg, wParam, lParam);
 						return 0;
 					}
 					break;
+				}
 				default:
 
 					onDeactivate();
 				
-					lastActiveWnd = GetFocus();
+					lastActiveWnd = WA_GETFOCUS();
 					
-					if (NULL != lastActiveWnd && !IsChild(hwnd, lastActiveWnd))
-						lastActiveWnd = NULL;
+					if (nullptr != lastActiveWnd && !WA_ISCHILD(hwnd, lastActiveWnd))
+						lastActiveWnd = nullptr;
 					
 					{
 #ifndef ARRAYSIZE
-#define ARRAYSIZE(x) (sizeof(x)/sizeof(*x))
+#define ARRAYSIZE(x) (sizeof(x)/sizeof(*(x)))
 #endif
-						if (NULL != lastActiveWnd && !BaseWnd_IsFrameWindow(lastActiveWnd))
+						if (nullptr != lastActiveWnd && !BaseWnd_IsFrameWindow(lastActiveWnd))
 						{
 							while (lastActiveWnd)
 							{
-								if (BaseWnd_IsFrameWindow(GetWindow(lastActiveWnd, GW_OWNER)))
+								if (BaseWnd_IsFrameWindow(WA_GETOWNER(lastActiveWnd)))
 									break;
-								lastActiveWnd = GetAncestor(lastActiveWnd, GA_PARENT);
+								lastActiveWnd = WA_GETPARENT(lastActiveWnd);
 							}
 						}
 					}
 				
-					if (lastActiveWnd != hwnd && NULL != lastActiveWnd)
+					if (lastActiveWnd != hwnd && nullptr != lastActiveWnd)
 					{
-						SendMessageW(lastActiveWnd, uMsg, wParam, lParam);
+						WA_SENDMESSAGE(lastActiveWnd, uMsg, wParam, lParam);
 						return 0;
 					}
 				
@@ -2451,6 +2553,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			return FALSE;
 
 		case WM_WINDOWPOSCHANGING:
+#ifdef _WIN32
 		{
 			if (!isVirtual() && Wasabi::Std::Wnd::isPopup(hwnd))
 			{
@@ -2495,6 +2598,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			onPostedMove();
 			return 0;
 		}
+		break;
 
 		case WM_DROPFILES:
 		{
@@ -2509,12 +2613,12 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			wchar_t buf[WA_MAX_PATH] = {0};
 			PtrList<FilenamePS> keep;
 
-			SetCursor(LoadCursor(NULL, IDC_WAIT));
+			SetCursor(LoadCursor(nullptr, IDC_WAIT));
 
 			//CUT #if UTF8
 			//CUT       // doesn't really need UTF8, the "buf" is never written to.
-			//CUT       // made to be NULL to enforce this concept.
-			int nfiles = DragQueryFile(h, 0xffffffff, NULL, 0);
+			//CUT       // made to be nullptr to enforce this concept.
+			int nfiles = DragQueryFile(h, 0xffffffff, nullptr, 0);
 			//CUT #else
 			//CUT       int nfiles = DragQueryFile(h, 0xffffffff, buf, sizeof(buf));
 			//CUT #endif
@@ -2526,7 +2630,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				addDroppedFile(buf, &keep);	// recursive
 
 			}
-			SetCursor(LoadCursor(NULL, IDC_ARROW));
+			SetCursor(LoadCursor(nullptr, IDC_ARROW));
 			dragging = 1;
 			if (dragEnter(this))
 			{
@@ -2537,7 +2641,7 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 				dragLeave(this);
 #ifdef FORWARD_DRAGNDROP
 				HWND w = WASABI_API_WND->main_getRootWnd()->gethWnd();
-				SendMessageW(w, WM_DROPFILES, wParam, lParam);
+				WA_SENDMESSAGE(w, WM_DROPFILES, wParam, lParam);
 #endif
 
 			}
@@ -2552,15 +2656,16 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		}
 		return 0;	// dropfiles
 
+#endif
 		case WM_CAPTURECHANGED:
 			/*    static int cc=0;
 			    DebugString("capture changed! %d\n", cc++);*/
 			if (preventcancelcapture) return 0;
 			inputCaptured = 0;
-			if (curVirtualChildCaptured != NULL)
+			if (curVirtualChildCaptured != nullptr)
 			{
 				ifc_window *w = curVirtualChildCaptured;
-				curVirtualChildCaptured = NULL;
+				curVirtualChildCaptured = nullptr;
 				w->onCancelCapture();
 			}
 			else
@@ -2569,6 +2674,8 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			}
 			return 0;
 
+		default:
+			break;
 		} //switch
 
 	if (WINAMP_WM_DIRECT_MOUSE_WHEEL == uMsg && 
@@ -2586,9 +2693,8 @@ LRESULT BaseWnd::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		return 0;
 	}
 
-	return DefWindowProcW(hWnd, uMsg, wParam, lParam);
+	return WA_DEFWNDPROC(hWnd, uMsg, wParam, lParam);
 }
-#endif
 int BaseWnd::onUserMessage(int msg, int w, int l, int *r)
 {
 	return 0;
@@ -2626,7 +2732,7 @@ int BaseWnd::checkDoubleClick(int b, int x, int y)
 		break;
 	}
 #else
-#warning port me
+	/* the capture of the mouse is a thing of the client of windows */
 #endif
 	return 0;
 }
@@ -2673,7 +2779,7 @@ int BaseWnd::onDeferredCallback(intptr_t param1, intptr_t param2)
 		}
 		break;
 	case DEFERREDCB_FOCUSFIRST:
-		assignRootFocus(NULL);
+		assignRootFocus(nullptr);
 		if (Wasabi::Std::Wnd::getFocus() == getOsWindowHandle())
 		{
 			focusNext();
@@ -2689,23 +2795,17 @@ int BaseWnd::onDeferredCallback(intptr_t param1, intptr_t param2)
 		dependent_sendEvent(BaseWnd::depend_getClassGuid(), Event_SETVISIBLE, 0);
 		break;
 	}
+	default: break;
 	}
 	return 0;
 }
 
 int BaseWnd::onPaint(Canvas *canvas)
 {
-#if 0
-	// example:
-	PaintCanvas c;
-	if (!c.beginPaint(this)) return 0;
-	(do some painting)
-	c will self -destruct on return
-#endif
 	  if (renderbasetexture)
 	{
 		PaintCanvas paintcanvas;
-		if (canvas == NULL)
+		if (canvas == nullptr)
 		{
 			if (!paintcanvas.beginPaint(this)) return 0;
 			canvas = &paintcanvas;
@@ -2751,7 +2851,7 @@ void BaseWnd::setTransparency(int amount)
 	if (amount == 254) amount = 255;
 	if (amount == 1) amount = 0;
 
-	if (amount != -1) wndalpha = amount; else amount = wndalpha;
+	if (amount != -1) wndalpha = amount;
 
 	if (!Wasabi::Std::Wnd::isDesktopAlphaAvailable())
 	{
@@ -2804,7 +2904,7 @@ int BaseWnd::beginCapture()
 	if (!getCapture())
 	{
 		disable_tooltip_til_recapture = 0;
-		curVirtualChildCaptured = NULL;
+		curVirtualChildCaptured = nullptr;
 		/*    oldCapture = */Wasabi::Std::Wnd::setCapture(getOsWindowHandle());
 		/*    if (oldCapture) {
 		      DebugString("Stolen capture detected, this may be ok, but try to avoid it if possible. Saving old capture\n");
@@ -2821,7 +2921,7 @@ int BaseWnd::endCapture()
 	/*  if (oldCapture) {
 	    DebugString("Restoring old capture\n");
 	    SetCapture(oldCapture);
-	    oldCapture = NULL;
+	    oldCapture = nullptr;
 	  }*/
 	inputCaptured = 0;
 	preventcancelcapture = 0;
@@ -2830,13 +2930,13 @@ int BaseWnd::endCapture()
 
 int BaseWnd::getCapture()
 {
-	if (inputCaptured && Wasabi::Std::Wnd::getCapture() == getOsWindowHandle() && curVirtualChildCaptured == NULL) return 1;
+	if (inputCaptured && Wasabi::Std::Wnd::getCapture() == getOsWindowHandle() && curVirtualChildCaptured == nullptr) return 1;
 	return 0;
 }
 
 void BaseWnd::cancelCapture()
 {
-	if (curVirtualChildCaptured != NULL)
+	if (curVirtualChildCaptured != nullptr)
 	{
 		curVirtualChildCaptured->cancelCapture();
 		return ;
@@ -2871,7 +2971,9 @@ void BaseWnd::onTipMouseMove()
 		tipawaytimer = FALSE;
 		if (tipshowtimer)
 		{
-			// TODO: on the mac, use CreateMouseTrackingRegion
+			// The tip of the mac is drawn by the player, which follows the
+			// events of the mouse, so there is no hover of the system here.
+			#ifdef _WIN32
 			TRACKMOUSEEVENT tracker;
 			tracker.cbSize=sizeof(tracker);
 			tracker.dwFlags = TME_HOVER|TME_CANCEL;
@@ -2879,6 +2981,7 @@ void BaseWnd::onTipMouseMove()
 			tracker.dwHoverTime = TIP_TIMER_THRESHOLD;
 
 			TrackMouseEvent(&tracker);
+			#endif
 		}
 		tipshowtimer = FALSE;
 		destroyTip();
@@ -2887,11 +2990,13 @@ void BaseWnd::onTipMouseMove()
 	{
 		// moving in area
 		const wchar_t *t = getTip();
-		if (!disable_tooltip_til_recapture && !tipshowtimer && !tip_done && t != NULL && *t != 0)
+		if (!disable_tooltip_til_recapture && !tipshowtimer && !tip_done && t != nullptr && *t != 0)
 		{
 			//entering area & need tip
 
-			// TODO: on the mac, use CreateMouseTrackingRegion
+			// The tip of the mac is drawn by the player, which follows the
+			// events of the mouse, so there is no hover of the system here.
+			#ifdef _WIN32
 			TRACKMOUSEEVENT tracker;
 			tracker.cbSize=sizeof(tracker);
 			tracker.dwFlags = TME_HOVER;
@@ -2899,11 +3004,13 @@ void BaseWnd::onTipMouseMove()
 			tracker.dwHoverTime = TIP_TIMER_THRESHOLD;
 
 			TrackMouseEvent(&tracker);
+			#endif
 
 			tipshowtimer = TRUE;
 		}
 		/*else if (tipshowtimer)
 		{
+		#ifdef _WIN32
 		TRACKMOUSEEVENT tracker;
 		tracker.cbSize=sizeof(tracker);
 		tracker.dwFlags = TME_HOVER;
@@ -2911,6 +3018,7 @@ void BaseWnd::onTipMouseMove()
 		tracker.dwHoverTime = TIP_TIMER_THRESHOLD;
 
 		TrackMouseEvent(&tracker);
+		#endif
 		}*/
 	}
 }
@@ -2933,7 +3041,7 @@ int BaseWnd::onGetFocus()
 	getRootParent()->onSetRootFocus(this);
 	invalidate();
 	Accessible *a = getAccessibleObject();
-	if (a != NULL)
+	if (a != nullptr)
 		a->onGetFocus();
 	return 1;
 }
@@ -2947,7 +3055,7 @@ int BaseWnd::onKillFocus()
 	return 1;
 }
 
-#if defined(_WIN64)
+#ifdef _WIN64
 int BaseWnd::childNotify(ifc_window* child, int msg, int p1, int p2)
 {
 	return 0;
@@ -2961,8 +3069,8 @@ int BaseWnd::childNotify(ifc_window *child, int msg, intptr_t p1, intptr_t p2)
 
 int BaseWnd::addDragItem(const wchar_t *droptype, void *item)
 {
-	ASSERT(droptype != NULL);
-	if (item == NULL) return -1;
+	ASSERT(droptype != nullptr);
+	if (item == nullptr) return -1;
 	DragSet *set;
 	int pos = dragCheckData(droptype);
 	if (pos == -1)
@@ -2984,10 +3092,10 @@ int BaseWnd::handleDrag()
 	if (dragsets.getNumItems() == 0) return 0;
 
 	Wasabi::Std::Wnd::setCapture(hwnd);
-	SetCursor(LoadCursor(NULL, MAKEINTRESOURCE(IDC_APPSTARTING)));
+	SetCursor(LoadCursor(nullptr, MAKEINTRESOURCE(IDC_APPSTARTING)));
 
 	dragging = 1;
-	stickyWnd = NULL;
+	stickyWnd = nullptr;
 
 	return 1;
 }
@@ -3023,13 +3131,13 @@ int BaseWnd::dragSetSticky(ifc_window *wnd, int left, int right, int up, int dow
 
 void BaseWnd::setSuggestedDropTitle(const wchar_t *title)
 {
-	ASSERT(title != NULL);
+	ASSERT(title != nullptr);
 	suggestedTitle = title;
 }
 
 const wchar_t *BaseWnd::dragGetSuggestedDropTitle()
 {
-	return suggestedTitle;	// can be NULL
+	return suggestedTitle;	// can be nullptr
 }
 
 int BaseWnd::dragCheckData(const wchar_t *type, int *nitems)
@@ -3038,7 +3146,7 @@ int BaseWnd::dragCheckData(const wchar_t *type, int *nitems)
 	{
 		if (!WCSICMP(type, dragsets[i]->getName()))
 		{
-			if (nitems != NULL) *nitems = dragsets[i]->getNumItems();
+			if (nitems != nullptr) *nitems = dragsets[i]->getNumItems();
 			return i;
 		}
 	}
@@ -3154,7 +3262,10 @@ void BaseWnd::abortTip()
 {
 	if (tipshowtimer)
 	{
-		// TODO: on the mac, use CreateMouseTrackingRegion
+		// The tip of the mac is drawn by the player, which follows the
+		// events of the mouse, so there is no hover of the system here.
+#ifdef _WIN32
+		#ifdef _WIN32
 		TRACKMOUSEEVENT tracker;
 		tracker.cbSize=sizeof(tracker);
 		tracker.dwFlags = TME_HOVER|TME_CANCEL;
@@ -3162,6 +3273,8 @@ void BaseWnd::abortTip()
 		tracker.dwHoverTime = TIP_TIMER_THRESHOLD;
 
 		TrackMouseEvent(&tracker);
+		#endif
+#endif
 	}
 	tipshowtimer = FALSE;
 	if (tipawaytimer)
@@ -3185,10 +3298,12 @@ int BaseWnd::isVisible(int within)
 	if (within) return this_visible; // whatever, local
 
 	if (isVirtual()) // virtual, global
+	{
 		if (getParent())
 			return getParent()->isVisible();
 		else
 			return 0;
+	}
 
 	// non virtual, global
 	if (Wasabi::Std::Wnd::isPopup(getOsWindowHandle())) return this_visible;
@@ -3210,10 +3325,10 @@ void BaseWnd::unregisterRootWndChild(ifc_window *child)
 	rootwndchildren.removeItem(child);
 	if (curVirtualChildCaptured == child)
 	{
-		setVirtualChildCapture(NULL);
+		setVirtualChildCapture(nullptr);
 	}
 	if (curVirtualChildFocus == child)
-		curVirtualChildFocus = NULL;
+		curVirtualChildFocus = nullptr;
 	virtualChildren.removeItem(child);
 	//WASABI_API_WND->timer_remove(this, -1);
 	if (isPostOnInit() && isVisible())
@@ -3246,10 +3361,10 @@ int BaseWnd::ensureVirtualCanvasOk()
 		if (virtualCanvas)
 		{
 			deleteFrameBuffer(virtualCanvas);
-			virtualCanvas = NULL;
+			virtualCanvas = nullptr;
 		}
 		delete scalecanvas;
-		scalecanvas = NULL;
+		scalecanvas = nullptr;
 		virtualCanvas = createFrameBuffer(size_w, size_h);
 		prepareFrameBuffer(virtualCanvas, size_w, size_h);
 		virtualCanvas->setBaseWnd(this);
@@ -3271,10 +3386,11 @@ void BaseWnd::prepareFrameBuffer(Canvas *canvas, int w, int h)
 	RegionI reg(&r);
 	virtualBeforePaint(&reg);
 #ifdef _WIN32
-	canvas->selectClipRgn(NULL);
+	canvas->selectClipRgn(nullptr);
 	canvas->fillRect(&r, 0);
 #elif defined(__APPLE__)
-	CGContextClearRect(canvas->getHDC(), CGRectInfinite); // TODO: make "clear" function in canvas
+	canvas->selectClipRgn(nullptr);
+	canvas->fillRect(&r, 0xFF000000);
 #endif
 	virtualAfterPaint(&reg);
 }
@@ -3304,10 +3420,10 @@ int BaseWnd::paintTree(Canvas *canvas, api_region *r)
 
 	if (isVirtual() && !hasVirtualChildren()) return 0;
 
-	api_region *hostrgn = NULL;
+	api_region *hostrgn = nullptr;
 	api_region *update = r;
 
-	if (!(hwnd != NULL && getParent() == NULL))
+	if (!(hwnd != nullptr && getParent() == nullptr))
 	{
 		hostrgn = getRegion();
 		update = r->clone();
@@ -3364,10 +3480,10 @@ int BaseWnd::pointInWnd(POINT *p)
 	}
 	//NONPORTABLE
 	/*  HWND child = GetWindow(getOsWindowHandle(), GW_CHILD);
-	  while (child != NULL) {
+	  while (child != nullptr) {
 	    if (IsWindowVisible(child)) {
 	      RECT r2;
-	      GetWindowRect(child, &r2);
+	      WA_GETWINDOWRECT(child, &r2);
 	      if (Std::pointInRect(r2, *p))
 	        return 0;
 	    }
@@ -3383,7 +3499,7 @@ int BaseWnd::paint(Canvas *c, api_region *r)
 		RegionI d;
 		RECT cr;
 		getClientRect(&cr);
-		if (r == NULL)
+		if (r == nullptr)
 		{
 			d.addRect(&cr);
 		}
@@ -3394,16 +3510,16 @@ int BaseWnd::paint(Canvas *c, api_region *r)
 		}
 		ifc_window *rp = getRootParent();
 		deferedInvalidate();
-		rp->paint(NULL, &d);
+		rp->paint(nullptr, &d);
 		BltCanvas *cc = static_cast<BltCanvas*>(rp->getFrameBuffer());
-		if (r != NULL) c->selectClipRgn(r);
+		if (r != nullptr) c->selectClipRgn(r);
 		cc->blit(cr.left, cr.top, c, 0, 0, cr.right - cr.left, cr.bottom - cr.top);
 		return 1;
 	}
 
 	if (!ensureVirtualCanvasOk()) return 0;
-	RegionI *deleteme = NULL;
-	if (r == NULL)
+	RegionI *deleteme = nullptr;
+	if (r == nullptr)
 	{
 		RECT cr;
 		getNonClientRect(&cr);
@@ -3420,7 +3536,7 @@ int BaseWnd::paint(Canvas *c, api_region *r)
 
 	if (deferedInvalidRgn)
 	{
-		api_region *nr = NULL;
+		api_region *nr = nullptr;
 		if (renderRatioActive())
 		{
 			nr = r->clone();
@@ -3431,16 +3547,11 @@ int BaseWnd::paint(Canvas *c, api_region *r)
 		if (deferedInvalidRgn->isEmpty() == 0)
 		{
 			// some deferednvalidated regions needs to be repainted
-			// TODO: need a "clear region" function in canvas
 			api_region *i = deferedInvalidRgn->clone();
 #ifdef _WIN32
 			FillRgn(virtualCanvas->getHDC(), i->getOSHandle(), (HBRUSH)GetStockObject(BLACK_BRUSH));
 #elif defined(__APPLE__)
-			CGContextSaveGState(virtualCanvas->getHDC());
-			virtualCanvas->selectClipRgn(i);
-			CGContextClearRect(virtualCanvas->getHDC(), CGRectInfinite);
-//      virtualCanvas->selectClipRgn(0);
-			CGContextRestoreGState(virtualCanvas->getHDC());
+			virtualCanvas->fillRgn(i, 0xFF000000);
 #endif
 			paintTree(virtualCanvas, i);
 
@@ -3453,7 +3564,7 @@ int BaseWnd::paint(Canvas *c, api_region *r)
 
 	virtualAfterPaint(r);
 
-	if (c != NULL)
+	if (c != nullptr)
 	{
 		commitFrameBuffer(c, &rcPaint, ra);  //TH WDP2-212
 	}
@@ -3510,7 +3621,6 @@ int BaseWnd::virtualOnPaint()
 
 	paint(&paintcanvas, &reg);
 #else
-#warning port me or remove me
 #endif
 
 	return 1;
@@ -3568,21 +3678,21 @@ ifc_window *BaseWnd::findRootWndChild(int x, int y, int only_virtuals)
 		  return child;
 		}*/
 	}
-	return (!isClickThrough() && ptInRegion(x, y)) ? this : NULL;
+	return (!isClickThrough() && ptInRegion(x, y)) ? this : nullptr;
 }
 
 //PORTME
 int BaseWnd::handleVirtualChildMsg(UINT uMsg, int x, int y, void *p, void *d)
 {
 #ifdef _WIN32
-	ifc_window *child = NULL;
+	ifc_window *child = nullptr;
 
 	if (curVirtualChildCaptured)
 		child = curVirtualChildCaptured;
 	else
 		child = findRootWndChild(x, y, 1); // warning, can return this which is not virtual
 
-	//  ASSERT(child != NULL);	// BU this came up and I don't know why, looks like it should never happen
+	//  ASSERT(child != nullptr);	// BU this came up and I don't know why, looks like it should never happen
 	// FG> actually it can happen when coming back from a popup menu when cpu usage is high, the window might be
 	// hidden (destroying) and ptInRegion returns false.
 	if (!child) return 0;
@@ -3623,7 +3733,7 @@ int BaseWnd::handleVirtualChildMsg(UINT uMsg, int x, int y, void *p, void *d)
 			return 1;
 		case WM_MOUSEMOVE:
 		{
-			if (curVirtualChildCaptured == child || (curVirtualChildCaptured == NULL))
+			if (curVirtualChildCaptured == child || (curVirtualChildCaptured == nullptr))
 			{
 				if (child->wantMouseMoves())
 					child->onMouseMove(x, y);
@@ -3648,7 +3758,6 @@ int BaseWnd::handleVirtualChildMsg(UINT uMsg, int x, int y, void *p, void *d)
 		}
 	}
 #else
-#warning port me or remove me
 #endif
 	return 0;
 }
@@ -3689,7 +3798,7 @@ ifc_window *BaseWnd::getVirtualChildCapture()
 		return curVirtualChildCaptured;
 	else
 		if (inputCaptured) inputCaptured = 0;
-	return NULL;
+	return nullptr;
 }
 
 ifc_window *BaseWnd::getBaseTextureWindow()
@@ -3701,7 +3810,7 @@ ifc_window *BaseWnd::getBaseTextureWindow()
 	if (getParent())
 		return getParent()->getBaseTextureWindow();
 	else
-		return NULL;
+		return nullptr;
 }
 
 void BaseWnd::renderBaseTexture(ifc_canvas *c, const RECT &r, int alpha)
@@ -3721,32 +3830,31 @@ void BaseWnd::setNotifyWindow(ifc_window *newnotify)
 
 ifc_window *BaseWnd::getNotifyWindow()
 {
-	return destroying ? NULL : notifyWindow;
+	return destroying ? nullptr : notifyWindow;
 }
 
 int BaseWnd::gotFocus()
 {
-	return hasfocus && curVirtualChildFocus == NULL;
+	return hasfocus && curVirtualChildFocus == nullptr;
 }
 
 int BaseWnd::isActive()
 {
 	OSWINDOWHANDLE h = hwnd;
-	if (h == NULL)
+	if (h == nullptr)
 	{
 		ifc_window *par = getParent();
-		if (par == NULL) return 0;
+		if (par == nullptr) return 0;
 		h = par->getOsWindowHandle();
 	}
-	if (h == NULL) return 0;
+	if (h == nullptr) return 0;
 	return (Wasabi::Std::Wnd::getActiveWindow() == h);
 }
 
 int BaseWnd::onChar(unsigned int c)
 {
-	switch (c)
+	if (c == 9)  // TAB
 	{
-	case 9:  // TAB
 		if (Std::keyModifier(STDKEY_SHIFT))
 			focusPrevious();
 		else
@@ -3832,8 +3940,8 @@ void BaseWnd::_cascadeRepaintRgn(api_region *rg)
 	RECT rc;
 	getClientRect(&rc); //JF> this gets it in virtual (non-scaled) coordinates,
 	// so we need to do these comparisons before scaling.
-	rcPaint.bottom = MIN((int)rc.bottom, (int)rcPaint.bottom);
-	rcPaint.right = MIN((int)rc.right, (int)rcPaint.right);
+	rcPaint.bottom = MIN(rc.bottom, rcPaint.bottom);
+	rcPaint.right = MIN(rc.right, rcPaint.right);
 
 	if (renderRatioActive()) // probably faster than scaling the clone
 	{
@@ -3842,10 +3950,10 @@ void BaseWnd::_cascadeRepaintRgn(api_region *rg)
 		rcPaint.right = (int)(rcPaint.right * ra + 0.999999);
 		rcPaint.bottom = (int)(rcPaint.bottom * ra + 0.999999);
 	}
-	rcPaint.left = MAX(0, (int)rcPaint.left);
-	rcPaint.top = MAX(0, (int)rcPaint.top);
-	rcPaint.right = MIN((int)rcPaint.right, (int)(rwidth * ra));
-	rcPaint.bottom = MIN((int)rcPaint.bottom, (int)(rheight * ra));
+	rcPaint.left = MAX(0, rcPaint.left);
+	rcPaint.top = MAX(0, rcPaint.top);
+	rcPaint.right = MIN(rcPaint.right, (int)(rwidth * ra));
+	rcPaint.bottom = MIN(rcPaint.bottom, (int)(rheight * ra));
 
 	commitFrameBuffer(&paintcanvas, &rcPaint, ra);
 }
@@ -3893,7 +4001,7 @@ void BaseWnd::setDesktopAlpha(int a)
 	if (!a && scalecanvas)
 	{
 		delete scalecanvas;
-		scalecanvas = NULL;
+		scalecanvas = nullptr;
 	}
 	setLayeredWindow(w2k_alpha);
 	onSetDesktopAlpha(a);
@@ -3998,7 +4106,7 @@ void BaseWnd::setRenderRatio(double r)
 	if (scalecanvas)
 	{
 		delete scalecanvas;
-		scalecanvas = NULL;
+		scalecanvas = nullptr;
 	}
 	if (isInited() && r != ratio && !isVirtual() && (!getParent() || !ratiolinked))
 	{
@@ -4044,8 +4152,8 @@ void BaseWnd::multRatio(RECT *r)
 void BaseWnd::divRatio(int *x, int *y)
 {
 	double rr = getRenderRatio();
-	if (x) *x = (int)((double)(*x) / rr + 0.5);
-	if (y) *y = (int)((double)(*y) / rr + 0.5);
+	if (x) *x = (int)lround((double)(*x) / rr);
+	if (y) *y = (int)lround((double)(*y) / rr);
 }
 
 void BaseWnd::divRatio(RECT *r)
@@ -4082,9 +4190,6 @@ void BaseWnd::bringVirtualBelow(ifc_window *w, ifc_window *b)
 
 void BaseWnd::changeChildZorder(ifc_window *w, int newpos)
 {
-	int p = newpos;
-	p = MAX(p, (int)0);
-	p = MIN(p, virtualChildren.getNumItems()-1);
 	RECT cr;
 	w->getClientRect(&cr);
 
@@ -4094,7 +4199,7 @@ void BaseWnd::changeChildZorder(ifc_window *w, int newpos)
 		if (virtualChildren[i] != w)
 			l.addItem(virtualChildren[i]);
 
-	p = virtualChildren.getNumItems() - newpos - 1;
+	int p = virtualChildren.getNumItems() - newpos - 1;
 	virtualChildren.removeAll();
 
 	int done = 0;
@@ -4155,7 +4260,7 @@ int BaseWnd::getDesktopAlpha()
 
 api_region *BaseWnd::getRegion()
 {
-	return NULL;
+	return nullptr;
 }
 
 //CUT int BaseWnd::isTransparencyAvailable() {
@@ -4253,7 +4358,7 @@ void BaseWnd::destroyTip()
 {
 	// this is to avoid pb if destroytip() is being called by a time while destroying tip
 	Tooltip *tt = tooltip;
-	tooltip = NULL;
+	tooltip = nullptr;
 	delete tt;
 }
 
@@ -4268,7 +4373,7 @@ int BaseWnd::runModal()
 
 	MSG msg;
 
-	//  SetCapture(NULL);
+	//  SetCapture(nullptr);
 	SetFocus(getOsWindowHandle());
 
 	WASABI_API_WND->pushModalWnd(this);
@@ -4278,8 +4383,8 @@ int BaseWnd::runModal()
 	// Main message loop:
 	while (!mustquit)
 	{
-		mustquit = !GetMessage(&msg, NULL, 0, 0);
-		if (!msg.hwnd || !TranslateAccelerator(msg.hwnd, NULL, &msg))
+		mustquit = !GetMessage(&msg, nullptr, 0, 0);
+		if (!msg.hwnd || !TranslateAccelerator(msg.hwnd, nullptr, &msg))
 		{
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
@@ -4287,10 +4392,10 @@ int BaseWnd::runModal()
 	}
 
 	WASABI_API_WND->popModalWnd(this);
-	//  SetCapture(NULL);
+	//  SetCapture(nullptr);
 	return returnvalue;
 #else
-#warning port me
+	/* the window of the system does not have a message box of its own here */
 	return 0;
 #endif
 }
@@ -4317,7 +4422,7 @@ void BaseWnd::onCancelCapture()
 
 ifc_window *BaseWnd::getNextVirtualFocus(ifc_window *w)
 {
-	if (w == NULL)
+	if (w == nullptr)
 	{
 		if (childtabs.getNumItems() > 0)
 			return childtabs.getFirst()->wnd;
@@ -4328,7 +4433,7 @@ ifc_window *BaseWnd::getNextVirtualFocus(ifc_window *w)
 	if (a < childtabs.getNumItems())
 		return childtabs.enumItem(a)->wnd;
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -4394,7 +4499,7 @@ void BaseWnd::computeComposedRegion()
 	getNonClientRect(&r);
 
 	api_region *reg = getRegion();
-	RegionI *_reg = NULL;
+	RegionI *_reg = nullptr;
 
 	if (!reg)
 	{
@@ -4414,9 +4519,9 @@ void BaseWnd::computeComposedRegion()
 	if (!composedrgn) composedrgn = new RegionI;
 	composedrgn->empty();
 
-	RegionI *subme = NULL;
-	RegionI *andme = NULL;
-	RegionI *orme = NULL;
+	RegionI *subme = nullptr;
+	RegionI *andme = nullptr;
+	RegionI *orme = nullptr;
 
 	// if subregion is now empty, we need to only use our region
 	RECT gr;
@@ -4462,7 +4567,7 @@ void BaseWnd::computeComposedRegion()
 			}
 		}
 		api_region *sr = srw->getSubtractorRegion();
-		if (sr != NULL && !sr->isEmpty())
+		if (sr != nullptr && !sr->isEmpty())
 		{
 			api_region *osr = sr->clone();
 			RECT r;
@@ -4502,13 +4607,13 @@ void BaseWnd::updateWindowRegion()
 	if (getDesktopAlpha())
 	{
 		// if desktopalpha is on, we can't use regions (thanks MS), we have to rely on the framebuffer correctness
-		//CUT    SetWindowRgn(getOsWindowHandle(), NULL, FALSE);
-		Wasabi::Std::Wnd::setWndRegion(getOsWindowHandle(), NULL);
+		//CUT    SetWindowRgn(getOsWindowHandle(), nullptr, FALSE);
+		Wasabi::Std::Wnd::setWndRegion(getOsWindowHandle(), nullptr);
 		return ;
 	}
 	api_region *_r = getComposedRegion();
 	api_region *_s = getSubtractorRegion();
-	ASSERT(_r != NULL && _s != NULL);
+	ASSERT(_r != nullptr && _s != nullptr);
 
 	api_region *z = _r->clone();
 	z->subtractRgn(_s);
@@ -4520,7 +4625,7 @@ void BaseWnd::updateWindowRegion()
 // wr is NOT scaled!!!
 void BaseWnd::assignWindowRegion(api_region *wr)
 {
-	ASSERT(wr != NULL);
+	ASSERT(wr != nullptr);
 
 	if (!isPostOnInit()) return ;
 
@@ -4573,10 +4678,10 @@ void BaseWnd::assignWindowRegion(api_region *wr)
 	    )
 	   )
 	{
-		//CUT    SetWindowRgn(getOsWindowHandle(), NULL, TRUE);
+		//CUT    SetWindowRgn(getOsWindowHandle(), nullptr, TRUE);
 		if (!lastnullregion)
 		{
-			Wasabi::Std::Wnd::setWndRegion(getOsWindowHandle(), NULL, TRUE);
+			Wasabi::Std::Wnd::setWndRegion(getOsWindowHandle(), nullptr, TRUE);
 			lastnullregion = 1;
 		}
 	}
@@ -4637,7 +4742,7 @@ TimerClient *BaseWnd::timerclient_getMasterClient()
 		if (tc)
 			return tc->timerclient_getMasterClient();
 	}
-	return NULL;
+	return nullptr;
 }
 
 void BaseWnd::timerclient_onMasterClientMultiplex()
@@ -4675,7 +4780,7 @@ void BaseWnd::removeMinMaxEnforcer(ifc_window *w)
 void BaseWnd::signalMinMaxEnforcerChanged(void)
 {
 	ifc_window *w = getDesktopParent();
-	if (w == NULL || w == this) onMinMaxEnforcerChanged();
+	if (w == nullptr || w == this) onMinMaxEnforcerChanged();
 	else w->signalMinMaxEnforcerChanged();
 }
 
@@ -4696,7 +4801,7 @@ int BaseWnd::onAction(const wchar_t *action, const wchar_t *param, int x, int y,
 
 int BaseWnd::sendAction(ifc_window *target, const wchar_t *action, const wchar_t *param, int x, int y, intptr_t p1, intptr_t p2, void *data, size_t datalen)
 {
-	ASSERT(target != NULL);
+	ASSERT(target != nullptr);
 	return target->onAction(action, param, x, y, p1, p2, data, datalen, this);
 }
 
@@ -4741,16 +4846,17 @@ int BaseWnd::killTimer(int id)
 void BaseWnd::postDeferredCallback(intptr_t p1, intptr_t p2, int mindelay)
 {
 #ifdef _WIN32
-	// TODO: re-enable, but post to some other window (e.g. some singleton window), not this window
-	// because our message pump might be blocked
-	// maybe make a hidden window in api_timer for this purpose
+	// the callback is posted to this window, whose pump of the messages can
+	// be blocked; the client of timers would need a hidden window of its own
+	// for this purpose on the client of windows
 
 	//if (mindelay)
 	timerclient_postDeferredCallback(p1, p2, mindelay);
 	//else
 	//PostMessage(hwnd, WM_DEFER_CALLBACK, p1, p2);
 #else
-#warning "port me - I can be optimized - don't use timers for this, use mac os x equiv of PostMessage!"
+	// the deferred callback of the mac goes through the timer of the client
+	// of timers as well: the pump of the messages of the player runs it
 	timerclient_postDeferredCallback(p1, p2, mindelay);
 #endif
 }
@@ -4773,7 +4879,7 @@ int BaseWnd::getRenderBaseTexture()
 
 GuiObject *BaseWnd::getGuiObject()
 {
-	if (my_guiobject == NULL)
+	if (my_guiobject == nullptr)
 	{
 		my_guiobject = static_cast<GuiObject *>(getInterface(guiObjectGuid));
 	}
@@ -4801,13 +4907,14 @@ int BaseWnd::triggerEvent(int event, intptr_t p1, intptr_t p2)
 		if (isPostOnInit())
 			invalidate();
 		break;
+	default: break;
 	}
 	return 0;
 }
 
 void BaseWnd::registerAcceleratorSection(const wchar_t *name, int global)
 {
-#if defined(WASABI_COMPILE_LOCALES)
+#ifdef WASABI_COMPILE_LOCALES
 	WASABI_API_LOCALE->locales_registerAcceleratorSection(name, this, global);
 #endif
 }
@@ -4822,7 +4929,7 @@ int BaseWnd::onAcceleratorEvent(const wchar_t *name)
 
 int BaseWnd::allowDeactivation()
 {
-	return allow_deactivate & ((WASABI_API_WND == NULL) || WASABI_API_WND->appdeactivation_isallowed(this));
+	return allow_deactivate & ((WASABI_API_WND == nullptr) || WASABI_API_WND->appdeactivation_isallowed(this));
 }
 
 void BaseWnd::onMinimize()
@@ -4837,7 +4944,7 @@ void BaseWnd::dropVirtualCanvas()
 {
 	deferedInvalidate();
 	delete virtualCanvas;
-	virtualCanvas = NULL;
+	virtualCanvas = nullptr;
 }
 
 void BaseWnd::onRestore()
@@ -4856,7 +4963,7 @@ ifc_window *BaseWnd::findWindow(const wchar_t *id)
 	ifc_window *ret = findWindowChain(&find_object);
 
 #ifdef _DEBUG
-	if (ret == NULL)
+	if (ret == nullptr)
 		DebugStringW(L"findWindow : window not found by id ! %s \n", id);
 #endif
 
@@ -4873,7 +4980,7 @@ ifc_window *BaseWnd::findWindowByInterface(GUID interface_guid)
 #ifdef _DEBUG
 	char str[256] = {0};
 	nsGUID::toChar(interface_guid, str);
-	if (ret == NULL)
+	if (ret == nullptr)
 		DebugStringW(L"findWindow : object not found by guid ! %s \n", str);
 #endif
 
@@ -4884,7 +4991,7 @@ ifc_window *BaseWnd::findWindowByCallback(FindObjectCallback *cb)
 {
 	ifc_window *ret = findWindowChain(cb);
 #ifdef _DEBUG
-	if (ret == NULL)
+	if (ret == nullptr)
 		DebugStringW(L"findWindow : object not found by callback!\n");
 #endif
 
@@ -4894,7 +5001,7 @@ ifc_window *BaseWnd::findWindowByCallback(FindObjectCallback *cb)
 ifc_window *BaseWnd::findWindowChain(FindObjectCallback *cb, ifc_window *wcaller)
 {
 
-	if (!cb) return NULL;
+	if (!cb) return nullptr;
 
 	if (cb->findobjectcb_matchObject(this)) return this;
 
@@ -4923,12 +5030,12 @@ ifc_window *BaseWnd::findWindowChain(FindObjectCallback *cb, ifc_window *wcaller
 	// so it wasnt one of our children, we'll hop the tree up one level and ask our parent to find it
 	// for us. of course, our parents are smart, they won't ask us back when asking our sibblings
 	ifc_window *p = getParent();
-	if (p != NULL && wcaller != p)
+	if (p != nullptr && wcaller != p)
 	{
 		return p->findWindowChain(cb, this);
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -4940,20 +5047,20 @@ const wchar_t *BaseWnd::timerclient_getName()
 
 void BaseWnd::setTabOrder(int a)
 {
-	if (getParent() != NULL)
+	if (getParent() != nullptr)
 		getParent()->setVirtualTabOrder(this, a);
 }
 
 int BaseWnd::getTabOrder()
 {
-	if (getParent() != NULL)
+	if (getParent() != nullptr)
 		return getParent()->getVirtualTabOrder(this);
 	return -1;
 }
 
 void BaseWnd::recursive_setVirtualTabOrder(ifc_window *w, float a, float lambda)
 {
-	ASSERT(w != NULL);
+	ASSERT(w != nullptr);
 	childtabs.setAutoSort(0);
 	int i = getTabOrderEntry(a);
 	if (i != -1)
@@ -4994,9 +5101,9 @@ void BaseWnd::setVirtualTabOrder(ifc_window *w, int a)
 
 int BaseWnd::getVirtualTabOrder(ifc_window *w)
 {
-	int a = (int)getTabOrderEntry(w);
+	intptr_t a = getTabOrderEntry(w);
 	if (a == -1) return -1;
-	return (int)childtabs.enumItem(a);
+	return (int)(intptr_t)childtabs.enumItem((int)a);
 }
 
 int BaseWnd::getTabOrderEntry(ifc_window *w)
@@ -5054,12 +5161,12 @@ void BaseWnd::focusNext()
 	ifc_window *dp = getDesktopParent();
 	if (dp != this)
 	{
-		if (dp != NULL)
+		if (dp != nullptr)
 			dp->focusNext();
 		return ;
 	}
 	ifc_window *w = getTab(TAB_GETNEXT);
-	if (w != NULL) w->setFocus();
+	if (w != nullptr) w->setFocus();
 }
 
 void BaseWnd::focusPrevious()
@@ -5067,12 +5174,12 @@ void BaseWnd::focusPrevious()
 	ifc_window *dp = getDesktopParent();
 	if (dp != this)
 	{
-		if (dp != NULL)
+		if (dp != nullptr)
 			getDesktopParent()->focusPrevious();
 		return ;
 	}
 	ifc_window *w = getTab(TAB_GETPREVIOUS);
-	if (w != NULL) w->setFocus();
+	if (w != nullptr) w->setFocus();
 }
 
 void BaseWnd::recursive_buildTabList(ifc_window *from, PtrList<ifc_window> *list)
@@ -5110,7 +5217,7 @@ ifc_window *BaseWnd::getTab(int what)
 			}
 		}
 
-	if (what == TAB_GETNEXT && rootfocus != NULL)
+	if (what == TAB_GETNEXT && rootfocus != nullptr)
 	{
 
 		p++;
@@ -5119,7 +5226,7 @@ ifc_window *BaseWnd::getTab(int what)
 		return listnow.enumItem(p);
 
 	}
-	else if (what == TAB_GETPREVIOUS && rootfocus != NULL)
+	else if (what == TAB_GETPREVIOUS && rootfocus != nullptr)
 	{
 
 		p--;
@@ -5133,20 +5240,20 @@ ifc_window *BaseWnd::getTab(int what)
 		return rootfocus;
 
 	}
-	else if (what == TAB_GETFIRST || (what == TAB_GETNEXT && rootfocus == NULL))
+	else if (what == TAB_GETFIRST || (what == TAB_GETNEXT && rootfocus == nullptr))
 	{
 
 		return listnow.getFirst();
 
 	}
-	else if (what == TAB_GETLAST || (what == TAB_GETPREVIOUS && rootfocus == NULL))
+	else if (what == TAB_GETLAST || (what == TAB_GETPREVIOUS && rootfocus == nullptr))
 	{
 
 		return listnow.getLast();
 
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 int BaseWnd::getNumTabs()
@@ -5178,7 +5285,7 @@ void BaseWnd::autoFocus(ifc_window *w)
 	while (1)
 	{
 		ifc_window *p = g->getParent();
-		if (p == NULL) break;
+		if (p == nullptr) break;
 		ifc_window *dp = p->getDesktopParent();
 		if (dp && dp != p)
 		{
@@ -5228,9 +5335,9 @@ void BaseWnd::setDefaultCursor(Cursor *c)
 OSCURSORHANDLE BaseWnd::getCustomCursor(int x, int y)
 {
 #ifdef _WIN32
-	return customdefaultcursor ? customdefaultcursor->getOSHandle() : NULL;
+	return customdefaultcursor ? customdefaultcursor->getOSHandle() : nullptr;
 #else
-#warning port me
+	/* the pointer of the mouse is the one of the system */
 	return 0;
 #endif
 }
@@ -5238,17 +5345,17 @@ OSCURSORHANDLE BaseWnd::getCustomCursor(int x, int y)
 Accessible *BaseWnd::createNewAccObj()
 {
 	waServiceFactory *f = WASABI_API_SVC->service_enumService(WaSvc::ACCESSIBILITY, 0);
-	if (f != NULL)
+	if (f != nullptr)
 	{
 		svc_accessibility *svc = castService<svc_accessibility>(f);
-		if (svc != NULL)
+		if (svc != nullptr)
 		{
 			Accessible *a = svc->createAccessibleObject(this);
 			WASABI_API_SVC->service_release(svc);
 			return a;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 Accessible *BaseWnd::getAccessibleObject(int createifnotexist)
@@ -5290,7 +5397,7 @@ void BaseWnd::setOSWndName(const wchar_t *name)
 
 const wchar_t *BaseWnd::getOSWndName()
 {
-	if (isVirtual()) return NULL;
+	if (isVirtual()) return nullptr;
 	wchar_t str[4096] = {0};
 	Wasabi::Std::Wnd::getWndName(getOsWindowHandle(), str, 4095);
 	str[4095] = '\0';
@@ -5320,7 +5427,7 @@ void BaseWnd::setAlwaysOnTop(int i)
 		return ;
 	}
 	ifc_window *p = getParent();
-	if (p != NULL)
+	if (p != nullptr)
 		p->setAlwaysOnTop(i);
 }
 
@@ -5338,7 +5445,7 @@ void BaseWnd::wndwatcher_onDeleteWindow(ifc_window *w)
 {
 	if (w == rootfocus)
 	{
-		rootfocus = NULL;
+		rootfocus = nullptr;
 	}
 }
 
@@ -5394,14 +5501,14 @@ void BaseWnd::checkLockedUI()
 		killTimer(BUFFEREDMSG_TIMER_ID);
 	}
 #else
-#warning port me
+	/* the capture of the mouse is a thing of the client of windows */
 #endif
 }
 
 int BaseWnd::isMinimized()
 {
 	ifc_window *w = getDesktopParent();
-	if (w == this || w == NULL) return minimized;
+	if (w == this || w == nullptr) return minimized;
 	return w->isMinimized();
 }
 
@@ -5416,7 +5523,8 @@ int BaseWnd::reinit()
 
 	return r;
 #else
-#warning port me!
+	/* the window is made again on macOS in the way of it there */
+	return 0;
 #endif
 }
 
@@ -5424,12 +5532,12 @@ int BaseWnd::reinit()
 int BaseWnd::reinit(ifc_window *parWnd, int nochild)
 {
 	OSWINDOWHANDLE phwnd = parWnd->getOsWindowHandle();
-	ASSERT(phwnd != NULL);
+	ASSERT(phwnd != nullptr);
 	int ret;
 	if (!nochild) parentWnd = parWnd;
-	else parentWnd = NULL;
+	else parentWnd = nullptr;
 	ret = reinit(parWnd->getOsModuleHandle(), phwnd, nochild);
-	if (!ret) parentWnd = NULL;	// abort
+	if (!ret) parentWnd = nullptr;	// abort
 	return ret;
 }
 
@@ -5454,7 +5562,7 @@ int BaseWnd::reinit(OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int noch
 
 	hinstance = moduleHandle;
 
-	ASSERT(hinstance != NULL);
+	ASSERT(hinstance != nullptr);
 
 	w = (r.right - r.left);
 	h = (r.bottom - r.top);
@@ -5472,14 +5580,13 @@ int BaseWnd::reinit(OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int noch
 
 	hwnd = Wasabi::Std::Wnd::createWnd(&r, nochild, acceptExternalDrops(), parent, hinstance, static_cast<ifc_window*>(this));
 #ifdef __APPLE__
-#warning remove me
 	Wasabi::Std::Wnd::showWnd(hwnd);
 #endif
 
 	WASABI_API_WND->appdeactivation_pop_disallow(this);
 
-	//ASSERT(hwnd != NULL); // lets fail nicely, this could happen for some win32 reason, we don't want to fail the whole app for it, so lets just fail the wnd
-	if (hwnd == NULL)
+	//ASSERT(hwnd != nullptr); // lets fail nicely, this could happen for some win32 reason, we don't want to fail the whole app for it, so lets just fail the wnd
+	if (hwnd == nullptr)
 	{
 		preventcancelcapture = 0;
 		return 0;
@@ -5492,15 +5599,14 @@ int BaseWnd::reinit(OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int noch
 #ifdef URLDROPS
 	if (acceptExternalDrops()) RegisterDragDrop(hwnd, &m_target);
 #elif !defined(WA3COMPATIBILITY)
-	if (!m_target && WASABI_API_WND != NULL)
+	if (!m_target && WASABI_API_WND != nullptr)
 		m_target = WASABI_API_WND->getDefaultDropTarget();
-	if (m_target != NULL)
+	if (m_target != nullptr)
 	{
 		RegisterDragDrop(hwnd, (IDropTarget *)m_target);
 	}
 #endif
 #else
-#warning port me - register drag & drop
 #endif
 
 	this_visible = _isvisible;
@@ -5541,20 +5647,20 @@ ReparentWndEntry::ReparentWndEntry(OSWINDOWHANDLE _wnd, OSWINDOWHANDLE parentwnd
 {
 	wnd = _wnd;
 	Wasabi::Std::Wnd::getWindowRect(wnd, &rect);
-	Wasabi::Std::Wnd::screenToClient(wnd, (int *)&(rect.left), (int *)&(rect.top));
-	Wasabi::Std::Wnd::clientToScreen(parentwnd, (int *)&(rect.left), (int *)&(rect.top));
+	Wasabi::Std::Wnd::screenToClient(wnd, &rect.left, &rect.top);
+	Wasabi::Std::Wnd::clientToScreen(parentwnd, &rect.left, &rect.top);
 }
 
 void ReparentWndEntry::unparent()
 {
-	Wasabi::Std::Wnd::setWndPos(wnd, NULL, rect.left, -30000, 0, 0, TRUE, TRUE, FALSE, FALSE, TRUE);
-	Wasabi::Std::Wnd::setParent(wnd, NULL);
+	Wasabi::Std::Wnd::setWndPos(wnd, nullptr, rect.left, -30000, 0, 0, TRUE, TRUE, FALSE, FALSE, TRUE);
+	Wasabi::Std::Wnd::setParent(wnd, nullptr);
 }
 
 void ReparentWndEntry::reparent(OSWINDOWHANDLE newparent)
 {
 	Wasabi::Std::Wnd::setParent(wnd, newparent);
-	Wasabi::Std::Wnd::setWndPos(wnd, NULL, rect.left, rect.top, 0, 0, TRUE, TRUE, FALSE, FALSE, TRUE);
+	Wasabi::Std::Wnd::setWndPos(wnd, nullptr, rect.left, rect.top, 0, 0, TRUE, TRUE, FALSE, FALSE, TRUE);
 }
 
 #ifdef _WIN32
@@ -5610,7 +5716,7 @@ void BaseWnd::maximize(int axis)
 	RECT nr = restore_rect;
 	RECT dr;
 
-	Wasabi::Std::getViewport(&dr, NULL, NULL, getOsWindowHandle(), 0);
+	Wasabi::Std::getViewport(&dr, nullptr, nullptr, getOsWindowHandle(), 0);
 
 	if (axis & MAXIMIZE_WIDTH)
 	{
@@ -5736,8 +5842,4 @@ void BaseWnd::setWindowTitle(const wchar_t *title)
 }
 
 #ifdef __APPLE__
-OSStatus BaseWnd::eventHandler(EventHandlerCallRef	inHandlerCallRef, EventRef inEvent, void *inUserData)
-{
-	return eventNotHandledErr;
-}
 #endif

@@ -6,6 +6,11 @@
 #include <bfc/common.h>
 #include <bfc/string/StringW.h>
 
+#ifndef _WIN32
+#include <dirent.h>
+#include <sys/stat.h>
+#endif
+
 /* intended use:
   ReadDir dir(path);
   while (dir.next()) {
@@ -13,7 +18,7 @@
   }
 */
 
-class ReadDir 
+class ReadDir
 {
 public:
   ReadDir(const wchar_t *path, const wchar_t *match=NULL, bool skipdots=true);
@@ -38,10 +43,11 @@ private:
   WIN32_FIND_DATAW data; // (shrug) so we have two?  so what?
   //StringW filename;
 #endif
-#ifdef LINUX
+#ifndef WIN32
   DIR *d;
   struct dirent *de;
   struct stat st;
+  StringW filename;	// the current entry, in wide characters
 #endif
 };
 

@@ -65,7 +65,7 @@ public:
 	static int addScript(const wchar_t *path, const wchar_t *filename, const wchar_t *id);
 	static void unloadScript(int id);
 	static void unloadAllScripts();
-	static void guruMeditation(SystemObject *script, int code, const wchar_t *pub=NULL, int intinfo=0);
+	static void guruMeditation(SystemObject *script, int code, const wchar_t *pub=nullptr, int intinfo=0);
 	static void setScriptParam(int id, const wchar_t *p);
 	static int varIdToGlobal(int id, int script);
 	static int getNumEventsLinked();

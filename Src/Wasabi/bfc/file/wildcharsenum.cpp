@@ -1,5 +1,5 @@
 // NONPORTABLE NONPORTABLE NONPORTABLE
-#include "precomp_wasabi_bfc.h"
+#include "../precomp_wasabi_bfc.h"
 #ifdef WIN32
 #include <windows.h>
 #endif

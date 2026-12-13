@@ -14,8 +14,8 @@ class SkinApi : public api_skinI
      virtual ~SkinApi();
      virtual void preShutdown();
 
-     virtual ARGB32 skin_getColorElement(const wchar_t *type, const wchar_t **color_group = NULL);
-     virtual const ARGB32 *skin_getColorElementRef(const wchar_t *type, const wchar_t **color_group = NULL);
+     virtual ARGB32 skin_getColorElement(const wchar_t *type, const wchar_t **color_group = nullptr);
+     virtual const ARGB32 *skin_getColorElementRef(const wchar_t *type, const wchar_t **color_group = nullptr);
      virtual const int *skin_getIterator();
      virtual void skin_switchSkin(const wchar_t *skin_name, const wchar_t *skin_path);
      virtual void skin_unloadSkin();

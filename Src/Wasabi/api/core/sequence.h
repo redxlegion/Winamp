@@ -31,11 +31,11 @@ protected:
 };
 
 inline api_dependent *ItemSequencer::getDependencyPtr() {
-  return _call(GETDEPENDENCYPTR, (api_dependent*)NULL);
+  return _call(GETDEPENDENCYPTR, (api_dependent*)nullptr);
 }
 
 inline const char *ItemSequencer::getNextPlayItem() {
-  return _call(GETNEXTPLAYITEM, (const char *)NULL);
+  return _call(GETNEXTPLAYITEM, (const char *)nullptr);
 }
 
 inline

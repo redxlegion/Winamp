@@ -7,6 +7,7 @@
  **/
 
 #include "Main.h"
+#include <string.h>
 #include <cstdint>
 #if 1
 #include <sys/types.h>
@@ -294,7 +295,7 @@ _redirect_goto:
 			proxy=p;
 		}
 
-		lstrcpynA(connect_host,proxy,sizeof(connect_host)/sizeof(*connect_host));
+		strncpy_s(connect_host, sizeof(connect_host)/sizeof(*connect_host), proxy, _TRUNCATE);
 		p=connect_host;
 		while (p && *p && *p != ':') p++;
 		if (p && *p)
@@ -306,7 +307,7 @@ _redirect_goto:
 	}
 	else
 	{
-		lstrcpynA(connect_host,url_host,sizeof(connect_host)/sizeof(*connect_host));
+		strncpy_s(connect_host, sizeof(connect_host)/sizeof(*connect_host), url_host, _TRUNCATE);
 		connect_port=(unsigned short)url_port;
 	}
 	

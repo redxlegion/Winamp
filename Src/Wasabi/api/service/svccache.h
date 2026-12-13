@@ -34,7 +34,7 @@ public:
 
   T *findService(const char *key, int global_lock=TRUE) {
     waServiceFactory *sf = findServiceFactory(key);
-    if (sf == NULL) return NULL;
+    if (sf == nullptr) return nullptr;
     T *ret = castService<T>(sf, global_lock);
     return ret;
   }

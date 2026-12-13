@@ -14,9 +14,9 @@ MakiJITD::MakiJITD(VCPUDebugger *_debugger, int _vcpuid) {
   onhold = 0;
   debugger = _debugger;
   vcpuid = _vcpuid;
-  uisvc = NULL;
-  ui = NULL;
-  simpleui = NULL;
+  uisvc = nullptr;
+  ui = nullptr;
+  simpleui = nullptr;
   codeblock = _debugger->getCodeBlock(vcpuid);
   sysbp = new JITDBreakpoint(this, 0);
   breakpoints.addItem(sysbp);
@@ -26,7 +26,7 @@ MakiJITD::MakiJITD(VCPUDebugger *_debugger, int _vcpuid) {
 
 MakiJITD::~MakiJITD() {
   breakpoints.deleteAll();
-  if (uisvc != NULL) {
+  if (uisvc != nullptr) {
     uisvc->destroyUI(ui);
     WASABI_API_SVC->service_release(uisvc);
   }
@@ -73,7 +73,7 @@ JITDBreakpoint *MakiJITD::findBreakpoint(int pointer) {
     if (bp->isEnabled() && bp->getPointer() == pointer)
       return bp;
   }
-  return NULL;
+  return nullptr;
 }
 
 void MakiJITD::addBreakpoint(int pointer) {
@@ -133,11 +133,11 @@ void MakiJITD::enterUi() {
 }
 
 void MakiJITD::createUi() {
-  if (ui != NULL) return;
+  if (ui != nullptr) return;
   waServiceFactory *f = WASABI_API_SVC->service_getServiceByGuid(SERVICE_DEBUGGERUI);
-  if (f != NULL) {
+  if (f != nullptr) {
     uisvc = castService<svc_debuggerUI>(f);
-    if (uisvc != NULL) {
+    if (uisvc != nullptr) {
       ui = uisvc->createUI();
       ui->setJITD(this);
     }

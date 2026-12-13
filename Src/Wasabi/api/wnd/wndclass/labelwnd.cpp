@@ -46,7 +46,7 @@ int LabelWnd::onPaint(Canvas *canvas) {
   if (getLabelHeight() <= 0) return LABELWND_PARENT::onPaint(canvas);
 
   PaintBltCanvas paintcanvas;
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (!paintcanvas.beginPaintNC(this)) return 0;
     canvas = &paintcanvas;
   }
@@ -69,20 +69,20 @@ int LabelWnd::onPaint(Canvas *canvas) {
   }
 
   LABELWND_PARENT::onPaint(canvas);
-  int got_focus = gotFocus() || forceFocus();
 
   if (wantRenderBaseTexture()) {
     WASABI_API_WND->skin_renderBaseTexture(getBaseTextureWindow(), canvas, r, this);
   }
 
 #ifdef WASABI_COMPILE_PAINTSETS
+  int got_focus = gotFocus() || forceFocus();
   WASABI_API_WND->paintset_render(Paintset::LABEL, canvas, &r, got_focus ? 255 : 64);
 #endif
 	Wasabi::FontInfo fontInfo;
 	fontInfo.opaque=false;
   fontInfo.pointSize = getLabelHeight()-1;
   const wchar_t *name = getName();
-  if (name == NULL || *name == '\0')
+  if (name == nullptr || *name == '\0')
 		name = L"Label";
 #define LEFTMARGIN 3
 	fontInfo.color = labelbg;

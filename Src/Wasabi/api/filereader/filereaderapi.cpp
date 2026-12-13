@@ -2,7 +2,7 @@
 #include "filereaderapi.h"
 #include <api/filereader/local/fileread.h>
 
-api_fileReader *fileApi = NULL;
+api_fileReader *fileApi = nullptr;
 
 
 FileReaderApi::FileReaderApi() {

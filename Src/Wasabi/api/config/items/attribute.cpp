@@ -5,7 +5,7 @@
 
 
 Attribute::Attribute(const wchar_t *newname, const wchar_t *_desc) :
-  NamedW(newname), desc(_desc), cfgitemi(NULL), private_storage(NULL) { }
+  NamedW(newname), desc(_desc), cfgitemi(nullptr), private_storage(nullptr) { }
 
 Attribute::~Attribute() {
   delete private_storage;
@@ -44,10 +44,10 @@ double Attribute::setValueAsDouble(double newval, bool def)
 }
 
 int Attribute::getDataLen() {
-  if (private_storage != NULL)
+  if (private_storage != nullptr)
     return (int)private_storage->len()+1;
 
-  ASSERTPR(WASABI_API_CONFIG != NULL, "getDataLen() before API");
+  ASSERTPR(WASABI_API_CONFIG != nullptr, "getDataLen() before API");
   int r = WASABI_API_CONFIG->getStringPrivateLen(mkTag());
   if (r < 0) {
     r = (int)default_val.len()+1;
@@ -57,12 +57,12 @@ int Attribute::getDataLen() {
 
 int Attribute::getData(wchar_t *data, int data_len) 
 {
-  if (data == NULL || data_len < 0)
-		return 0;
-  if (private_storage != NULL) 
-	{
+  if (data == nullptr || data_len < 0)
+    return 0;
+  if (private_storage != nullptr) 
+  {
     if (private_storage->isempty()) 
-		{
+    {
       if (data_len >= 1) {
         *data = 0;
         return 1;
@@ -72,8 +72,8 @@ int Attribute::getData(wchar_t *data, int data_len)
     WCSCPYN(data, private_storage->getValue(), data_len);
     return MIN((int)private_storage->len(), data_len);
   }
-  ASSERTPR(WASABI_API_CONFIG != NULL, "can't get without api");
-  if (WASABI_API_CONFIG == NULL) return 0;
+  ASSERTPR(WASABI_API_CONFIG != nullptr, "can't get without api");
+  if (WASABI_API_CONFIG == nullptr) return 0;
   int r = WASABI_API_CONFIG->getStringPrivate(mkTag(), data, data_len, default_val.isempty() ? L"" : default_val.getValue());
   return r;
 }
@@ -84,17 +84,17 @@ int Attribute::setData(const wchar_t *data, bool def)
     default_val = data;
     return 1;
   }
-  ASSERTPR(WASABI_API_CONFIG != NULL, "can't set data before api");
-  if (WASABI_API_CONFIG == NULL) return 0;
+  ASSERTPR(WASABI_API_CONFIG != nullptr, "can't set data before api");
+  if (WASABI_API_CONFIG == nullptr) return 0;
 
   int r = setDataNoCB(data);
-  if (r && cfgitemi != NULL) cfgitemi->cfgitem_onAttribSetValue(this);
+  if (r && cfgitemi != nullptr) cfgitemi->cfgitem_onAttribSetValue(this);
   return r;
 }
 
 int Attribute::setDataNoCB(const wchar_t *data)
 {
-  if (private_storage != NULL) {
+  if (private_storage != nullptr) {
     private_storage->setValue(data);
   } else {
     WASABI_API_CONFIG->setStringPrivate(mkTag(), data);
@@ -105,10 +105,10 @@ int Attribute::setDataNoCB(const wchar_t *data)
 
 void Attribute::setCfgItem(CfgItemI *item) 
 {
-  delete private_storage; private_storage = NULL;
-  ASSERT(cfgitemi == NULL || item == NULL);
+  delete private_storage; private_storage = nullptr;
+  ASSERT(cfgitemi == nullptr || item == nullptr);
   cfgitemi = item;
-  if (cfgitemi != NULL) 
+  if (cfgitemi != nullptr) 
 	{
     if (cfgitemi->cfgitem_usePrivateStorage()) 
 			private_storage = new StringW;
@@ -127,5 +127,5 @@ StringW Attribute::mkTag()
 }
 
 void Attribute::disconnect() {
-  setCfgItem(NULL);
+  setCfgItem(nullptr);
 }

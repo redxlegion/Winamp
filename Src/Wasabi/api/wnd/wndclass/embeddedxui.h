@@ -38,8 +38,8 @@ class EmbeddedXuiObject : public EMBEDDEDXUIOBJECT_PARENT {
 
  
     virtual void embeddedxui_onNewEmbeddedContent();
-    virtual const wchar_t *embeddedxui_getContentId() { return NULL; }
-    virtual const wchar_t *embeddedxui_getEmbeddedObjectId() { return NULL; }
+    virtual const wchar_t *embeddedxui_getContentId() { return nullptr; }
+    virtual const wchar_t *embeddedxui_getEmbeddedObjectId() { return nullptr; }
 
     virtual int onUnknownXuiParam(const wchar_t *xmlattributename, const wchar_t *value);
     

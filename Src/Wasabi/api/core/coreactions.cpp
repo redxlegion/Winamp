@@ -44,7 +44,7 @@ CoreActions::CoreActions() {
 CoreActions::~CoreActions() {
 }
 
-int CoreActions::onActionId(int pvtid, const char *action, const char *param/* =NULL */, int p1/* =0 */, int p2/* =0 */, void *data/* =NULL */, int datalen/* =0 */, api_window *source/* =NULL */) {
+int CoreActions::onActionId(int pvtid, const char *action, const char *param/* =nullptr */, int p1/* =0 */, int p2/* =0 */, void *data/* =nullptr */, int datalen/* =0 */, api_window *source/* =nullptr */) {
   int d = ATOI(param);
   CoreHandle ch("main");
   switch(pvtid) {

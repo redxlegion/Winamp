@@ -23,8 +23,8 @@ public:
 	virtual const wchar_t *dragGetSuggestedDropTitle(void) = 0;
 	// must be called from within your dragEnter, Over, Leave, or Drop
 	// return the slot # if you support this form of the data, -1 otherwise
-	// nitems can be NULL if you're just checking validity
-	virtual int dragCheckData(const wchar_t *type, int *nitems = NULL) = 0;
+	// nitems can be nullptr if you're just checking validity
+	virtual int dragCheckData(const wchar_t *type, int *nitems = nullptr) = 0;
 	// fetches a specific pointer that was stored
 	virtual void *dragGetData(int slot, int itemnum) = 0;
 	virtual int dragCheckOption(int option) = 0;
@@ -45,11 +45,11 @@ public:
 	virtual int dragDrop(ifc_window *sourceWnd, int x, int y) { return 0; }
 
 	// must be called from within dragDrop();			(receiver)
-	virtual const wchar_t *dragGetSuggestedDropTitle(void) { return NULL; }
+	virtual const wchar_t *dragGetSuggestedDropTitle(void) { return nullptr; }
 	// must be called from within your dragEnter, Over, Leave, or Drop
 	// return the slot # if you support this form of the data, -1 otherwise
-	// nitems can be NULL if you're just checking validity
-	virtual int dragCheckData(const wchar_t *type, int *nitems = NULL) { return 0; }
+	// nitems can be nullptr if you're just checking validity
+	virtual int dragCheckData(const wchar_t *type, int *nitems = nullptr) { return 0; }
 	// fetches a specific pointer that was stored
 	virtual void *dragGetData(int slot, int itemnum) { return 0; }
 	virtual int dragCheckOption(int option) { return 0; }
@@ -65,7 +65,7 @@ public:
 	int dragLeave(ifc_window *sourceWnd);
 	int dragDrop(ifc_window *sourceWnd, int x, int y);
 	const wchar_t *dragGetSuggestedDropTitle(void);
-	int dragCheckData(const wchar_t *type, int *nitems = NULL);
+	int dragCheckData(const wchar_t *type, int *nitems = nullptr);
 	void *dragGetData(int slot, int itemnum);
 	int dragCheckOption(int option);
 private:

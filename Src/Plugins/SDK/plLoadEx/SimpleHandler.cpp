@@ -1,3 +1,4 @@
+#include <bfc/platform/platform.h>
 #include "SimpleHandler.h"
 #include "SimpleLoader.h"
 const wchar_t *Cef_Handler::EnumerateExtensions(size_t n)
@@ -18,7 +19,7 @@ int Cef_Handler::SupportedFilename(const wchar_t *filename)
 	size_t filenameLength = wcslen(filename);
 	size_t extensionLength = wcslen(L".simple");
 	if (filenameLength < extensionLength) return SVC_PLAYLISTHANDLER_FAILED;  // too short
-	if (!wcsicmp(filename + filenameLength - extensionLength, L".simple"))
+	if (!WCSICMP(filename + filenameLength - extensionLength, L".simple"))
 		return SVC_PLAYLISTHANDLER_SUCCESS;
 	else
 		return SVC_PLAYLISTHANDLER_FAILED;

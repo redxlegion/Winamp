@@ -139,7 +139,7 @@ class ConfigScriptObjectController : public ScriptObjectControllerI {
   public:
     virtual const wchar_t *getClassName() { return L"Config"; }
     virtual const wchar_t *getAncestorClassName() { return L"Object"; }
-    virtual ScriptObjectController *getAncestorController() { return NULL; }
+    virtual ScriptObjectController *getAncestorController() { return nullptr; }
     virtual int getNumFunctions();
     virtual const function_descriptor_struct *getExportedFunctions() { return exportedFunction; }
     virtual GUID getClassGuid() { return CONFIG_SCRIPTOBJECT_GUID; }
@@ -159,15 +159,15 @@ class ConfigItemScriptObjectController : public ScriptObjectControllerI {
   public:
     virtual const wchar_t *getClassName() { return L"ConfigItem"; }
     virtual const wchar_t *getAncestorClassName() { return L"Object"; }
-    virtual ScriptObjectController *getAncestorController() { return NULL; }
+    virtual ScriptObjectController *getAncestorController() { return nullptr; }
     virtual int getNumFunctions();
     virtual const function_descriptor_struct *getExportedFunctions() { return exportedFunction; }
     virtual GUID getClassGuid() { return CONFIGITEM_SCRIPTOBJECT_GUID; }
     virtual int getInstantiable() { return 0; }
     virtual int getReferenceable() { return 1; }
-    virtual ScriptObject *instantiate() { return NULL; };
+    virtual ScriptObject *instantiate() { return nullptr; };
     virtual void destroy(ScriptObject *o) { };
-    virtual void *encapsulate(ScriptObject *o) { return NULL; };
+    virtual void *encapsulate(ScriptObject *o) { return nullptr; };
     virtual void deencapsulate(void *o) {  };
 
   private:
@@ -179,15 +179,15 @@ class ConfigAttributeScriptObjectController : public ScriptObjectControllerI {
   public:
     virtual const wchar_t *getClassName() { return L"ConfigAttribute"; }
     virtual const wchar_t *getAncestorClassName() { return L"Object"; }
-    virtual ScriptObjectController *getAncestorController() { return NULL; }
+    virtual ScriptObjectController *getAncestorController() { return nullptr; }
     virtual int getNumFunctions();
     virtual const function_descriptor_struct *getExportedFunctions() { return exportedFunction; }
     virtual GUID getClassGuid() { return CONFIGATTRIBUTE_SCRIPTOBJECT_GUID; }
     virtual int getInstantiable() { return 0; }
     virtual int getReferenceable() { return 1; }
-    virtual ScriptObject *instantiate() { return NULL; };
+    virtual ScriptObject *instantiate() { return nullptr; };
     virtual void destroy(ScriptObject *o) { };
-    virtual void *encapsulate(ScriptObject *o) { return NULL; };
+    virtual void *encapsulate(ScriptObject *o) { return nullptr; };
     virtual void deencapsulate(void *o) {  };
 
   private:

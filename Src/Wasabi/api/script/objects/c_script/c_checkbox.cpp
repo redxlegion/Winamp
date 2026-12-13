@@ -12,17 +12,17 @@ C_CheckBox::C_CheckBox(ScriptObject *object) : C_GuiObject(object) {
 
 C_CheckBox::C_CheckBox() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_CheckBox::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, checkBoxGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -36,11 +36,10 @@ void C_CheckBox::C_hook(ScriptObject *object) {
   inited = 1;
 }
 
-C_CheckBox::~C_CheckBox() {
-}
+C_CheckBox::~C_CheckBox() = default;
 
 ScriptObject *C_CheckBox::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_CHECKBOX_PARENT::getScriptObject();
 }
 
@@ -60,7 +59,7 @@ void C_CheckBox::setChecked(int checked) {
 
 int C_CheckBox::isChecked() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), ischecked_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), ischecked_id, nullptr));
 }
 
 void C_CheckBox::setText(const wchar_t *txt) 
@@ -73,7 +72,7 @@ void C_CheckBox::setText(const wchar_t *txt)
 
 const wchar_t *C_CheckBox::getText() {
   ASSERT(inited);
-  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettext_id, NULL));
+  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettext_id, nullptr));
 }
 
 int C_CheckBox::loaded=0;

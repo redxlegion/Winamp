@@ -36,22 +36,22 @@
 #define SKIN_LEGACY_VERSION  80.f // oldest supported is 0.8
 #define SKIN_VERSION        136.f // current version is 1.36
 
-Skin *tha = NULL;
+Skin *tha = nullptr;
 
 
-static wchar_t *loadSkinList = NULL, skName[64];
+static wchar_t *loadSkinList = nullptr, skName[64];
 
 Skin::Skin()
 {
-	if (deferedskinset == NULL)
+	if (deferedskinset == nullptr)
 	{
 		deferedskinset = new SkinTimer();
 	}
-	base = NULL;
-	scaled = NULL;
+	base = nullptr;
+	scaled = nullptr;
 	scale_x = 0;
 	scale_y = 0;
-	validRgn = NULL;
+	validRgn = nullptr;
 	resizing = FALSE;
 }
 
@@ -60,10 +60,10 @@ Skin::~Skin()
 	if (this == tha)
 	{
 		delete deferedskinset;
-		deferedskinset = NULL;
+		deferedskinset = nullptr;
 	}
 	delete validRgn;
-	validRgn = NULL;
+	validRgn = nullptr;
 	delete base;
 	delete scaled;
 	if (this == tha)
@@ -71,7 +71,7 @@ Skin::~Skin()
 		if (loadSkinList)
 		{
 			FREE(loadSkinList);
-			loadSkinList = NULL;
+			loadSkinList = nullptr;
 		}
 	}
 }
@@ -88,7 +88,7 @@ void Skin::setSkinName(const wchar_t *newskinname, const wchar_t *skinpath)
 	else
 		skinName = WASABI_API_LNGSTRINGW_BUF(IDS_NO_SKIN_LOADED_,skName,64);
 
-	if (skinpath == NULL)
+	if (skinpath == nullptr)
 	{
 		skinPath = WASABI_API_SKIN->getSkinsPath();
 		skinPath.AppendFolder(newskinname);
@@ -119,10 +119,10 @@ const wchar_t *Skin::getDefaultSkinPath()
 
 void Skin::setBaseTexture(const wchar_t *b)
 {
-	if (b == NULL)
+	if (b == nullptr)
 	{
 		delete base;
-		base = NULL;
+		base = nullptr;
 		return ;
 	}
 	base = new AutoSkinBitmap();
@@ -131,7 +131,7 @@ void Skin::setBaseTexture(const wchar_t *b)
 
 void Skin::rescaleBaseTexture(int w, int h)
 {
-	/*  if (scaled != NULL && scale_x == w && scale_y == h)
+	/*  if (scaled != nullptr && scale_x == w && scale_y == h)
 	    return;
 	  if ((resizing && (w > m_x || h > m_y)) || (!resizing && (w != m_x || h != m_y)))
 	    {
@@ -234,16 +234,16 @@ Skin *Skin::unregisterBaseSkin(ifc_window *b)
 			return s;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 Skin *Skin::baseToSkin(ifc_window *b)
 {
-	if (b == NULL) return NULL;
+	if (b == nullptr) return nullptr;
 	for (int i = 0;i < baseList.getNumItems();i++)
 		if (baseList.enumItem(i) == b)
 			return skinList.enumItem(i);
-	return NULL;
+	return nullptr;
 }
 
 void Skin::renderBaseTexture(ifc_window *base, ifc_canvas *c, const RECT &r, ifc_window *dest, int alpha)
@@ -253,7 +253,7 @@ void Skin::renderBaseTexture(ifc_window *base, ifc_canvas *c, const RECT &r, ifc
 
 void Skin::renderBaseTexture(ifc_window *base, Skin *s, ifc_canvas *c, const RECT &r, ifc_window *dest, int alpha)
 {
-	ASSERT(tha != NULL);
+	ASSERT(tha != nullptr);
 	if (!s)
 	{
 		DebugStringW(L"Warning, base texture from main wnd?!\n");
@@ -294,9 +294,9 @@ void Skin::validateBaseTextureRect(RECT *r)
 		base->stretchRectToRect(scaled, &srcRect, &destRect);
 	 
 		#if 0 //FG> debug purpose
-		HDC dc = GetDC(NULL);
+		HDC dc = GetDC(nullptr);
 		BitBlt(dc, 0, 0, scale_x, scale_y, scaled->getHDC(), 0, 0, SRCCOPY);
-		ReleaseDC(NULL, dc);
+		ReleaseDC(nullptr, dc);
 		#endif
 	 
 		// add this region to the valid region
@@ -361,7 +361,7 @@ void Skin::_renderBaseTexture(ifc_window *wndbase, ifc_canvas *c, const RECT &r,
 
 	b->getBitmap()->stretchToRectAlpha(c, &srcRect, &destProjectedRect, alpha);
 
-	SelectClipRgn(hdc, cs ? oldRgn : NULL);
+	SelectClipRgn(hdc, cs ? oldRgn : nullptr);
 
 	DeleteObject(oldRgn);
 	DeleteObject(newRgn);
@@ -373,7 +373,7 @@ void Skin::_renderBaseTexture(ifc_window *wndbase, ifc_canvas *c, const RECT &r,
 	if (cs) newRgn.andRegion(&oldRgn);
 	clone.selectClipRgn(&newRgn);
 	b->getBitmap()->stretchToRectAlpha(&clone, &srcRect, &destProjectedRect, alpha);
-	clone.selectClipRgn(cs ? &oldRgn : NULL);
+	clone.selectClipRgn(cs ? &oldRgn : nullptr);
 #else
 #warning port me
 	b->getBitmap()->stretchToRectAlpha(&clone, &srcRect, &destProjectedRect, alpha);
@@ -574,7 +574,7 @@ void Skin::toggleSkin(const wchar_t *skin_name, const wchar_t *skin_path, int de
 		SkinParser::cleanUp();
 
 		delete(tha);
-		tha = NULL;
+		tha = nullptr;
 		//delete(VCPU::scriptManager);
 
 		unloadResources();
@@ -660,7 +660,7 @@ void Skin::unloadSkin()
 	SkinParser::cleanUp();
 
 	delete(tha);
-	tha = NULL;
+	tha = nullptr;
 	//delete(VCPU::scriptManager);
 
 	unloadResources();
@@ -808,5 +808,5 @@ int Skin::highest_id = 0;
 int Skin::reloadingskin = 0;
 int Skin::enable_group_reload = 0;
 StringW Skin::defSkinPath;
-SkinTimer *Skin::deferedskinset = NULL;
+SkinTimer *Skin::deferedskinset = nullptr;
 int Skin::skin_loaded = 0;

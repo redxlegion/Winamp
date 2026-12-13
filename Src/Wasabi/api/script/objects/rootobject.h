@@ -54,7 +54,7 @@ inline void RootObject::rootobject_notify(const wchar_t *s, const wchar_t *t, in
 }
 
 inline ScriptObject *RootObject::rootobject_getScriptObject() {
-  ScriptObject *__retval = _call(ROOTOBJECT_ROOTOBJECT_GETSCRIPTOBJECT, (ScriptObject *)NULL);
+  ScriptObject *__retval = _call(ROOTOBJECT_ROOTOBJECT_GETSCRIPTOBJECT, (ScriptObject *)nullptr);
   return __retval;
 }
 

@@ -35,18 +35,18 @@ ScriptObjectController *RegionScriptController::getAncestorController() { return
 
 ScriptObject *RegionScriptController::instantiate() {
   SRegion *r = new SRegion;
-  ASSERT(r != NULL);
+  ASSERT(r != nullptr);
   return r->getScriptObject();
 }
 
 void RegionScriptController::destroy(ScriptObject *o) {
   SRegion *r = static_cast<SRegion *>(o->vcpu_getInterface(regionGuid));
-  ASSERT(r != NULL);
+  ASSERT(r != nullptr);
   delete r;
 }
 
 void *RegionScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for regions yet
+  return nullptr; // no encapsulation for regions yet
 }
 
 void RegionScriptController::deencapsulate(void *o) {

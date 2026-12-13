@@ -2,7 +2,6 @@
 #define _APPBARWND_H
 
 #include <bfc/common.h>
-#include <shellapi.h>
 #include <api/wnd/wndclass/clickwnd.h>
 
 #define APPBARWND_PARENT ClickWnd
@@ -38,7 +37,7 @@ public:
     virtual void appbar_setEnabledSides(int mask)=0;
     virtual int appbar_getEnabledSides()=0;
     virtual int appbar_isSideEnabled(int side)=0;
-    virtual int appbar_testDock(int x, int y, RECT *dockrect=NULL)=0;
+    virtual int appbar_testDock(int x, int y, RECT *dockrect=nullptr)=0;
     virtual int appbar_updateAutoHide()=0;
     virtual int appbar_updateAlwaysOnTop()=0;
     virtual int appbar_isHiding()=0;
@@ -76,7 +75,7 @@ class AppBarWnd : public APPBARWND_PARENT, public AppBar {
     int appbar_getEnabledSides();
     int appbar_isSideEnabled(int side);
 
-    int appbar_testDock(int x, int y, RECT *dockrect=NULL);
+    int appbar_testDock(int x, int y, RECT *dockrect=nullptr);
 
     int appbar_updateAutoHide();
     int appbar_updateAlwaysOnTop();

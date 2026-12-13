@@ -58,7 +58,7 @@ public:
 
   // return * to your config xml if you want to specify it
   const wchar_t *getConfigXML();
-  void onCfgGroupCreate(ifc_window *cfggroup, const wchar_t *attrname=NULL);
+  void onCfgGroupCreate(ifc_window *cfggroup, const wchar_t *attrname=nullptr);
   void onCfgGroupDelete(ifc_window *cfggroup);
 
   // if you have child cfgitems, list them here
@@ -146,15 +146,15 @@ inline int CfgItem::getNumAttributes() {
 }
 
 inline const wchar_t *CfgItem::enumAttribute(int n) {
-  return _call(CFGITEM_ENUMATTRIBUTE, (const wchar_t *)NULL, n);
+  return _call(CFGITEM_ENUMATTRIBUTE, (const wchar_t *)nullptr, n);
 }
 
 inline ifc_dependent *CfgItem::getDependencyPtr() {
-  return _call(CFGITEM_GETDEPENDENCYPTR, (ifc_dependent*)NULL);
+  return _call(CFGITEM_GETDEPENDENCYPTR, (ifc_dependent*)nullptr);
 }
 
 inline const wchar_t *CfgItem::getConfigXML() {
-  return _call(CFGITEM_GETCONFIGXML, (const wchar_t*)NULL);
+  return _call(CFGITEM_GETCONFIGXML, (const wchar_t*)nullptr);
 }
 
 inline void CfgItem::onCfgGroupCreate(ifc_window *cfggroup, const wchar_t *attrname) {
@@ -170,7 +170,7 @@ inline int CfgItem::getNumChildren() {
 }
 
 inline CfgItem *CfgItem::enumChild(int n) {
-  return _call(CFGITEM_ENUMCHILD, (CfgItem*)NULL, n);
+  return _call(CFGITEM_ENUMCHILD, (CfgItem*)nullptr, n);
 }
 
 inline
@@ -188,7 +188,7 @@ int CfgItem::getAttributeType(const wchar_t *name) {
 
 inline
 const wchar_t *CfgItem::getAttributeConfigGroup(const wchar_t *name) {
-  return _call(CFGITEM_GETATTRIBUTECONFIGGROUP, (const wchar_t *)NULL, name);
+  return _call(CFGITEM_GETATTRIBUTECONFIGGROUP, (const wchar_t *)nullptr, name);
 }
 
 inline
@@ -217,7 +217,7 @@ int CfgItem::delAttribute(const wchar_t *name) {
 }
 
 inline int _intVal(CfgItem *cfgitem, const wchar_t *name, int def_val=0) {
-  if (cfgitem == NULL) return def_val;
+  if (cfgitem == nullptr) return def_val;
   return cfgitem->getDataAsInt(name, def_val);
 }
 

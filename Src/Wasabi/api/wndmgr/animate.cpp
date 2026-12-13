@@ -54,7 +54,7 @@ void AnimatedRects::draw(const RECT *source, const RECT *dest, int steps)
     int p2x=x+maxx,p2y=y;
     int p3x=x+maxx,p3y=y+maxy;
     int p4x=x,p4y=y+maxy;
-    MoveToEx(dc,p1x,p1y,NULL);
+    MoveToEx(dc,p1x,p1y,nullptr);
     LineTo(dc,p2x,p2y);
     LineTo(dc,p3x,p3y);
     LineTo(dc,p4x,p4y);
@@ -67,7 +67,7 @@ void AnimatedRects::draw(const RECT *source, const RECT *dest, int steps)
 //PORTME
     Wasabi::Std::usleep(5);
 #ifdef WIN32
-    MoveToEx(dc,p1x,p1y,NULL);
+    MoveToEx(dc,p1x,p1y,nullptr);
     LineTo(dc,p2x,p2y);
     LineTo(dc,p3x,p3y);
     LineTo(dc,p4x,p4y);

@@ -28,7 +28,7 @@ class ScriptObject: public Dispatchable {
     ScriptObject() {}
     ~ScriptObject() {}
   public:
-    void *vcpu_getInterface(GUID g, int *interfacetype = NULL);
+    void *vcpu_getInterface(GUID g, int *interfacetype = nullptr);
     void *vcpu_getInterfaceObject(GUID g, ScriptObject **o);
     int vcpu_getAssignedVariable(int start, int scriptid, int functionId, int *next, int *globalevententry, int *inheritedevent);
     void vcpu_removeAssignedVariable(int var, int id);
@@ -69,12 +69,12 @@ class ScriptObject: public Dispatchable {
 // ----------------------------------------------------------------------------
 
 inline void *ScriptObject::vcpu_getInterface(GUID g, int *interfacetype) {
-  void *__retval = _call(SCRIPTOBJECT_VCPU_GETINTERFACE, (void *)NULL, g, interfacetype);
+  void *__retval = _call(SCRIPTOBJECT_VCPU_GETINTERFACE, (void *)nullptr, g, interfacetype);
   return __retval;
 }
 
 inline void *ScriptObject::vcpu_getInterfaceObject(GUID g, ScriptObject **o) {
-  void *__retval = _call(SCRIPTOBJECT_VCPU_GETINTERFACEOBJECT, (void *)NULL, g, o);
+  void *__retval = _call(SCRIPTOBJECT_VCPU_GETINTERFACEOBJECT, (void *)nullptr, g, o);
   return __retval;
 }
 
@@ -96,7 +96,7 @@ inline const wchar_t *ScriptObject::vcpu_getClassName() {
 }
 
 inline ScriptObjectController *ScriptObject::vcpu_getController() {
-  ScriptObjectController *__retval = _call(SCRIPTOBJECT_VCPU_GETCONTROLLER, (ScriptObjectController *)NULL);
+  ScriptObjectController *__retval = _call(SCRIPTOBJECT_VCPU_GETCONTROLLER, (ScriptObjectController *)nullptr);
   return __retval;
 }
 

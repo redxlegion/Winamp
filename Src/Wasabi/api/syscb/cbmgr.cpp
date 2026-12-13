@@ -22,10 +22,10 @@ void CallbackManager::issueCallback(int eventtype, int msg, int param1, int para
   ASSERT(reentry_counter >= 0);
   reentry_counter++;
   const PtrList<SysCallback> *mlist = cblist.getListForIndex(eventtype);
-  if (mlist != NULL) {
+  if (mlist != nullptr) {
     foreach(mlist)
       SysCallback *cb = mlist->getfor();
-      ASSERT(cb != NULL);
+      ASSERT(cb != nullptr);
       if (!delete_list.haveItem(cb))
         cb->notify(msg, param1, param2);
     endfor

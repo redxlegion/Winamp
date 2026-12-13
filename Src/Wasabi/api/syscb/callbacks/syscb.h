@@ -57,7 +57,7 @@ enum {	// event types
 // ----------------------------------------------------------------------------
 
 inline FOURCC SysCallback::getEventType() {
-  FOURCC __retval = _call(SYSCALLBACK_GETEVENTTYPE, (FOURCC)NULL);
+  FOURCC __retval = _call(SYSCALLBACK_GETEVENTTYPE, (FOURCC)0);
   return __retval;
 }
 #pragma warning(push)

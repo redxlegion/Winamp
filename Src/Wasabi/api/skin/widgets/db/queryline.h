@@ -24,7 +24,7 @@ public:
     @ret 
     @param 
   */
-  QueryLine(const char *query=NULL);
+  QueryLine(const char *query=nullptr);
   
   /**
     Method

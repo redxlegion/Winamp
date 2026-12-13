@@ -32,7 +32,7 @@
 #ifdef _WIN32
 ARGB32 *imageLoader::makeBmp(OSMODULEHANDLE hInst, int id, int *has_alpha, int *w, int *h, const wchar_t *forcegroup)
 {
-	ARGB32 *bits = makeBmp(StringPrintfW(L"res://%u,%i", hInst, id), NULL, has_alpha, w, h, NULL, TRUE, NULL);
+	ARGB32 *bits = makeBmp(StringPrintfW(L"res://%u,%i", hInst, id), nullptr, has_alpha, w, h, nullptr, TRUE, nullptr);
 	if (bits && *w > 0 && *h > 0)
 	{
 		ApplySkinFilters::apply(StringPrintfW(L"resource:%x,%d", hInst, id), forcegroup, bits, *w, *h);
@@ -51,7 +51,7 @@ StringW imageLoader::getWallpaper()
 	if (RegOpenKey(HKEY_CURRENT_USER, TEXT("Control Panel\\Desktop"), &hkey) == ERROR_SUCCESS)
 	{
 		unsigned long len = MAX_PATH;
-		RegQueryValueExW(hkey, L"Wallpaper", 0, NULL, (unsigned char *)&file, &len);
+		RegQueryValueExW(hkey, L"Wallpaper", 0, nullptr, (unsigned char *)&file, &len);
 		RegCloseKey(hkey);
 	}
 	if (file[0] && GetFileAttributesW(file) != (DWORD) - 1) ret = file;
@@ -66,20 +66,20 @@ ARGB32 *imageLoader::makeBmp(const wchar_t *_filename, const wchar_t *path, int 
 		return 0;
 
 	
-	ARGB32 *ret = NULL;
+	ARGB32 *ret = nullptr;
 
-	if (has_alpha != NULL) 
+	if (has_alpha != nullptr) 
 		*has_alpha = 0;	//BU
 
 	// test image generator services FIRST
 	ImgGeneratorEnum ige(_filename);
 	svc_imageGenerator *gen;
-	while ((gen = ige.getNext()) != NULL)
+	while ((gen = ige.getNext()) != nullptr)
 	{
 		ret = gen->genImage(_filename, has_alpha, w, h, params);
 		int cacheable = gen->outputCacheable();
 		ige.release(gen);
-		if (ret != NULL)
+		if (ret != nullptr)
 		{
 			ApplySkinFilters::apply(params->getItemValue(L"id"), params->getItemValue(L"gammagroup"), ret, *w, *h);
 			if (addMem) addMemUsage(_filename, (*w) * (*h) * sizeof(int));
@@ -168,10 +168,10 @@ ARGB32 *imageLoader::makeBmp(const wchar_t *_filename, const wchar_t *path, int 
 			if (len == filelen)
 			{
 				svc_imageLoader *loader = ImgLoaderEnum(mem, len).getNext();
-				if (loader != NULL)
+				if (loader != nullptr)
 				{
 					ret = loader->loadImage(mem, mem.getSizeInBytes(), w, h, params);
-					if (ret != NULL)
+					if (ret != nullptr)
 					{
 						if (addMem) 
 							addMemUsage(file, (*w) * (*h) * sizeof(ARGB32));
@@ -183,7 +183,7 @@ ARGB32 *imageLoader::makeBmp(const wchar_t *_filename, const wchar_t *path, int 
 		} // filelen > 0
 		FCLOSE(in);
 	} // if file opened
-	if (ret != NULL)
+	if (ret != nullptr)
 	{
 		return ret;
 	}
@@ -277,9 +277,9 @@ ARGB32 *imageLoader::makeBmp(const wchar_t *_filename, const wchar_t *path, int 
 				srcbmi.bmiHeader.biBitCount = 32;
 				srcbmi.bmiHeader.biCompression = BI_RGB;
 
-				hMemDC = CreateCompatibleDC(NULL);
-				hMemDC2 = CreateCompatibleDC(NULL);
-				hsrcdib = CreateDIBSection(hMemDC, &srcbmi, DIB_RGB_COLORS, &srcdib, NULL, 0);
+				hMemDC = CreateCompatibleDC(nullptr);
+				hMemDC2 = CreateCompatibleDC(nullptr);
+				hsrcdib = CreateDIBSection(hMemDC, &srcbmi, DIB_RGB_COLORS, &srcdib, nullptr, 0);
 				ASSERTPR(hsrcdib != 0, "CreateDIBSection() failed #69");
 				hprev2 = (HBITMAP) SelectObject(hMemDC2, hbmp);
 				hprev = (HBITMAP) SelectObject(hMemDC, hsrcdib);
@@ -334,8 +334,8 @@ int imageLoader::getFileType(unsigned char *pData)
 
 ARGB32 *imageLoader::requestSkinBitmap(const wchar_t *id, int *has_alpha, int *x, int *y, int *subw, int *subh, int *w, int *h, int cached)
 {
-	ifc_xmlreaderparams *params = NULL;
-	const wchar_t *rootpath = NULL;
+	ifc_xmlreaderparams *params = nullptr;
+	const wchar_t *rootpath = nullptr;
 
 	const wchar_t *aliastarget = WASABI_API_PALETTE->getElementAlias(id);
 
@@ -383,10 +383,10 @@ ARGB32 *imageLoader::requestSkinBitmap(const wchar_t *id, int *has_alpha, int *x
 	int force_nocache = 0;
 	int t_has_alpha = 0;
 	ARGB32 *bits = makeBmp(efile, rootpath, &t_has_alpha, w, h, params, TRUE, &force_nocache);
-	if (has_alpha != NULL) *has_alpha = t_has_alpha;
+	if (has_alpha != nullptr) *has_alpha = t_has_alpha;
 
 	if (!bits)
-		return NULL;
+		return nullptr;
 
 	if (force_nocache || !cached) return bits;
 
@@ -475,7 +475,7 @@ void imageLoader::release(ARGB32 *bitmapbits)
 
 void imageLoader::optimizeHasAlpha(ARGB32 *bits, int len, int *has_alpha)
 {
-	if (len <= 0 || has_alpha == NULL) return ;
+	if (len <= 0 || has_alpha == nullptr) return ;
 	for (*has_alpha = 0; len; len--, bits++)
 	{
 		ARGB32 v = *bits;
@@ -507,11 +507,11 @@ void imageLoader::applySkinFilters()
 
 void imageLoader::applySkinFilters(skinCacheEntry *entry)
 {
-	ASSERT(entry != NULL);
+	ASSERT(entry != nullptr);
 
 	int w = entry->width, h = entry->height;
 
-	ApplySkinFilters::apply(entry->original_element_id, NULL, (ARGB32*)entry->bitmapbits, w, h);
+	ApplySkinFilters::apply(entry->original_element_id, nullptr, (ARGB32*)entry->bitmapbits, w, h);
 }
 
 ARGB32 imageLoader::filterSkinColor(ARGB32 color, const wchar_t *element_id, const wchar_t *groupname)

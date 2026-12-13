@@ -13,7 +13,7 @@ static const GUID SimpleHandlerGUID =
 
 
 // our playlist handler.
-static Cef_Handler simpleHandler;
+static Cef_Handler &simpleHandler() { static Cef_Handler instance; return instance; }
 
 FOURCC SimpleHandlerFactory::GetServiceType()
 {
@@ -35,7 +35,7 @@ void *SimpleHandlerFactory::GetInterface(int global_lock)
 // simpleHandler is a singleton object, so we can just return a pointer to it
 	// depending on what kind of service you are making, you might have to 
 	// 'new' an object and return that instead (and then free it in ReleaseInterface)
-	return &simpleHandler;
+	return &simpleHandler();
 }
 
 int SimpleHandlerFactory::ReleaseInterface(void *ifc)

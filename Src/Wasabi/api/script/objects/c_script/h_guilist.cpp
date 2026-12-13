@@ -7,23 +7,23 @@
 
 H_GuiList::H_GuiList(ScriptObject *o) : H_GuiObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_GuiList::H_GuiList() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_GuiList::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, guiListGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &guiListGuid);
 
@@ -50,7 +50,7 @@ H_GuiList::~H_GuiList() {
 }
 
 ScriptObject *H_GuiList::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_GUILIST_PARENT::getHookedObject();
 }
 

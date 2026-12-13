@@ -13,256 +13,78 @@
 #include "api.h"
 #include <shlwapi.h>
 #include <shobjidl.h>
-
-/*static wchar_t *inc(wchar_t *p, size_t &size, int extra=0)
-{
-	int len = lstrlenW(p) + extra;
-	size-=len;
-	p+=len;
-	return p;
-}*/
-
-#if 0
-extern std::vector<In_Module*> in_modules;
-void getNewFileVistaPlus(int clearlist, HWND hwnd, const wchar_t *path)
-{
-    IFileOpenDialog *pFileOpen;
-	static int qq;
-	if (qq) return;
-	qq = 1;
-    HRESULT hr = CoCreateInstance(__uuidof(FileOpenDialog), NULL, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&pFileOpen));
-    if (SUCCEEDED(hr))
-    {
-		wchar_t titleStr[128] = {0};
-
-		pFileOpen->SetTitle(getStringW((clearlist ? IDS_OFD_OPEN_FILES : IDS_OFD_ADD_FILES_TO_PLAYLIST),titleStr,128));
-		pFileOpen->SetDefaultExtension(L"");
-		pFileOpen->SetOptions(FOS_FILEMUSTEXIST | FOS_ALLOWMULTISELECT | FOS_NOREADONLYRETURN | FOS_PATHMUSTEXIST);
-		if(!clearlist) pFileOpen->SetOkButtonLabel(L"Add");
-
-		IShellItem* shellItem;
-		hr = SHCreateItemFromParsingName((!path ? WASABI_API_APP->path_getWorkingPath() : path), 0, IID_IShellItem, reinterpret_cast<void**>(&shellItem));
-		if (SUCCEEDED(hr))
-		{
-			pFileOpen->SetFolder(shellItem);
-		}
-
-		wchar_t *fsb = in_getfltstrW(TRUE);
-		int filterNum = 0;
-		// allocate enough for the number of input plug-ins plus 'all supported' and 'all files'
-		COMDLG_FILTERSPEC *fileTypes = new COMDLG_FILTERSPEC[in_modules.size() + 2];
-		while(fsb && *fsb && *fsb+1)
-		{
-			int len = lstrlenW(fsb) + 1;
-			wchar_t *fsb2 = fsb + len;
-            fileTypes[filterNum].pszName = fsb;
-            fileTypes[filterNum].pszSpec = fsb2;
-			CharUpperBuffW(fsb2, lstrlenW(fsb2));
-			filterNum++;
-			fsb += len + lstrlenW(fsb2) + 1;
-		}
-
-		pFileOpen->SetFileTypes(filterNum, fileTypes);
-
-		if (hwnd == hMainWindow)
-			UninitDragDrops();
-
-        hr = pFileOpen->Show(hwnd);
-        if (SUCCEEDED(hr))
-        {
-			IShellItemArray *pItems;
-			hr = pFileOpen->GetResults(&pItems);
-            if (SUCCEEDED(hr))
-            {
-				IEnumShellItems *sItems;
-				hr = pItems->EnumItems(&sItems);
-				if (SUCCEEDED(hr))
-				{
-					DWORD numItems = 0;
-					pItems->GetCount(&numItems);
-
-					int sp;
-					if (clearlist)
-					{
-						sp = 0; PlayList_delete();
-					}
-					else sp = PlayList_getlength();
-
-					if(numItems <= 1)
-					{
-						IShellItem *pItem;
-						if(sItems->Next(1, &pItem, NULL) == S_OK)
-						{
-							LPWSTR folderpath = NULL;
-							LPWSTR filepath = NULL;
-							hr = pItem->GetDisplayName(SIGDN_FILESYSPATH, &filepath);
-							if (SUCCEEDED(hr))
-							{
-								IShellItem *ppItem;
-								hr = pItem->GetParent(&ppItem);
-								if (SUCCEEDED(hr))
-								{
-									hr = ppItem->GetDisplayName(SIGDN_FILESYSPATH, &folderpath);
-									if (SUCCEEDED(hr))
-									{
-										WASABI_API_APP->path_setWorkingPath(folderpath);
-									}
-								}
-
-								if (LoadPlaylist(filepath, 1, 0) == -1) // if not a playlist file
-								{
-									PlayList_append(filepath, 0);
-								}
-
-								CoTaskMemFree(filepath);
-								CoTaskMemFree(folderpath);
-							}
-						}
-						pItem->Release();
-					}
-					else
-					{
-						size_t size = ((numItems + 1) * MAX_PATH);
-						wchar_t *temp = (wchar_t *)GlobalAlloc(GPTR, size * sizeof(wchar_t)), *p = temp;
-						IShellItem *pItem;
-						while(sItems->Next(1, &pItem, NULL) == S_OK)
-						{
-							LPWSTR folderpath = NULL;
-							LPWSTR filepath = NULL;
-							hr = pItem->GetDisplayName(SIGDN_NORMALDISPLAY, &filepath);
-							if (SUCCEEDED(hr))
-							{
-								// replicate how lpstrFile is filled under a multiple select
-								// -> selected folder followed by each filename \0 separated
-								if(p == temp)
-								{
-									IShellItem *ppItem;
-									hr = pItem->GetParent(&ppItem);
-									if (SUCCEEDED(hr))
-									{
-										hr = ppItem->GetDisplayName(SIGDN_FILESYSPATH, &folderpath);
-										if (SUCCEEDED(hr))
-										{
-											WASABI_API_APP->path_setWorkingPath(folderpath);
-
-											if(StringCchCatW(p, size, folderpath) == S_OK)
-											{
-												int len = lstrlenW(folderpath) + 1;
-												p += len;
-												size -= len;
-											}
-										}
-									}
-								}
-
-								if(StringCchCatW(p, size, filepath) == S_OK)
-								{
-									int len = lstrlenW(filepath) + 1;
-									p += len;
-									size -= len;
-								}
-
-								CoTaskMemFree(filepath);
-								CoTaskMemFree(folderpath);
-							}
-							pItem->Release();
-						}
-
-						PlayList_addfromdlg(temp);
-						if (config_rofiob&1) PlayList_sort(2, sp);
-
-						GlobalFree(temp);
-					}
-
-					if (clearlist)
-						BeginPlayback();
-
-					sItems->Release();
-				}
-				pItems->Release();
-            }
-        }
-        pFileOpen->Release();
-		GlobalFree(fsb);
-
-		if (hwnd == hMainWindow)
-			InitDragDrops();
-		for(;;)
-		{
-			MSG msg;
-			if (!PeekMessage(&msg, hMainWindow, WM_MOUSEFIRST, WM_MOUSELAST, PM_REMOVE))
-				break;
-		}
-    }
-	qq = 0;
-}
-#endif
+#include "api/util/filedialog.h"
 
 void getNewFile(int clearlist, HWND hwnd, const wchar_t *path) // if clearlist is 1, playlist is cleared
 {
-	// TODO - Egg was having stability issues with this so keeping disabled until resolved
-	// on Vista and up use the IFileOpenDialog interface as it
-	// allows us to get around the MAX_PATH file filter issues
-	/*if(IsVista())
-	{
-		getNewFileVistaPlus(clearlist, hwnd, path);
-		return;
-	}*/
+	wchar_t titleStr[128] = {0};
 
-	// otherwise revert to using the older pre-Vista methods
-	const int len = 256 * 1024 - 128;
-
-	wchar_t oldCurPath[MAX_PATH] = {0}, titleStr[128] = {0};
-
-	GetCurrentDirectoryW(MAX_PATH, oldCurPath);
-	wchar_t *temp, *fsb;
-	OPENFILENAMEW l = {sizeof(OPENFILENAMEW),0};
 	static int q;
 	if (q) return;
 	q = 1;
-	temp = (wchar_t *)GlobalAlloc(GPTR, len * sizeof(wchar_t));
-	l.lStructSize = sizeof(l);
-	l.hwndOwner = hwnd;
-	l.lpstrFilter = fsb = in_getfltstrW(FALSE);
 
-	l.lpstrFile = temp;
-	l.nMaxFile = len - 1;
-	l.lpstrTitle = getStringW((clearlist ? IDS_OFD_OPEN_FILES : IDS_OFD_ADD_FILES_TO_PLAYLIST),titleStr,128);
-	l.lpstrDefExt = L"";
-	l.lpstrInitialDir = path;
-	if (!l.lpstrInitialDir) l.lpstrInitialDir = WASABI_API_APP->path_getWorkingPath();
-
-	l.Flags = OFN_HIDEREADONLY | OFN_EXPLORER | OFN_ALLOWMULTISELECT
-	          | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
 	if (hwnd == hMainWindow)
 		UninitDragDrops();
-	if (GetOpenFileNameW(&l))
+
+	/* the files that are chosen are given to the player one by one */
+	wchar_t chosen[MAX_PATH] = {0};
+	std::vector<std::wstring> files;
+	wchar_t *filter = in_getfltstrW(FALSE);
+
+	bool got = OpenFiles(hwnd, getStringW((clearlist ? IDS_OFD_OPEN_FILES : IDS_OFD_ADD_FILES_TO_PLAYLIST), titleStr, 128),
+	                     path ? path : WASABI_API_APP->path_getWorkingPath(),
+	                     NULL, filter, true, chosen, MAX_PATH, &files);
+
+	GlobalFree(filter);
+
+	if (got)
 	{
-		wchar_t newCurPath[MAX_PATH] = {0};
-		GetCurrentDirectoryW(MAX_PATH, newCurPath);
-		WASABI_API_APP->path_setWorkingPath(newCurPath);
+		/* the folder that the files are in is the one that is worked in */
+		wchar_t folder[MAX_PATH] = {0};
+		StringCchCopyW(folder, MAX_PATH, files[0].c_str());
+		wchar_t *slash = wcsrchr(folder, L'\\');
+		if (slash)
+		{
+			*slash = 0;
+			WASABI_API_APP->path_setWorkingPath(folder);
+		}
+
 		int sp;
 		if (clearlist)
 		{
 			sp = 0; PlayList_delete();
 		}
 		else sp = PlayList_getlength();
-		if (temp[lstrlenW(temp)+1])
+
+		if (files.size() > 1)
 		{
-			PlayList_addfromdlg(temp);
+			/* the list of the files is given to the player the way it wants it */
+			size_t size = 0;
+			for (size_t at = 0; at < files.size(); at++)
+				size += files[at].size() + 1;
+
+			std::vector<wchar_t> list(size + 1, 0);
+			size_t at = 0;
+			for (size_t f = 0; f < files.size(); f++)
+			{
+				wcscpy(&list[at], files[f].c_str());
+				at += files[f].size() + 1;
+			}
+
+			PlayList_addfromdlg(&list[0]);
 			if (config_rofiob&1) PlayList_sort(2, sp);
 		}
 		else
 		{
-			if (LoadPlaylist(temp, 1, 0) == -1) // if not a playlist file
+			if (LoadPlaylist(files[0].c_str(), 1, 0) == -1) // if not a playlist file
 			{
-				PlayList_append(temp, 0);
+				PlayList_append(files[0].c_str(), 0);
 			}
 		}
+
 		if (clearlist)
 			BeginPlayback();
 	}
-	SetCurrentDirectoryW(oldCurPath);
 
 	if (hwnd == hMainWindow)
 		InitDragDrops();
@@ -272,8 +94,6 @@ void getNewFile(int clearlist, HWND hwnd, const wchar_t *path) // if clearlist i
 		if (!PeekMessage(&msg, hMainWindow, WM_MOUSEFIRST, WM_MOUSELAST, PM_REMOVE))
 			break;
 	}
-	GlobalFree(fsb);
-	GlobalFree(temp);
 	q = 0;
 }
 

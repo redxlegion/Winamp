@@ -2,7 +2,7 @@
 #include "fontapi.h"
 #include <api/font/font.h>
 
-api_font *fontApi = NULL;
+api_font *fontApi = nullptr;
 
 FontApi::FontApi() 
 {

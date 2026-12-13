@@ -1,6 +1,7 @@
 ﻿// the modern file info box
 
 #include "Main.h"
+#include <wchar.h>
 #include "resource.h"
 #include "api.h"
 #include "../nu/AutoWide.h"
@@ -21,6 +22,7 @@
 #include <api/service/svcs/svc_imgwrite.h>
 #include "../Plugins/General/gen_ml/ml.h"
 #include <vector>
+#include "api/util/filedialog.h"
 
 extern Nullsoft::Utility::LockGuard getMetadataGuard;
 #define TEXTBUFFER_MAX	65536
@@ -1208,7 +1210,14 @@ static ARGB32 *loadImgFromFile(const wchar_t *file, int *len, int *w, int *h, wc
 		HANDLE hf = CreateFileW(file, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0);
 		if (hf != INVALID_HANDLE_VALUE)
 		{
-			*len = GetFileSize(hf, 0);
+			/*
+			  The size of the file is asked with the new way of it, for
+			  the old one has been taken away and cannot tell of more
+			  than the four gigabytes of a file.
+			*/
+			LARGE_INTEGER size;
+			size.QuadPart = 0;
+			*len = GetFileSizeEx(hf, &size) ? (DWORD)size.QuadPart : INVALID_FILE_SIZE;
 			HANDLE hmap = CreateFileMapping(hf, 0, PAGE_READONLY, 0, 0, 0);
 			if (hmap)
 			{
@@ -1450,7 +1459,7 @@ static INT_PTR CALLBACK FileInfo_Artwork(HWND hwndDlg, UINT uMsg, WPARAM wParam,
 							}
 							else if(mimeType && *mimeType && _wcsicmp(mimeType, L"image/jpeg"))
 							{
-								lstrcpynW(mime, mimeType, 32);
+								wcsncpy_s(mime, 32, mimeType, _TRUNCATE);
 							}
 							if (mime && *mime) e->mimetype = _wcsdup(mime);
 
@@ -1564,15 +1573,10 @@ static INT_PTR CALLBACK FileInfo_Artwork(HWND hwndDlg, UINT uMsg, WPARAM wParam,
 				if (!e) break;
 				info_params * p = (info_params *)GetWindowLongPtrW(GetParent(hwndDlg),GWLP_USERDATA);
 				wchar_t file[1024]=L"", folder[MAX_PATH]=L"";
-				OPENFILENAMEW fn = {sizeof(OPENFILENAMEW),0};
 				// set the ofd to the current file's folder
-				lstrcpynW(folder,p->filename,MAX_PATH);
+				wcsncpy_s(folder, MAX_PATH, p->filename, _TRUNCATE);
 				PathRemoveFileSpecW(folder);
 				PathAddBackslashW(folder);
-				fn.lpstrInitialDir = folder;
-				fn.hwndOwner = hwndDlg;
-				fn.lpstrFile = file;
-				fn.nMaxFile = 1024;
 
 				static wchar_t fileExtensionsString[MAX_PATH] = {0};
 				if(!fileExtensionsString[0])
@@ -1606,10 +1610,8 @@ static INT_PTR CALLBACK FileInfo_Artwork(HWND hwndDlg, UINT uMsg, WPARAM wParam,
 					}
 					*(temp = temp + lstrlenW(temp) + 1) = 0;
 				}
-				fn.lpstrFilter = fileExtensionsString;
-
-				fn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOVALIDATE;
-				if (GetOpenFileNameW(&fn))
+				if (OpenFiles(hwndDlg, NULL, folder, NULL, fileExtensionsString, false,
+				            file, 1024, NULL))
 				{
 					int len = 0, w = 0, h = 0;
 					wchar_t * mime = 0;
@@ -1654,16 +1656,11 @@ static INT_PTR CALLBACK FileInfo_Artwork(HWND hwndDlg, UINT uMsg, WPARAM wParam,
 				if (!e) break;
 				info_params * p = (info_params *)GetWindowLongPtrW(GetParent(hwndDlg),GWLP_USERDATA);
 				wchar_t file[1024]=L"", folder[MAX_PATH]=L"";
-				OPENFILENAMEW fn = {sizeof(OPENFILENAMEW),0};
 				// set the ofd to the current file's folder
-				lstrcpynW(folder,p->filename,MAX_PATH);
+				wcsncpy_s(folder, MAX_PATH, p->filename, _TRUNCATE);
 				PathRemoveFileSpecW(folder);
 				PathAddBackslashW(folder);
 				fn.lpstrInitialDir = folder;
-				fn.hwndOwner = hwndDlg;
-				fn.lpstrFile = file;
-				fn.nMaxFile = 1020;
-
 				static wchar_t *mimes[4] = {0};
 				wchar_t *tests[] = {L"*.jpg",L"*.png",L"*.gif",L"*.bmp"};
 				static int tests_idx[4] = {0,1,2,3}, tests_run = 0, last_filter = -1;
@@ -1697,7 +1694,7 @@ static INT_PTR CALLBACK FileInfo_Artwork(HWND hwndDlg, UINT uMsg, WPARAM wParam,
 										getStringW(tests_str[k],sff,size);
 										size-=(len = lstrlenW(sff)+1);
 										sff+=len;
-										lstrcpynW(sff,tests[k], (int)size);
+										wcsncpy_s(sff, (int)size, tests[k], _TRUNCATE);
 										if (!k) lstrcatW(sff, L";*.jpeg");
 										size-=(len = lstrlenW(sff)+1);
 										sff+=len;
@@ -1712,17 +1709,26 @@ static INT_PTR CALLBACK FileInfo_Artwork(HWND hwndDlg, UINT uMsg, WPARAM wParam,
 					if (last_filter == -1) last_filter = def_idx;
 				}
 
-				fn.lpstrFilter = filter;
-				fn.nFilterIndex = last_filter;	// default to *.jpg / last filter
-				fn.Flags = OFN_OVERWRITEPROMPT;
-				if (GetSaveFileNameW(&fn))
+				int chosen = 0;
+
+				if (SaveFile(hwndDlg, NULL, folder, NULL, L"jpg", filter, file, 1024, last_filter))
 				{
-					int l = (int) wcslen(file);
-					if (l>4 && file[l-4]==L'.'); // we have an extention
-					else StringCchCatW(file,1024,tests[tests_idx[fn.nFilterIndex-1]]+1); // map to the extension to use
+					/* the kind of the picture that is chosen is the one of its extension */
+					wchar_t *dot = wcsrchr(file, L'.');
+					if (dot)
+					{
+						for (int i = 0; i < ARRAYSIZE(tests); i++)
+						{
+							if (!_wcsicmp(dot, tests[i] + 1))
+							{
+								chosen = i;
+								break;
+							}
+						}
+					}
 
 					// where possible see if we can just save the image data without conversion
-					if (e->data && e->mimetype && !_wcsicmp(mimes[fn.nFilterIndex-1], e->mimetype))
+					if (e->data && e->mimetype && mimes[tests_idx[chosen]] && !_wcsicmp(mimes[tests_idx[chosen]], e->mimetype))
 					{
 						writeFile(file, e->data, (int)e->datalen);
 					}
@@ -1734,7 +1740,7 @@ static INT_PTR CALLBACK FileInfo_Artwork(HWND hwndDlg, UINT uMsg, WPARAM wParam,
 					}
 				}
 
-				last_filter = fn.nFilterIndex;
+				last_filter = chosen + 1;
 				_w_i("art_flt",last_filter);
 				break;
 			}

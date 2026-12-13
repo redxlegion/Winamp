@@ -68,6 +68,12 @@ void FreelistPriv::freeRecord(void *record) {
     mem = NULL;
   }
   ASSERTPR(mem != NULL, "attempted to free record with no block");
+  if (mem == NULL)
+  {
+    // the record is not of any of the blocks, so it is freed the plain way
+    FREE(record);
+    return;
+  }
   // stash it back on the block's freelist
   *reinterpret_cast<void **>(record) = mem->freelist;
   mem->freelist = record;

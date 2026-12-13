@@ -7,23 +7,23 @@
 
 C_Container::C_Container(ScriptObject *object) : C_RootObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_Container::C_Container() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_Container::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, containerGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -48,11 +48,10 @@ void C_Container::C_hook(ScriptObject *object) {
   inited = 1;
 }
 
-C_Container::~C_Container() {
-}
+C_Container::~C_Container() = default;
 
 ScriptObject *C_Container::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_CONTAINER_PARENT::getScriptObject();
 }
 
@@ -104,7 +103,7 @@ ScriptObject *C_Container::getLayout(const wchar_t *layout_id)
 
 int C_Container::getNumLayouts() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumlayouts_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumlayouts_id, nullptr));
 }
 
 ScriptObject *C_Container::enumLayout(int num) {
@@ -124,27 +123,27 @@ void C_Container::switchToLayout(const wchar_t *layout_id)
 
 void C_Container::show() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), show_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), show_id, nullptr);
 }
 
 void C_Container::hide() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), hide_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), hide_id, nullptr);
 }
 
 void C_Container::close() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), close_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), close_id, nullptr);
 }
 
 void C_Container::toggle() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), toggle_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), toggle_id, nullptr);
 }
 
 int C_Container::isDynamic() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isdynamic_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isdynamic_id, nullptr));
 }
 
 void C_Container::setName(const wchar_t *name) 
@@ -157,7 +156,7 @@ void C_Container::setName(const wchar_t *name)
 
 ScriptObject *C_Container::getCurLayout() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcurlayout_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcurlayout_id, nullptr));
 }
 
 int C_Container::loaded=0;

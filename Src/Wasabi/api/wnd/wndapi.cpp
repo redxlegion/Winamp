@@ -25,7 +25,7 @@
 #endif
 #include <bfc/stack.h>
 #include <tataki/region/region.h>
-wnd_api *wndApi = NULL;
+wnd_api *wndApi = nullptr;
 
 #ifndef ODS
 #define ODS(msg1, msg2) __ODS(__LINE__, msg1, msg2, 0);
@@ -59,7 +59,7 @@ ifc_window *WndApi::main_getRootWnd() {
 }
 
 ifc_window *WndApi::getModalWnd() {
-  if (!modal_wnd_stack.peek()) return NULL;
+  if (!modal_wnd_stack.peek()) return nullptr;
   return modal_wnd_stack.top();
 }
 
@@ -173,26 +173,26 @@ void WndApi::popupexit_signal()
 
 #define RenderBaseTexture renderBaseTexture //CUT
 void WndApi::skin_renderBaseTexture(ifc_window *basetexturewnd, ifc_canvas *c, const RECT *r, ifc_window *destwnd, int alpha) {
-  if (c == NULL) {
-    ODS(L"illegal param", L"c == NULL");
+  if (c == nullptr) {
+    ODS(L"illegal param", L"c == nullptr");
     return;
   }
-  if (basetexturewnd == NULL) {
-    ODS(L"illegal param", L"base == NULL");
+  if (basetexturewnd == nullptr) {
+    ODS(L"illegal param", L"base == nullptr");
     BaseCloneCanvas canvas(c);
     canvas.fillRect(r, 0xFF00FF);
     return;
   }
-  if (destwnd == NULL) {
-    ODS(L"illegal param", L"destwnd == NULL");
+  if (destwnd == nullptr) {
+    ODS(L"illegal param", L"destwnd == nullptr");
     return;
   }
   renderBaseTexture(basetexturewnd, c, *r, destwnd, alpha);
 }
 
 void WndApi::skin_registerBaseTextureWindow(ifc_window *window, const wchar_t *bitmap) {
-  if (window == NULL) {
-    ODS(L"illegal param", L"window == NULL");
+  if (window == nullptr) {
+    ODS(L"illegal param", L"window == nullptr");
     return;
   }
   BaseTexture *s = new BaseTexture(window, bitmap);
@@ -200,8 +200,8 @@ void WndApi::skin_registerBaseTextureWindow(ifc_window *window, const wchar_t *b
 }
 
 void WndApi::skin_unregisterBaseTextureWindow(ifc_window *window) {
-  if (window == NULL) {
-    ODS(L"illegal param", L"window == NULL");
+  if (window == nullptr) {
+    ODS(L"illegal param", L"window == nullptr");
     return;
   }
   for (int i=0;i<baseTextureList.getNumItems();i++) {
@@ -236,12 +236,12 @@ void WndApi::appdeactivation_setbypass(int i) {
 #ifdef WASABI_COMPILE_IMGLDR
 
 void WndApi::paintset_render(int set, ifc_canvas *c, const RECT *r, int alpha) {
-  if (c == NULL) {
-		ODS(L"illegal param", L"c == NULL");
+  if (c == nullptr) {
+		ODS(L"illegal param", L"c == nullptr");
     return;
   }
-  if (r == NULL) {
-    ODS(L"illegal param", L"r == NULL");
+  if (r == nullptr) {
+    ODS(L"illegal param", L"r == nullptr");
     return;
   }
   paintset_renderPaintSet(set, c, r, alpha);
@@ -249,12 +249,12 @@ void WndApi::paintset_render(int set, ifc_canvas *c, const RECT *r, int alpha) {
 
 #ifdef WASABI_COMPILE_FONTS
 void WndApi::paintset_renderTitle(const wchar_t *t, ifc_canvas *c, const RECT *r, int alpha) {
-  if (c == NULL) {
-    ODS(L"illegal param", L"c == NULL");
+  if (c == nullptr) {
+    ODS(L"illegal param", L"c == nullptr");
     return;
   }
-  if (r == NULL) {
-    ODS(L"illegal param", L"r == NULL");
+  if (r == nullptr) {
+    ODS(L"illegal param", L"r == nullptr");
     return;
   }
   ::paintset_renderTitle(t, c, r, alpha);
@@ -264,11 +264,11 @@ void WndApi::paintset_renderTitle(const wchar_t *t, ifc_canvas *c, const RECT *r
 #endif // WASABI_COMPILE_PAINTSETS
 
 BaseTexture *WndApi::getBaseTexture(ifc_window *b) {
-  if (b == NULL) return NULL;
+  if (b == nullptr) return nullptr;
   for (int i=0;i<baseTextureList.getNumItems();i++)
     if (baseTextureList.enumItem(i)->getWnd() == b)
       return baseTextureList.enumItem(i);
-  return NULL;
+  return nullptr;
 }
 
 void WndApi::renderBaseTexture(ifc_window *base, ifc_canvas *c, const RECT &r, ifc_window *dest, int alpha) {
@@ -344,7 +344,7 @@ void BaseTexture::renderBaseTexture(ifc_window *wndbase, ifc_canvas *c, const RE
 
 #ifdef _WIN32
   // TODO: review: wtf does this even accomplish?  we're still blitting to c at the end
-  clone.selectClipRgn(cs ? &oldRgn : NULL);
+  clone.selectClipRgn(cs ? &oldRgn : nullptr);
 #endif
 }
 
@@ -378,7 +378,7 @@ int WndApi::isKeyboardLocked() {
   return kbdlock;
 }
 
-ifc_window *WndApi::genericwnd = NULL;
+ifc_window *WndApi::genericwnd = nullptr;
 PtrList<BaseTexture> WndApi::baseTextureList;
-void *WndApi::default_drop_target = NULL;
+void *WndApi::default_drop_target = nullptr;
 int WndApi::kbdlock = 0;

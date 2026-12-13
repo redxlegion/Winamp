@@ -37,7 +37,7 @@ ScriptFrame::ScriptFrame()
   from = SDP_FROMLEFT;
   resizable = 1;
   width = 128;
-  rootwndleft = rootwndright = NULL;
+  rootwndleft = rootwndright = nullptr;
 }
 
 void ScriptFrame::CreateXMLParameters(int master_handle)
@@ -52,11 +52,11 @@ void ScriptFrame::CreateXMLParameters(int master_handle)
 ScriptFrame::~ScriptFrame() {
   if (rootwndright) {
     WASABI_API_SKIN->group_destroy(rootwndright);
-    rootwndright = NULL;
+    rootwndright = nullptr;
   }
   if (rootwndleft) {
     WASABI_API_SKIN->group_destroy(rootwndleft);
-    rootwndleft = NULL;
+    rootwndleft = nullptr;
   }
 }
 
@@ -96,8 +96,8 @@ int ScriptFrame::onInit()
   if (!left.isempty()) rootwndleft = WASABI_API_SKIN->group_create(left);
   if (!right.isempty()) rootwndright = WASABI_API_SKIN->group_create(right);
 
-/*  GuiObject *gl = rootwndleft ? static_cast<GuiObject *>(rootwndleft->getInterface(guiObjectGuid)) : NULL;
-  GuiObject *gr = rootwndright ? static_cast<GuiObject *>(rootwndleft->getInterface(guiObjectGuid)) : NULL;
+/*  GuiObject *gl = rootwndleft ? static_cast<GuiObject *>(rootwndleft->getInterface(guiObjectGuid)) : nullptr;
+  GuiObject *gr = rootwndright ? static_cast<GuiObject *>(rootwndleft->getInterface(guiObjectGuid)) : nullptr;
 
   if (gl) gl->guiobject_setParentGroup(getGuiObject()->guiobject_getParentGroup());
   if (gr) gr->guiobject_setParentGroup(getGuiObject()->guiobject_getParentGroup());*/
@@ -177,20 +177,20 @@ const wchar_t *FrameScriptController::getAncestorClassName()
 ScriptObject *FrameScriptController::instantiate()
 {
 	ScriptFrame *t = new ScriptFrame;
-	ASSERT(t != NULL);
+	ASSERT(t != nullptr);
 	return t->getScriptObject();
 }
 
 void FrameScriptController::destroy(ScriptObject *o)
 {
 	ScriptFrame *t = static_cast<ScriptFrame *>(o->vcpu_getInterface(scriptFrameGuid));
-	ASSERT(t != NULL);
+	ASSERT(t != nullptr);
 	delete t;
 }
 
 void *FrameScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for Wasabi:Frame yet
+	return nullptr; // no encapsulation for Wasabi:Frame yet
 }
 
 void FrameScriptController::deencapsulate(void *o)

@@ -3,13 +3,15 @@
 #include "std_file.h"
 #include <bfc/file/readdir.h>
 #include <bfc/platform/strcmp.h>
+#include <bfc/string/utf8.h>
 
 #ifdef WIN32
 #include <shellapi.h>	// for ShellExecute
 #endif
 
-#ifdef __APPLE__
+#ifndef _WIN32
 #include <unistd.h>
+#include <sys/stat.h>
 #endif
 
 #define TMPNAME_PREFIX L"WTF"
@@ -71,6 +73,8 @@ OSFILETYPE FileReaderOpen(const wchar_t *filename, OSFNCSTR mode)
 }
 #endif
 
+#ifdef _WIN32
+
 static DWORD mode_to_access(const wchar_t *mode)
 {
 	DWORD access_flags=0;
@@ -101,6 +105,8 @@ return OPEN_EXISTING;
 		return OPEN_ALWAYS;
 }
 
+#endif
+
 OSFILETYPE WFOPEN(const wchar_t *filename, OSFNCSTR mode, bool useFileReaders)
 {
 	if (!filename || !*filename)
@@ -109,7 +115,7 @@ OSFILETYPE WFOPEN(const wchar_t *filename, OSFNCSTR mode, bool useFileReaders)
 	if (!mode)
 		mode = WF_WRITE_BINARY;
 
-	OSFILETYPE ret = OPEN_FAILED;	
+	OSFILETYPE ret = OPEN_FAILED;
 
 	if (!WCSNICMP(filename, L"file:", 5))
 		filename += 5;
@@ -117,27 +123,26 @@ OSFILETYPE WFOPEN(const wchar_t *filename, OSFNCSTR mode, bool useFileReaders)
 #ifdef _WIN32
 	ret = CreateFileW(filename, mode_to_access(mode), FILE_SHARE_READ, 0, mode_to_create(mode), FILE_FLAG_SEQUENTIAL_SCAN, 0);
 	if (ret != OPEN_FAILED && mode[0]=='a')
-		SetFilePointer(ret, 0, 0, FILE_END);
-#elif defined(__APPLE__)
-  // this is kind of slow, but hopefully this function isn't called enough for a major performance impact
-  // maybe it'd be faster if we did -fshort-wchar and used CFStringCreateWithCharactersNoCopy
-  CFStringRef cfstr =  CFStringCreateWithBytes(kCFAllocatorDefault, (UInt8 *)filename, wcslen(filename)*sizeof(wchar_t), kCFStringEncodingUTF32, false);
-  if (cfstr)
-  {
-  size_t len = CFStringGetMaximumSizeOfFileSystemRepresentation(cfstr);
-  if (len)
-  {
-    char *tmpfn = alloca(len);
-    if (tmpfn)
-    {
-      if (CFStringGetFileSystemRepresentation(cfstr, tmpfn, len))
-        ret = fopen(tmpfn, mode);
-    }
-  }
-  CFRelease(cfstr);
-  }
+	{
+		/*
+		  The file is put at its end.  The old way of moving the place
+		  of a file has been taken away, for it cannot go past the two
+		  gigabytes of it.
+		*/
+		LARGE_INTEGER end;
+		end.QuadPart = 0;
+		SetFilePointerEx(ret, end, NULL, FILE_END);
+	}
 #else
-#error port me
+	// the file system expects UTF-8 paths and mode strings on macOS
+	char *utf8name = WCHAR_to_UTF8(filename);
+	char *utf8mode = WCHAR_to_UTF8(mode);
+	if (utf8name && utf8mode)
+	{
+		ret = fopen(utf8name, utf8mode);
+	}
+	free(utf8name);
+	free(utf8mode);
 #endif
 
 	if (ret != OPEN_FAILED)
@@ -169,24 +174,33 @@ int FCLOSE(OSFILETYPE stream)
 		return 0;
 	}
 #endif
+#ifdef _WIN32
 	return !CloseHandle(stream);
+#else
+	return fclose(stream);
+#endif
 }
+
+#ifdef _WIN32
 
 static __int64 Seek64(HANDLE hf, __int64 distance, DWORD MoveMethod)
 {
 	LARGE_INTEGER li;
+	LARGE_INTEGER place;
 
 	li.QuadPart = distance;
 
-	li.LowPart = SetFilePointer (hf, li.LowPart, &li.HighPart, MoveMethod);
+	/*
+	  The place of a file is moved with the new way of it, for the old
+	  one has been taken away and cannot go past the two gigabytes.
+	*/
+	if (!SetFilePointerEx(hf, li, &place, MoveMethod))
+		return -1;
 
-	if (li.LowPart == INVALID_SET_FILE_POINTER && GetLastError() != NO_ERROR)
-	{
-		li.QuadPart = -1;
-	}
-
-	return li.QuadPart;
+	return place.QuadPart;
 }
+
+#endif
 
 int FSEEK(OSFILETYPE stream, long offset, int origin)
 {
@@ -194,7 +208,11 @@ int FSEEK(OSFILETYPE stream, long offset, int origin)
 	if (fileReaders.searchItem((void *)stream) != -1)
 		return WASABI_API_FILE->fileSeek(offset, origin, (void *)stream);
 #endif
+#ifdef _WIN32
 	return (int)Seek64(stream, offset, origin);
+#else
+	return fseek(stream, offset, origin);
+#endif
 }
 
 uint64_t FTELL(OSFILETYPE stream)
@@ -203,7 +221,11 @@ uint64_t FTELL(OSFILETYPE stream)
 	if (fileReaders.searchItem((void *)stream) != -1)
 		return WASABI_API_FILE->fileTell((void *)stream);
 #endif
+#ifdef _WIN32
 	return Seek64(stream, 0, FILE_CURRENT);
+#else
+	return (uint64_t)ftello(stream);
+#endif
 }
 
 size_t FREAD(void *buffer, size_t size, size_t count, OSFILETYPE stream)
@@ -212,9 +234,13 @@ size_t FREAD(void *buffer, size_t size, size_t count, OSFILETYPE stream)
 	if (fileReaders.searchItem((void *)stream) != -1)
 		return WASABI_API_FILE->fileRead(buffer, size*count, (void *)stream);
 #endif
+#ifdef _WIN32
 	DWORD bytesRead=0;
 	ReadFile(stream, buffer, (DWORD)(size*count), &bytesRead, NULL);
 	return bytesRead;
+#else
+	return fread(buffer, size, count, stream);
+#endif
 }
 
 size_t FWRITE(const void *buffer, size_t size, size_t count, OSFILETYPE stream)
@@ -223,10 +249,13 @@ size_t FWRITE(const void *buffer, size_t size, size_t count, OSFILETYPE stream)
 	if (fileReaders.searchItem((void *)stream) != -1)
 		return WASABI_API_FILE->fileWrite(buffer, (int)(size*count), (void *)stream);
 #endif
-
-		DWORD bytesWritten=0;
-		WriteFile(stream, buffer, (DWORD)(size*count), &bytesWritten, NULL);
-		return bytesWritten;
+#ifdef _WIN32
+	DWORD bytesWritten=0;
+	WriteFile(stream, buffer, (DWORD)(size*count), &bytesWritten, NULL);
+	return bytesWritten;
+#else
+	return fwrite(buffer, size, count, stream);
+#endif
 }
 
 uint64_t FGETSIZE(OSFILETYPE stream)
@@ -235,14 +264,24 @@ uint64_t FGETSIZE(OSFILETYPE stream)
 	if (fileReaders.searchItem((void *)stream) != -1)
 		return WASABI_API_FILE->fileGetFileSize((void *)stream);
 #endif
-		LARGE_INTEGER position;
+#ifdef _WIN32
+	LARGE_INTEGER position;
 	position.QuadPart=0;
-	position.LowPart = GetFileSize(stream, (LPDWORD)&position.HighPart); 	
-	
-	if (position.LowPart == INVALID_FILE_SIZE && GetLastError() != NO_ERROR)
+
+	/*
+	  The size of a file is asked with the new way of it, for the old
+	  one has been taken away and cannot tell of more than the four
+	  gigabytes of it.
+	*/
+	if (!GetFileSizeEx(stream, &position))
 		return INVALID_FILE_SIZE;
-	else
-		return position.QuadPart;
+
+	return position.QuadPart;
+#else
+	struct stat st;
+	if (fstat(fileno(stream), &st) != 0) return 0;
+	return (uint64_t)st.st_size;
+#endif
 }
 /*
 char *FGETS(char *string, int n, OSFILETYPE stream)
@@ -307,9 +346,34 @@ OSFNCSTR TMPNAM2(OSFNSTR str, int val)
 	{
 		return tempName;
 	}
-#elif defined(LINUX) || defined(__APPLE__)
-	mkstemp(StringPrintf("%sXXXXXX", str).getNonConstVal());
-	return (const char *)str;
+#else
+	// the caller supplies a buffer holding a path; mkstemp() wants a narrow
+	// template that ends in "XXXXXX"
+	static wchar_t fallback[WA_MAX_PATH] = L"/tmp/wtf";
+	if (!str) str = fallback;
+
+	/* the name of the file of the system is made out of the name of it and of the letters of it */
+	wchar_t wtemplate[WA_MAX_PATH];
+	wcsncpy(wtemplate, str, WA_MAX_PATH - 7);
+	wtemplate[WA_MAX_PATH - 7] = 0;
+	wcscat(wtemplate, L"XXXXXX");
+
+	char *template_utf8 = WCHAR_to_UTF8(wtemplate);
+	if (!template_utf8) return str;
+
+	int fd = mkstemp(template_utf8);
+	if (fd >= 0) close(fd);
+
+	// copy the generated name back into the caller's buffer
+	wchar_t *generated = UTF8_to_WCHAR(template_utf8);
+	free(template_utf8);
+	if (generated)
+	{
+		wcsncpy(str, generated, WA_MAX_PATH - 1);
+		str[WA_MAX_PATH - 1] = 0;
+		free(generated);
+	}
+	return str;
 #endif
 }
 
@@ -318,14 +382,18 @@ OSFNCSTR TMPNAM(OSFNSTR string)
 	return TMPNAM2(string, 0);
 }
 
-int UNLINK(OSFNCSTR filename)
+int UNLINK(const wchar_t *filename)
 {
 #ifdef WASABI_COMPILE_FILEREADER
 	return FDELETE(filename);
 #elif defined(_WIN32)
 	return _wunlink(filename);
 #else
-	return unlink(filename); // this has been undefed at the top of this file
+	char *utf8name = WCHAR_to_UTF8(filename);
+	if (!utf8name) return 0;
+	int ret = unlink(utf8name);
+	free(utf8name);
+	return ret == 0;
 #endif
 }
 
@@ -338,12 +406,22 @@ int ACCESS(const char *filename, int mode)
 #endif
 }
 
+int FEXISTS(const char *filename)
+{
+	if (!filename) return 0;
+	return ACCESS(filename, 0) == 0 ? 1 : 0;
+}
+
 int WACCESS(OSFNCSTR filename, int mode)
 {
 #ifdef WIN32
 	return _waccess(filename, mode);
-#elif defined(__APPLE__)
-	return access(filename, mode); // this has been undefed at the top of this file
+#else
+	char *utf8name = WCHAR_to_UTF8(filename);
+	if (!utf8name) return 0;
+	int ret = access(utf8name, mode); // this has been undefed at the top of this file
+	free(utf8name);
+	return ret;
 #endif
 }
 
@@ -366,7 +444,18 @@ int MOVEFILE(const wchar_t * filename, const wchar_t *destfilename)
 #elif defined(_WIN32)
 	return MoveFileW(filename, destfilename);
 #else
-	return rename(filename, destfilename);
+	char *utf8src = WCHAR_to_UTF8(filename);
+	char *utf8dst = WCHAR_to_UTF8(destfilename);
+	if (!utf8src || !utf8dst)
+	{
+		free(utf8src);
+		free(utf8dst);
+		return 0;
+	}
+	int ret = rename(utf8src, utf8dst);
+	free(utf8src);
+	free(utf8dst);
+	return ret;
 #endif
 }
 
@@ -418,10 +507,26 @@ int StdFile::resolveShortcut(OSFNCSTR filename, OSFNSTR destfilename, int maxbuf
 {
 #ifdef WIN32
 	return ResolveShortCut(filename, destfilename, maxbuf);
-#elif defined(LINUX) || defined(__APPLE__)
-	return readlink(filename, destfilename, maxbuf);
 #else
-#error port me
+	char *utf8name = WCHAR_to_UTF8(filename);
+	if (!utf8name) return 0;
+	char target[WA_MAX_PATH];
+	/* the target of the link is not longer than the buffer of it */
+	size_t limit = maxbuf > 0 ? (size_t)maxbuf - 1 : 0;
+	if (limit > WA_MAX_PATH - 1)
+		limit = WA_MAX_PATH - 1;
+	int ret = readlink(utf8name, target, limit);
+	free(utf8name);
+	if (ret < 0) return ret;
+	size_t at = (size_t)ret;
+	if (at > WA_MAX_PATH - 1) at = WA_MAX_PATH - 1;
+	target[at] = 0;
+	wchar_t *wide = UTF8_to_WCHAR(target);
+	if (!wide) return 0;
+	wcsncpy(destfilename, wide, maxbuf > 0 ? (size_t)maxbuf - 1 : 0);
+	if (maxbuf > 0) destfilename[maxbuf - 1] = 0;
+	free(wide);
+	return ret;
 #endif
 }
 

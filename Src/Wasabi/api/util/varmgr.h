@@ -11,7 +11,7 @@ class WaComponent;
 class PublicVarManager {
 public: 
   static StringW *translate_nocontext(const wchar_t *str);
-  static StringW *translate(const wchar_t *str, GuiObject *o=NULL, Container *c=NULL);
+  static StringW *translate(const wchar_t *str, GuiObject *o=nullptr, Container *c=nullptr);
 };
 
 #endif

@@ -20,11 +20,11 @@
 #define DC_REFRESH 0x6880
 
 AutoQueryList::AutoQueryList() :
-  playlist(NULL)
+  playlist(nullptr)
 {
   lastpc = -1;
   last_status_update = 0;
-  pldir = NULL;
+  pldir = nullptr;
   nFound = 0;
 }
 
@@ -37,8 +37,8 @@ int AutoQueryList::onInit() {
   AUTOQUERYLIST_PARENT::onInit();
 
   pldir = SvcEnumByGuid<svc_plDir>();
-  if (pldir != NULL) {
-    PlaylistHandle hand = pldir->insertPlaylist(NULL, "Media library query results", NULL, TRUE);
+  if (pldir != nullptr) {
+    PlaylistHandle hand = pldir->insertPlaylist(nullptr, "Media library query results", nullptr, TRUE);
     pldir->setAutoSave(hand, FALSE);
     playlist = pldir->getPlaylist(hand);
     playlist->lock(TRUE);
@@ -72,7 +72,7 @@ void AutoQueryList::mqs_onAddPlaystring(const char *playstring, int nitems, int 
 //  }
     last_status_update = now;
   }
-  if (playlist != NULL)
+  if (playlist != nullptr)
     playlist->addPlaylistItem(playstring, Playlist::APPEND, FALSE);
 }
 
@@ -86,11 +86,11 @@ void AutoQueryList::mqs_onNewMultiQuery() {
   nfound = 0;
   getGuiObject()->guiobject_setStatusText("0%", TRUE);
   getGuiObject()->guiobject_pushCompleted();
-  if (playlist != NULL) {
+  if (playlist != nullptr) {
     playlist->deleteAll();
 
     GuiObject *ed = getGuiObject()->guiobject_findObjectByInterface(Editor::getInterfaceGuid());
-    if (ed != NULL) {
+    if (ed != nullptr) {
       Editor *e = static_cast<Editor*>(ed->guiobject_getRootWnd()->getInterface(Editor::getInterfaceGuid()));
       e->setPlaylistByHandle(playlist->getHandle());
     }

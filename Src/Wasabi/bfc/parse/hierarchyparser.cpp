@@ -1,4 +1,4 @@
-#include "precomp_wasabi_bfc.h"
+#include "../precomp_wasabi_bfc.h"
 #include "hierarchyparser.h"
 #include <bfc/nsguid.h>
 #include <wchar.h>

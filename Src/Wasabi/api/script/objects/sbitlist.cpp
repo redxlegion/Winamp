@@ -31,7 +31,7 @@ const wchar_t *BitlistScriptController::getAncestorClassName() {
 
 ScriptObject *BitlistScriptController::instantiate() {
   SBitlist *bl = new SBitlist;
-  ASSERT(bl != NULL);
+  ASSERT(bl != nullptr);
   return bl->getScriptObject();
 }
 
@@ -42,7 +42,7 @@ void BitlistScriptController::destroy(ScriptObject *o)
 }
 
 void *BitlistScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for bitlist yet
+  return nullptr; // no encapsulation for bitlist yet
 }
 
 void BitlistScriptController::deencapsulate(void *o) {

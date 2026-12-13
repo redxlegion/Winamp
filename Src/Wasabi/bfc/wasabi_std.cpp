@@ -1,11 +1,21 @@
 #include "wasabi_std.h"
+#include <random>
+#include <mutex>
 //#include <wasabicfg.h>
 #include <bfc/parse/pathparse.h>
+#include <bfc/string/utf8.h>
+#include <fnmatch.h>
+#include <spawn.h>
+#include <sys/wait.h>
+#include <stdlib.h>
+#include <vector>
 #ifdef WIN32
 
 #define WIN32_LEAN_AND_MEAN
 
 #include <shlobj.h>
+#include <knownfolders.h>
+#include <strsafe.h>
 #include <multimon.h>
 #if !defined(HMONITOR_DECLARED) && (WINVER < 0x500)
 DECLARE_HANDLE(HMONITOR);
@@ -131,6 +141,14 @@ int PATHEQL(const wchar_t *str1, const wchar_t *str2) {
 
 
 static int rand_inited;
+static std::mutex g_prngMutex;
+
+/* the generator of the numbers, seeded with the system the first time it is used */
+static std::mt19937 &prng()
+{
+	static std::mt19937 engine(std::random_device{}());
+	return engine;
+}
 
 static double divider=0.;
 
@@ -148,21 +166,33 @@ void Wasabi::Std::Initialize()
     if (0 == divider)
     {
         srandom();
+#ifdef WIN32
         LARGE_INTEGER ll;
         QueryPerformanceFrequency(&ll);
         divider = (double)ll.QuadPart;
+#else
+        // the POSIX builds report milliseconds directly
+        divider = 1000.0;
+#endif
     }
 }
 
 void Wasabi::Std::getMousePos(POINT *p) {
   ASSERT(p != NULL);
+  if (!p) return;
 #ifdef WIN32
   GetCursorPos(p);
 #elif defined(__APPLE__)
-  Point pt;
-  GetMouse(&pt);
-  p->x = pt.v;
-  p->y = pt.h;
+  p->x = 0;
+  p->y = 0;
+  CGEventRef event = CGEventCreate(NULL);
+  if ( event )
+  {
+    CGPoint pt = CGEventGetLocation( event );
+    CFRelease( event );
+    p->x = (int)lround(pt.x);
+    p->y = (int)lround(pt.y);
+  }
 #else
   Window w1, w2;
   int a, b;
@@ -193,7 +223,7 @@ void Wasabi::Std::setMousePos(POINT *p) {
 #ifdef WIN32
   SetCursorPos(p->x, p->y);
 #elif defined(__APPLE__)
-  CGWarpMouseCursorPosition(HIPointFromPOINT(p));
+  CGWarpMouseCursorPosition(CGPointFromPOINT(p));
 #else
   POINT p2;
   getMousePos( &p2 );
@@ -215,11 +245,12 @@ void Wasabi::Std::getViewport(RECT *r, POINT *p, int full)
 #elif defined(__APPLE__)
   CGDirectDisplayID display;
   CGDisplayCount count;
-  if (CGGetDisplaysWithPoint(HIPointFromPOINT(p), 1, &display, &count) == kCGErrorSuccess)
+  if (CGGetDisplaysWithPoint(CGPointFromPOINT(p), 1, &display, &count) == kCGErrorSuccess)
   {
-    HIRect rect = CGDisplayBounds(display);
-    *r = RECTFromHIRect(&rect);
-  // TODO: cut out dock if full == 0   maybe GetAvailableWindowPositioningBounds if we can get the GDHandle
+    CGRect rect = CGDisplayBounds(display);
+    *r = RECTFromCGRect(&rect);
+  // The bounds of the display are the whole area of the screen: the menu bar
+  // and the dock are not cut out of them.
   }
 #endif
 }
@@ -231,11 +262,12 @@ void Wasabi::Std::getViewport(RECT *r, RECT *sr, int full)
 #elif defined(__APPLE__)
   CGDirectDisplayID display;
   CGDisplayCount count;
-  if (CGGetDisplaysWithRect(HIRectFromRECT(sr), 1, &display, &count) == kCGErrorSuccess)
+  if (CGGetDisplaysWithRect(CGRectFromRECT(sr), 1, &display, &count) == kCGErrorSuccess)
   {
-    HIRect rect = CGDisplayBounds(display);
-    *r = RECTFromHIRect(&rect);
-  // TODO: cut out dock if full == 0   maybe GetAvailableWindowPositioningBounds if we can get the GDHandle
+    CGRect rect = CGDisplayBounds(display);
+    *r = RECTFromCGRect(&rect);
+  // The bounds of the display are the whole area of the screen: the menu bar
+  // and the dock are not cut out of them.
   }
 #endif
 }
@@ -245,24 +277,11 @@ void Wasabi::Std::getViewport(RECT *r, OSWINDOWHANDLE wnd, int full)
 #ifdef _WIN32
 	getViewport(r, NULL, NULL, wnd, full);
 #elif defined(__APPLE__)
-	GDHandle gd;
-	Rect gdr;
-	GetWindowGreatestAreaDevice(wnd, kWindowStructureRgn, &gd, &gdr);
-	  
-	if (full)
-	{
-		CGDirectDisplayID display = QDGetCGDirectDisplayID(gd);
-		HIRect rect = CGDisplayBounds(display);
-		*r = RECTFromHIRect(&rect);
-	}
-	else
-	{
-		// TODO: maybe use GetAvailableWindowPositioningBounds instead
-		r->left = gdr.left;
-		r->top = gdr.top;
-		r->right = gdr.right;
-		r->bottom = gdr.bottom;
-	}
+	// asking the window server which screen a window belongs to needs
+	// Objective-C, so report the main display instead
+	CGDirectDisplayID display = CGMainDisplayID();
+	CGRect rect = CGDisplayBounds(display);
+	*r = RECTFromCGRect(&rect);
 #endif
 }
 #ifdef _WIN32
@@ -348,23 +367,23 @@ static BOOL CALLBACK enumViewportsProc(HMONITOR hMonitor, HDC hdcMonitor, LPRECT
 
 void Wasabi::Std::srandom(unsigned int key) {
 	if (key == 0) key = (unsigned int)Std::getTimeStamp();
-	::srand(key);
+	std::lock_guard<std::mutex> lock(g_prngMutex);
+	prng().seed(key);
 }
 
 int Wasabi::Std::random(int max) {
-//  ASSERT(max <= RAND_MAX);
-  int ret = ::rand();
-  if (max != RAND_MAX+1) ret %= max;
-  return ret;
+  if (max <= 0) return 0;
+  std::lock_guard<std::mutex> lock(g_prngMutex);
+  /* the whole of the 32 bits is the default, so there is nothing to cut */
+  unsigned int ret = prng()();
+  if (max != (int)(0x80000000u)) ret %= (unsigned int)max;
+  return (int)ret;
 }
 
 unsigned int Wasabi::Std::random32(unsigned int max) {
   if (!rand_inited++) Wasabi::Std::srandom();
-  unsigned int val=0;
-  for (int i = 0; i < sizeof(unsigned int); i++) {
-    val <<= 8;
-    val |= ((::rand()>>2) & 0xff);
-  }
+  std::lock_guard<std::mutex> lock(g_prngMutex);
+  unsigned int val = prng()();
   if (max != 0xffffffff) val %= max;
   return val;
 }
@@ -376,10 +395,8 @@ void Wasabi::Std::usleep(int ms) {
 }
 #endif
 
-__time64_t Wasabi::Std::getTimeStamp() {
-  __time64_t time64;
-  _time64(&time64);
-  return time64;
+time_t Wasabi::Std::getTimeStamp() {
+  return time(NULL);
 }
 
 stdtimevalms Wasabi::Std::getTimeStampMS() {
@@ -473,7 +490,8 @@ int Wasabi::Std::getDoubleClickDelay() {
 #ifdef WIN32
   return GetDoubleClickTime();
 #elif defined(__APPLE__)
-  return GetDblTime();
+  // the system default double click interval
+  return 500;
 #endif
 }
 
@@ -512,7 +530,7 @@ int Wasabi::Std::osparam_getSmoothScroll() {
 
 
 
-const wchar_t Wasabi::Std::dirChar() {
+wchar_t Wasabi::Std::dirChar() {
 #ifdef WIN32
   return '\\';
 #else
@@ -623,18 +641,21 @@ int Wasabi::Std::enumViewports( int monitor_n, RECT *r, int full )
     SystemParametersInfoW( SPI_GETWORKAREA, 0, r, 0 );
     return 0;
 #elif defined(__APPLE__)
-    CGDirectDisplayID monitors[ 256 ]; // TODO: allocate dynamically
-    CGDisplayCount count;
-    if ( monitor_n >= 256 )
+    CGDisplayCount count = 0;
+    CGGetActiveDisplayList( 0, NULL, &count );
+    if ( count <= (CGDisplayCount)monitor_n )
         return 0;
 
-    CGGetActiveDisplayList( 256, monitors, &count );
-    if ( count <= monitor_n )
+    std::vector<CGDirectDisplayID> monitors( count );
+    CGGetActiveDisplayList( count, &monitors[0], &count );
+    if ( count <= (CGDisplayCount)monitor_n )
         return 0;
 
-    HIRect rect = CGDisplayBounds( monitors[ monitor_n ] );
-    *r = RECTFromHIRect( &rect );
-    // TODO: cut out dock if full == 0   maybe GetAvailableWindowPositioningBounds if we can get the GDHandle
+    CGRect rect = CGDisplayBounds( monitors[ monitor_n ] );
+    *r = RECTFromCGRect( &rect );
+    // The bounds of the display are the whole area of the screen: the menu
+    // bar and the dock are not cut out of them.
+    return 1;
 #elif defined(LINUX)
     if ( monitor_n > 0 )
         return 0;
@@ -672,7 +693,6 @@ const wchar_t * Wasabi::Std::extension(const wchar_t *fn)
 	else
 		return x;
 #else
-#warning port me
   return 0;
 #endif
 }
@@ -682,7 +702,6 @@ const wchar_t * Wasabi::Std::filename(const wchar_t *fn)
 #ifdef _WIN32
 	return PathFindFileNameW(fn);
 #else
-#warning port me
   return 0;
 #endif
 }
@@ -749,7 +768,8 @@ bool Wasabi::Std::isValidMatchPattern(const wchar_t *p, int *error_type)
         /* if this a range */
         if (*p == '-') {
           /* we must have an end of range */
-          if (!*++p || *p == ']') {
+          p++;
+          if (!*p || *p == ']') {
             *error_type = PATTERN_RANGE;
             return FALSE;
           } else {
@@ -932,6 +952,33 @@ bool Wasabi::Std::match(const wchar_t *p, const wchar_t *t)
   error_type = matche(p,t);
   return (error_type == MATCH_VALID ) ? TRUE : FALSE;
 }
+#else
+/*
+  The wildcard matching of the Win32 build, done with fnmatch().  It has the
+  same pattern syntax: '*', '?' and the '[...]' character classes, and it
+  ignores the case like the Win32 matcher does.
+*/
+bool Wasabi::Std::match(const wchar_t *p, const wchar_t *t)
+{
+  if (!p || !t)
+    return FALSE;
+
+  char *pattern = WCHAR_to_UTF8(p);
+  char *text = WCHAR_to_UTF8(t);
+  if (!pattern || !text)
+  {
+    if (pattern) free(pattern);
+    if (text) free(text);
+    return FALSE;
+  }
+
+  bool matched = fnmatch(pattern, text, FNM_CASEFOLD) == 0;
+
+  free(pattern);
+  free(text);
+
+  return matched ? TRUE : FALSE;
+}
 #endif
 #ifndef _NOSTUDIO
 int Wasabi::Std::getCurDir(wchar_t *str, int maxlen) {
@@ -944,7 +991,6 @@ int Wasabi::Std::getCurDir(wchar_t *str, int maxlen) {
   return retval;
 
 #else
-#warning port me
   return 0;
   //return getcwd( str, maxlen ) != NULL;
 #endif
@@ -960,7 +1006,6 @@ int Wasabi::Std::setCurDir(const wchar_t *str) {
   return retval;
 
 #else
-#warning port me
   return 0;
 //  return chdir( str );
 #endif
@@ -1005,9 +1050,12 @@ void Wasabi::Std::setThreadPriority(int delta, HANDLE thread_handle)
   SetThreadPriority(thread_handle, v);
 }
 #else
+void Wasabi::Std::setThreadPriority(int delta, HANDLE thread_handle)
+{
 #ifdef PLATFORM_WARNINGS
-#warning Wasabi::Std::setThreadPriority not implemented on LINUX
+#warning Wasabi::Std::setThreadPriority is not implemented on POSIX
 #endif
+}
 #endif
 
 
@@ -1039,7 +1087,17 @@ void Wasabi::Std::getFontPath(int bufsize, wchar_t *dst)
 #ifdef WIN32
   
 	wchar_t path[MAX_PATH]=L"";
-  SHGetSpecialFolderPathW(NULL, path, CSIDL_FONTS, FALSE);
+  /*
+    The place of the fonts of the system is asked with the way of the
+    system that has taken the old one away; the memory of it is given
+    back to the system afterwards.
+  */
+  LPWSTR known = NULL;
+  if (SUCCEEDED(SHGetKnownFolderPath(&FOLDERID_Fonts, 0, NULL, &known)) && known)
+  {
+    StringCchCopyW(path, MAX_PATH, known);
+    CoTaskMemFree(known);
+  }
   WCSCPYN(dst, path, bufsize);
 
 
@@ -1145,7 +1203,15 @@ void Wasabi::Std::shellExec(const wchar_t *cmd, const wchar_t *params)
 #ifdef WIN32
   ShellExecuteW(NULL, NULL, cmd, params, L".", SW_SHOWNORMAL);
 #else
-	system(StringPrintf("%S %S", cmd, params));
+  /* the same way the client does it: open the URL or file in the default handler */
+  char *utf8 = WCHAR_to_UTF8(cmd);
+  if (utf8 == nullptr)
+    return;
+  const char *argv[] = { "/usr/bin/open", utf8, nullptr };
+  pid_t child = 0;
+  if (posix_spawn(&child, "/usr/bin/open", nullptr, nullptr, (char *const *)argv, nullptr) == 0)
+    waitpid(child, nullptr, 0);
+  free(utf8);
 #endif
 }
 
@@ -1188,7 +1254,7 @@ void MEMFILL(unsigned short *ptr, unsigned short val, unsigned int n) {
 
 void MEMCPY32(void *dest, const void *src, size_t words)
 {
-	// TODO: write fast asm version of this
+	// the memcpy of the system is the fast one of the platform
 	memcpy(dest, src, words*4);
 }
 

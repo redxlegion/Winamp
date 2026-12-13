@@ -19,7 +19,7 @@ public:
   };
   int closeSession() { return _call(CLOSESESSION,0); }
   int getNumEntries() { return _call(GETNUMENTRIES,0); }
-  const char *enumEntry(int n) { return _call(ENUMENTRY,(const char *)NULL,n); }
+  const char *enumEntry(int n) { return _call(ENUMENTRY,(const char *)nullptr,n); }
   int getTotalBytes() { return _call(GETTOTALBYTES,0); }
   int getTotalTime() { return _call(GETTOTALTIME,0); }
 
@@ -84,11 +84,11 @@ public:
     return &ret;
   }
 
-  api_dependent *getDependencyPtr() { return _call(GETDEPENDENCYPTR,(api_dependent *)NULL); }
+  api_dependent *getDependencyPtr() { return _call(GETDEPENDENCYPTR,(api_dependent *)nullptr); }
 
-  const char *getDeviceName() { return _call(GETDEVICENAME,(const char *)NULL); }
-  const char *getDeviceType() { return _call(GETDEVICETYPE,(const char *)NULL); }
-  const char *getDeviceDescription() { return _call(GETDEVICEDESCRIPTION,(const char *)NULL); }
+  const char *getDeviceName() { return _call(GETDEVICENAME,(const char *)nullptr); }
+  const char *getDeviceType() { return _call(GETDEVICETYPE,(const char *)nullptr); }
+  const char *getDeviceDescription() { return _call(GETDEVICEDESCRIPTION,(const char *)nullptr); }
 
   int enumDeviceSpeeds(int n) { return _call(ENUMDEVICESPEEDS,0,n); }
 
@@ -97,7 +97,7 @@ public:
 
   void clearSessions() { _voidcall(CLEARSESSIONS); }
   int addSession(Session *session) { return _call(ADDSESSION,0,session); }
-  Session *getSession(int num) { return _call(GETSESSION,(Session *)NULL,num); }
+  Session *getSession(int num) { return _call(GETSESSION,(Session *)nullptr,num); }
 
   int setRecordSpeed(int kbps) { return _call(SETRECORDSPEED,0,kbps); }
   int setTest(int testmode) { return _call(SETTEST,0,testmode); }
@@ -116,9 +116,9 @@ public:
   };
 
   int getProgress() { return _call(GETPROGRESS,0); }
-  const char *getStatusText() { return _call(GETSTATUSTEXT,(const char *)NULL); }
+  const char *getStatusText() { return _call(GETSTATUSTEXT,(const char *)nullptr); }
 
-  const char *getLastError() { return _call(GETLASTERROR,(const char *)NULL); }
+  const char *getLastError() { return _call(GETLASTERROR,(const char *)nullptr); }
 
   enum {
     Event_PREPAREBEGIN=100,
@@ -210,7 +210,7 @@ public:
   int isMediaSupported(const char *medianame) { return _call(ISMEDIASUPPORTED,0,medianame); }
 
   int getNumDevices() { return _call(GETNUMDEVICES,0); }
-  MediaRecorder::Device *enumDevice(int n) { return _call(ENUMDEVICE,(MediaRecorder::Device*)NULL,n); }
+  MediaRecorder::Device *enumDevice(int n) { return _call(ENUMDEVICE,(MediaRecorder::Device*)nullptr,n); }
 
   void refreshDevices() { _voidcall(REFRESHDEVICES); }
 

@@ -60,11 +60,11 @@ void XuiWindowHolder::setRegion(ScriptObject *_region) {
   const GUID regionGuid = 
 { 0x3a370c02, 0x3cbf, 0x439f, { 0x84, 0xf1, 0x86, 0x88, 0x5b, 0xcf, 0x1e, 0x36 } };
   void *reg = _region->vcpu_getInterface(regionGuid);
-  ASSERT(reg != NULL);
+  ASSERT(reg != nullptr);
   SRegion *sr = static_cast<SRegion*>(reg);
-  ASSERT(sr != NULL);
+  ASSERT(sr != nullptr);
   api_region *region = sr->getRegion();
-  ASSERT(region != NULL);
+  ASSERT(region != nullptr);
   api_region *clone = region->clone();
   clone->scale(getRenderRatio(), getRenderRatio());
 	ifc_window *curRootWnd = getCurRootWnd();
@@ -168,7 +168,7 @@ GUID *XuiWindowHolder::parseGUID(const wchar_t *id) {
     return &g;
   }
 	
-  return NULL;
+  return nullptr;
 }
 
 // -----------------------------------------------------------------------
@@ -188,18 +188,18 @@ function_descriptor_struct WindowHolderScriptController::exportedFunction[] = {
 
 ScriptObject *WindowHolderScriptController::instantiate() {
   XuiWindowHolder *wh = new XuiWindowHolder;
-  ASSERT(wh != NULL);
+  ASSERT(wh != nullptr);
   return wh->getScriptObject();
 }
 
 void WindowHolderScriptController::destroy(ScriptObject *o) {
   XuiWindowHolder *wh = static_cast<XuiWindowHolder *>(o->vcpu_getInterface(pvt_xuiWindowHolder));
-  ASSERT(wh != NULL);
+  ASSERT(wh != nullptr);
   delete wh;
 }
 
 void *WindowHolderScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for windowholder yet
+  return nullptr; // no encapsulation for windowholder yet
 }
 
 void WindowHolderScriptController::deencapsulate(void *o) {

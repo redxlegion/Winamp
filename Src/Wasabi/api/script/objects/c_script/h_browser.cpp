@@ -8,14 +8,14 @@
 H_Browser::H_Browser(ScriptObject *o) : H_GuiObject(o)
 {
 	inited = 0;
-	obj = NULL;
+	obj = nullptr;
 	H_hook(o);
 }
 
 H_Browser::H_Browser()
 {
 	inited = 0;
-	obj = NULL;
+	obj = nullptr;
 }
 
 void H_Browser::H_hook(ScriptObject *o)
@@ -23,10 +23,10 @@ void H_Browser::H_hook(ScriptObject *o)
 	ASSERT(!inited);
 	ScriptObjectController *controller = o->vcpu_getController();
 	obj = controller->cast(o, browserGuid);
-	if (obj != o && obj != NULL)
+	if (obj != o && obj != nullptr)
 		o = obj;
 	else
-		obj = NULL;
+		obj = nullptr;
 
 	addMonitorObject(o, &browserGuid);
 
@@ -49,7 +49,7 @@ H_Browser::~H_Browser()
 
 ScriptObject *H_Browser::getHookedObject()
 {
-	if (obj != NULL) return obj;
+	if (obj != nullptr) return obj;
 	return H_BROWSER_PARENT::getHookedObject();
 }
 

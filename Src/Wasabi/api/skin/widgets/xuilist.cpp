@@ -40,7 +40,7 @@ ScriptList::ScriptList()
 	CreateXMLParameters(myxuihandle);
 	setPreventMultipleSelection(1);
 	setVirtual(0);
-	feed = NULL;
+	feed = nullptr;
 	multiselect = 0;
 	xmlnumcolumns = -1;
 	last_numcolumns = 0x80000000; // go ahead and try and be equal to that.
@@ -196,7 +196,7 @@ int ScriptList::onAction(const wchar_t *action, const wchar_t *param, int x, int
 	}
 	if (!_wcsicmp(action, L"get_selection"))
 	{
-		if (source != NULL)
+		if (source != nullptr)
 		{
 			StringW res(L"");
 			for (int i = 0;i < getNumItems();i++)
@@ -247,7 +247,7 @@ void ScriptList::selectFromConfig()
 {
 	deselectAll(0);
 	const wchar_t *p = getGuiObject()->guiobject_getCfgString();
-	if (p != NULL)
+	if (p != nullptr)
 	{
 		ParamParser pp(p);
 		for (int i = 0;i < pp.getNumItems();i++)
@@ -282,7 +282,7 @@ void ScriptList::fillFromParams()
 		{
 			// OLD WAY
 			for (int i = 0;i < pp.getNumItems();i++)
-				addItem(pp.enumItem(i), (LPARAM)NULL);
+				addItem(pp.enumItem(i), (LPARAM)0);
 		}
 		else
 		{
@@ -292,7 +292,7 @@ void ScriptList::fillFromParams()
 			{
 				StringW row = pp.enumItem(i);
 				ParamParser rp(row, L",");
-				addItem(rp.enumItem(0), (LPARAM)NULL);
+				addItem(rp.enumItem(0), (LPARAM)0);
 				int j, m = rp.getNumItems();
 				for (j = 1; j < m; j++)
 				{
@@ -402,7 +402,7 @@ void ScriptList::openFeed(const wchar_t *feedid)
 {
 	if (!_wcsicmp(feedid, last_feed)) return ;
 	feed = TextFeedEnum(feedid).getFirst();
-	if (feed != NULL)
+	if (feed != nullptr)
 	{
 		viewer_addViewItem(feed->getDependencyPtr());
 	}
@@ -417,7 +417,7 @@ void ScriptList::closeFeed()
 		viewer_delViewItem(feed->getDependencyPtr());
 		SvcEnum::release(feed);
 	}
-	feed = NULL;
+	feed = nullptr;
 	last_feed = L"";
 }
 
@@ -628,20 +628,20 @@ function_descriptor_struct GuiListScriptController::exportedFunction[] = {
 ScriptObject *GuiListScriptController::instantiate()
 {
 	ScriptList *sp = new ScriptList;
-	ASSERT(sp != NULL);
+	ASSERT(sp != nullptr);
 	return sp->getScriptObject();
 }
 
 void GuiListScriptController::destroy(ScriptObject *o)
 {
 	ScriptList *sp = static_cast<ScriptList *>(o->vcpu_getInterface(guilistGuid));
-	ASSERT(sp != NULL);
+	ASSERT(sp != nullptr);
 	delete sp;
 }
 
 void *GuiListScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for guilists yet
+	return nullptr; // no encapsulation for guilists yet
 }
 
 void GuiListScriptController::deencapsulate(void *o)

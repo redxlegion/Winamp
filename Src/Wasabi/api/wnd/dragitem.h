@@ -9,7 +9,7 @@ class NOVTABLE DragItem : public Dispatchable
 public:
 	const wchar_t *getDatatype() { return _call(GETDATATYPE, L""); }
 	int getNumData() { return _call(GETNUMDATA, 0); }
-	void *getDatum(int pos = 0) { return _call(GETDATUM, (void*)NULL, pos); }
+	void *getDatum(int pos = 0) { return _call(GETDATUM, (void*)nullptr, pos); }
 
 protected:
 	DISPATCH_CODES

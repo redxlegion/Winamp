@@ -5,7 +5,7 @@
 #include <api/wnd/drag.h>
 #include <api/wnd/cursor.h>
 #include <api/wnd/accessible.h>
-#include <tataki/canvas/Canvas.h>
+#include <tataki/canvas/canvas.h>
 #include <api/dependency/api_dependent.h>
 #include <api/timer/timerclient.h>
 #include <api/script/objects/guiobject.h>
@@ -63,7 +63,12 @@ public:
 #if defined (_WIN32) || defined (_WIN64)
 	virtual LRESULT wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)=0;
 #elif defined(__APPLE__)
-  virtual OSStatus eventHandler(EventHandlerCallRef	inHandlerCallRef, EventRef inEvent, void *inUserData)=0;
+  /*
+    The Cocoa backend has no window procedure of its own, but it hands the
+    AppKit events to the window that owns the OS window, so the message
+    model of the api layer is the same on both platforms.
+  */
+  virtual LRESULT wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)=0;
 #endif
 
 	// get the OSWINDOWHANDLE (if there is one)
@@ -91,7 +96,7 @@ public:
 	int onLeftButtonDblClk(int x, int y);
 	int onRightButtonDblClk(int x, int y);
 
-	// fetch the DragInterface of the api_window here, can be NULL
+	// fetch the DragInterface of the api_window here, can be nullptr
 	DragInterface *getDragInterface();
 
 	int getCursorType(int x, int y);
@@ -124,7 +129,7 @@ public:
 	void validateRect(RECT *r);
 	void validateRgn(api_region *reg);
 	int paintTree(ifc_canvas *canvas, api_region *r);
-	int paint(Canvas *canvas=NULL, api_region *r=NULL);
+	int paint(Canvas *canvas=nullptr, api_region *r=nullptr);
 	Canvas *getFrameBuffer();
 	ifc_window *getParent();
 	ifc_window *getRootParent();
@@ -213,7 +218,7 @@ public:
 	int onEnable(int e);
 	int isEnabled(int within=0);
 	int getPaintingAlpha();           
-	void getAlpha(int *activealpha=NULL, int *inactivealpha=NULL);
+	void getAlpha(int *activealpha=nullptr, int *inactivealpha=nullptr);
 	void setAlpha(int activealpha, int inactivealpha=-1); // -1 means same as activealpha
 	void setTip(const wchar_t *tip);
 
@@ -251,7 +256,7 @@ public:
 	int getNumMinMaxEnforcers();
 	void signalMinMaxEnforcerChanged();
 
-	int onAction(const wchar_t *action, const wchar_t *param=NULL, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL);
+	int onAction(const wchar_t *action, const wchar_t *param=nullptr, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr);
 
 	void setRenderBaseTexture(int r);
 	int getRenderBaseTexture();
@@ -524,11 +529,11 @@ public:
 
 // helper functions definitions
 inline OSWINDOWHANDLE ifc_window::getOsWindowHandle() {
-	return _call(GETOSWINDOWHANDLE, (OSWINDOWHANDLE)NULL);
+	return _call(GETOSWINDOWHANDLE, (OSWINDOWHANDLE)nullptr);
 }
 
 inline OSMODULEHANDLE ifc_window::getOsModuleHandle() {
-	return _call(GETOSMODULEHANDLE, (OSMODULEHANDLE)NULL);
+	return _call(GETOSMODULEHANDLE, (OSMODULEHANDLE)nullptr);
 }
 
 inline void ifc_window::performBatchProcesses() {
@@ -537,11 +542,11 @@ inline void ifc_window::performBatchProcesses() {
 
 inline const wchar_t *ifc_window::getRootWndName() 
 {
-	return _call(GETROOTWNDNAME, (const wchar_t *)NULL);
+	return _call(GETROOTWNDNAME, (const wchar_t *)nullptr);
 }
 
 inline const wchar_t *ifc_window::getId() {
-	return _call(GETID, (const wchar_t *)NULL);
+	return _call(GETID, (const wchar_t *)nullptr);
 }
 
 inline DragInterface *ifc_window::getDragInterface() {
@@ -565,7 +570,7 @@ inline int ifc_window::paintTree(ifc_canvas *canvas, api_region *r) {
 }
 
 inline Canvas *ifc_window::getFrameBuffer() {
-	return _call(GETFRAMEBUFFER, (Canvas *)NULL);
+	return _call(GETFRAMEBUFFER, (Canvas *)nullptr);
 }
 
 inline int ifc_window::paint(Canvas *canvas, api_region *r) {
@@ -649,7 +654,7 @@ inline int ifc_window::getCursorType(int x, int y) {
 }
 
 inline OSCURSORHANDLE ifc_window::getCustomCursor(int x, int y) {
-	return _call(GETCUSTOMCURSOR, (OSCURSORHANDLE)NULL, x, y);
+	return _call(GETCUSTOMCURSOR, (OSCURSORHANDLE)nullptr, x, y);
 }
 
 inline void ifc_window::getClientRect(RECT *r) {
@@ -773,7 +778,7 @@ inline int ifc_window::isActive() {
 }
 
 inline api_region *ifc_window::getRegion() {
-	return _call(GETREGION, (api_region *)NULL);
+	return _call(GETREGION, (api_region *)nullptr);
 } 
 
 inline int ifc_window::handleTransparency() {
@@ -829,11 +834,11 @@ inline void ifc_window::unregisterRootWndChild(ifc_window *child) {
 }
 
 inline ifc_window *ifc_window::findRootWndChild(int x, int y, int only_virtuals) {
-	return _call(FINDROOTWNDCHILD, (ifc_window *)NULL, x, y, only_virtuals);
+	return _call(FINDROOTWNDCHILD, (ifc_window *)nullptr, x, y, only_virtuals);
 }
 
 inline ifc_window *ifc_window::enumRootWndChildren(int _enum) {
-	return _call(ENUMROOTWNDCHILDREN, (ifc_window *)NULL, _enum);
+	return _call(ENUMROOTWNDCHILDREN, (ifc_window *)nullptr, _enum);
 }
 
 inline int ifc_window::getNumRootWndChildren() {
@@ -865,7 +870,7 @@ inline void ifc_window::setVirtualChildCapture(ifc_window *child) {
 }
 
 inline ifc_window *ifc_window::getVirtualChildCapture() {
-	return _call(GETVCAPTURE, (ifc_window *)NULL);
+	return _call(GETVCAPTURE, (ifc_window *)nullptr);
 }
 
 inline bool ifc_window::ptInRegion(int x, int y) {
@@ -905,7 +910,7 @@ inline int ifc_window::getNotifyId() {
 }
 
 inline void *ifc_window::getInterface(GUID interface_guid) {
-	return _call(GETINTERFACE, (void *)NULL, interface_guid);
+	return _call(GETINTERFACE, (void *)nullptr, interface_guid);
 }
 
 inline void ifc_window::setEnabled(int e) {
@@ -977,7 +982,7 @@ inline int ifc_window::onKillFocus() {
 }
 
 inline ifc_window *ifc_window::getNextVirtualFocus(ifc_window *cur) {
-	return _call(GETNEXTVFOCUS, (ifc_window *)NULL, cur);
+	return _call(GETNEXTVFOCUS, (ifc_window *)nullptr, cur);
 }
 
 inline int ifc_window::wantFocus() {
@@ -1021,11 +1026,11 @@ inline void ifc_window::invalidateWindowRegion() {
 }
 
 inline api_region *ifc_window::getComposedRegion() {
-	return _call(GETCOMPOSEDRGN, (api_region *)NULL);
+	return _call(GETCOMPOSEDRGN, (api_region *)nullptr);
 }
 
 inline api_region *ifc_window::getSubtractorRegion() {
-	return _call(GETSUBTRACTORRGN, (api_region *)NULL);
+	return _call(GETSUBTRACTORRGN, (api_region *)nullptr);
 }
 
 inline void ifc_window::setRegionOp(int op) {
@@ -1041,11 +1046,11 @@ inline int ifc_window::isRectRgn() {
 }
 
 inline TimerClient *ifc_window::getTimerClient() {
-	return _call(GETTIMERCLIENT, (TimerClient *)NULL);
+	return _call(GETTIMERCLIENT, (TimerClient *)nullptr);
 }
 
 inline ifc_dependent *ifc_window::getDependencyPtr() {
-	return _call(GETDEPENDENCYPTR, (ifc_dependent *)NULL);
+	return _call(GETDEPENDENCYPTR, (ifc_dependent *)nullptr);
 }
 
 inline void ifc_window::addMinMaxEnforcer(ifc_window *w) {
@@ -1057,7 +1062,7 @@ inline void ifc_window::removeMinMaxEnforcer(ifc_window *w) {
 }
 
 inline ifc_window *ifc_window::enumMinMaxEnforcer(int n) {
-	return _call(ENUMMINMAXENFORCER, (ifc_window *)NULL, n);
+	return _call(ENUMMINMAXENFORCER, (ifc_window *)nullptr, n);
 }
 
 inline int ifc_window::getNumMinMaxEnforcers() {
@@ -1086,7 +1091,7 @@ inline void ifc_window::renderBaseTexture(ifc_canvas *c, const RECT *r, int alph
 }
 
 inline GuiObject *ifc_window::getGuiObject() {
-	return _call(GETGUIOBJECT, (GuiObject *) NULL);
+	return _call(GETGUIOBJECT, (GuiObject *) nullptr);
 }
 
 inline int ifc_window::triggerEvent(int event, intptr_t p1, intptr_t p2) {
@@ -1106,19 +1111,19 @@ inline void ifc_window::setAllowDeactivation(int allow) {
 }
 
 inline ifc_window *ifc_window::findWindow(const wchar_t *id) {
-	return _call(FINDWND_BYID, (ifc_window *)NULL, id);
+	return _call(FINDWND_BYID, (ifc_window *)nullptr, id);
 }
 
 inline ifc_window *ifc_window::findWindowByInterface(GUID interface_guid) {
-	return _call(FINDWND_BYGUID, (ifc_window *)NULL, interface_guid);
+	return _call(FINDWND_BYGUID, (ifc_window *)nullptr, interface_guid);
 }
 
 inline ifc_window *ifc_window::findWindowByCallback(FindObjectCallback *cb) {
-	return _call(FINDWND_BYCB, (ifc_window *)NULL, cb);
+	return _call(FINDWND_BYCB, (ifc_window *)nullptr, cb);
 }
 
 inline ifc_window *ifc_window::findWindowChain(FindObjectCallback *cb, ifc_window *wcaller) {
-	return _call(FINDWNDCHAIN, (ifc_window *)NULL, cb, wcaller);
+	return _call(FINDWNDCHAIN, (ifc_window *)nullptr, cb, wcaller);
 }
 
 inline void ifc_window::setTabOrder(int a) {
@@ -1146,11 +1151,11 @@ inline void ifc_window::setVirtualAutoTabOrder(ifc_window *w) {
 }
 
 inline ifc_window *ifc_window::getCurVirtualChildFocus() {
-	return _call(GETCURVIRTUALCHILDFOCUS, (ifc_window *)NULL);
+	return _call(GETCURVIRTUALCHILDFOCUS, (ifc_window *)nullptr);
 }
 
 inline ifc_window *ifc_window::getTab(int what) {
-	return _call(GETTAB, (ifc_window *)NULL, what);
+	return _call(GETTAB, (ifc_window *)nullptr, what);
 }
 
 inline void ifc_window::focusNext() {
@@ -1169,7 +1174,7 @@ inline int ifc_window::getNumTabs() {
 }
 
 inline ifc_window *ifc_window::enumTab(int i) {
-	return _call(ENUMTAB, (ifc_window *)NULL, i);
+	return _call(ENUMTAB, (ifc_window *)nullptr, i);
 }
 
 inline void ifc_window::onSetRootFocus(ifc_window *w) {
@@ -1229,7 +1234,7 @@ inline void ifc_window::setDefaultCursor(Cursor *c) {
 }
 
 inline Accessible *ifc_window::getAccessibleObject(int createifnotexist) {
-	return _call(GETACCESSIBLEOBJECT, (Accessible*)NULL, createifnotexist);
+	return _call(GETACCESSIBLEOBJECT, (Accessible*)nullptr, createifnotexist);
 }
 
 
@@ -1253,7 +1258,7 @@ inline void ifc_window::setDropTarget(void *dt) {
 }
 
 inline void *ifc_window::getDropTarget() {
-	return _call(GETDROPTARGET, (void *)NULL);
+	return _call(GETDROPTARGET, (void *)nullptr);
 }
 #endif
 

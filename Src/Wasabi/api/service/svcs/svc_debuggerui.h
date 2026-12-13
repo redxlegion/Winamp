@@ -25,7 +25,7 @@ protected:
 };
 
 inline DebuggerUI *svc_debuggerUI::createUI() {
-  return _call(CREATEUI, (DebuggerUI *)NULL);
+  return _call(CREATEUI, (DebuggerUI *)nullptr);
 }
 
 inline void svc_debuggerUI::destroyUI(DebuggerUI *ui) {

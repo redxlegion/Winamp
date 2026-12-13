@@ -1,5 +1,6 @@
 #pragma once
 #include "queue_node.h"
+#include <stddef.h> /* size_t */
 /* Algorithm taken from
 Lock-Free Techniques for Concurrent Access to Shared Objects
 Dominique Fober, Yann Orlarey, Stephane Letz

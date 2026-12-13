@@ -17,7 +17,7 @@ public:
   static FOURCC getServiceType() { return WaSvc::ACTION; }
   
   int hasAction(const wchar_t *name);
-  int onAction(const wchar_t *action, const wchar_t *param=NULL, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL);
+  int onAction(const wchar_t *action, const wchar_t *param=nullptr, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr);
 
   enum {
     HASACTION=10,
@@ -61,11 +61,11 @@ class NOVTABLE svc_actionI : public svc_action {
 public:
     virtual ~svc_actionI();
     void registerAction(const wchar_t *actionid, int pvtid);
-    virtual int onActionId(int pvtid, const wchar_t *action, const wchar_t *param=NULL, int p1=0, int p2=0, void *data=NULL, int datalen=0, ifc_window *source=NULL)=0;
+    virtual int onActionId(int pvtid, const wchar_t *action, const wchar_t *param=nullptr, int p1=0, int p2=0, void *data=nullptr, int datalen=0, ifc_window *source=nullptr)=0;
 
 protected:
   virtual int hasAction(const wchar_t *name);
-  virtual int onAction(const wchar_t *action, const wchar_t *param=NULL, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL);
+  virtual int onAction(const wchar_t *action, const wchar_t *param=nullptr, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr);
 
   PtrListQuickSorted<ActionEntry, SortActions> actions;
 
@@ -122,11 +122,11 @@ public:
     @param source       A window object that can be given as the source object, if the action handler is expecting one.  Actions bound to guiobjects use that guiobject's rootwnd pointer as the source.
     @param apply_to_all Send the action to everyone.  (If false only sends to first registered)
   */
-  FireAction(const wchar_t *action, const wchar_t *param = NULL, intptr_t p1 = 0, intptr_t p2 = 0, void *data = NULL, size_t datalen = 0, ifc_window *source = NULL, int apply_to_all = TRUE) {
+  FireAction(const wchar_t *action, const wchar_t *param = nullptr, intptr_t p1 = 0, intptr_t p2 = 0, void *data = nullptr, size_t datalen = 0, ifc_window *source = nullptr, int apply_to_all = TRUE) {
     lastretval = ACTION_NOT_HANDLED;
     ActionEnum ae(action);
     svc_action *act;
-    while ((act = ae.getNext()) != NULL) {
+    while ((act = ae.getNext()) != nullptr) {
       lastretval = act->onAction(action, param, p1, p2, data, datalen, source);
       ae.release(act);
       if (!apply_to_all) break;

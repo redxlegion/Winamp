@@ -20,7 +20,7 @@ SliderWnd::SliderWnd()
 	xShift = 0;
 	yShift = 0;
 
-	base_texture = NULL;
+	base_texture = nullptr;
 	use_base_texture = 0;
 	no_default_background = 0;
 
@@ -43,7 +43,7 @@ SliderWnd::~SliderWnd()
 
 int SliderWnd::onPaint(Canvas *canvas)
 {
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		PaintBltCanvas paintcanvas;
 		if (!paintcanvas.beginPaint(this)) 
@@ -162,8 +162,8 @@ int SliderWnd::onPaint(Canvas *canvas)
 		// offset for left bitmap
 		if (!drawOnBorders)
 		{
-			if (left.getBitmap() != NULL) r.left += left.getWidth();
-			if (right.getBitmap() != NULL) r.right -= right.getWidth();
+			if (left.getBitmap() != nullptr) r.left += left.getWidth();
+			if (right.getBitmap() != nullptr) r.right -= right.getWidth();
 		}
 
 		int w = (r.right - r.left) - thumbWidth();
@@ -200,7 +200,7 @@ int SliderWnd::onPaint(Canvas *canvas)
 
 	SkinBitmap *sb = getSeekStatus() ? (thumbdown.getBitmap() ? thumbdown.getBitmap() : thumb.getBitmap()) : ((hilite && thumbhilite.getBitmap()) ? thumbhilite.getBitmap() : thumb.getBitmap());
 
-	if (sb != NULL)
+	if (sb != nullptr)
 		sb->stretchToRectAlpha(canvas, &r, getPaintingAlpha());
 	else
 		canvas->fillRect(&r, RGB(255, 0, 0));
@@ -216,19 +216,19 @@ int SliderWnd::onInit()
 		if (vertical)
 		{
 			// Please note that these bitmaps here do not yet exist.
-			if (left.getBitmapName() == NULL) setLeftBmp(L"wasabi.slider.vertical.top");
-			if (middle.getBitmapName() == NULL) setMiddleBmp(L"wasabi.slider.vertical.middle");
-			if (right.getBitmapName() == NULL) setRightBmp(L"wasabi.slider.vertical.bottom");
-			if (thumb.getBitmapName() == NULL) setThumbBmp(L"wasabi.slider.vertical.button");
-			if (thumbdown.getBitmapName() == NULL) setThumbDownBmp(L"wasabi.slider.vertical.button.pressed");
+			if (left.getBitmapName() == nullptr) setLeftBmp(L"wasabi.slider.vertical.top");
+			if (middle.getBitmapName() == nullptr) setMiddleBmp(L"wasabi.slider.vertical.middle");
+			if (right.getBitmapName() == nullptr) setRightBmp(L"wasabi.slider.vertical.bottom");
+			if (thumb.getBitmapName() == nullptr) setThumbBmp(L"wasabi.slider.vertical.button");
+			if (thumbdown.getBitmapName() == nullptr) setThumbDownBmp(L"wasabi.slider.vertical.button.pressed");
 		}
 		else
 		{
-			if (left.getBitmapName() == NULL) setLeftBmp(L"wasabi.slider.horizontal.left");
-			if (middle.getBitmapName() == NULL) setMiddleBmp(L"wasabi.slider.horizontal.middle");
-			if (right.getBitmapName() == NULL) setRightBmp(L"wasabi.slider.horizontal.right");
-			if (thumb.getBitmapName() == NULL) setThumbBmp(L"wasabi.slider.horizontal.button");
-			if (thumbdown.getBitmapName() == NULL) setThumbDownBmp(L"wasabi.slider.horizontal.button.pressed");
+			if (left.getBitmapName() == nullptr) setLeftBmp(L"wasabi.slider.horizontal.left");
+			if (middle.getBitmapName() == nullptr) setMiddleBmp(L"wasabi.slider.horizontal.middle");
+			if (right.getBitmapName() == nullptr) setRightBmp(L"wasabi.slider.horizontal.right");
+			if (thumb.getBitmapName() == nullptr) setThumbBmp(L"wasabi.slider.horizontal.button");
+			if (thumbdown.getBitmapName() == nullptr) setThumbDownBmp(L"wasabi.slider.horizontal.button.pressed");
 		}
 	}
 
@@ -257,8 +257,8 @@ int SliderWnd::onLeftButtonDown(int x, int y)
 	{
 		if (!drawOnBorders)
 		{
-			if (left.getBitmap() != NULL) r.left += left.getWidth();
-			if (right.getBitmap() != NULL) r.right -= right.getWidth();
+			if (left.getBitmap() != nullptr) r.left += left.getWidth();
+			if (right.getBitmap() != nullptr) r.right -= right.getWidth();
 		}
 		int w = (r.right - r.left) - thumbWidth();
 		if (w < 0) w = 0;
@@ -449,8 +449,8 @@ int SliderWnd::onMouseMove(int x, int y)
 	{
 		if (!drawOnBorders)
 		{
-			if (left != NULL) r.left += left.getWidth();
-			if (right != NULL) r.right -= right.getWidth();
+			if (left != nullptr) r.left += left.getWidth();
+			if (right != nullptr) r.right -= right.getWidth();
 		}
 		w = (r.right - r.left) - thumbWidth();
 		//    p = (x - (r.left - origr.left)) - (thumbWidth()/2-2);
@@ -569,13 +569,13 @@ int SliderWnd::getSeekStatus()
 
 int SliderWnd::thumbWidth()
 {
-	if (thumb.getBitmap() == NULL) return DEFAULT_THUMBWIDTH;
+	if (thumb.getBitmap() == nullptr) return DEFAULT_THUMBWIDTH;
 	return thumb.getWidth();
 }
 
 int SliderWnd::thumbHeight()
 {
-	if (thumb.getBitmap() == NULL) return DEFAULT_THUMBHEIGHT;
+	if (thumb.getBitmap() == nullptr) return DEFAULT_THUMBHEIGHT;
 	return thumb.getHeight();
 }
 

@@ -74,7 +74,7 @@ public:
   }
   ~component_slot() {
 #ifndef WASABINOMAINAPI
-    if (dll != NULL) PAPI::destroyAPI(componentapi);
+    if (dll != nullptr) PAPI::destroyAPI(componentapi);
 #endif
     delete dll;
   }
@@ -136,9 +136,9 @@ void ComponentManager::addStaticComponent(WaComponent *component) {
 
 #ifndef WASABINOMAINAPI
   // reuse main api *
-  components.addItem(new component_slot(NULL, component, api, guid, NULL));
+  components.addItem(new component_slot(nullptr, component, api, guid, nullptr));
 #else
-  components.addItem(new component_slot(NULL, component, guid, NULL));
+  components.addItem(new component_slot(nullptr, component, guid, nullptr));
 #endif
 }
 
@@ -190,7 +190,7 @@ void ComponentManager::load(const wchar_t *filename) {
 
   // check the version of SDK it was compiled with
   WACGETVERSION wac_get_version = (WACGETVERSION)dll->getProcAddress("WAC_getVersion");
-  if (wac_get_version == NULL) {
+  if (wac_get_version == nullptr) {
     delete dll;
     return;
   }
@@ -204,10 +204,10 @@ void ComponentManager::load(const wchar_t *filename) {
 
   // init the dll itself
   WACINIT wacinit = (WACINIT)dll->getProcAddress("WAC_init");
-  if (wacinit != NULL) (*wacinit)(dll->getHandle());
+  if (wacinit != nullptr) (*wacinit)(dll->getHandle());
 
   WACENUMCOMPONENT wec = (WACENUMCOMPONENT)dll->getProcAddress("WAC_enumComponent");
-  if (wec == NULL) {
+  if (wec == nullptr) {
     delete dll;
     return;
   }
@@ -232,7 +232,7 @@ void ComponentManager::load(const wchar_t *filename) {
 #ifndef WASABINOMAINAPI
   // allocate an api pointer bound to their GUID
   ComponentAPI *newapi = PAPI::createAPI(wac, guid);
-  if (newapi == NULL) {
+  if (newapi == nullptr) {
     delete dll;
     return;
   }
@@ -263,7 +263,7 @@ const wchar_t *ComponentManager::getComponentPath(GUID g) {
       return components.getfor()->path;
     }
   endfor
-  return NULL;
+  return nullptr;
 }
 
 void ComponentManager::startupDBs() {
@@ -318,7 +318,7 @@ int ComponentManager::checkGUID(GUID &g, int invalid_ok) {
 }
 
 WaComponent *ComponentManager::enumComponent(int component) {
-  if (component < 0 || component >= components.getNumItems()) return NULL;
+  if (component < 0 || component >= components.getNumItems()) return nullptr;
   return components[component]->wac;
 }
 
@@ -334,10 +334,10 @@ void ComponentManager::loadAll(const wchar_t *path) {
     "winamp/library.wac",
     "preferences.wac", // so prefs has the system groups at the top
     "skinswitch.wac", // so skinswitch is the first non internal prefs screen, ignored if not present. fucko: need to modify prefs system so we don't need to load in any particular order
-    NULL
+    nullptr
   };
 
-  for (int i = 0; loadorder[i] != NULL; i++) {
+  for (int i = 0; loadorder[i] != nullptr; i++) {
     StringPrintf fn("%s%s%s", WACDIR, DIRCHARSTR, loadorder[i]);
     ComponentManager::load(fn);
   }
@@ -389,7 +389,7 @@ void ComponentManager::sendNotify(GUID guid, int cmd, int param1, int param2) {
 }
 
 int ComponentManager::sendCommand(GUID guid, const wchar_t *command, int p1, int p2, void *ptr, int ptrlen) {
-  if (command == NULL) return 0;
+  if (command == nullptr) return 0;
   WaComponent *wac = getComponentFromGuid(guid);
   if (wac) return wac->onCommand(command, p1, p2, ptr, ptrlen);
   return 0;
@@ -423,7 +423,7 @@ int ComponentManager::postCommand(GUID guid, const wchar_t *command, int p1, int
 
 
 void ComponentManager::broadcastCommand(const wchar_t *command, int p1, int p2, void *ptr, int ptrlen) {
-  if (command == NULL) return;
+  if (command == nullptr) return;
   for (int i = 0; i < components.getNumItems(); i++) {
     components[i]->wac->onCommand(command, p1, p2, ptr, ptrlen);
   }
@@ -443,22 +443,22 @@ const wchar_t *ComponentManager::getComponentName(GUID g)
   WaComponent *wac = getComponentFromGuid(g);
   if (wac)
     return wac->getName();
-  return NULL;
+  return nullptr;
 }
 
 CfgItem *ComponentManager::getCfgInterface(GUID g) {
   WaComponent *wac = getComponentFromGuid(g);
-  if (wac == NULL) return NULL;
+  if (wac == nullptr) return nullptr;
   return wac->getCfgInterface(0);
 }
 
 WaComponent *ComponentManager::getComponentFromGuid(GUID g) {
-  if (g == INVALID_GUID) return NULL;
+  if (g == INVALID_GUID) return nullptr;
   for (int i=0;i<components.getNumItems();i++) {
     if (g == components[i]->guid)
       return components[i]->wac;
   }
-  return NULL;
+  return nullptr;
 }
 
 void ComponentManager::mainThread_handlePostCommands() {

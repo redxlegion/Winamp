@@ -22,17 +22,16 @@ SkinWnd::SkinWnd(GUID svc_or_group_guid, const wchar_t *prefered_container, int 
 	notifyMinMaxChanged();
 }
 
-SkinWnd::~SkinWnd()
-{}
+SkinWnd::~SkinWnd() = default;
 
 void SkinWnd::destroy(RECT *animated_rect_dest)
 {
-	if (wnd == NULL) return ;
+	if (wnd == nullptr) return ;
 	if (!isnew)
 	{
 		ifc_window *w = wnd->findWindowByInterface(windowHolderGuid);
 		WindowHolder *wh = static_cast<WindowHolder*>(w->getInterface(windowHolderGuid));
-		if (wh != NULL)
+		if (wh != nullptr)
 		{
 			wh->onRemoveWindow();
 			return ;
@@ -43,7 +42,7 @@ void SkinWnd::destroy(RECT *animated_rect_dest)
 
 int SkinWnd::runModal(int center)
 {
-	if (wnd == NULL) return 0;
+	if (wnd == nullptr) return 0;
 	ifc_window *w = wnd->getDesktopParent();
 	if (center)
 	{
@@ -56,43 +55,43 @@ int SkinWnd::runModal(int center)
 
 void SkinWnd::endModal(int retcode)
 {
-	if (wnd == NULL) return ;
+	if (wnd == nullptr) return ;
 	wnd->endModal(retcode);
 }
 
 GuiObject *SkinWnd::findObject(const wchar_t *object_id)
 {
-	if (wnd == NULL) return NULL;
-	GuiObject *obj = NULL;
+	if (wnd == nullptr) return nullptr;
+	GuiObject *obj = nullptr;
 	obj = static_cast<GuiObject *>(wnd->getInterface(guiObjectGuid));
 	return obj->guiobject_findObject(object_id);
 }
 
 ScriptObject *SkinWnd::getContainer()
 {
-	if (wnd == NULL) return NULL;
+	if (wnd == nullptr) return nullptr;
 	ifc_window *dw = wnd->getDesktopParent();
-	if (!dw) return NULL;
+	if (!dw) return nullptr;
 	ScriptObject *o = static_cast<ScriptObject *>(dw->getInterface(scriptObjectGuid));
-	if (o != NULL)
+	if (o != nullptr)
 	{
 		return C_Layout(o).getContainer();
 	}
-	return NULL;
+	return nullptr;
 }
 
 ScriptObject *SkinWnd::getLayout()
 {
-	if (wnd == NULL) return NULL;
+	if (wnd == nullptr) return nullptr;
 	ifc_window *dw = wnd->getDesktopParent();
-	if (!dw) return NULL;
+	if (!dw) return nullptr;
 	ScriptObject *o = static_cast<ScriptObject *>(dw->getInterface(scriptObjectGuid));
 	return o;
 }
 
 void SkinWnd::notifyMinMaxChanged()
 {
-	if (wnd != NULL)
+	if (wnd != nullptr)
 	{
 		wnd->signalMinMaxEnforcerChanged();
 	}

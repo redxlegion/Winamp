@@ -20,14 +20,14 @@ void TypeSheet::setWindowType(const wchar_t *wtype) {
 }
 
 void TypeSheet::load() {
-  if (windowtype == NULL || !*windowtype) return;
+  if (windowtype == nullptr || !*windowtype) return;
   WindowCreateByTypeEnum se(windowtype);
   svc_windowCreate *svc;
   while (svc = se.getNext()) {
     for (int i = 0; ; i++) {
       ServiceWndHolder *svcwnd = new ServiceWndHolder;
       ifc_window *wnd = svc->createWindowOfType(windowtype, svcwnd, i);
-      if (wnd == NULL) {
+      if (wnd == nullptr) {
         delete svcwnd;
         break;
       }

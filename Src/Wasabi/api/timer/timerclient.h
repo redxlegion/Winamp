@@ -10,13 +10,11 @@
 
 class TimerClient;
 
-#ifdef _WIN32
-typedef UINT_PTR TimerToken ;
-#elif defined(__APPLE__)
-typedef EventLoopTimerRef TimerToken;
-#else
-#error port me!
-#endif
+/*
+  The timer service (see Src/timer) hands out the timer id as the token,
+  so an integer is what the token has to be able to hold.
+*/
+typedef uintptr_t TimerToken;
 
 typedef struct {
   TimerClient *origin;
@@ -75,7 +73,7 @@ inline int TimerClient::timerclient_killTimer(int id) {
 }
 
 inline TimerClient *TimerClient::timerclient_getMasterClient() {
-  return _call(TIMERCLIENT_GETMASTERCLIENT, (TimerClient *)NULL);
+  return _call(TIMERCLIENT_GETMASTERCLIENT, (TimerClient *)nullptr);
 }
 
 inline void TimerClient::timerclient_onMasterClientMultiplex() {
@@ -83,7 +81,7 @@ inline void TimerClient::timerclient_onMasterClientMultiplex() {
 }
 
 inline api_dependent *TimerClient::timerclient_getDependencyPtr() {
-  return _call(TIMERCLIENT_GETDEPPTR, (api_dependent *)NULL);
+  return _call(TIMERCLIENT_GETDEPPTR, (api_dependent *)nullptr);
 }
 
 inline void TimerClient::timerclient_setSkipped(int s) {
@@ -111,7 +109,7 @@ inline int TimerClient::timerclient_onDeferredCallback(intptr_t param1, intptr_t
 }
 
 inline const wchar_t *TimerClient::timerclient_getName() {
-  return _call(TIMERCLIENT_GETNAME, (const wchar_t *)NULL);
+  return _call(TIMERCLIENT_GETNAME, (const wchar_t *)nullptr);
 }
 
 class NOVTABLE TimerClientI : public TimerClient {
@@ -127,7 +125,7 @@ public:
   // override this to catch your timer events
   virtual void timerclient_timerCallback(int id) { }
 
-  virtual TimerClient *timerclient_getMasterClient() { return NULL; }
+  virtual TimerClient *timerclient_getMasterClient() { return nullptr; }
   virtual void timerclient_onMasterClientMultiplex() { };
   virtual api_dependent *timerclient_getDependencyPtr()=0;
   virtual void timerclient_setSkipped(int s) { skipped = s; }
@@ -136,7 +134,7 @@ public:
   virtual int timerclient_getTimerDelay() { return timerdelay; }
   virtual void timerclient_postDeferredCallback(intptr_t param1, intptr_t param2=0, int mindelay=0);
   virtual int timerclient_onDeferredCallback(intptr_t param1, intptr_t param2) { return 1; };
-  virtual const wchar_t *timerclient_getName() { return NULL; }
+  virtual const wchar_t *timerclient_getName() { return nullptr; }
   
 protected:
   RECVS_DISPATCH;
@@ -167,6 +165,9 @@ private:
 	};
 #else
 	typedef std::map<TimerToken, intptr_t> TokenMap;
+
+	// takes the token that was handed out for the given timer id out of the map
+	bool takeToken(intptr_t id, TimerToken *token);
 #endif
   TokenMap tokens;
 };

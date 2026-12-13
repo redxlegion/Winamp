@@ -17,7 +17,6 @@ enum
   STDFONT_CENTER = DT_CENTER,
 };
 #else
-#warning TODO: find good values for these
 enum
 {
   STDFONT_RIGHT = 1,

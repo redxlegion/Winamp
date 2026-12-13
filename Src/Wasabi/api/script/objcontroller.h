@@ -20,10 +20,10 @@
 #define MAKI_CMD_REMREF 4
 #define MAKI_CMD_RESETDLF 5
 
-#define SCRIPT_FUNCTION_INIT static int __dlfid=-1, __linkcount=0; if (__cmd != NULL) return WASABI_API_MAKI->maki_updateDlf(__cmd, &__dlfid, &__linkcount);
+#define SCRIPT_FUNCTION_INIT static int __dlfid=-1, __linkcount=0; if (__cmd != nullptr) return WASABI_API_MAKI->maki_updateDlf(__cmd, &__dlfid, &__linkcount);
 #define SCRIPT_FUNCTION_CHECKABORTEVENT if (__dlfid==-1) RETURN_SCRIPT_VOID;
 #define SCRIPT_FUNCTION_CHECKABORTEVENT_SYS(o) { SCRIPT_FUNCTION_CHECKABORTEVENT { SystemObject *so = static_cast<SystemObject *>(o->vcpu_getInterface(systemObjectGuid)); if (!so || !so->isLoaded()) RETURN_SCRIPT_VOID; } }
-#define PROCESS_HOOKS0(object, controller) { controller->processHooks(static_cast<ScriptObject *>(object), DLF_ID, NULL, 0); }
+#define PROCESS_HOOKS0(object, controller) { controller->processHooks(static_cast<ScriptObject *>(object), DLF_ID, nullptr, 0); }
 #define PROCESS_HOOKS1(object, controller, p1) { scriptVar *__table[1] = {&p1}; controller->processHooks(static_cast<ScriptObject *>(object), DLF_ID, __table, 1); }
 #define PROCESS_HOOKS2(object, controller, p1, p2) { scriptVar *__table[2] = {&p1, &p2}; controller->processHooks(static_cast<ScriptObject *>(object), DLF_ID, __table, 2); }
 #define PROCESS_HOOKS3(object, controller, p1, p2, p3) { scriptVar *__table[3] = {&p1, &p2, &p3}; controller->processHooks(static_cast<ScriptObject *>(object), DLF_ID, __table, 3); }
@@ -47,7 +47,7 @@
 #define SCRIPT_EXEC_EVENT10(object, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10) { WASABI_API_MAKI->maki_pushAny(p1); WASABI_API_MAKI->maki_pushAny(p2); WASABI_API_MAKI->maki_pushAny(p3); WASABI_API_MAKI->maki_pushAny(p4); WASABI_API_MAKI->maki_pushAny(p5); WASABI_API_MAKI->maki_pushAny(p6); WASABI_API_MAKI->maki_pushAny(p7); WASABI_API_MAKI->maki_pushAny(p8); WASABI_API_MAKI->maki_pushAny(p9); WASABI_API_MAKI->maki_pushAny(p10); return WASABI_API_MAKI->maki_triggerEvent(object, DLF_ID, 10); }
 
 #define SCRIPT_FUNCTION_PARAMS maki_cmd *__cmd, int __vsd
-#define SCRIPT_CALL NULL, -1
+#define SCRIPT_CALL nullptr, -1
 #define GET_SCRIPT_INT(v) WASABI_API_MAKI->maki_getScriptInt(v)
 //CUT#define GET_SCRIPT_INT(v) ((v).getAsInt())
 #define GET_SCRIPT_BOOLEAN(v) WASABI_API_MAKI->maki_getScriptBoolean(v)
@@ -69,7 +69,7 @@ void COMEXP *GET_SCRIPT_OBJECT_AS(scriptVar v, GUID g);
 /*#define FIXUP_FUNCTION_DLF \
 static int fn_DLF=-1; \
 if (fn_DLF == -1 && DLFid == -1) { RETURN_SCRIPT_ZERO } \
-if (fn_DLF == -1 && DLFid != -1 && o == NULL) { \
+if (fn_DLF == -1 && DLFid != -1 && o == nullptr) { \
   fn_DLF = DLFid; \
   RETURN_SCRIPT_VOID \
   } else if (DLFid != -1) { \
@@ -92,13 +92,13 @@ return script_event_return; }
 return script_event_return; }
 
 #define RETURN_SCRIPT_NULL \
-{ scriptVar script_event_return={SCRIPT_OBJECT,NULL}; \
+{ scriptVar script_event_return={SCRIPT_OBJECT,nullptr}; \
 return script_event_return; }
 
 #define SCRIPT_FUNCTION_INT(_class, func, call) \
 scriptVar _class::func(int DLFid, ScriptObject *o) { \
   FIXUP_FUNCTION_DLF \
-  ASSERT(o != NULL); \
+  ASSERT(o != nullptr); \
   scriptVar s = SOM::makeVar(SCRIPT_INT); \
   SOM::assign(&s, ((_class *)o)->call()); \
   return s;\
@@ -187,11 +187,11 @@ inline GUID ScriptObjectController::getClassGuid() {
 
 inline const wchar_t *ScriptObjectController::getClassName() 
 {
-  return _call(GETCLASSNAME, (const wchar_t *)NULL);
+  return _call(GETCLASSNAME, (const wchar_t *)nullptr);
 }
 
 inline const wchar_t *ScriptObjectController::getAncestorClassName() {
-  return _call(GETANCESTORCLASSNAME, (const wchar_t *)NULL);
+  return _call(GETANCESTORCLASSNAME, (const wchar_t *)nullptr);
 }
 
 inline int ScriptObjectController::getNumFunctions() {
@@ -199,11 +199,11 @@ inline int ScriptObjectController::getNumFunctions() {
 }
 
 inline const function_descriptor_struct *ScriptObjectController::getExportedFunctions() {
-  return _call(GETEXPORTEDFUNCTIONS, (const function_descriptor_struct *)NULL);
+  return _call(GETEXPORTEDFUNCTIONS, (const function_descriptor_struct *)nullptr);
 }
 
 inline ScriptObject *ScriptObjectController::instantiate() {
-  return _call(INSTANTIATE, (ScriptObject *)NULL);
+  return _call(INSTANTIATE, (ScriptObject *)nullptr);
 }
 
 inline void ScriptObjectController::destroy(ScriptObject *o) {
@@ -235,7 +235,7 @@ inline int ScriptObjectController::getReferenceable() {
 }
 
 inline ScriptObjectController *ScriptObjectController::getAncestorController() {
-  return _call(GETANCESTORCONTROLLER, (ScriptObjectController *)NULL);
+  return _call(GETANCESTORCONTROLLER, (ScriptObjectController *)nullptr);
 }
 
 inline int ScriptObjectController::processHooks(ScriptObject *o, int dlfid, scriptVar **table, int nparams) {
@@ -259,7 +259,7 @@ inline void ScriptObjectController::onRegisterClass(ScriptObjectController *root
 }
 
 inline void *ScriptObjectController::encapsulate(ScriptObject *o) {
-  return _call(ENCAPSULATE, (void *) NULL, o);
+  return _call(ENCAPSULATE, (void *) nullptr, o);
 }
 
 inline void ScriptObjectController::deencapsulate(void *o) {
@@ -267,7 +267,7 @@ inline void ScriptObjectController::deencapsulate(void *o) {
 }
 
 inline ScriptObject *ScriptObjectController::cast(ScriptObject *o, GUID g) {
-  return _call(CAST, (ScriptObject *)NULL, o, g);
+  return _call(CAST, (ScriptObject *)nullptr, o, g);
 }
 
 class ScriptObjectControllerI : public ScriptObjectController {

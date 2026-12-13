@@ -55,19 +55,19 @@ SkinBitmap::SkinBitmap(HINSTANCE hInstance, int id, const wchar_t *forcegroup)
   y_offset=-1;
   fullimage_w=fullimage_h=0;
   has_alpha = 0;
-  ASSERT(hInstance != NULL);
+  ASSERT(hInstance != nullptr);
   ownbits=1;
   fromskin = 0;
   bits=WASABI_API_IMGLDR->imgldr_makeBmp(hInstance, id,&has_alpha,&fullimage_w,&fullimage_h, forcegroup);
 	last_failed = 0;
 	#ifdef WASABI_COMPILE_SKIN
-  if (bits == NULL) 
+  if (bits == nullptr) 
 	{
 		//last_failed = 1;
 		//TODO: bits = WASABI_API_IMGLDR->imgldr_requestSkinBitmap(ERRORBMP, &has_alpha, &x_offset, &y_offset, &subimage_w, &subimage_h, &fullimage_w, &fullimage_h,_cached);
 	}
 	#endif
-  if (bits == NULL) 
+  if (bits == nullptr) 
 	{
     last_failed = 1;
     bits = WASABI_API_IMGLDR->imgldr_makeBmp(HARDERRORBMP, &has_alpha, &fullimage_w, &fullimage_h);
@@ -121,13 +121,13 @@ void SkinBitmap::bmpToBits(HBITMAP hbmp, HDC defaultDC)
     srcbmi.bmiHeader.biPlanes=1;
     srcbmi.bmiHeader.biBitCount=32;
     srcbmi.bmiHeader.biCompression=BI_RGB;
-    hMemDC = CreateCompatibleDC(NULL);
-    hsrcdib=CreateDIBSection(hMemDC,&srcbmi,DIB_RGB_COLORS,&srcdib,NULL,0);
+    hMemDC = CreateCompatibleDC(nullptr);
+    hsrcdib=CreateDIBSection(hMemDC,&srcbmi,DIB_RGB_COLORS,&srcdib,nullptr,0);
     ASSERTPR(hsrcdib != 0, "CreateDIBSection() failed #6");
     if (defaultDC) 
       hMemDC2 = defaultDC;
     else {
-      hMemDC2 = CreateCompatibleDC(NULL);
+      hMemDC2 = CreateCompatibleDC(nullptr);
       hprev2 = (HBITMAP) SelectObject(hMemDC2, hbmp);
     }
     hprev = (HBITMAP) SelectObject(hMemDC, hsrcdib);
@@ -171,7 +171,7 @@ void SkinBitmap::bmpToBits(HBITMAP hbmp, HDC defaultDC)
 #ifdef WASABI_COMPILE_IMGLDR
 SkinBitmap::SkinBitmap(const wchar_t *elementname, int _cached) 
 {
-  ASSERT(elementname!= NULL);
+  ASSERT(elementname!= nullptr);
 
   bitmapname = elementname;
   x_offset = -1;
@@ -180,23 +180,23 @@ SkinBitmap::SkinBitmap(const wchar_t *elementname, int _cached)
   subimage_h = -1;
   fullimage_w=fullimage_h=0;
   ownbits=1;
-  bits = NULL;
+  bits = nullptr;
   fromskin = 0;
   last_failed = 0;
 #ifdef WASABI_COMPILE_SKIN
   bits = WASABI_API_IMGLDR->imgldr_requestSkinBitmap(elementname, &has_alpha, &x_offset, &y_offset, &subimage_w, &subimage_h, &fullimage_w, &fullimage_h,_cached);
-  fromskin = (bits != NULL);
+  fromskin = (bits != nullptr);
 #endif
-  if (bits == NULL) 
+  if (bits == nullptr) 
 		bits = WASABI_API_IMGLDR->imgldr_makeBmp(elementname, &has_alpha, &fullimage_w, &fullimage_h);
 	#ifdef WASABI_COMPILE_SKIN
-  if (bits == NULL) 
+  if (bits == nullptr) 
 	{
 		bits = WASABI_API_IMGLDR->imgldr_requestSkinBitmap(ERRORBMP, &has_alpha, &x_offset, &y_offset, &subimage_w, &subimage_h, &fullimage_w, &fullimage_h,_cached);
 		 last_failed = 1;
 	}
 	#endif
-  if (bits == NULL)
+  if (bits == nullptr)
 	{
     bits = WASABI_API_IMGLDR->imgldr_makeBmp(HARDERRORBMP, &has_alpha, &fullimage_w, &fullimage_h);
     last_failed = 1;
@@ -208,8 +208,8 @@ SkinBitmap::SkinBitmap(const wchar_t *elementname, int _cached)
   if(subimage_w!=-1 && (x_offset+subimage_w)>fullimage_w) subimage_w=fullimage_w-x_offset;
   if(subimage_h!=-1 && (y_offset+subimage_h)>fullimage_h) subimage_h=fullimage_h-y_offset;
 
-  // ASSERTPR(bits != NULL, elementname);
-  if (bits == NULL) {
+  // ASSERTPR(bits != nullptr, elementname);
+  if (bits == nullptr) {
     DebugString("element not found ! %s\n", elementname);
     int n = 10*10;
     bits = (ARGB32 *)WASABI_API_MEMMGR->sysMalloc(n * 4);
@@ -226,7 +226,7 @@ SkinBitmap::SkinBitmap(const wchar_t *elementname, int _cached)
 SkinBitmap::SkinBitmap(HBITMAP bitmap) 
 {
 #ifdef WIN32
-  ASSERT(bitmap != NULL);
+  ASSERT(bitmap != nullptr);
 #endif
   subimage_w=-1;
   subimage_h=-1;
@@ -236,10 +236,10 @@ SkinBitmap::SkinBitmap(HBITMAP bitmap)
   fullimage_w=fullimage_h=0;
   has_alpha = 0;
   ownbits=1;
-  bits = NULL;
+  bits = nullptr;
   fromskin = 0;
   last_failed = 0;
-  bmpToBits(bitmap,NULL);
+  bmpToBits(bitmap,nullptr);
 }
 
 SkinBitmap::SkinBitmap(HBITMAP bitmap, HDC dc, int _has_alpha, void *_bits) 
@@ -253,7 +253,7 @@ SkinBitmap::SkinBitmap(HBITMAP bitmap, HDC dc, int _has_alpha, void *_bits)
   bitmapname = L"";
   fullimage_w=fullimage_h=0;
 #ifdef WIN32
-  ASSERT(bitmap != NULL);
+  ASSERT(bitmap != nullptr);
 #endif
   has_alpha = _has_alpha;
   bits = (ARGB32*)_bits;
@@ -323,7 +323,7 @@ SkinBitmap::~SkinBitmap() {
 #endif
 #endif
   }
-  bits=NULL;
+  bits=nullptr;
 }
 
 void SkinBitmap::blit(ifc_canvas *canvas, int x, int y) {
@@ -412,7 +412,7 @@ void SkinBitmap::blitToRect(ifc_canvas *canvas, RECT *src, RECT *dst, int alpha)
   if (alpha > 255) alpha = 255;
 
   HDC hdc = canvas->getHDC();
-  if (hdc == NULL) return;
+  if (hdc == nullptr) return;
   void *dib=canvas->getBits();
   int cwidth,cheight, pitch;
   BaseCloneCanvas clone(canvas);
@@ -430,13 +430,13 @@ void SkinBitmap::blitToRect(ifc_canvas *canvas, RECT *src, RECT *dst, int alpha)
   if (c.right < destrect.right) destrect.right=c.right;
 
 #ifdef NO_SIMPLEFASTMODE
-  dib=NULL;
+  dib=nullptr;
 #endif
 
   if (destrect.right <= destrect.left || destrect.bottom <= destrect.top) return;
   int xs,yp,xe,ye;
 
-  if (!dib || canvas->getDim(NULL,&cheight,&cwidth) || !cwidth || cheight < 1 || ctype == COMPLEXREGION)
+  if (!dib || canvas->getDim(nullptr,&cheight,&cwidth) || !cwidth || cheight < 1 || ctype == COMPLEXREGION)
   {
     cwidth=destrect.right-destrect.left;
     cheight=destrect.bottom-destrect.top;
@@ -1474,9 +1474,9 @@ void SkinBitmap::stretchToRectAlpha(ifc_canvas *canvas, RECT *_src, RECT *_dst, 
   int xs,xe,ys,ye;
 
 #ifdef NO_SIMPLEFASTMODE
-  dib=NULL;
+  dib=nullptr;
 #endif
-  if (!dib || canvas->getDim(NULL,&cheight,&cwidth) || !cwidth || cheight < 1 || ctype == COMPLEXREGION)
+  if (!dib || canvas->getDim(nullptr,&cheight,&cwidth) || !cwidth || cheight < 1 || ctype == COMPLEXREGION)
   {
     cwidth=dst.right-dst.left;
     cheight=dst.bottom-dst.top;
@@ -1561,7 +1561,7 @@ void SkinBitmap::stretchToRectAlpha(ifc_canvas *canvas, RECT *_src, RECT *_dst, 
 }
 
 COLORREF SkinBitmap::getPixel(int x, int y) {
-  ASSERT(bits != NULL);
+  ASSERT(bits != nullptr);
   if (x < 0 || y < 0 || x >= getFullWidth()-getX() || y>= getFullHeight()-getY()) return (COLORREF)0;
   return (COLORREF)(((int*)bits)[x+getX()+(y+getY())*getFullWidth()]);
 }

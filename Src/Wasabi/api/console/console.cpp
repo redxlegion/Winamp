@@ -11,7 +11,7 @@ void Console::outputString(int severity, const char *string) {
     needscan=0;
     console->reset();
     svc_console *con = console->getNext();
-    noconsole = (con == NULL);
+    noconsole = (con == nullptr);
   }
   if (noconsole) return;
 
@@ -30,4 +30,4 @@ void Console::reset() {
 int Console::needscan=1;
 int Console::noconsole=0;
 
-ConsoleEnum *Console::console = NULL;
+ConsoleEnum *Console::console = nullptr;

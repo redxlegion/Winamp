@@ -1,7 +1,7 @@
 #ifndef NULLSOFT_WASABI_LOCALESINFO_H
 #define NULLSOFT_WASABI_LOCALESINFO_H
 
-#include "../xml/ifc_xmlreadercallbackI.h" 
+#include "../xml/ifc_xmlreadercallbacki.h" 
 #include <bfc/string/StringW.h>
 class obj_xml;
 class LocaleItem

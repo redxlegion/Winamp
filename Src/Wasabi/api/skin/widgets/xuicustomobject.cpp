@@ -56,9 +56,9 @@ void XuiCustomObject::setGroup(const wchar_t *elementname) {
 
 // -----------------------------------------------------------------------
 void XuiCustomObject::customobject_setRootWnd(ifc_window *w) {
-  rootwndholder_setRootWnd(NULL);
+  rootwndholder_setRootWnd(nullptr);
   groupid = L"";
   setContent(groupid);
-  if (w != NULL) rootwndholder_setRootWnd(w);
+  if (w != nullptr) rootwndholder_setRootWnd(w);
   notifyParent(ChildNotify::AUTOWHCHANGED);
 }

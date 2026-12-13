@@ -7,6 +7,7 @@
  **/
 
 #include "main.h"
+#include <wchar.h>
 #include <windows.h>
 #include "strutil.h"
 #include "../nu/ns_wc.h"
@@ -264,7 +265,7 @@ void recent_add(const wchar_t *loc)
 			if (ls[0]) _w_sW(s, ls);
 			if (!_wcsicmp(temp, loc) || !temp[0])
 				break;
-			lstrcpynW(ls, temp, MAX_PATH);
+			wcsncpy_s(ls, MAX_PATH, temp, _TRUNCATE);
 			x++;
 		}
 	}

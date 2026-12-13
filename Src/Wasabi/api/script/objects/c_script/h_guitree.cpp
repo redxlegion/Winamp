@@ -7,23 +7,23 @@
 
 H_GuiTree::H_GuiTree(ScriptObject *o) : H_GuiObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_GuiTree::H_GuiTree() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_GuiTree::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, guiTreeGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &guiTreeGuid);
 
@@ -49,7 +49,7 @@ H_GuiTree::~H_GuiTree() {
 }
 
 ScriptObject *H_GuiTree::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_GUITREE_PARENT::getHookedObject();
 }
 

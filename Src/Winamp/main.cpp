@@ -7,6 +7,7 @@
  **/
 
 #include "main.h"
+#include <string.h>
 #include <windowsx.h>
 
 #include "../Agave/Language/lang.h"
@@ -700,7 +701,7 @@ void load_gen_crasher()
 					if ( plugin && plugin->version == GPPHDR_VER_U )
 					{
 						char desc[ 128 ] = { 0 };
-						lstrcpynA( desc, plugin->description, sizeof( desc ) );
+						strncpy_s(desc, sizeof( desc ), plugin->description, _TRUNCATE);
 						if ( desc[ 0 ] && !memcmp( desc, "nullsoft(", 9 ) )
 						{
 							char *p = strrchr( desc, ')' );
@@ -1711,74 +1712,6 @@ static LRESULT Main_OnSysCommand( HWND hwnd, UINT cmd, int x, int y )
 	if ( !Main_OnCommand( hwnd, cmd, (HWND)x, (UINT)y ) )
 		FORWARD_WM_SYSCOMMAND( hwnd, cmd, x, y, DefWindowProcW );
 	return 1;
-}
-
-static LRESULT WINAPI browseCheckBoxProc( HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam )
-{
-	switch ( uMsg )
-	{
-		case WM_INITDIALOG:
-		{
-			if ( !( config_rofiob & 2 ) )
-				CheckDlgButton( hwndDlg, IDC_CHECK1, BST_CHECKED );
-
-			break;
-		}
-		case WM_COMMAND:
-		{
-			if ( LOWORD( wParam ) == IDC_CHECK1 )
-			{
-				config_rofiob &= ~2;
-				if ( !IsDlgButtonChecked( hwndDlg, IDC_CHECK1 ) )
-					config_rofiob |= 2;
-
-				config_write( 0 );
-			}
-
-			break;
-		}
-	}
-
-	return 0;
-}
-
-BOOL CALLBACK browseEnumProc( HWND hwnd, LPARAM lParam )
-{
-	char cl[ 32 ] = { 0 };
-	GetClassNameA( hwnd, cl, ARRAYSIZE( cl ) );
-	if ( !lstrcmpiA( cl, WC_TREEVIEWA ) )
-	{
-		PostMessageW( hwnd, TVM_ENSUREVISIBLE, 0, (LPARAM)TreeView_GetSelection( hwnd ) );
-		return FALSE;
-	}
-
-	return TRUE;
-}
-
-int CALLBACK WINAPI BrowseCallbackProc( HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData )
-{
-	switch ( uMsg )
-	{
-		case BFFM_INITIALIZED:
-		{
-			SetWindowTextW( hwnd, getStringW( ( !lpData ? IDS_OPENDIR : IDS_ADD_FOLDER ), NULL, 0 ) );
-			SendMessageW( hwnd, BFFM_SETSELECTIONW, 1, (LPARAM)config_cwd );
-
-			HWND h = FindWindowExW( hwnd, NULL, NULL, L"__foo" );
-			if ( h )
-				ShowWindow( h, SW_HIDE );
-
-			h = LPCreateDialogW( IDD_BROWSE_RECDLG, hwnd, browseCheckBoxProc );
-
-			SetWindowPos( h, 0, 4, 4, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE );
-			ShowWindow( h, SW_SHOWNA );
-
-			// this is not nice but it fixes the selection not working correctly on all OSes
-			EnumChildWindows( hwnd, browseEnumProc, 0 );
-		}
-	}
-
-	return 0;
 }
 
 LRESULT sendMlIpc( int msg, WPARAM param )

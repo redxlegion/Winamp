@@ -8,7 +8,7 @@
 #include <api/skin/skin.h>
 #include <bfc/bfc_assert.h>
 
-GuiTree *guiTree=NULL;
+GuiTree *guiTree=nullptr;
 
 GuiTreeItem::GuiTreeItem(int type, const wchar_t *name, ifc_xmlreaderparams *p, int scriptid, const wchar_t *path, GUID g, const wchar_t *windowtype, const wchar_t *xuitag) 
 {
@@ -65,7 +65,7 @@ SkinItem *GuiTreeItem::getAncestor() {
     return guiTree->getGroupDefAncestor(this); 
   if (object_type == XML_TAG_CONTAINER)
     return guiTree->getContainerAncestor(this); 
-  return NULL;
+  return nullptr;
 }
 
 GuiTree::GuiTree() {
@@ -73,7 +73,7 @@ GuiTree::GuiTree() {
   cachedtype=-1;
   cached_guid_idx=-1;
   cached_guid=INVALID_GUID;
-  lastdefinedgroupdef = NULL;
+  lastdefinedgroupdef = nullptr;
 }
 
 GuiTree::~GuiTree() {
@@ -87,11 +87,11 @@ void GuiTree::addItem(int object_type, const wchar_t *name, ifc_xmlreaderparams 
   cached = -1;
   cached_guid_idx = -1;
   GUID guid=INVALID_GUID;
-  const wchar_t *wtype=NULL;
+  const wchar_t *wtype=nullptr;
   int has_ancestor=0;
-  const wchar_t *xuitag=NULL;
+  const wchar_t *xuitag=nullptr;
 
-  const wchar_t *_id = NULL;
+  const wchar_t *_id = nullptr;
   if (params) 
 	{
     _id = params->getItemValue(L"id");
@@ -107,7 +107,7 @@ void GuiTree::addItem(int object_type, const wchar_t *name, ifc_xmlreaderparams 
   }
   if (object_type == XML_TAG_GROUPDEF && params) 
 	{
-    has_ancestor = (getGroupDef(_id) != NULL);
+    has_ancestor = (getGroupDef(_id) != nullptr);
   }
 
   GuiTreeItem *item = new GuiTreeItem(object_type, name, params, scriptid, rootpath, guid, wtype, xuitag);
@@ -159,7 +159,7 @@ SkinItem *GuiTree::getObject(int object_type, int nth) {
       if (n++ == nth) return it;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 SkinItem *GuiTree::getGroupDef(const wchar_t *id) 
@@ -178,37 +178,37 @@ SkinItem *GuiTree::getGroupDefAncestor(SkinItem *_item)
   //groupdefs.sort(); // doesn't sort if not necessary
   int pos = -1;
   GuiTreeItem *item = static_cast<GuiTreeItem *>(_item);
-  if (!item) return NULL;
-  ASSERT(item->getParams() != NULL);
+  if (!item) return nullptr;
+  ASSERT(item->getParams() != nullptr);
   const wchar_t *iid = item->getParams()->getItemValue(L"id");
 
   pos = groupdefs.searchItem(item);
-  if (pos <= 0) return NULL;
+  if (pos <= 0) return nullptr;
   pos--;
 
   GuiTreeItem *ritem = groupdefs.enumItem(pos);
-  if (!ritem) return NULL;
-  ASSERT(ritem->getParams() != NULL);
-  if (WCSICMP(iid, ritem->getParams()->getItemValue(L"id"))) return NULL;
+  if (!ritem) return nullptr;
+  ASSERT(ritem->getParams() != nullptr);
+  if (WCSICMP(iid, ritem->getParams()->getItemValue(L"id"))) return nullptr;
   return ritem;
 }
 
 SkinItem *GuiTree::getContainerAncestor(SkinItem *_item) {
   int pos = -1;
   GuiTreeItem *item = static_cast<GuiTreeItem *>(_item);
-  if (!item) return NULL;
-  ASSERT(item->getParams() != NULL);
+  if (!item) return nullptr;
+  ASSERT(item->getParams() != nullptr);
   const wchar_t *iid = item->getParams()->getItemValue(L"id");
 
   pos = containers_by_id.searchItem(item);
 
-  if (pos <= 0) return NULL;
+  if (pos <= 0) return nullptr;
   pos--;
 
   GuiTreeItem *ritem = containers_by_id.enumItem(pos);
-  if (!ritem) return NULL;
-  ASSERT(ritem->getParams() != NULL);
-  if (WCSICMP(iid, ritem->getParams()->getItemValue(L"id"))) return NULL;
+  if (!ritem) return nullptr;
+  ASSERT(ritem->getParams() != nullptr);
+  if (WCSICMP(iid, ritem->getParams()->getItemValue(L"id"))) return nullptr;
   return ritem;
 }
 
@@ -239,7 +239,7 @@ SkinItem *GuiTree::enumGroupDefOfType(const wchar_t *type, int n) {
 					if (id)
 					{
 						SkinItem *m = getGroupDef(id);
-						if (m != NULL) return m;
+						if (m != nullptr) return m;
 					}
         }
         return item;
@@ -247,7 +247,7 @@ SkinItem *GuiTree::enumGroupDefOfType(const wchar_t *type, int n) {
       c++;
     }
   endfor;
-  return NULL;
+  return nullptr;
 }
 
 
@@ -275,12 +275,12 @@ void GuiTree::removeSkinPart(int scriptid) {
     GuiTreeItem *item = list.enumItem(i);
     if (item->getScriptId() == scriptid) {
       ifc_xmlreaderparams *par = item->getParams();
-      if (item->getType() == XML_TAG_CONTAINER && par != NULL) {
+      if (item->getType() == XML_TAG_CONTAINER && par != nullptr) {
         int p = containers_by_id.searchItem(item);
         if (p != -1) 
           containers_by_id.removeByPos(p);
 			}
-			if (item->getType() == XML_TAG_GROUPDEF && par != NULL) 
+			if (item->getType() == XML_TAG_GROUPDEF && par != nullptr) 
 			{
 				const wchar_t *grpid = par->getItemValue(L"id");
 				if (grpid)
@@ -351,7 +351,7 @@ int GuiTree::timerclient_onDeferredCallback(intptr_t param1, intptr_t param2)
         StringW *s = reinterpret_cast<StringW *>(c->ptr);
         WndInfo wi;
         wi.groupid = s->getValue();
-        wi.wndtype = NULL;
+        wi.wndtype = nullptr;
         wi.guid = INVALID_GUID;
         WASABI_API_SYSCB->syscb_issueCallback(SysCallback::WINDOW, WndCallback::GROUPCHANGE, reinterpret_cast<intptr_t>(&wi));
         delete s;
@@ -374,6 +374,6 @@ int GuiTree::timerclient_onDeferredCallback(intptr_t param1, intptr_t param2)
 }
 
 int GuiTree::getObjectIdx(SkinItem *item) {
-  if (item == NULL) return -1;
+  if (item == nullptr) return -1;
   return (static_cast<GuiTreeItem*>(item))->getIdx();
 }

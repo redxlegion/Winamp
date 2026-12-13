@@ -6,34 +6,10 @@
  ** Created:
  **/
 #include "main.h"
+#include <wchar.h>
 #include "Options.h"
 #include "resource.h"
-
-static int CALLBACK WINAPI BrowseCallbackProc_VIS( HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)
-{
-	if (uMsg == BFFM_INITIALIZED)
-	{
-		SendMessageW(hwnd, BFFM_SETSELECTIONW, 1, (LPARAM)VISDIR);
-
-		// this is not nice but it fixes the selection not working correctly on all OSes
-		EnumChildWindows(hwnd, browseEnumProc, 0);
-	}
-	if (uMsg == WM_CREATE) SetWindowTextW(hwnd,getStringW(IDS_SELVISDIR,NULL,0));
-	return 0;
-}
-
-static int CALLBACK WINAPI BrowseCallbackProc_DSP( HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)
-{
-	if (uMsg == BFFM_INITIALIZED)
-	{
-		SendMessageW(hwnd, BFFM_SETSELECTIONW, 1, (LPARAM)DSPDIR);
-
-		// this is not nice but it fixes the selection not working correctly on all OSes
-		EnumChildWindows(hwnd, browseEnumProc, 0);
-	}
-	if (uMsg == WM_CREATE) SetWindowTextW(hwnd,getStringW(IDS_SELDSPDIR,NULL,0));
-	return 0;
-}
+#include "api/util/filedialog.h"
 
 void SetButtonText(HWND hwndDlg, int id, wchar_t* path)
 {
@@ -42,7 +18,7 @@ void SetButtonText(HWND hwndDlg, int id, wchar_t* path)
 	RECT r = {0};
 	wchar_t temp[MAX_PATH] = {0};
 
-	lstrcpynW(temp, path, MAX_PATH);
+	wcsncpy_s(temp, MAX_PATH, path, _TRUNCATE);
 	SelectObject(hdc, (HFONT)SendMessageW(control, WM_GETFONT, 0, 0));
 	GetClientRect(control, &r);
 	r.left += 5;
@@ -125,19 +101,11 @@ INT_PTR CALLBACK PlugProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 
 			case IDC_VISDIR:
 				{
-					BROWSEINFOW bi = {0};
-					wchar_t name[MAX_PATH] = {0};
-					bi.hwndOwner = hMainWindow;
-					bi.pszDisplayName = name;
-					bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-					bi.lpfn = BrowseCallbackProc_VIS;
-					ITEMIDLIST *idlist = SHBrowseForFolderW(&bi);
-					if (idlist)
+					wchar_t path[MAX_PATH] = {0};
+					if (BrowseForFolder(hMainWindow, getStringW(IDS_SELVISDIR, NULL, 0),
+					                    VISDIR, path, MAX_PATH))
 					{
-						wchar_t path[MAX_PATH] = {0};
-						SHGetPathFromIDListW(idlist, path);
-						Shell_Free(idlist);
-						lstrcpynW(VISDIR, path, MAX_PATH);
+						wcsncpy_s(VISDIR, MAX_PATH, path, _TRUNCATE);
 						SetDlgItemTextW(hwndDlg, IDC_VISDIR,VISDIR);
 						_w_sW("VISDir", VISDIR);
 						SetButtonText(hwndDlg, IDC_VISDIR, VISDIR);
@@ -147,19 +115,11 @@ INT_PTR CALLBACK PlugProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 
 			case IDC_DSPDIR:
 				{
-					BROWSEINFOW bi = {0};
-					wchar_t name[MAX_PATH] = {0};
-					bi.hwndOwner = hMainWindow;
-					bi.pszDisplayName = name;
-					bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-					bi.lpfn = BrowseCallbackProc_DSP;
-					ITEMIDLIST *idlist = SHBrowseForFolderW(&bi);
-					if (idlist)
+					wchar_t path[MAX_PATH] = {0};
+					if (BrowseForFolder(hMainWindow, getStringW(IDS_SELDSPDIR, NULL, 0),
+					                    DSPDIR, path, MAX_PATH))
 					{
-						wchar_t path[MAX_PATH] = {0};
-						SHGetPathFromIDListW(idlist, path);
-						Shell_Free(idlist);
-						lstrcpynW(DSPDIR, path, MAX_PATH);
+						wcsncpy_s(DSPDIR, MAX_PATH, path, _TRUNCATE);
 						SetDlgItemTextW(hwndDlg, IDC_DSPDIR, DSPDIR);
 						_w_sW("DSPDir", DSPDIR);
 						SetButtonText(hwndDlg, IDC_DSPDIR, DSPDIR);

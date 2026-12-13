@@ -4,7 +4,7 @@
 
 void ApplySkinFilters::apply(const wchar_t *elementid, const wchar_t *forced_gammagroup, ARGB32 *bits, int w, int h, int bpp) 
 {
-  if ((elementid == NULL && forced_gammagroup == NULL) || bits == NULL || w <= 0 || h <= 0)
+  if ((elementid == nullptr && forced_gammagroup == nullptr) || bits == nullptr || w <= 0 || h <= 0)
     return;
   SkinFilterEnum sfe;
 

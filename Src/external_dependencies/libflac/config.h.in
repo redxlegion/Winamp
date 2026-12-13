@@ -1,0 +1,62 @@
+/* The settings of the library of the flac for the machine it is built on.
+   The library of the client of windows is built with the same settings. */
+
+#ifndef FLAC__CONFIG_H
+#define FLAC__CONFIG_H
+
+/* the target processor is little endian */
+#define CPU_IS_BIG_ENDIAN 0
+#define WORDS_BIGENDIAN 0
+
+/* the words are 32 bits wide */
+#define ENABLE_64_BIT_WORDS 0
+
+/* the data of the allocator is aligned */
+#define FLAC__ALIGN_MALLOC_DATA 1
+
+/* the ogg is not read, the player does not read the songs of the ogg
+   that are in the flac */
+#define FLAC__HAS_OGG 0
+
+/* the processor has the instructions of the intrinsics
+   The processor is the one of the slice of the binary that is built, so
+   that a binary that runs on more than one kind of processor is made
+   with the right instructions in every one of them. */
+#if defined(__aarch64__) || defined(__arm64__)
+#define FLAC__CPU_ARM64 1
+#define FLAC__HAS_NEONINTRIN 1
+#define FLAC__HAS_A64NEONINTRIN 1
+#elif defined(__x86_64__) || defined(__amd64__) || defined(_M_X64) || defined(_M_AMD64)
+#define FLAC__CPU_X86_64 1
+#define FLAC__HAS_X86INTRIN 1
+/* the processor tells what it is, but only the processor of intel does */
+#define HAVE_CPUID_H 1
+#endif
+
+/* the swapping of the bytes */
+#define HAVE_BSWAP16 1
+#define HAVE_BSWAP32 1
+#define HAVE_BYTESWAP_H 1
+
+/* the processor tells what it is, but only the processor of intel does */
+#cmakedefine HAVE_CPUID_H 1
+
+/* the file is put at a place with fseeko */
+#define HAVE_FSEEKO 1
+
+/* the rounding is done with lround */
+#define HAVE_LROUND 1
+
+/* the types of the system */
+#define HAVE_STDINT_H 1
+#define HAVE_SYS_PARAM_H 1
+
+/* the checks are not made in the build that is used */
+#ifndef NDEBUG
+#define NDEBUG
+#endif
+
+/* the version of the library */
+#define PACKAGE_VERSION "1.4.3"
+
+#endif

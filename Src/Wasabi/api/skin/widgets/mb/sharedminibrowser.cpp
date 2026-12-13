@@ -23,7 +23,7 @@ void SharedMiniBrowser::navigateUrl(const char *url) {
     }
 
     SkinWnd("addon.shared.minibrowser", WASABISTDCONTAINER_RESIZABLE_NOSTATUS);
-    ASSERTPR(MainMiniBrowser::getScriptObject() != NULL, "Something is really wrong with wasabi");
+    ASSERTPR(MainMiniBrowser::getScriptObject() != nullptr, "Something is really wrong with wasabi");
   }
 
   MainMiniBrowser::navigateUrl(url);
@@ -32,8 +32,8 @@ void SharedMiniBrowser::navigateUrl(const char *url) {
 
 void SharedMiniBrowser::shutdown() {
   if (m_monitor) delete m_monitor;
-  m_monitor = NULL;
+  m_monitor = nullptr;
 }
 
 int SharedMiniBrowser::m_inserted = 0;
-SkinMonitor *SharedMiniBrowser::m_monitor = NULL;
+SkinMonitor *SharedMiniBrowser::m_monitor = nullptr;

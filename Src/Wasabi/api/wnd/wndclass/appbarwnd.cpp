@@ -31,7 +31,7 @@ AppBarWnd::AppBarWnd() {
 	m_cur_side = APPBAR_NOTDOCKED;
 	m_cur_autohide = 0;
 	m_cur_hiding = 0;
-	m_oldZOrder = NULL;
+	m_oldZOrder = nullptr;
 	m_destroying = FALSE;
 	m_norestore = 0;
 	m_sliding = 0;
@@ -117,7 +117,7 @@ int AppBarWnd::appbar_isSideEnabled(int side) {
 int AppBarWnd::appbar_isSideAutoHideSafe(int side) {
 	OSWINDOWHANDLE cur = getCurAutoHide(side);
 
-	if (cur == NULL || cur == getOsWindowHandle()) {
+	if (cur == nullptr || cur == getOsWindowHandle()) {
 		RECT primary = {0};
 		Wasabi::Std::getViewport(&primary, hwnd, 1);
 
@@ -354,7 +354,7 @@ void AppBarWnd::onAfterReinit() {
 // -----------------------------------------------------------------------
 void AppBarWnd::setAutoHideTimer(){
 	if (!m_autohide_timer_set) {
-		SetTimer(getOsWindowHandle(), IDT_AUTOHIDE, cfg_uioptions_appbarshidetime, NULL);
+		SetTimer(getOsWindowHandle(), IDT_AUTOHIDE, cfg_uioptions_appbarshidetime, nullptr);
 		m_autohide_timer_set = 1;
 	}
 }
@@ -362,7 +362,7 @@ void AppBarWnd::setAutoHideTimer(){
 // -----------------------------------------------------------------------
 void AppBarWnd::setAutoUnHideTimer(){
 	if (!m_autounhide_timer_set) {
-		SetTimer(getOsWindowHandle(), IDT_AUTOUNHIDE, cfg_uioptions_appbarsshowtime, NULL);
+		SetTimer(getOsWindowHandle(), IDT_AUTOUNHIDE, cfg_uioptions_appbarsshowtime, nullptr);
 		m_autounhide_timer_set = 1;
 	}
 }
@@ -583,7 +583,7 @@ void AppBarWnd::appbar_posChanged() {
 
 // -----------------------------------------------------------------------
 void AppBarWnd::getEdge(int side, RECT *rc) {
-	ASSERT(rc != NULL);
+	ASSERT(rc != nullptr);
 	Wasabi::Std::getViewport(rc, hwnd, 1);
 	switch (side) {
 		case APPBAR_TOP:
@@ -624,7 +624,7 @@ void AppBarWnd::appBarCallback(UINT uMsg, WPARAM wParam, LPARAM lParam) {
 				else if (!lParam && m_fs) {
 					m_fs = 0;
 					SetWindowPos(getOsWindowHandle(), appbar_wantAlwaysOnTop() ? HWND_TOPMOST : m_oldZOrder, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
-					m_oldZOrder = NULL;
+					m_oldZOrder = nullptr;
 				}
 				break;
         
@@ -719,7 +719,7 @@ void AppBarWnd::onAutoHideTimer() {
 			snapAdjust(&rc, -1);
 			hact = GetForegroundWindow();
 
-			if ((!PtInRect(&rc, pt) || screenCorner(&pt)) && (hact != me) && /*(hact!= NULL) && */(GetWindowOwner(hact) != me)) {
+			if ((!PtInRect(&rc, pt) || screenCorner(&pt)) && (hact != me) && /*(hact!= nullptr) && */(GetWindowOwner(hact) != me)) {
   				resetAutoHideTimer();
 				autoHide();
 				setAutoUnHideTimer();
@@ -907,7 +907,7 @@ void AppBarWnd::slideWindow(RECT *prc) {
 
 				//DebugString("appbar_slideWindow(2) %d %d\n", x, y);
 				move(x, y);
-				//SetWindowPos(hwnd, NULL, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+				//SetWindowPos(hwnd, nullptr, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 				if (fShow) {
 					UpdateWindow(hwnd);
 					//invalidateWindowRegion();
@@ -930,7 +930,7 @@ void AppBarWnd::slideWindow(RECT *prc) {
 // -----------------------------------------------------------------------
 void AppBarWnd::unOwn() 
 {
-	// registration was successful, we should reparent the window to NULL so that minimizing the app or changing the main AOT flag does
+	// registration was successful, we should reparent the window to nullptr so that minimizing the app or changing the main AOT flag does
 	// nothing to this window
 	Layout *l = static_cast<Layout*>(getInterface(layoutGuid));
 	if (l) {

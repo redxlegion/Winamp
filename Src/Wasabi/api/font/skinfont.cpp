@@ -29,7 +29,7 @@ void SkinFont::installFont(OSFNSTR filename, OSFNSTR path) {
   int len = FGETSIZE(in);
   MemBlock<char> m(len);
   FREAD(m.getMemory(), len, 1, in);
-  tempFn = TMPNAM(NULL);
+  tempFn = TMPNAM(nullptr);
   out = FOPEN(tempFn, "wb");
   ASSERT(out);
   FWRITE(m.getMemory(), len, 1, out);

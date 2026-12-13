@@ -109,13 +109,13 @@ public:
     __ProfilerManager::log(str, ms, &total, &average, &lastcps);
     char buf[4096];
     if (lastcps >= 0) 
-      sprintf(buf, "%*sProfiler: %s: %s%6.4f ms (total: %6.4f ms, average: %6.4f ms, calls per second : %d)\n", __profiler_indent*4, " ", str.getValue(), str2.getValue(), ms, total, average, lastcps);
+      snprintf(buf, sizeof(buf), "%*sProfiler: %s: %s%6.4f ms (total: %6.4f ms, average: %6.4f ms, calls per second : %d)\n", __profiler_indent*4, " ", str.getValue(), str2.getValue(), ms, total, average, lastcps);
     else
-      sprintf(buf, "%*sProfiler: %s: %s%6.4f ms (total: %6.4f ms, average: %6.4f ms)\n", __profiler_indent*4, " ", str.getValue(), str2.getValue(), ms, total, average);
+      snprintf(buf, sizeof(buf), "%*sProfiler: %s: %s%6.4f ms (total: %6.4f ms, average: %6.4f ms)\n", __profiler_indent*4, " ", str.getValue(), str2.getValue(), ms, total, average);
 #ifdef _WIN32
     OutputDebugStringA(buf);
 #else
-#warning port me
+    fprintf(stderr, "%s", buf);
 #endif
   }
 private:

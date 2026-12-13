@@ -22,7 +22,7 @@ extern "C" { int __link_GroupTipsSvc; }
 
 GroupTips::GroupTips()
 {
-	tipwnd = NULL;
+	tipwnd = nullptr;
 }
 
 GroupTips::~GroupTips()
@@ -55,7 +55,7 @@ int GroupTips::spawnTooltip(const wchar_t *text)
 		POINT pt = {x, y};
 		RECT vpr;
 
-		Wasabi::Std::getViewport(&vpr, &pt, NULL, NULL);
+		Wasabi::Std::getViewport(&vpr, &pt, nullptr, nullptr);
 
 		if (x + w > vpr.right) x -= vpr.right - w;
 		if (x < vpr.left) x = vpr.left;

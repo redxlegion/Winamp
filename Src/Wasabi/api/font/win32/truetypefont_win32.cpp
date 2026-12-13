@@ -35,7 +35,7 @@
 TrueTypeFont_Win32::TrueTypeFont_Win32()
 {
 	scriptid = 0;
-	font = oldFont = NULL;
+	font = oldFont = nullptr;
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -58,12 +58,12 @@ int TrueTypeFont_Win32::isBitmap()
 // -------------------------------------------------------------------------------------------------------------------------------------------------------------
 int TrueTypeFont_Win32::addFontResource(OSFILETYPE in, const wchar_t *name)
 {
-	ASSERT(in != NULL);
+	ASSERT(in != nullptr);
 
 	int len = (int)FGETSIZE(in);
 	OSFILETYPE out;
 	char *m = (char *)MALLOC(len);
-	ASSERT(m != NULL);
+	ASSERT(m != nullptr);
 	FREAD(m, len, 1, in);
 	TmpNameStrW tempfn;
 	out = WFOPEN(tempfn, L"wb");
@@ -368,8 +368,8 @@ void TrueTypeFont_Win32::textOutWrappedPathed(ifc_canvas *c, int x, int y, int w
 void TrueTypeFont_Win32::textOutCentered(ifc_canvas *c, RECT *r, const wchar_t *txt, int size, int bold, int opaque, int underline, int italic, int align, COLORREF color, COLORREF bkcolor, int xoffset, int yoffset, int antialiased)
 {
 	yoffset += 1;
-	ASSERT(r != NULL);
-	ASSERT(txt != NULL);
+	ASSERT(r != nullptr);
+	ASSERT(txt != nullptr);
 	RECT rr = *r;
 	rr.left += xoffset;
 	rr.right += xoffset;
@@ -394,7 +394,7 @@ void TrueTypeFont_Win32::textOutCentered(ifc_canvas *c, RECT *r, const wchar_t *
 int TrueTypeFont_Win32::getTextWidth(ifc_canvas *c, const wchar_t *text, int size, int bold, int underline, int italic, int antialiased)
 {
 	int w = 0;
-	getTextExtent(c, text, &w, NULL, size, bold, underline, italic, antialiased);
+	getTextExtent(c, text, &w, nullptr, size, bold, underline, italic, antialiased);
 	return w;
 }
 
@@ -402,7 +402,7 @@ int TrueTypeFont_Win32::getTextWidth(ifc_canvas *c, const wchar_t *text, int siz
 int TrueTypeFont_Win32::getTextHeight(ifc_canvas *c, const wchar_t *text, int size, int bold, int underline, int italic, int antialiased)
 {
 	int h = 0;
-	getTextExtent(c, text, NULL, &h, size, bold, underline, italic, antialiased);
+	getTextExtent(c, text, nullptr, &h, size, bold, underline, italic, antialiased);
 	{
 		// calcul for multiline text
 		const wchar_t *p = text;
@@ -417,11 +417,11 @@ int TrueTypeFont_Win32::getTextHeight(ifc_canvas *c, const wchar_t *text, int si
 void TrueTypeFont_Win32::getTextExtent(ifc_canvas *c, const wchar_t *txt, int *w, int *h, int size, int bold, int underline, int italic, int antialiased)
 {
 	SIZE rsize = {0, 0};
-	ASSERT(txt != NULL);
+	ASSERT(txt != nullptr);
 	if (*txt == 0)
 	{
-		if (w != NULL) *w = 0;
-		if (h != NULL) *h = 0;
+		if (w != nullptr) *w = 0;
+		if (h != nullptr) *h = 0;
 		return ;
 	}
 
@@ -432,8 +432,8 @@ void TrueTypeFont_Win32::getTextExtent(ifc_canvas *c, const wchar_t *txt, int *w
 	SelectObject(c->getHDC(), theOldFont);
 	DeleteObject(newFont);
 
-	if (w != NULL) *w = rsize.cx + VERTICAL_LPADDING + VERTICAL_RPADDING;
-	if (h != NULL) *h = rsize.cy + VERTICAL_TPADDING + VERTICAL_BPADDING;
+	if (w != nullptr) *w = rsize.cx + VERTICAL_LPADDING + VERTICAL_RPADDING;
+	if (h != nullptr) *h = rsize.cy + VERTICAL_TPADDING + VERTICAL_BPADDING;
 
 }
 
@@ -463,7 +463,7 @@ wchar_t *TrueTypeFont_Win32::filenameToFontFace(const wchar_t *pszFile)
 
 	lpszLongName[0] = '\0';
 	if ((fp = _wopen(pszFile, O_RDONLY | O_BINARY)) == -1)
-		return NULL;
+		return nullptr;
 
 	/* First off, read the initial directory header on the TTF.  We're only
 	* interested in the "numOffsets" variable to tell us how many tables 
@@ -478,7 +478,7 @@ wchar_t *TrueTypeFont_Win32::filenameToFontFace(const wchar_t *pszFile)
 
 	for (i = 0; i < cTables && i < 40; i++)
 	{
-		if ((read(fp, &Table, sizeof(Table))) != sizeof(Table)) return NULL;
+		if ((read(fp, &Table, sizeof(Table))) != sizeof(Table)) return nullptr;
 		if (Table.tag == tag_NamingTable) /* defined in sfnt_en.h */ {
 			/* Now that we've found the entry for the name table, seek to that   * position in the file and read in the initial header for this   * particular table.  See "True Type Font Files" for information   * on this record layout.
 			  */
@@ -508,7 +508,7 @@ wchar_t *TrueTypeFont_Win32::filenameToFontFace(const wchar_t *pszFile)
 	}
 	close(fp);
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -522,7 +522,7 @@ void RenderFont(int x, int y, int size, char *str, char *fontname,
                         void *buf, int w, int h)
    {
 
-        HDC hdc=GetDC(NULL);
+        HDC hdc=GetDC(nullptr);
         HDC mdc = CreateCompatibleDC(hdc);
         HBITMAP bm = CreateCompatibleBitmap(hdc,w,h);
 

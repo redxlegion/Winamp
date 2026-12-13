@@ -6,6 +6,7 @@
  ** Created:
  **/
 #include "Main.h"
+#include <wchar.h>
 #include "resource.h"
 #include "Options.h"
 #include "gen.h"
@@ -65,7 +66,7 @@ INT_PTR CALLBACK GenProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 					PathStripPathW(fn);
 
 					LVITEMW lvi = {LVIF_TEXT | LVIF_PARAM, (int)x, 0};
-					lstrcpyn(buf, (gen_plugins[x]->version == GPPHDR_VER_U ? (wchar_t*)gen_plugins[x]->description : AutoWide(gen_plugins[x]->description)), 512);
+					wcsncpy_s(buf, 512, (gen_plugins[x]->version == GPPHDR_VER_U ? (wchar_t*)gen_plugins[x]->description : AutoWide(gen_plugins[x]->description)), _TRUNCATE);
 					lvi.pszText = buf;
 					lvi.lParam = x;
 					lvi.iItem = ListView_InsertItemW(listWindow, &lvi);

@@ -37,7 +37,7 @@ class ColorThemeGroup : public Dispatchable
 };
 
 inline const wchar_t *ColorThemeGroup::getName() {
-  return _call(COLORTHEMEGROUPGETNAME, (const wchar_t *)NULL);
+  return _call(COLORTHEMEGROUPGETNAME, (const wchar_t *)nullptr);
 }
 
 inline int ColorThemeGroup::getRed() {

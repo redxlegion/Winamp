@@ -11,7 +11,7 @@ class imgldr_api : public Dispatchable
 {
 public:
 	ARGB32 *imgldr_makeBmp(const wchar_t *filename, int *has_alpha, int *w, int *h);
-	ARGB32 *imgldr_makeBmp(OSMODULEHANDLE hInst, int id, int *has_alpha, int *w, int *h, const wchar_t *colorgroup = NULL);
+	ARGB32 *imgldr_makeBmp(OSMODULEHANDLE hInst, int id, int *has_alpha, int *w, int *h, const wchar_t *colorgroup = nullptr);
 	void imgldr_releaseBmp(ARGB32 *bmpbits);
 	ARGB32 *imgldr_requestSkinBitmap(const wchar_t *file, int *has_alpha, int *x, int *y, int *subw, int *subh, int *w, int *h, int cached);
 	RegionServer *imgldr_requestSkinRegion(const wchar_t *id);
@@ -32,12 +32,12 @@ public:
 
 inline ARGB32 *imgldr_api::imgldr_makeBmp(const wchar_t *filename, int *has_alpha, int *w, int *h)
 {
-	return _call(IMGLDR_API_MAKEBMP, (ARGB32 *)NULL, filename, has_alpha, w, h);
+	return _call(IMGLDR_API_MAKEBMP, (ARGB32 *)nullptr, filename, has_alpha, w, h);
 }
 
 inline ARGB32 *imgldr_api::imgldr_makeBmp(OSMODULEHANDLE hInst, int id, int *has_alpha, int *w, int *h, const wchar_t *colorgroup)
 {
-	return _call(IMGLDR_API_MAKEBMP2, (ARGB32 *)NULL, hInst, id, has_alpha, w, h, colorgroup);
+	return _call(IMGLDR_API_MAKEBMP2, (ARGB32 *)nullptr, hInst, id, has_alpha, w, h, colorgroup);
 }
 
 inline void imgldr_api::imgldr_releaseBmp(ARGB32 *bmpbits)
@@ -49,12 +49,12 @@ inline void imgldr_api::imgldr_releaseBmp(ARGB32 *bmpbits)
 
 inline ARGB32 *imgldr_api::imgldr_requestSkinBitmap(const wchar_t *file, int *has_alpha, int *x, int *y, int *subw, int *subh, int *w, int *h, int cached)
 {
-	return _call(IMGLDR_API_REQUESTSKINBITMAP, (ARGB32 *)NULL, file, has_alpha, x, y, subw, subh, w, h, cached);
+	return _call(IMGLDR_API_REQUESTSKINBITMAP, (ARGB32 *)nullptr, file, has_alpha, x, y, subw, subh, w, h, cached);
 }
 
 inline RegionServer *imgldr_api::imgldr_requestSkinRegion(const wchar_t *id)
 {
-	return _call(IMGLDR_API_REQUESTSKINREGION, (RegionServer *)NULL, id);
+	return _call(IMGLDR_API_REQUESTSKINREGION, (RegionServer *)nullptr, id);
 }
 
 inline void imgldr_api::imgldr_cacheSkinRegion(const wchar_t *id, api_region *r)
@@ -74,7 +74,7 @@ class imgldr_apiI : public imgldr_api
 public:
 	virtual ARGB32 *imgldr_makeBmp(const wchar_t *filename, int *has_alpha, int *w, int *h) = 0;
 #ifdef _WIN32
-	virtual ARGB32 *imgldr_makeBmp2(OSMODULEHANDLE hInst, int id, int *has_alpha, int *w, int *h, const wchar_t *colorgroup = NULL) = 0;
+	virtual ARGB32 *imgldr_makeBmp2(OSMODULEHANDLE hInst, int id, int *has_alpha, int *w, int *h, const wchar_t *colorgroup = nullptr) = 0;
 #endif
 	virtual void imgldr_releaseBmp(ARGB32 *bmpbits) = 0;
 #ifdef WASABI_COMPILE_SKIN

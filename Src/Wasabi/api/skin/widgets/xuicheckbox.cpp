@@ -74,7 +74,7 @@ int ScriptCheckBox::setXuiParam(int xuihandle, int xmlattributeid, const wchar_t
 void ScriptCheckBox::onToggle() {
   SCRIPTCHECKBOX_PARENT::onToggle();
   Accessible *a = getAccessibleObject();
-  if (a != NULL) {
+  if (a != nullptr) {
     a->onStateChange();
   }
   CheckBoxController::onToggle(SCRIPT_CALL, getScriptObject(), MAKE_SCRIPT_INT(isActivated()));
@@ -97,18 +97,18 @@ function_descriptor_struct CheckBoxController::exportedFunction[] = {
 
 ScriptObject *CheckBoxController::instantiate() {
   ScriptCheckBox *sb = new ScriptCheckBox;
-  ASSERT(sb != NULL);
+  ASSERT(sb != nullptr);
   return sb->getScriptObject();
 }
 
 void CheckBoxController::destroy(ScriptObject *o) {
   ScriptCheckBox *sb = static_cast<ScriptCheckBox *>(o->vcpu_getInterface(checkBoxGuid));
-  ASSERT(sb != NULL);
+  ASSERT(sb != nullptr);
   delete sb;
 }
 
 void *CheckBoxController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for checkboxes yet
+  return nullptr; // no encapsulation for checkboxes yet
 }
 
 void CheckBoxController::deencapsulate(void *o) {

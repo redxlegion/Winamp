@@ -15,14 +15,14 @@ void LoadXmlFile(obj_xml *parser, const wchar_t *filename);
 
 void XmlReader::registerCallback(const wchar_t *matchstr, XmlReaderCallbackI *callback)
 {
-  if (matchstr == NULL || callback == NULL) return ;
+  if (matchstr == nullptr || callback == nullptr) return ;
   xmlreader_cb_struct *s = new xmlreader_cb_struct(matchstr, TYPE_CLASS_CALLBACK, callback);
   callback_list.addItem(s, 0);  // mig: add to FRONT of list... so we don't step on hierarchical toes.
 }
 
 void XmlReader::registerCallback(const wchar_t *matchstr, void (* callback)(int, const wchar_t *, skin_xmlreaderparams *))
 {
-  if (matchstr == NULL || callback == NULL) return ;
+  if (matchstr == nullptr || callback == nullptr) return ;
   xmlreader_cb_struct *s = new xmlreader_cb_struct(matchstr, TYPE_STATIC_CALLBACK, (XmlReaderCallbackI *)callback);
   callback_list.addItem(s, 0);  // mig: add to FRONT of list... so we don't step on hierarchical toes.
 }
@@ -73,7 +73,7 @@ int XmlReader::loadFile(const wchar_t *filename, const wchar_t *incpath, int isi
 const wchar_t *XmlReader::getIncludePath()
 {
   //	return include_stack.top()->getValue();
-	return (includer != NULL ? includer->path.getValue() : L"");
+	return (includer != nullptr ? includer->path.getValue() : L"");
   //return includePath;
 }
 
@@ -129,7 +129,7 @@ void XmlReader::xmlReaderOnEndElementCallback(const wchar_t *xmlpath, const wcha
         callback_list.getfor()->callback->xmlReaderOnEndElementCallback(xmltag);
         break;
       case TYPE_STATIC_CALLBACK:
-        ((void (*)(int,  const wchar_t *, skin_xmlreaderparams *))callback_list.getfor()->callback)(0, xmltag, NULL);
+        ((void (*)(int,  const wchar_t *, skin_xmlreaderparams *))callback_list.getfor()->callback)(0, xmltag, nullptr);
         break;
       }
 

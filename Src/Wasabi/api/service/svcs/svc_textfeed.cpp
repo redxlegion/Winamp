@@ -14,5 +14,5 @@ END_DISPATCH;
 
 void *svc_textFeedI::dependent_getInterface(const GUID *classguid) {
   HANDLEGETINTERFACE(svc_textFeed);
-  return NULL;
+  return nullptr;
 }

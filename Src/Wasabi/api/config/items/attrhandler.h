@@ -25,9 +25,9 @@ protected:
   class AttrHandlerChild : public AttrCallback {
     public:
       AttrHandlerChild(AttrHandler *_parent) : AttrCallback() {
-        ASSERT(_parent != NULL);
+        ASSERT(_parent != nullptr);
         recursion = 0;
-        callback = NULL;
+        callback = nullptr;
         parent = _parent;
       }
 
@@ -36,7 +36,7 @@ protected:
         if (!recursion) {
           // protect our programmers from stack overflow, please.
           recursion = 1;
-          if ((callback != NULL) && (parent != NULL)) {
+          if ((callback != nullptr) && (parent != nullptr)) {
             int id;
             // find the id from the map (friendly)
             int success = parent->attribmap.getItem(attr,&id);
@@ -74,8 +74,8 @@ protected:
 
 public:
   AttrHandler() {
-    component = NULL;
-    callback = NULL;
+    component = nullptr;
+    callback = nullptr;
   }
 
   // Call this method to bind your component (in your component's constructor)
@@ -98,7 +98,7 @@ public:
 
   // Call this method to register each attribute.
   virtual void registerAttribute(Attribute *attr, int id) {
-    ASSERTPR(component != NULL, "BIND YOUR COMPONENT before registering Attributes to a Handler.");
+    ASSERTPR(component != nullptr, "BIND YOUR COMPONENT before registering Attributes to a Handler.");
     // register the attrib with a child object as its callback
     AttrHandlerChild *child = new AttrHandlerChild(this);
     attrchildren.addItem(child);

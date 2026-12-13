@@ -11,6 +11,7 @@
 #include "../nu/AutoWide.h"
 #include "../nu/AutoWideFn.h"
 #include "resource.h"
+#include "api/util/filedialog.h"
 
 int pledit_disp_offs;
 static int pledit_delta_carryover;
@@ -1412,21 +1413,14 @@ LRESULT CALLBACK PE_WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 					return 0;
 				case IDC_PLAYLIST_ADDDIR:
 				{
-					BROWSEINFOW bi = {0};
-					wchar_t name[MAX_PATH] = {0};
-					bi.hwndOwner = hwnd;
-					bi.pszDisplayName = name;
-					bi.lpszTitle = L"__foo";
-					bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-					bi.lpfn = BrowseCallbackProc;
-					bi.lParam = 1;
-					ITEMIDLIST *idlist = SHBrowseForFolderW(&bi);
-					if (idlist)
+					wchar_t path[MAX_PATH] = {0};
+					int recurse = (config_rofiob & 2) ? 0 : 1;
+					if (BrowseForFolder(hwnd, getStringW(IDS_ADD_FOLDER, NULL, 0),
+					                    config_cwd, path, MAX_PATH, &recurse))
 					{
 						int s = PlayList_getlength();
-						wchar_t path[MAX_PATH] = {0};
-						SHGetPathFromIDListW(idlist, path);
-						Shell_Free(idlist);
+						if (recurse) config_rofiob &= ~2; else config_rofiob |= 2;
+						config_write(0);
 						WASABI_API_APP->path_setWorkingPath(path);
 						//SetCurrentDirectoryW(path);
 						PlayList_adddir(path, (config_rofiob&2) ? 0 : 1);
@@ -1496,21 +1490,10 @@ LRESULT CALLBACK PE_WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 							PlayList_getitem(x, fn, NULL);
 							if (!PathIsURLW(fn))
 							{
-								SHFILEOPSTRUCTW fileOp = {0};
-								wchar_t file[FILENAME_SIZE] = {0};
-								StringCchCopyW(file, FILENAME_SIZE - 1, fn);
-								file[ wcslen(fn) + 1] = 0; // double null terminate;
+								std::vector<std::wstring> files;
+								files.push_back(std::wstring(fn));
 
-								fileOp.hwnd = hwnd;
-								fileOp.wFunc = FO_DELETE;
-								fileOp.pFrom = file;
-								fileOp.pTo = 0;
-								fileOp.fFlags = config_playlist_recyclebin ? FOF_ALLOWUNDO : 0;
-								fileOp.fAnyOperationsAborted = 0;
-								fileOp.hNameMappings = 0;
-								fileOp.lpszProgressTitle = 0;
-
-								if (SHFileOperationW(&fileOp))
+								if (!DeleteFiles(hwnd, files, config_playlist_recyclebin ? true : false))
 								{
 									wchar_t mes[4096] = {0};
 									StringCchPrintfW(mes, 4096, getStringW(IDS_ERROR_DELETING,NULL,0), fn);
@@ -1519,8 +1502,7 @@ LRESULT CALLBACK PE_WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 								else
 								{
 									// only remove if the deletion actually went ahead
-									if(!fileOp.fAnyOperationsAborted)
-										PlayList_deleteitem(x);
+									PlayList_deleteitem(x);
 								}
 							}
 						}

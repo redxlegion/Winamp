@@ -9,8 +9,8 @@
 #include "strutil.h"
 #include "api.h"
 #include "WinampPlaylist.h"
-#include "../nu/AUtoWide.h"
-#include "../nu/AUtoChar.h"
+#include "../nu/AutoWide.h"
+#include "../nu/AutoChar.h"
 
 #include "../WAT/WAT.h"
 

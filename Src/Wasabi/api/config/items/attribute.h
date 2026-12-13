@@ -63,7 +63,7 @@ protected:
     @param name Name of the configuration attribute.
     @param default_val Default value.
   */
-  Attribute(const wchar_t *name=NULL, const wchar_t *desc=NULL);
+  Attribute(const wchar_t *name=nullptr, const wchar_t *desc=nullptr);
   
 public:
   virtual ~Attribute();
@@ -108,7 +108,7 @@ public:
     
     @ret Config group to be used.
   */
-  virtual const wchar_t *getConfigGroup() { return NULL; }	// override me
+  virtual const wchar_t *getConfigGroup() { return nullptr; }	// override me
 
   /**
     Get the attribute's value as signed integer.

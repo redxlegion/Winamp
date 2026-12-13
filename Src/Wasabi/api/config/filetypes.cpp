@@ -66,27 +66,27 @@ static void DCM_cb(int v) {
     GetModuleFileName(Main::gethInstance(),programname,sizeof(programname));
     if (RegCreateKey(HKEY_LOCAL_MACHINE, "SOFTWARE\\Classes\\Directory\\shell\\Winamp3.Play",&mp3Key) == ERROR_SUCCESS) {
       const char *str=_("&Play in Winamp");
-      RegSetValueEx(mp3Key, NULL,0,REG_SZ,(unsigned char*)str,strlen(str) + 1);
+      RegSetValueEx(mp3Key, nullptr,0,REG_SZ,(unsigned char*)str,strlen(str) + 1);
       RegCloseKey(mp3Key);
     }
     if (RegCreateKey(HKEY_LOCAL_MACHINE, "SOFTWARE\\Classes\\Directory\\shell\\Winamp3.Play\\command",&mp3Key) == ERROR_SUCCESS) {
       StringPrintf mstr("\"%s\" \"%%1\"", programname);
       const char *blah = mstr;
       const unsigned char *microsoft_sucks_ass = (const unsigned char*)blah;
-      RegSetValueEx(mp3Key, NULL,0,REG_SZ,microsoft_sucks_ass,mstr.len() + 1);
+      RegSetValueEx(mp3Key, nullptr,0,REG_SZ,microsoft_sucks_ass,mstr.len() + 1);
       RegCloseKey(mp3Key);
     }
 
     if (RegCreateKey(HKEY_LOCAL_MACHINE, "SOFTWARE\\Classes\\Directory\\shell\\Winamp3.Enqueue",&mp3Key) == ERROR_SUCCESS) {
       const char *str=_("&Enqueue in Winamp");
-      RegSetValueEx(mp3Key, NULL,0,REG_SZ,(unsigned char*)str,strlen(str) + 1);
+      RegSetValueEx(mp3Key, nullptr,0,REG_SZ,(unsigned char*)str,strlen(str) + 1);
       RegCloseKey(mp3Key);
     }
     if (RegCreateKey(HKEY_LOCAL_MACHINE, "SOFTWARE\\Classes\\Directory\\shell\\Winamp3.Enqueue\\command",&mp3Key) == ERROR_SUCCESS) {
       StringPrintf mstr("\"%s\" /ADD \"%%1\"", programname);
       const char *blah = mstr;
       const unsigned char *microsoft_sucks_ass = (const unsigned char*)blah;
-      RegSetValueEx(mp3Key, NULL,0,REG_SZ,microsoft_sucks_ass,mstr.len() + 1);
+      RegSetValueEx(mp3Key, nullptr,0,REG_SZ,microsoft_sucks_ass,mstr.len() + 1);
       RegCloseKey(mp3Key);
     }
   } else {
@@ -104,7 +104,7 @@ Filetypes::Filetypes() : CfgItemI("Filetypes", filetypes_guid) { }
 
 void Filetypes::registerAttributes() {
   const char *ext=api->core_getSupportedExtensions();
-  if (ext == NULL) return; //BU
+  if (ext == nullptr) return; //BU
 
   _bool *wantExtensions;
   registerAttribute(wantExtensions = new _bool("Register associations on Winamp startup", TRUE));
@@ -138,7 +138,7 @@ void Filetypes::updateKeepers() {
   static int reentry=0;
   if (reentry) return;
   const char *ext=api->core_getSupportedExtensions();
-  if (ext == NULL) return; //BU
+  if (ext == nullptr) return; //BU
 
   reentry = 1;
   const char *p=ext;
@@ -186,7 +186,7 @@ int Filetypes::isRegistered(const char *ext) {
   SPRINTF(b,".%s",ext);
 #ifdef WIN32
   if (RegOpenKey(HKEY_CLASSES_ROOT,b,&key) != ERROR_SUCCESS) return 0;
-  if (RegQueryValueEx(key,NULL,0,&vt,b,&s) == ERROR_SUCCESS)	{
+  if (RegQueryValueEx(key,nullptr,0,&vt,b,&s) == ERROR_SUCCESS)	{
     if (vt != REG_SZ || (strcmp(b,"Winamp3.File") && strcmp(b,"Winamp3.PlayList") && strcmp(b,"Winamp3.SkinZip"))) rval=0;
     else rval=1;
   } else rval=0;
@@ -280,24 +280,24 @@ void Filetypes::registerExtension(const char *ext, int reg) {
   if (RegCreateKey(HKEY_CLASSES_ROOT,b,&mp3Key) == ERROR_SUCCESS) {
     if (reg) {
       unsigned long s=sizeof(b);
-      if (RegQueryValueEx(mp3Key,NULL,0,NULL,b,&s) == ERROR_SUCCESS) {
+      if (RegQueryValueEx(mp3Key,nullptr,0,nullptr,b,&s) == ERROR_SUCCESS) {
         if (strcmp(b,which_str)) {
           RegSetValueEx(mp3Key,"Winamp_Back",0,REG_SZ,b,strlen(b)+1);
-          RegSetValueEx(mp3Key,NULL,0,REG_SZ,which_str,strlen(which_str)+1);
+          RegSetValueEx(mp3Key,nullptr,0,REG_SZ,which_str,strlen(which_str)+1);
         }
-      } else RegSetValueEx(mp3Key,NULL,0,REG_SZ,which_str,strlen(which_str)+1);
+      } else RegSetValueEx(mp3Key,nullptr,0,REG_SZ,which_str,strlen(which_str)+1);
     } else {
       unsigned long s=sizeof(b);
-      if (RegQueryValueEx(mp3Key,NULL,0,NULL,b,&s) == ERROR_SUCCESS) {
+      if (RegQueryValueEx(mp3Key,nullptr,0,nullptr,b,&s) == ERROR_SUCCESS) {
         if (!strcmp(b,which_str)) {
           s=sizeof(b);
-          if (RegQueryValueEx(mp3Key,"Winamp_Back",0,NULL,b,&s) == ERROR_SUCCESS) {
-            if (RegSetValueEx(mp3Key, NULL,0,REG_SZ,b,strlen(b)+1) == ERROR_SUCCESS)
+          if (RegQueryValueEx(mp3Key,"Winamp_Back",0,nullptr,b,&s) == ERROR_SUCCESS) {
+            if (RegSetValueEx(mp3Key, nullptr,0,REG_SZ,b,strlen(b)+1) == ERROR_SUCCESS)
               RegDeleteValue(mp3Key,"Winamp_Back");
           } else {
-            RegDeleteValue(mp3Key,NULL);
+            RegDeleteValue(mp3Key,nullptr);
             RegCloseKey(mp3Key);
-            mp3Key=NULL;
+            mp3Key=nullptr;
             wsprintf(b,".%s",ext);
             myRegDeleteKeyEx(HKEY_CLASSES_ROOT,b);
           }
@@ -323,68 +323,68 @@ void Filetypes::createWinampTypes() {
 
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File",&mp3Key) == ERROR_SUCCESS) {
 	  strcpy(str,"Winamp media file");
-	  RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+	  RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     RegCloseKey(mp3Key);
   }
 
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\DefaultIcon",&mp3Key) == ERROR_SUCCESS) {
 	  wsprintf(str,"%s,%d",programname,whichicon);
-	  RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+	  RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
 	  RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell",&mp3Key) == ERROR_SUCCESS) {
     if (addtolist) 
-		  RegSetValueEx(mp3Key, NULL,0,REG_SZ,"Enqueue",8);
+		  RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"Enqueue",8);
 	  else
-  		RegSetValueEx(mp3Key, NULL,0,REG_SZ,"Play",5);
+  		RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"Play",5);
     RegCloseKey(mp3Key);
   }
 
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell\\Play",&mp3Key) == ERROR_SUCCESS) {
     const char *str=_("&Play in Winamp");
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell\\Play\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" \"%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell\\open",&mp3Key) == ERROR_SUCCESS) {
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,"",1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"",1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell\\open\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" \"%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
 
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell\\Enqueue",&mp3Key) == ERROR_SUCCESS) {
     const char *str=_("&Enqueue in Winamp");
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell\\Enqueue\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" /ADD \"%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
 
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell\\ListBookmark",&mp3Key) == ERROR_SUCCESS) {
     const char *str=_("Add to Winamp's &Bookmark list");
-	  RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+	  RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.File\\shell\\ListBookmark\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" /BOOKMARK \"%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
 
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.Playlist",&mp3Key) == ERROR_SUCCESS) {
     strcpy(str,"Winamp playlist file");
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     str[0]=0;
     str[1]=0;
     str[2]=1;
@@ -394,59 +394,59 @@ void Filetypes::createWinampTypes() {
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\DefaultIcon",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"%s,%d",programname,whichicon2);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell",&mp3Key) == ERROR_SUCCESS) {
     if (addtolist) 
-      RegSetValueEx(mp3Key, NULL,0,REG_SZ,"Enqueue",8);
+      RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"Enqueue",8);
     else
-      RegSetValueEx(mp3Key, NULL,0,REG_SZ,"Play",5);
+      RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"Play",5);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell\\Play",&mp3Key) == ERROR_SUCCESS) {
     const char *str=_("&Play in Winamp");
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell\\Play\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" \"%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell\\open",&mp3Key) == ERROR_SUCCESS) {
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,"",1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"",1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell\\open\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" \"%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell\\Enqueue",&mp3Key) == ERROR_SUCCESS) {
     const char *str=_("&Enqueue in Winamp");
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell\\Enqueue\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" /ADD \"%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell\\ListBookmark",&mp3Key) == ERROR_SUCCESS) {
     const char *str=_("Add to Winamp's &Bookmark list");
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.PlayList\\shell\\ListBookmark\\command",&mp3Key) == ERROR_SUCCESS) {
 	  wsprintf(str,"\"%s\" /BOOKMARK \"%%1\"",programname);
-	  RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+	  RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
 	  RegCloseKey(mp3Key);  
   }
 
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.SkinZip",&mp3Key) == ERROR_SUCCESS) {
     strcpy(str,"Winamp3 skin file");
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     str[0]=0;
     str[1]=0;
     str[2]=1;
@@ -456,29 +456,29 @@ void Filetypes::createWinampTypes() {
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.SkinZip\\DefaultIcon",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"%s,%d",programname,whichicon);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str)+1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str)+1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.SkinZip\\shell",&mp3Key) == ERROR_SUCCESS) {
-		RegSetValueEx(mp3Key, NULL,0,REG_SZ,"Install and switch to",8);
+		RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"Install and switch to",8);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.SkinZip\\shell\\install",&mp3Key) == ERROR_SUCCESS) {
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,"",1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"",1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.SkinZip\\shell\\install\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" \"/installskin=%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.SkinZip\\shell\\open",&mp3Key) == ERROR_SUCCESS) {
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,"",1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,"",1);
     RegCloseKey(mp3Key);
   }
   if (RegCreateKey(HKEY_CLASSES_ROOT,"Winamp3.SkinZip\\shell\\open\\command",&mp3Key) == ERROR_SUCCESS) {
     wsprintf(str,"\"%s\" \"/installskin=%%1\"",programname);
-    RegSetValueEx(mp3Key, NULL,0,REG_SZ,str,strlen(str) + 1);
+    RegSetValueEx(mp3Key, nullptr,0,REG_SZ,str,strlen(str) + 1);
     RegCloseKey(mp3Key);  
   }
 
@@ -504,7 +504,7 @@ int Filetypes::isCdPlayer() {
 	if (RegOpenKey(HKEY_CLASSES_ROOT,"AudioCD\\shell\\play\\command",&mp3Key) != ERROR_SUCCESS) return 0;
 	strcat(buf2,"\" /CDA:%1");
 	s=sizeof(buf);
-	if (RegQueryValueEx(mp3Key,NULL,0,NULL,buf,&s) == ERROR_SUCCESS)
+	if (RegQueryValueEx(mp3Key,nullptr,0,nullptr,buf,&s) == ERROR_SUCCESS)
 	{
 		if (!lstrcmpi(buf,buf2)) r=1;
 	}
@@ -527,39 +527,39 @@ void Filetypes::registerCdPlayer(int reg) {
 		if (reg)
 		{
 			unsigned long s=sizeof(b);
-			if (RegQueryValueEx(mp3Key,NULL,0,NULL,b,&s) == ERROR_SUCCESS)
+			if (RegQueryValueEx(mp3Key,nullptr,0,nullptr,b,&s) == ERROR_SUCCESS)
 			{
  				if (_stricmp(b,buf2))
 				{
           char buf3[MAX_PATH];
           unsigned long st=sizeof(buf3);
-					if (RegQueryValueEx(mp3Key,"Winamp_Back",0,NULL,buf3,&st) != ERROR_SUCCESS ||
+					if (RegQueryValueEx(mp3Key,"Winamp_Back",0,nullptr,buf3,&st) != ERROR_SUCCESS ||
               _stricmp(buf3,b))
 					{
   					RegSetValueEx(mp3Key,"Winamp_Back",0,REG_SZ,b,strlen(b)+1);
 					} 
-					RegSetValueEx(mp3Key,NULL,0,REG_SZ,buf2,strlen(buf2)+1);
+					RegSetValueEx(mp3Key,nullptr,0,REG_SZ,buf2,strlen(buf2)+1);
 				}
-			} else RegSetValueEx(mp3Key,NULL,0,REG_SZ,buf2,strlen(buf2)+1);
+			} else RegSetValueEx(mp3Key,nullptr,0,REG_SZ,buf2,strlen(buf2)+1);
 		}
 		else
 		{
 			unsigned long s=sizeof(b);
-			if (RegQueryValueEx(mp3Key,NULL,0,NULL,b,&s) == ERROR_SUCCESS)
+			if (RegQueryValueEx(mp3Key,nullptr,0,nullptr,b,&s) == ERROR_SUCCESS)
 			{
 				if (!strcmp(b,buf2))
 				{
 					s=sizeof(b);
-					if (RegQueryValueEx(mp3Key,"Winamp_Back",0,NULL,b,&s) == ERROR_SUCCESS)
+					if (RegQueryValueEx(mp3Key,"Winamp_Back",0,nullptr,b,&s) == ERROR_SUCCESS)
 					{
             if (!_stricmp(b,buf2)) b[0]=0;
-						if (RegSetValueEx(mp3Key, NULL,0,REG_SZ,b,strlen(b)+1) == ERROR_SUCCESS)
+						if (RegSetValueEx(mp3Key, nullptr,0,REG_SZ,b,strlen(b)+1) == ERROR_SUCCESS)
 							RegDeleteValue(mp3Key,"Winamp_Back");
 					} 
           else 
           {
             buf2[0]=0;
-            RegSetValueEx(mp3Key,NULL,0,REG_SZ,buf2,strlen(buf2)+1);
+            RegSetValueEx(mp3Key,nullptr,0,REG_SZ,buf2,strlen(buf2)+1);
           }
 				} 
 			}

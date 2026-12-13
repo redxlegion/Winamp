@@ -62,17 +62,17 @@ Group::Group()
 	getScriptObject()->vcpu_setInterface(groupGuid, (void *)static_cast<Group *>(this));
 	getScriptObject()->vcpu_setClassName(L"Group");
 	getScriptObject()->vcpu_setController(groupController);
-	background = NULL;
+	background = nullptr;
 	skinpart = 0;
 	captured = 0; resizing = 0;
 	x = 0; y = 0;
 	size_w = 0; size_h = 0;
 	lockminmax = 0;
 	propagatesize = 0;
-	reg = NULL;
+	reg = nullptr;
 	default_h = AUTOWH;
 	default_w = AUTOWH;
-	//  allreg = NULL;
+	//  allreg = nullptr;
 	//	subregionlayers = new PtrList<api_window>;
 	//	subregiongroups = new PtrList<api_window>;
 	deleting = 0;
@@ -83,17 +83,17 @@ Group::Group()
 	groupminheight = AUTOWH;
 	groupminwidth = AUTOWH;
 	//  regionop = 0;
-	//  allsubreg = NULL;
+	//  allsubreg = nullptr;
 	groups.addItem(this);
-	scaledreg = NULL;
+	scaledreg = nullptr;
 	scaledregionvalid = 0;
 	autoregionop = 1;
 	setRectRgn(0);
 	disable_update_pos = 0;
 	no_init_on_addchild = 0;
-	lastheightsource = lastwidthsource = NULL;
+	lastheightsource = lastwidthsource = nullptr;
 	lastgetwidthbasedon = lastgetheightbasedon = AUTOWH;
-	content_item = NULL;
+	content_item = nullptr;
 
 	xuihandle = newXuiHandle();
 	CreateXMLParameters(xuihandle);
@@ -167,14 +167,14 @@ int Group::setXuiParam(int _xuihandle, int xuiid, const wchar_t *paramname, cons
 		case XUIGROUP_DEFAULT_W:
 			{
 				int w = WTOI(strvalue);
-				//getGuiObject()->guiobject_setGuiPosition(NULL, NULL, &w, NULL, NULL, NULL, NULL, NULL);
+				//getGuiObject()->guiobject_setGuiPosition(nullptr, nullptr, &w, nullptr, nullptr, nullptr, nullptr, nullptr);
 				default_w = w;
 				return 1;
 			}
 		case XUIGROUP_DEFAULT_H:
 			{
 				int h = WTOI(strvalue);
-				//getGuiObject()->guiobject_setGuiPosition(NULL, NULL, NULL, &h, NULL, NULL, NULL, NULL);
+				//getGuiObject()->guiobject_setGuiPosition(nullptr, nullptr, nullptr, &h, nullptr, nullptr, nullptr, nullptr);
 				default_h = h;
 				return 1;
 			}
@@ -364,11 +364,11 @@ void Group::mouseResize(int x, int y, int resizeway)
 	if (renderRatioActive())
 	{
 		if (min_x != AUTOWH) multRatio(&min_x);
-		if (min_y != AUTOWH) multRatio(NULL, &min_y);
+		if (min_y != AUTOWH) multRatio(nullptr, &min_y);
 		if (max_x != AUTOWH) multRatio(&max_x);
-		if (max_y != AUTOWH) multRatio(NULL, &max_y);
+		if (max_y != AUTOWH) multRatio(nullptr, &max_y);
 		if (sug_x != AUTOWH) multRatio(&sug_x);
-		if (sug_y != AUTOWH) multRatio(NULL, &sug_y);
+		if (sug_y != AUTOWH) multRatio(nullptr, &sug_y);
 	}
 
 	if (min_x == AUTOWH) min_x = -1;
@@ -433,9 +433,9 @@ int Group::getAutoHeight()
 
 int Group::getWidthBasedOn(GuiObject *o)
 {
-	if (o == NULL)
+	if (o == nullptr)
 	{
-		if (lastwidthsource == NULL)
+		if (lastwidthsource == nullptr)
 		{
 			if (!autowidthsource.isempty())
 			{
@@ -444,10 +444,10 @@ int Group::getWidthBasedOn(GuiObject *o)
 		}
 		o = lastwidthsource;
 	}
-	if (o == NULL) return AUTOWH;
+	if (o == nullptr) return AUTOWH;
 	if (lastgetwidthbasedon != AUTOWH) return lastgetwidthbasedon;
 	int x, rx, w, rw;
-	o->guiobject_getGuiPosition(&x, NULL, &w, NULL, &rx, NULL, &rw, NULL);
+	o->guiobject_getGuiPosition(&x, nullptr, &w, nullptr, &rx, nullptr, &rw, nullptr);
 	int p = o->guiobject_getAutoWidth();
 if (w == AUTOWH) { w = p; rw = 0; }
 	if (rx == 0 && rw == 1)
@@ -462,9 +462,9 @@ if (w == AUTOWH) { w = p; rw = 0; }
 
 int Group::getHeightBasedOn(GuiObject *o)
 {
-	if (o == NULL)
+	if (o == nullptr)
 	{
-		if (lastheightsource == NULL)
+		if (lastheightsource == nullptr)
 		{
 			if (!autoheightsource.isempty())
 			{
@@ -473,10 +473,10 @@ int Group::getHeightBasedOn(GuiObject *o)
 		}
 		o = lastheightsource;
 	}
-	if (o == NULL) return AUTOWH;
+	if (o == nullptr) return AUTOWH;
 	if (lastgetheightbasedon != AUTOWH) return lastgetheightbasedon;
 	int y, ry, h, rh;
-	o->guiobject_getGuiPosition(NULL, &y, NULL, &h, NULL, &ry, NULL, &rh);
+	o->guiobject_getGuiPosition(nullptr, &y, nullptr, &h, nullptr, &ry, nullptr, &rh);
 	int p = o->guiobject_getAutoHeight();
 if (h == AUTOWH) { h = p; rh = 0; }
 	if (ry == 0 && rh == 1)
@@ -504,7 +504,7 @@ int Group::getPreferences(int what)
 	case SUGGESTED_W:
 		{
 			int w, rw;
-			getGuiObject()->guiobject_getGuiPosition(NULL, NULL, &w, NULL, NULL, NULL, &rw, NULL);
+			getGuiObject()->guiobject_getGuiPosition(nullptr, nullptr, &w, nullptr, nullptr, nullptr, &rw, nullptr);
 
 			if (w == AUTOWH)
 				w = getWidthBasedOn();
@@ -535,7 +535,7 @@ int Group::getPreferences(int what)
 	case SUGGESTED_H:
 		{
 			int h, rh;
-			getGuiObject()->guiobject_getGuiPosition(NULL, NULL, NULL, &h, NULL, NULL, NULL, &rh);
+			getGuiObject()->guiobject_getGuiPosition(nullptr, nullptr, nullptr, &h, nullptr, nullptr, nullptr, &rh);
 
 			if (h == AUTOWH)
 				h = getHeightBasedOn();
@@ -609,7 +609,7 @@ void Group::updatePos(GuiObject *o, RECT *r2)
 	if (disable_update_pos) return ;
 
 	RECT r;
-	if (r2 == NULL)
+	if (r2 == nullptr)
 	{
 		getClientRect(&r);
 		r2 = &r;
@@ -815,7 +815,7 @@ int Group::onInit()
 
 	const wchar_t *id = getGroupContentId();
 	SkinItem *item = getGroupContentSkinItem();
-	if ((id && *id) || item != NULL)
+	if ((id && *id) || item != nullptr)
 	{
 		SkinParser::fillGroup(this, id, item, 0, 1, scripts_enabled);
 	}
@@ -842,7 +842,7 @@ int Group::onGroupChange(const wchar_t *id)
 	if (!isInited()) return 1;
 	const wchar_t *cid = getGroupContentId();
 	SkinItem *item = getGroupContentSkinItem();
-	if (!(cid && *cid) || item != NULL) return 1;
+	if (!(cid && *cid) || item != nullptr) return 1;
 
 	if (!WCSICMP(id, cid)) return 1;
 
@@ -854,9 +854,9 @@ int Group::onGroupChange(const wchar_t *id)
 		SkinParser::destroyGuiObject(gui_objects.enumItem(0));
 	}
 
-	delete background; background = NULL;
-	delete reg; reg = NULL;
-	delete scaledreg; scaledreg = NULL;
+	delete background; background = nullptr;
+	delete reg; reg = nullptr;
+	delete scaledreg; scaledreg = nullptr;
 
 	disable_update_pos = 1;
 	no_init_on_addchild = 1;
@@ -877,7 +877,7 @@ int Group::onGroupChange(const wchar_t *id)
 
 void Group::reloadDefaults()
 {
-	getGuiObject()->guiobject_getGuiPosition(NULL, NULL, &size_w, &size_h, NULL, NULL, NULL, NULL);
+	getGuiObject()->guiobject_getGuiPosition(nullptr, nullptr, &size_w, &size_h, nullptr, nullptr, nullptr, nullptr);
 	if (size_w == AUTOWH && size_h == AUTOWH)
 	{
 		/*    if (!background) {
@@ -936,7 +936,7 @@ void Group::reloadDefaults()
 	autoResize();
 
 	const wchar_t *name = getName();
-	if (name != NULL)
+	if (name != nullptr)
 		onSetName();
 }
 
@@ -946,7 +946,7 @@ void Group::startScripts()
 	{
 		int vcpuid = enumScript(i);
 		SystemObject *o = SOM::getSystemObjectByScriptId(vcpuid);
-		if (o != NULL)
+		if (o != nullptr)
 		{
 			o->onLoad();
 			foreach(xuiparams)
@@ -960,7 +960,7 @@ void Group::startScripts()
 int Group::onPaint(Canvas *canvas)
 {
 	PaintCanvas paintcanvas;
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (!paintcanvas.beginPaint(this)) return 0;
 		canvas = &paintcanvas;
@@ -1038,7 +1038,7 @@ void Group::deleteScripts()
 
 SkinBitmap *Group::getBaseTexture()
 {
-	if (!background) return NULL;
+	if (!background) return nullptr;
 	return background->getBitmap();
 }
 
@@ -1047,8 +1047,8 @@ void Group::setBaseTexture(const wchar_t *b, int regis)
 	backgroundstr = b;
 	if (regis) WASABI_API_WND->skin_unregisterBaseTextureWindow(this);
 	delete background;
-	background = NULL;
-	if (b != NULL && *b)
+	background = nullptr;
+	if (b != nullptr && *b)
 	{
 		background = new AutoSkinBitmap();
 		background->setBitmap(b);
@@ -1064,9 +1064,9 @@ void Group::setBaseTexture(const wchar_t *b, int regis)
 	else
 	{
 		delete reg;
-		reg = NULL;
+		reg = nullptr;
 		delete scaledreg;
-		scaledreg = NULL;
+		scaledreg = nullptr;
 		invalidateWindowRegion();
 	}
 
@@ -1092,7 +1092,7 @@ int Group::onUnknownXuiParam(const wchar_t *xmlattributename, const wchar_t *val
 			{
 				int vcpuid = enumScript(i);
 				SystemObject *o = SOM::getSystemObjectByScriptId(vcpuid);
-				if (o != NULL) o->onSetXuiParam(xmlattributename, value);
+				if (o != nullptr) o->onSetXuiParam(xmlattributename, value);
 			}
 		}
 	}
@@ -1133,7 +1133,7 @@ void Group::ensureScaledRegValid()
 
 void Group::setRegion(api_region *r)
 {
-	ASSERT(r != NULL);
+	ASSERT(r != nullptr);
 	if (!reg) reg = new RegionI;
 
 	reg->empty();
@@ -1148,22 +1148,22 @@ Container *Group::getParentContainer()
 	if (!getGuiObject()->guiobject_getParentGroup())
 	{
 		ifc_window *r = getDesktopParent();
-		if (r != NULL)
+		if (r != nullptr)
 		{
-			//ASSERT(r != NULL);
+			//ASSERT(r != nullptr);
 			Layout *l = static_cast<Layout *>(r->getInterface(layoutGuid));
-			if (!l) return NULL;
+			if (!l) return nullptr;
 			return l->getParentContainer();
 		}
 	}
 	Group *g = getGuiObject()->guiobject_getParentGroup();
 	if (g) return g->getParentContainer();
-	return NULL;
+	return nullptr;
 }
 
 ifc_window *Group::enumObjects(int i)
 {
-	if (i >= gui_objects.getNumItems()) return NULL;
+	if (i >= gui_objects.getNumItems()) return nullptr;
 	return gui_objects.enumItem(i)->guiobject_getRootWnd();
 }
 
@@ -1248,7 +1248,7 @@ GuiObject *Group::getObject(const wchar_t *id)
 			return gui_objects.enumItem(i);
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 void Group::setGroupContent(const wchar_t *id, SkinItem *item, int allowscripts)
@@ -1271,15 +1271,15 @@ SkinItem *Group::getGroupContentSkinItem()
 ScriptObject *Group::script_cast(GUID g)
 {
 	GuiObject *o = embeddedxui_getEmbeddedObject();
-	if (o != NULL)
+	if (o != nullptr)
 	{
 		void *r = o->guiobject_getScriptObject()->vcpu_getInterface(g);
-		if (r != NULL)
+		if (r != nullptr)
 		{
 			return o->guiobject_getScriptObject();
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 // -----------------------------------------------------------------------
@@ -1303,9 +1303,9 @@ function_descriptor_struct GroupScriptController::exportedFunction[] = {
 ScriptObject *GroupScriptController::cast(ScriptObject *o, GUID g)
 {
 	Group *grp = static_cast<Group *>(o->vcpu_getInterface(groupGuid));
-	if (grp != NULL)
+	if (grp != nullptr)
 		return grp->script_cast(g);
-	return NULL;
+	return nullptr;
 }
 
 const wchar_t *GroupScriptController::getClassName()
@@ -1325,7 +1325,7 @@ int GroupScriptController::getInstantiable()
 
 ScriptObject *GroupScriptController::instantiate()
 {
-	return NULL;
+	return nullptr;
 }
 
 void GroupScriptController::destroy(ScriptObject *o)
@@ -1333,7 +1333,7 @@ void GroupScriptController::destroy(ScriptObject *o)
 
 void *GroupScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL;
+	return nullptr;
 }
 
 void GroupScriptController::deencapsulate(void *o)
@@ -1415,10 +1415,10 @@ scriptVar Group::script_vcpu_getObject(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, 
 	SCRIPT_FUNCTION_INIT
 	ASSERT(obj.type == SCRIPT_STRING); // compiler discarded
 	Group *g = static_cast<Group *>(o->vcpu_getInterface(groupGuid));
-	GuiObject *ob = NULL;
+	GuiObject *ob = nullptr;
 	if (g)
 		ob = g->getObject(GET_SCRIPT_STRING(obj));
-	return MAKE_SCRIPT_OBJECT(ob ? ob->guiobject_getScriptObject() : NULL);
+	return MAKE_SCRIPT_OBJECT(ob ? ob->guiobject_getScriptObject() : nullptr);
 }
 
 scriptVar Group::script_vcpu_getMousePosX(SCRIPT_FUNCTION_PARAMS, ScriptObject *o)
@@ -1461,24 +1461,24 @@ scriptVar Group::script_vcpu_enumObject(SCRIPT_FUNCTION_PARAMS, ScriptObject *o,
 {
 	SCRIPT_FUNCTION_INIT
 	Group *g = static_cast<Group *>(o->vcpu_getInterface(groupGuid));
-	GuiObject *obj = NULL;
+	GuiObject *obj = nullptr;
 	if (g)
 		obj = g->gui_objects.enumItem(GET_SCRIPT_INT(i));
-	return MAKE_SCRIPT_OBJECT(obj ? obj->guiobject_getScriptObject() : NULL);
+	return MAKE_SCRIPT_OBJECT(obj ? obj->guiobject_getScriptObject() : nullptr);
 }
 
 scriptVar Group::script_vcpu_isLayout(SCRIPT_FUNCTION_PARAMS, ScriptObject *o)
 {
 	SCRIPT_FUNCTION_INIT
 	Group *g = static_cast<Group *>(o->vcpu_getInterface(groupGuid));
-	return MAKE_SCRIPT_BOOLEAN(g ? g->isLayout() : NULL);
+	return MAKE_SCRIPT_BOOLEAN(g ? g->isLayout() : nullptr);
 }
 
 scriptVar Group::script_vcpu_autoResize(SCRIPT_FUNCTION_PARAMS, ScriptObject *o)
 {
 	SCRIPT_FUNCTION_INIT
 	Group *g = static_cast<Group *>(o->vcpu_getInterface(groupGuid));
-	if (g != NULL) g->autoResize();
+	if (g != nullptr) g->autoResize();
 	RETURN_SCRIPT_VOID
 }
 
@@ -1506,7 +1506,7 @@ CfgGroup::CfgGroup()
 	getScriptObject()->vcpu_setInterface(cfgGroupGuid, (void *)static_cast<CfgGroup *>(this));
 	getScriptObject()->vcpu_setClassName(L"CfgGroup");
 	getScriptObject()->vcpu_setController(cfgGroupController);
-	cfgitem = NULL;
+	cfgitem = nullptr;
 	cfggrouplist.addItem(this);
 }
 
@@ -1526,7 +1526,7 @@ void CfgGroup::setAttr(CfgItem *item, const wchar_t *name)
 	if (cfgitem) viewer_delViewItem(cfgitem);
 	cfgitem = item;
 	attrname = name;
-	if (cfgitem != NULL)
+	if (cfgitem != nullptr)
 	{
 		wchar_t t[256] = L"";
 		nsGUID::toCharW(cfgitem->getGuid(), t);
@@ -1572,7 +1572,7 @@ scriptVar CfgGroup::script_vcpu_cfgGetInt(SCRIPT_FUNCTION_PARAMS, ScriptObject *
 	{
 		CfgItem *i = cg->getCfgItem();
 		const wchar_t *attrname = cg->getAttributeName();
-		if (o != NULL && attrname != NULL)
+		if (o != nullptr && attrname != nullptr)
 			return MAKE_SCRIPT_INT(i->getDataAsInt(attrname, 0));
 	}
 	return MAKE_SCRIPT_INT(0);
@@ -1587,7 +1587,7 @@ scriptVar CfgGroup::script_vcpu_cfgSetInt(SCRIPT_FUNCTION_PARAMS, ScriptObject *
 	{
 		CfgItem *i = cg->getCfgItem();
 		const wchar_t *attrname = cg->getAttributeName();
-		if (o != NULL && attrname != NULL)
+		if (o != nullptr && attrname != nullptr)
 		{
 			i->setDataAsInt(attrname, GET_SCRIPT_INT(v));
 		}
@@ -1606,7 +1606,7 @@ scriptVar CfgGroup::script_vcpu_cfgGetString(SCRIPT_FUNCTION_PARAMS, ScriptObjec
 		*txt = 0;
 		if (!i || !a) 
 			return MAKE_SCRIPT_STRING(txt);
-		if (o != NULL && a != NULL)
+		if (o != nullptr && a != nullptr)
 		{
 			i->getData(a, txt, 512);
 		}
@@ -1625,7 +1625,7 @@ scriptVar CfgGroup::script_vcpu_cfgSetString(SCRIPT_FUNCTION_PARAMS, ScriptObjec
 		CfgItem *i = cg->getCfgItem();
 		const wchar_t *a = cg->getAttributeName();
 		if (!i || !a) RETURN_SCRIPT_VOID;
-		if (o != NULL && a != NULL)
+		if (o != nullptr && a != nullptr)
 		{
 			i->setData(a, GET_SCRIPT_STRING(v));
 		}
@@ -1641,7 +1641,7 @@ scriptVar CfgGroup::script_vcpu_cfgGetFloat(SCRIPT_FUNCTION_PARAMS, ScriptObject
 	{
 		CfgItem *i = cg->getCfgItem();
 		const wchar_t *attrname = cg->getAttributeName();
-		if (o != NULL && attrname != NULL)
+		if (o != nullptr && attrname != nullptr)
 			return MAKE_SCRIPT_FLOAT((float)i->getDataAsFloat(attrname, 0));
 	}
 	return MAKE_SCRIPT_FLOAT(0);
@@ -1656,7 +1656,7 @@ scriptVar CfgGroup::script_vcpu_cfgSetFloat(SCRIPT_FUNCTION_PARAMS, ScriptObject
 	{
 		CfgItem *i = cg->getCfgItem();
 		const wchar_t *attrname = cg->getAttributeName();
-		if (o != NULL && attrname != NULL)
+		if (o != nullptr && attrname != nullptr)
 		{
 			i->setDataAsFloat(attrname, GET_SCRIPT_FLOAT(v));
 		}
@@ -1730,7 +1730,7 @@ int CfgGroupScriptController::getInstantiable()
 
 ScriptObject *CfgGroupScriptController::instantiate()
 {
-	return NULL;
+	return nullptr;
 }
 
 int CfgGroupScriptController::getNumFunctions()

@@ -9,8 +9,8 @@
 
 // -----------------------------------------------------------------------
 CheckBox::CheckBox(const wchar_t *_text, const wchar_t *_radioid) :
-    textclicks(NULL), toggleclicks(NULL), text(_text), radioid(_radioid), 
-    buttonGuiObj(NULL), use_radioval(0), 
+    textclicks(nullptr), toggleclicks(nullptr), text(_text), radioid(_radioid), 
+    buttonGuiObj(nullptr), use_radioval(0), 
     CHECKBOX_PARENT() { }
 
 CheckBox::~CheckBox() { 
@@ -25,11 +25,11 @@ int CheckBox::onInit() {
     // After we set the content for radio, we should register ourselves
     // as a radio button under the radio group we are assigned.
     GuiObject *radioGuiObj = abstract_findObject(radioid); // this will actually go down a level
-    if (radioGuiObj != NULL) {
+    if (radioGuiObj != nullptr) {
       ifc_window *radioRootWnd = *radioGuiObj; // explicit cast operator :)
       // Now, once we have the rootwnd, we can send our radio group object a message, it will turn off other items as we turn on specific ones
-      if (radioRootWnd != NULL) {
-        sendAction(radioRootWnd, L"REGISTER", NULL, -1, -1, 0, 0, (void *)getGuiObject(), 4);
+      if (radioRootWnd != nullptr) {
+        sendAction(radioRootWnd, L"REGISTER", nullptr, -1, -1, 0, 0, (void *)getGuiObject(), 4);
       }
     }
   } else {
@@ -41,20 +41,20 @@ int CheckBox::onInit() {
 void CheckBox::onNewContent() {
   // remove all previous hooks because our content changed
   delete toggleclicks;
-  toggleclicks = NULL;
+  toggleclicks = nullptr;
 
   delete textclicks;
-  textclicks = NULL;
+  textclicks = nullptr;
 
   // Capture the clicks on the button
   buttonGuiObj = abstract_findObject(L"checkbox.toggle");
-  if (buttonGuiObj != NULL) {
+  if (buttonGuiObj != nullptr) {
     toggleclicks = new ToggleClicks(*buttonGuiObj, this);  
   }
 
   // Capture the clicks on the text
   GuiObject *textGuiObj = abstract_findObject(L"checkbox.text");
-  if (textGuiObj != NULL) {
+  if (textGuiObj != nullptr) {
     textclicks = new TextClicks(*textGuiObj, this);  
   }
 
@@ -64,7 +64,7 @@ void CheckBox::onNewContent() {
 
 int CheckBox::getPreferences(int what) {
   ifc_window *w = abstract_getContentRootWnd();
-  if (w != NULL)
+  if (w != nullptr)
     return w->getPreferences(what);
   return CHECKBOX_PARENT::getPreferences(what);
 }
@@ -74,7 +74,7 @@ void CheckBox::setActivated(int activated, int writetocfg) {
   // directly by a 3rd party, so if we can, we read the current value and do nothing if
   // it hasn't changed. 
   GuiObject *toggleGuiObj = abstract_findObject(L"checkbox.toggle");
-  if (toggleGuiObj != NULL) {
+  if (toggleGuiObj != nullptr) {
     C_Button buttonObj(*toggleGuiObj);
     int act = buttonObj.getActivated();
     if (!!act == !!activated) return;
@@ -142,8 +142,8 @@ void CheckBox::toggle(int self_switch) {
   if (radioid.len() > 0 && activated) {
     GuiObject *radioGuiObj = abstract_findObject(radioid);
     ifc_window *radioRootWnd = *radioGuiObj;
-    if (radioRootWnd != NULL) 
-      sendAction(radioRootWnd, L"TOGGLE", NULL, -1, -1, 0, 0, (void *)getGuiObject(), 4);
+    if (radioRootWnd != nullptr) 
+      sendAction(radioRootWnd, L"TOGGLE", nullptr, -1, -1, 0, 0, (void *)getGuiObject(), 4);
   }
 
   onToggle();
@@ -188,7 +188,7 @@ int CheckBox::onReloadConfig()
 
 void CheckBox::updateText() {
   GuiObject *textGuiObj = abstract_findObject(L"checkbox.text");
-  if (textGuiObj != NULL) {
+  if (textGuiObj != nullptr) {
     textGuiObj->guiobject_setXmlParam(L"text", text);
   }
 }
@@ -238,7 +238,7 @@ void CheckBox::doAction()
     GuiObject *go = getGuiObject()->guiobject_findObject(action_target);
     if (!go) {
       ScriptObject *so = WASABI_API_MAKI->maki_findObject(action_target);
-      if (so != NULL)
+      if (so != nullptr)
         go = static_cast<GuiObject *>(so->vcpu_getInterface(guiObjectGuid));
     }
     if (go) {

@@ -7,6 +7,7 @@
 **/
 
 #include "Main.h"
+#include <wchar.h>
 #include "language.h"
 #include <math.h>
 #include "../nu/threadname.h"
@@ -394,7 +395,7 @@ static BOOL CALLBACK whatsnewProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM
 					*search = (wchar_t*)calloc((flen+2),sizeof(wchar_t)),
 					*result = 0;
 
-			lstrcpynW(search,lpFindReplace->lpstrFindWhat,flen+1);
+			wcsncpy_s(search, flen+1, lpFindReplace->lpstrFindWhat, _TRUNCATE);
 			SendDlgItemMessageW(hwndDlg,IDC_TIPS,EM_GETSEL,(WPARAM)&start,(LPARAM)&end);
 
 			GetDlgItemTextW(hwndDlg,IDC_TIPS,buffer,len);
@@ -436,7 +437,7 @@ static BOOL CALLBACK whatsnewProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM
 				// before reverting to the english default
 				if (lang_directory[0])
 				{
-					lstrcpynW(fn,lang_directory,MAX_PATH);
+					wcsncpy_s(fn, MAX_PATH, lang_directory, _TRUNCATE);
 				}
 				else
 				{
@@ -480,7 +481,7 @@ static BOOL CALLBACK whatsnewProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM
 								pp = CharNextW(pp);
 								// make sure that we keep within the buffer size as some people have
 								// tried to make a buffer overflow vulnerability with this on XP SP3
-								lstrcpynW(ver,p,(pp-p<64?pp-p:64));
+								wcsncpy_s(ver, (pp-p<64?pp-p:64), p, _TRUNCATE);
 								wchar_t* v = ver, *vn = 0, *vne = 0;
 								while(v && *v && *v != L'\t') v = CharNextW(v);
 								if(v && *v == L'\t'){

@@ -19,7 +19,7 @@ OSMODULEHANDLE g_modulehandle;
 
 WAComponentClient::WAComponentClient(const wchar_t *name) :
   CfgItemI(name) {
-  OSModuleHandle = NULL;
+  OSModuleHandle = nullptr;
 }
 
 const wchar_t *WAComponentClient::getName() {
@@ -110,7 +110,7 @@ void WAComponentClient::registerServices(ComponentAPI *_api) {
 #endif
 
   // propagate name from component to cfgitemi
-  if (cfgitem_getName() == NULL) CfgItemI::setName(WaComponent::getName());
+  if (cfgitem_getName() == nullptr) CfgItemI::setName(WaComponent::getName());
 
   // register resources
   foreach(resources)
@@ -147,7 +147,7 @@ void WAComponentClient::deregisterServices() {
 
 CfgItem *WAComponentClient::getCfgInterface(int n) {
   if (n == 0) return this;
-  return NULL;
+  return nullptr;
 }
 
 class RegService : public LoadableResource {
@@ -245,7 +245,7 @@ __declspec(dllexport) UINT WAC_getVersion(void) {
 
 __declspec(dllexport) int WAC_init(OSMODULEHANDLE moduleHandle) {
   the->setOSModuleHandle(moduleHandle);
-  if (g_modulehandle == NULL) g_modulehandle = moduleHandle;
+  if (g_modulehandle == nullptr) g_modulehandle = moduleHandle;
   return TRUE;
 }
 
@@ -282,44 +282,44 @@ END_DISPATCH;
 
 #ifdef WASABINOMAINAPI
 
-api_application *applicationApi = NULL;
-api_service *serviceApi = NULL;
-api_syscb *sysCallbackApi = NULL;
+api_application *applicationApi = nullptr;
+api_service *serviceApi = nullptr;
+api_syscb *sysCallbackApi = nullptr;
 
 
-api_memmgr *memmgrApi = NULL;
+api_memmgr *memmgrApi = nullptr;
 
 #ifdef WASABI_COMPILE_CONFIG
-api_config *configApi = NULL;
+api_config *configApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_IMGLDR
-imgldr_api *imgLoaderApi = NULL;
+imgldr_api *imgLoaderApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_FONTS
-api_font *fontApi = NULL;
+api_font *fontApi = nullptr;
 #endif
 
 
 #ifdef WASABI_COMPILE_FILEREADER
-api_fileReader *fileApi = NULL;
+api_fileReader *fileApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_LOCALES
-api_locales *localesApi = NULL;
+api_locales *localesApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_TIMERS
-timer_api *timerApi = NULL;
+timer_api *timerApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_WND
-wnd_api *wndApi = NULL;
+wnd_api *wndApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_WNDMGR
-wndmgr_api *wndManagerApi = NULL;
+wndmgr_api *wndManagerApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_COMPONENTS
@@ -329,7 +329,7 @@ wndmgr_api *wndManagerApi = NULL;
 #endif
 
 #ifdef WASABI_COMPILE_SCRIPT
-api_maki *makiApi = NULL;
+api_maki *makiApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_SKIN
@@ -337,11 +337,11 @@ api_skin *skinApi;
 #endif
 
 #ifdef WASABI_COMPILE_MAKIDEBUG
-api_makiDebugger *debugApi = NULL;
+api_makiDebugger *debugApi = nullptr;
 #endif
 
 #ifdef WASABI_COMPILE_MEDIACORE
-api_core *coreApi = NULL;
+api_core *coreApi = nullptr;
 #endif
 
 #endif // ifdef WASABINOMAINAPI

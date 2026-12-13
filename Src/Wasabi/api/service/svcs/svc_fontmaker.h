@@ -56,7 +56,7 @@ protected:
 
 class FontMakerEnum : public SvcEnumT<svc_fontMaker> {
 public:
-  FontMakerEnum(const char *_maker_name = NULL) : maker_name(_maker_name) {}
+  FontMakerEnum(const char *_maker_name = nullptr) : maker_name(_maker_name) {}
 protected:
   virtual int testService(svc_fontMaker *svc) {
     if (!maker_name.len()) return 1; // blank name returns all services.

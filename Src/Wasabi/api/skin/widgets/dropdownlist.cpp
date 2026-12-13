@@ -25,13 +25,13 @@ XMLParamPair DropDownList::params[] =
 DropDownList::DropDownList() {
   selected = -1;
   //abstract_setAllowDeferredContent(1);
-  clicks_button = NULL;
-  clicks_text = NULL;
-  list_key = NULL;
+  clicks_button = nullptr;
+  clicks_text = nullptr;
+  list_key = nullptr;
   height = 128;
   maxitems = 0;
   noitemtext = L"";
-  list_group = NULL;
+  list_group = nullptr;
   trap_click = 0;
   disable_cfg_event = 0;
 
@@ -132,7 +132,7 @@ void DropDownList::updateTextFromConfig() {
   const wchar_t *old = getSelectedText();
   if (old && val && !_wcsicmp(val, old)) return;
 
-  if (val != NULL) {
+  if (val != nullptr) {
     int id = findItem(val);
     if (id != -1)
       selectItem(id);
@@ -145,8 +145,8 @@ void DropDownList::trapControls() {
   delete clicks_button;
   delete clicks_text;
 
-  clicks_button = NULL;
-  clicks_text = NULL;
+  clicks_button = nullptr;
+  clicks_text = nullptr;
 
   if (wantTrapText()) {
     GuiObject *textGuiObj = getGuiObject()->guiobject_findObject(dropdownlist_getTextId());
@@ -162,7 +162,7 @@ void DropDownList::trapControls() {
 
 // -----------------------------------------------------------------------
 void DropDownList::clickCallback() {
-  if (list_group != NULL)
+  if (list_group != nullptr)
     closeList();
   else
     openList();
@@ -185,7 +185,7 @@ void DropDownList::openList() {
 #endif
   group_dep = list_group->getDependencyPtr();
   viewer_addViewItem(group_dep);
-  if (list_group == NULL) return;
+  if (list_group == nullptr) return;
   list_group->setStartHidden(1);
   list_group->setParent(WASABI_API_WND->main_getRootWnd());
   trap_click = 0;
@@ -238,7 +238,7 @@ void DropDownList::openList() {
   WASABI_API_WND->popupexit_register(this, list_group); // this will call us back whenever someone clicks outside us
   trap_click = 1;
   listif = list_group->findWindowByInterface(listGuid);
-  if (listif != NULL)
+  if (listif != nullptr)
     list_key = new DDLKeyCallback(listif->getGuiObject()->guiobject_getScriptObject(), this);
   dropdownlist_onOpenList();
 }
@@ -247,7 +247,7 @@ void DropDownList::openList() {
 void DropDownList::dropdownlist_onOpenList()
 {
 #ifdef _WIN32
-  SetCapture(NULL); // NONPORTABLE, the goal is to cancel any capture some of our content guiobject might have so as to let the click down + slide in list transfer mouse capture
+  SetCapture(nullptr); // NONPORTABLE, the goal is to cancel any capture some of our content guiobject might have so as to let the click down + slide in list transfer mouse capture
 #else
 #warning port me?
 #endif
@@ -260,7 +260,7 @@ void DropDownList::dropdownlist_onCloseList() {
 
 // -----------------------------------------------------------------------
 void DropDownList::closeList() {
-  if (list_group != NULL) {
+  if (list_group != nullptr) {
     onPreCloseList();
     postDeferredCallback(DDL_CLOSELISTCB, 0);
   }
@@ -273,30 +273,30 @@ void DropDownList::doCloseList(int cb) {
     trap_click = 0;
     WASABI_API_WND->popupexit_deregister(this);
     WASABI_API_SKIN->group_destroy(list_group);
-    list_group = NULL;
-    group_dep = NULL;
-    action_list = NULL;
+    list_group = nullptr;
+    group_dep = nullptr;
+    action_list = nullptr;
     delete list_key;
-    list_key = NULL;
+    list_key = nullptr;
     WASABI_API_WND->appdeactivation_pop_disallow(this);
   }
 }
 
 // -----------------------------------------------------------------------
 void DropDownList::setListParams() {
-  ASSERT(list_group != NULL);
+  ASSERT(list_group != nullptr);
   GuiObject *go = static_cast<GuiObject *>(list_group->getInterface(guiObjectGuid));
-  if (go != NULL) {
+  if (go != nullptr) {
     dropdownlist_onConfigureList(go);
   }
 }
 
 // -----------------------------------------------------------------------
 void DropDownList::dropdownlist_onConfigureList(GuiObject *go) {
-  XmlObject *o = NULL;
-  if (go != NULL) {
+  XmlObject *o = nullptr;
+  if (go != nullptr) {
     GuiObject *list = go->guiobject_findObject(dropdownlist_getListId());
-    if (list != NULL) {
+    if (list != nullptr) {
       action_list = list->guiobject_getRootWnd();
       o = static_cast<XmlObject *>(list->guiobject_getScriptObject()->vcpu_getInterface(xmlObjectGuid));
     }
@@ -355,7 +355,7 @@ void DropDownList::delItem(int id) {
       break;
     }
   endfor;
-  if (list_group != NULL)
+  if (list_group != nullptr)
     setListParams();
 }
 
@@ -389,7 +389,7 @@ const wchar_t *DropDownList::getItemText(int id) {
     if (items.getfor()->getId() == id)
       return items.getfor()->getText();
   endfor;
-  return NULL;
+  return nullptr;
 }
 
 // -----------------------------------------------------------------------
@@ -404,10 +404,10 @@ int DropDownList::findItem(const wchar_t *text) {
 void DropDownList::updateTextInControl(const wchar_t *txt) 
 {
   GuiObject *content = getContent();
-  if (content != NULL) {
+  if (content != nullptr) {
     if (wantTrapText()) {
       GuiObject *text = content->guiobject_findObject(dropdownlist_getTextId());
-      if (text != NULL) {
+      if (text != nullptr) {
         C_Text t(*text);
         t.setText(txt);
       }
@@ -450,9 +450,9 @@ int DropDownList::viewer_onItemDeleted(ifc_dependent *item) {
   if (item == group_dep) {
     WASABI_API_WND->popupexit_deregister(this);
     trap_click = 0;
-    list_group = NULL;
-    group_dep = NULL;
-    action_list = NULL;
+    list_group = nullptr;
+    group_dep = nullptr;
+    action_list = nullptr;
   }
   return 1;
 }
@@ -486,7 +486,7 @@ int DropDownList::onKeyDown(int keyCode) {
         closeList();
         break;
     }
-    if (listif != NULL) {
+    if (listif != nullptr) {
       listif->onKeyDown(keyCode);
     }
   } else {
@@ -506,7 +506,7 @@ int DropDownList::onKeyDown(int keyCode) {
 // -----------------------------------------------------------------------
 int DropDownList::onKeyUp(int keyCode) {
   if (isListOpen()) {
-    if (listif != NULL) {
+    if (listif != nullptr) {
       listif->onKeyUp(keyCode);
       return 1;
     }
@@ -559,18 +559,18 @@ function_descriptor_struct DropDownListScriptController::exportedFunction[] = {
                                       
 ScriptObject *DropDownListScriptController::instantiate() {
   DropDownList *ddl = new DropDownList;
-  ASSERT(ddl != NULL);
+  ASSERT(ddl != nullptr);
   return ddl->GuiObjectWnd::getScriptObject();
 }
 
 void DropDownListScriptController::destroy(ScriptObject *o) {
   DropDownList *ddl= static_cast<DropDownList *>(o->vcpu_getInterface(dropDownListGuid));
-  ASSERT(ddl != NULL);
+  ASSERT(ddl != nullptr);
   delete ddl;
 }
 
 void *DropDownListScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for DropDownlist yet
+  return nullptr; // no encapsulation for DropDownlist yet
 }
 
 void DropDownListScriptController::deencapsulate(void *o) {

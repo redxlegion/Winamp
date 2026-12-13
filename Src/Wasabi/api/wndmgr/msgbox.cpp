@@ -29,7 +29,7 @@ MsgBox::MsgBox(const wchar_t *_text, const wchar_t *_title, int _flags, const wc
 #endif
 #endif
 	notanymore_id = notanymore;
-	sw = NULL;
+	sw = nullptr;
 	if (flags == 0) flags = MSGBOX_OK;
 }
 
@@ -56,7 +56,7 @@ int MsgBox::run()
 
 	if (_r == -1)
 	{
-		sw = new SkinWnd(L"msgbox.custom.group", L"modal", FALSE, NULL, 1, 1);
+		sw = new SkinWnd(L"msgbox.custom.group", L"modal", FALSE, nullptr, 1, 1);
 		if (!sw->getWindow()) return -1;
 		ifc_window *grp = sw->getWindow();
 		ifc_window *l = grp->getDesktopParent();
@@ -71,11 +71,11 @@ int MsgBox::run()
 		int min_w = reposButtons();
 
 		GuiObject *go_txt = sw->findObject(L"msgbox.text");
-		if (go_txt != NULL)
+		if (go_txt != nullptr)
 		{
 			GuiObject *to = go_txt->guiobject_findObject(L"wasabi.text");
 			GuiObject *gto = sw->findObject(L"text");
-			if (to != NULL && gto != NULL)
+			if (to != nullptr && gto != nullptr)
 			{
 				go_txt->guiobject_setXmlParam(L"text", text);
 				C_GuiObject t(*go_txt);
@@ -105,7 +105,7 @@ int MsgBox::run()
 				gtoh = _h;
 
 				GuiObject *grpo = grp->getGuiObject();
-				ASSERT(grpo != NULL);
+				ASSERT(grpo != nullptr);
 				gto->guiobject_getGuiPosition(&x, &y, &w, &h, &rx, &ry, &rw, &rh);
 				if (rw == 1)
 					_w += -w;
@@ -132,7 +132,7 @@ int MsgBox::run()
 		if (!notanymore_id.isempty())
 		{
 			GuiObject *o = WASABI_API_SKIN->xui_new(L"Wasabi:CheckBox"); // that'll be deleted automatically when our parent group destroys
-			if (o != NULL)
+			if (o != nullptr)
 			{
 				ifc_window *w = o->guiobject_getRootWnd();
 				C_GuiObject go(*o);
@@ -154,10 +154,10 @@ int MsgBox::run()
 	}
 
 #ifdef WASABI_COMPILE_CONFIG
-	if (!notanymore_id.isempty() && _r != -1 && sw != NULL)
+	if (!notanymore_id.isempty() && _r != -1 && sw != nullptr)
 	{
 		GuiObject *o = sw->findObject(L"checkbox.toggle");
-		if (o != NULL)
+		if (o != nullptr)
 		{
 			C_Button b(*o);
 			if (b.getActivated())
@@ -169,7 +169,7 @@ int MsgBox::run()
 	}
 #endif
 
-	if (sw) sw->destroy(); sw = NULL;
+	if (sw) sw->destroy(); sw = nullptr;
 
 	return _r;
 }
@@ -177,7 +177,7 @@ int MsgBox::run()
 void MsgBox::addButton(const wchar_t *text, int retcode)
 {
 	GuiObject *o = WASABI_API_SKIN->xui_new(L"Wasabi:Button"); // that wil NOT be deleted automatically when our parent group destroys because we did not init with guiobject
-	if (o != NULL)
+	if (o != nullptr)
 	{
 		o->guiobject_setXmlParam(L"action", L"endmodal");
 		o->guiobject_setXmlParam(L"retcode", StringPrintfW(retcode));
@@ -206,7 +206,7 @@ void MsgBox::createButtons()
 
 	foreach(buttons)
 	ifc_window *wnd = buttons.getfor()->guiobject_getRootWnd();
-	if (wnd != NULL)
+	if (wnd != nullptr)
 	{
 		wnd->setStartHidden(1);
 		wnd->setParent(p);
@@ -229,7 +229,7 @@ int MsgBox::reposButtons()
 	for (int i = buttons.getNumItems() - 1;i >= 0;i--)
 	{
 		ifc_window *wnd = buttons.enumItem(i)->guiobject_getRootWnd();
-		if (wnd != NULL)
+		if (wnd != nullptr)
 		{
 			int _w = wnd->getPreferences(SUGGESTED_W);
 			int _h = wnd->getPreferences(SUGGESTED_H);
@@ -244,7 +244,7 @@ int MsgBox::reposButtons()
 
 	foreach(buttons)
 	ifc_window *wnd = buttons.getfor()->guiobject_getRootWnd();
-	if (wnd != NULL)
+	if (wnd != nullptr)
 		wnd->setVisible(1);
 	endfor;
 	return shift;

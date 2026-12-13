@@ -48,7 +48,7 @@ int ClickWnd::onLeftButtonDown(int x, int y)
   abortTip();
 #ifdef _WIN32
   ifc_window *dp = getDesktopParent();
-  if (dp != NULL) 
+  if (dp != nullptr) 
 	{
     if (dp->wantActivation()) 
 		{
@@ -59,7 +59,7 @@ int ClickWnd::onLeftButtonDown(int x, int y)
 		{
       HWND w = dp->gethWnd();
       HWND owner = GetWindow(w, GW_OWNER);
-      if (owner != NULL) {
+      if (owner != nullptr) {
         SetActiveWindow(owner);
         SetFocus(owner);
       }
@@ -70,7 +70,6 @@ int ClickWnd::onLeftButtonDown(int x, int y)
     SetActiveWindow(getRootParent()->gethWnd()); 
   }
 #else
-#warning port me or remove me
 #endif
   if (ptInRegion(x, y))
     return onButtonDown(CLICKWND_LBUTTONDOWN, x, y);
@@ -133,7 +132,6 @@ int ClickWnd::onMouseMove(int x, int y)
 #ifdef _WIN32
                      || !Std::keyDown(button?MK_RBUTTON:MK_LBUTTON)
 #else
-#warning port me
 #endif
                      )) {
     if (mcaptured || getCapture()) {

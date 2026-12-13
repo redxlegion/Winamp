@@ -1,0 +1,8 @@
+; The shape of the window for the test of the shape of the player.
+;
+; The points of the outline of the window, with the origin in the top
+; left corner of the window.
+
+[Normal]
+NumPoints=8
+PointList=0,0, 275,0, 275,14, 264,14, 264,10, 254,10, 254,14, 0,14

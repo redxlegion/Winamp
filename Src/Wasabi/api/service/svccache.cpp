@@ -11,9 +11,9 @@ SvcCache::SvcCache(FOURCC type) {
   list.setAutoSort(FALSE);
   for (;;) {
     waServiceFactory *svc = WASABI_API_SVC->service_enumService(type, p++);
-    if (svc == NULL) break;
+    if (svc == nullptr) break;
     const wchar_t *teststr = svc->getTestString();
-    if (teststr == NULL || *teststr == '\0') continue;
+    if (teststr == nullptr || *teststr == '\0') continue;
 //CUT DebugString("cachin %s\n", teststr);
     list.addItem(svc);
   }

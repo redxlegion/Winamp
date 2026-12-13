@@ -62,7 +62,7 @@ int ScriptQueryList::onAction(const char *action, const char *param, int x, int 
     String q = mqs_getMultiQuery();
     if (!q.isempty()) {
       svc_objectDir *qd = ObjectDirEnum("querydir").getNext();
-      if (qd != NULL) {
+      if (qd != nullptr) {
         qd->insertObject(q, "gay", "user is gay");
       }
     }
@@ -85,18 +85,18 @@ function_descriptor_struct QueryListScriptController::exportedFunction[] = {
                                       
 ScriptObject *QueryListScriptController::instantiate() {
   ScriptQueryList *sql = new ScriptQueryList;
-  ASSERT(sql != NULL);
+  ASSERT(sql != nullptr);
   return sql->getScriptObject();
 }
 
 void QueryListScriptController::destroy(ScriptObject *o) {
   ScriptQueryList *sql = static_cast<ScriptQueryList *>(o->vcpu_getInterface(queryListGuid));
-  ASSERT(sql != NULL);
+  ASSERT(sql != nullptr);
   delete sql;
 }
 
 void *QueryListScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for querylist yet
+  return nullptr; // no encapsulation for querylist yet
 }
 
 void QueryListScriptController::deencapsulate(void *o) {

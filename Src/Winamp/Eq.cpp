@@ -4,6 +4,7 @@
 #include "api.h"
 #include "../nu/AutoChar.h"
 #include "../nu/ns_wc.h"
+#include "api/util/filedialog.h"
 
 unsigned char eq_tab[10] = {31, 31, 31, 31, 31, 31, 31, 31, 31, 31};
 
@@ -38,6 +39,19 @@ static BOOL EQ_OnNCActivate(HWND hwnd, BOOL fActive, HWND hwndActDeact, BOOL fMi
 
 static char last_preset[128] = "Default";
 static char sig[] = "Winamp EQ library file v1.1\x1A!--";
+
+/*
+  The place of a file is moved.  The old way of moving it has been taken
+  away, for it cannot go past the two gigabytes of a file.
+*/
+static void FileSeek(HANDLE file, __int64 distance, DWORD method)
+{
+	LARGE_INTEGER move;
+	LARGE_INTEGER place;
+
+	move.QuadPart = distance;
+	SetFilePointerEx(file, move, &place, method);
+}
 
 void eq_autoload(const char *mp3fn)
 {
@@ -248,44 +262,39 @@ LRESULT CALLBACK EQ_WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			case ID_LOAD_EQF:
 				{
 					wchar_t filename[1024] = {0};
-					size_t size, ns;
-					wchar_t *filter, *sf;
+					wchar_t filter[1024] = {0};
+					wchar_t *sf = filter;
+					size_t ns;
 					UINT operation;
-					OPENFILENAMEW l = {sizeof(OPENFILENAMEW), 0};
+					bool got;
 
-					size = 1024;
-					filter = (wchar_t*)calloc(size, sizeof(wchar_t));
-					sf = filter;
 					ns = 1;
-
-					getStringW(IDS_P_FILE_EQ, filter, size);
-					StringCbLengthW(filter, size, &ns);
-					size -= (++ns);
-					filter += ns;
-					StringCchCopyW(filter, size, L"*.eqf");
-					StringCbLengthW(filter, size, &ns);
-					size -= (++ns);
-					filter += ns;
-					getStringW(IDS_P_FILE_ALL, filter, size);
-					StringCbLengthW(filter, size, &ns);
-					size -= (++ns);
-					filter += ns;
-					StringCchCopyW(filter, size, L"*.*");
-					StringCbLengthW(filter, size, &ns);
-					//size -= (ns + 2);
-
-					l.hwndOwner = hwnd;
-					l.lpstrFilter = sf;
-					l.lpstrFile = filename;
-					l.nMaxFile = sizeof(filename) - 1;
+					getStringW(IDS_P_FILE_EQ, sf, 1024);
+					StringCbLengthW(sf, 1024, &ns);
+					sf += ns + 1;
+					StringCchCopyW(sf, 1024 - (sf - filter), L"*.eqf");
+					StringCbLengthW(sf, 1024 - (sf - filter), &ns);
+					sf += ns + 1;
+					getStringW(IDS_P_FILE_ALL, sf, 1024 - (sf - filter));
+					StringCbLengthW(sf, 1024 - (sf - filter), &ns);
+					sf += ns + 1;
+					StringCchCopyW(sf, 1024 - (sf - filter), L"*.*");
+					sf += 4; /* the pattern and the null that ends the list */
+					*sf = 0;
 
 					operation = (LOWORD(wParam) == ID_SAVE_EQF) ? IDS_P_EQ_FILE_WRITE : IDS_P_EQ_FILE_READ;
-					l.lpstrTitle = getStringW(operation, NULL, 0);
-					l.lpstrDefExt = L"eqf";
-					l.Flags = OFN_HIDEREADONLY | OFN_EXPLORER;
+
 					UninitDragDrops();
-					if ((LOWORD(wParam) == ID_SAVE_EQF && GetSaveFileNameW(&l)) ||
-						(LOWORD(wParam) != ID_SAVE_EQF && GetOpenFileNameW(&l)))
+					if (LOWORD(wParam) == ID_SAVE_EQF)
+						got = SaveFile(hwnd, getStringW(operation, NULL, 0),
+						               WASABI_API_APP->path_getWorkingPath(), NULL, L"eqf", filter,
+						               filename, 1024);
+					else
+						got = OpenFiles(hwnd, getStringW(operation, NULL, 0),
+						                WASABI_API_APP->path_getWorkingPath(), NULL, filter, false,
+						                filename, 1024, NULL);
+
+					if (got)
 					{
 						if (LOWORD(wParam) == ID_SAVE_EQF) writeEQfile(filename, "Entry1");
 						else
@@ -295,7 +304,6 @@ LRESULT CALLBACK EQ_WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 						}
 					}
 					InitDragDrops();
-					free(sf);
 				}
 
 				return 0;
@@ -871,7 +879,7 @@ int writeEQfile_init(wchar_t *file, char *name, unsigned char *tab)
 	ReadFile(hFile, s, lstrlenA(sig), &a, NULL);
 	if (memcmp(s, sig, lstrlenA(sig)))
 	{
-		SetFilePointer(hFile, 0, NULL, FILE_BEGIN);
+		FileSeek(hFile, 0, FILE_BEGIN);
 		a = 0; WriteFile(hFile, sig, lstrlenA(sig), &a, NULL);
 		SetEndOfFile(hFile);
 	}
@@ -881,7 +889,7 @@ int writeEQfile_init(wchar_t *file, char *name, unsigned char *tab)
 		ReadFile(hFile, s, _MAX_FNAME + 1 + 10 + 1, &a, NULL);
 		if (a != _MAX_FNAME + 1 + 10 + 1)
 		{
-			SetFilePointer(hFile, 0, NULL, FILE_END);
+			FileSeek(hFile, 0, FILE_END);
 			break;
 		}
 		if (!_stricmp(name, s))
@@ -907,7 +915,7 @@ static int writeEQfile(wchar_t *file, char *name)
 	ReadFile(hFile, s, lstrlenA(sig), &a, NULL);
 	if (memcmp(s, sig, lstrlenA(sig)))
 	{
-		SetFilePointer(hFile, 0, NULL, FILE_BEGIN);
+		FileSeek(hFile, 0, FILE_BEGIN);
 		a = 0; WriteFile(hFile, sig, lstrlenA(sig), &a, NULL);
 		SetEndOfFile(hFile);
 	}
@@ -917,12 +925,12 @@ static int writeEQfile(wchar_t *file, char *name)
 		ReadFile(hFile, s, _MAX_FNAME + 1 + sizeof(eq_tab) + sizeof(config_preamp), &a, NULL);
 		if (a != _MAX_FNAME + 1 + sizeof(eq_tab) + sizeof(config_preamp))
 		{
-			SetFilePointer(hFile, 0, NULL, FILE_END);
+			FileSeek(hFile, 0, FILE_END);
 			break;
 		}
 		if (!_stricmp(name, s))
 		{
-			SetFilePointer(hFile, -(signed)a, NULL, FILE_CURRENT);
+			FileSeek(hFile, -(__int64)a, FILE_CURRENT);
 			break;
 		}
 	}

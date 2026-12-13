@@ -1,4 +1,6 @@
 #include "Main.h"
+#include <wchar.h>
+#include <string.h>
 
 #include "resource.h"
 #include <math.h>
@@ -106,7 +108,7 @@ static void LoadInputPlugin(const wchar_t* filename)
 	if ( g_safeMode )
 	{
 		char desc[128] = { 0 };
-		lstrcpynA(desc, mod->description, sizeof(desc));
+		strncpy_s(desc, sizeof(desc), mod->description, _TRUNCATE);
 		if ( desc[0] && !memcmp(desc, "nullsoft(", 9) )
 		{
 			char* p = strrchr(desc, ')');
@@ -280,7 +282,7 @@ In_Module* in_setmod_noplay(const wchar_t* filename, int* start_offs)
 				{
 					// string split on ';'
 					char currentExtension[20] = { 0 };
-					lstrcpynA(currentExtension, splitterBuffer, 20);
+					strncpy_s(currentExtension, 20, splitterBuffer, _TRUNCATE);
 					if ( (extensionBuffer = strstr(splitterBuffer, ";")) )
 					{
 						if ( (extensionBuffer - splitterBuffer) < 15 )
@@ -652,7 +654,7 @@ char* in_getfltstr()
 	}
 	StringCchCopyExA(p, size, getString(IDS_OFD_ALL_FILES, NULL, 0), &p, &size, 0);
 	p++; size--;
-	lstrcpynA(p, "*.*", (int)size);
+	strncpy_s(p, (int)size, "*.*", _TRUNCATE);
 	p += 3;
 	*p = 0;
 
@@ -797,7 +799,7 @@ wchar_t* in_getfltstrW(BOOL skip)
 	}
 	StringCchCopyExW(p, size, getStringW(IDS_OFD_ALL_FILES, NULL, 0), &p, &size, 0);
 	p++; size--;
-	lstrcpynW(p, L"*.*", (int)size);
+	wcsncpy_s(p, (int)size, L"*.*", _TRUNCATE);
 	p += 3;
 	*p = 0;
 
@@ -830,7 +832,7 @@ char* in_getextlist()
 				if ( c )
 				{
 					char temp[32] = { 0 };
-					lstrcpynA(temp, b, c - b + 1);
+					strncpy_s(temp, c - b + 1, b, _TRUNCATE);
 					int count = CharUpperBuffA(temp, ARRAYSIZE(temp));
 
 					bool skip = false;
@@ -851,7 +853,7 @@ char* in_getextlist()
 				else
 				{
 					char temp[32] = { 0 };
-					lstrcpynA(temp, b, c - b + 1);
+					strncpy_s(temp, c - b + 1, b, _TRUNCATE);
 					int count = CharUpperBuffA(temp, ARRAYSIZE(temp));
 
 					bool skip = false;
@@ -888,7 +890,7 @@ char* in_getextlist()
 			char* e = exts[x];
 			if ( e && *e )
 			{
-				lstrcpynA(p, e, 32);
+				strncpy_s(p, 32, e, _TRUNCATE);
 				p += lstrlenA(p) + 1;
 				free(e);
 			}
@@ -977,7 +979,7 @@ wchar_t* in_getextlistW()
 			wchar_t* e = exts[x];
 			if ( e && *e )
 			{
-				lstrcpynW(p, e, 32);
+				wcsncpy_s(p, 32, e, _TRUNCATE);
 				p += lstrlenW(p) + 1;
 				free(e);
 			}

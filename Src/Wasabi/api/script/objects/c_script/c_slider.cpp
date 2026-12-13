@@ -7,23 +7,23 @@
 
 C_Slider::C_Slider(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_Slider::C_Slider() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_Slider::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, sliderGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -39,11 +39,10 @@ void C_Slider::C_hook(ScriptObject *object) {
   inited = 1;
 }
 
-C_Slider::~C_Slider() {
-}
+C_Slider::~C_Slider() = default;
 
 ScriptObject *C_Slider::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_SLIDER_PARENT::getScriptObject();
 }
 
@@ -77,17 +76,17 @@ void C_Slider::setPosition(int pos) {
 
 int C_Slider::getPosition() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getposition_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getposition_id, nullptr));
 }
 
 void C_Slider::lock() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), lock_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), lock_id, nullptr);
 }
 
 void C_Slider::unlock() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), unlock_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), unlock_id, nullptr);
 }
 
 int C_Slider::loaded=0;

@@ -205,7 +205,12 @@ public:
 
 	void moveItem(int from, int to) { PtrListRoot::moveItem(from, to); }
 
-	static T *castFor(void *ptr) { return static_cast<T*>(ptr); }
+	/*
+	  The letter of the list is put in the letter that is wanted.  It is
+	  a way of the list and not of the kind of it, for the macro of the
+	  going through the list uses it with the list itself.
+	*/
+	T *castFor(void *ptr) { return static_cast<T*>(ptr); }
 
 	using PtrListRoot::purge;
 

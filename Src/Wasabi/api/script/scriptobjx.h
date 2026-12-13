@@ -21,7 +21,7 @@ class ScriptObjectX : public ScriptObject {
   protected:
     ScriptObjectX() {}
   public:
-    virtual void *vcpu_getInterface(GUID g, int *interfacetype = NULL)=0;
+    virtual void *vcpu_getInterface(GUID g, int *interfacetype = nullptr)=0;
     virtual void *vcpu_getInterfaceObject(GUID g, ScriptObject **o)=0;
     virtual int vcpu_getAssignedVariable(int start, int scriptid, int functionId, int *next, int *globalevententry, int *inheritedevent)=0;
     virtual void vcpu_removeAssignedVariable(int var, int id)=0;

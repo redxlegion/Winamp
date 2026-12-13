@@ -6,7 +6,7 @@
 BufferPaintWnd::BufferPaintWnd() {
   canvas_w = -1;
   canvas_h = -1;
-  render_canvas = NULL;
+  render_canvas = nullptr;
   invalidated = 1;
 }
 
@@ -24,7 +24,7 @@ int BufferPaintWnd::onInit() {
 // -----------------------------------------------------------------------
 void BufferPaintWnd::bufferPaint() {
   updateCanvas();
-  if (render_canvas != NULL)
+  if (render_canvas != nullptr)
     onBufferPaint(render_canvas, canvas_w, canvas_h);
 }
 
@@ -43,7 +43,7 @@ void BufferPaintWnd::getBufferPaintSize(int *w, int *h) {
 
 // -----------------------------------------------------------------------
 void BufferPaintWnd::getBufferPaintSource(RECT *r) {
-  ASSERT(r != NULL);
+  ASSERT(r != nullptr);
   r->left = 0;
   r->right = canvas_w;
   r->top = 0;
@@ -52,7 +52,7 @@ void BufferPaintWnd::getBufferPaintSource(RECT *r) {
 
 // -----------------------------------------------------------------------
 void BufferPaintWnd::getBufferPaintDest(RECT *r) {
-  ASSERT(r != NULL);
+  ASSERT(r != nullptr);
   getClientRect(r);
 }
 

@@ -7,23 +7,23 @@
 
 H_DropDownList::H_DropDownList(ScriptObject *o) : H_GuiObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_DropDownList::H_DropDownList() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_DropDownList::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, dropDownListGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &dropDownListGuid);
 
@@ -41,7 +41,7 @@ H_DropDownList::~H_DropDownList() {
 }
 
 ScriptObject *H_DropDownList::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_DROPDOWNLIST_PARENT::getHookedObject();
 }
 

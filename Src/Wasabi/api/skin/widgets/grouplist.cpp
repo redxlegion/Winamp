@@ -25,7 +25,7 @@ GroupList::~GroupList() {
 }
 
 Group *GroupList::instantiate(const wchar_t *id, int n) {
-  Group *last=NULL;
+  Group *last=nullptr;
   RECT r;
   getClientRect(&r);
 
@@ -152,18 +152,18 @@ const wchar_t *GroupListScriptController ::getAncestorClassName() {
 
 ScriptObject *GroupListScriptController::instantiate() {
   GroupList *gl = new GroupList;
-  ASSERT(gl != NULL);
+  ASSERT(gl != nullptr);
   return gl->getScriptObject();
 }
 
 void GroupListScriptController::destroy(ScriptObject *o) {
   GroupList *gl = static_cast<GroupList *>(o->vcpu_getInterface(grouplistGuid));
-  ASSERT(gl != NULL);
+  ASSERT(gl != nullptr);
   delete gl;
 }
 
 void *GroupListScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for grouplist yet
+  return nullptr; // no encapsulation for grouplist yet
 }
 
 void GroupListScriptController::deencapsulate(void *o) {
@@ -185,9 +185,9 @@ GUID GroupListScriptController ::getClassGuid() {
 scriptVar GroupList::script_vcpu_instantiate(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar id, scriptVar n) {
   SCRIPT_FUNCTION_INIT
   GroupList *gl = static_cast<GroupList *>(o->vcpu_getInterface(grouplistGuid));
-  Group *g = NULL;
+  Group *g = nullptr;
   if (gl) g = gl->instantiate(GET_SCRIPT_STRING(id), GET_SCRIPT_INT(n));
-  return MAKE_SCRIPT_OBJECT(g ? g->getScriptObject() : NULL);
+  return MAKE_SCRIPT_OBJECT(g ? g->getScriptObject() : nullptr);
 }
 
 scriptVar GroupList::script_vcpu_getNumItems(SCRIPT_FUNCTION_PARAMS, ScriptObject *o) {
@@ -200,9 +200,9 @@ scriptVar GroupList::script_vcpu_getNumItems(SCRIPT_FUNCTION_PARAMS, ScriptObjec
 scriptVar GroupList::script_vcpu_enumItem(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar n) {
   SCRIPT_FUNCTION_INIT
   GroupList *gl = static_cast<GroupList *>(o->vcpu_getInterface(grouplistGuid));
-  Group *g = NULL;
+  Group *g = nullptr;
   if (gl) g = gl->enumItem(GET_SCRIPT_INT(n));
-  return MAKE_SCRIPT_OBJECT(g ? g->getScriptObject() : NULL);
+  return MAKE_SCRIPT_OBJECT(g ? g->getScriptObject() : nullptr);
 }
 
 scriptVar GroupList::script_vcpu_removeAll(SCRIPT_FUNCTION_PARAMS, ScriptObject *o) {

@@ -27,22 +27,22 @@ public:
 	SkinItem *getAliasAncestor(SkinItem *item);
 
 	/* Colors */
-	void AddColor(const wchar_t *id, ARGB32 value, const wchar_t *colorgrp = NULL, const wchar_t *path = NULL, ifc_xmlreaderparams *p = NULL);
+	void AddColor(const wchar_t *id, ARGB32 value, const wchar_t *colorgrp = nullptr, const wchar_t *path = nullptr, ifc_xmlreaderparams *p = nullptr);
 	int getNumColorElements();
 	const wchar_t *enumColorElement(int n);
-	ARGB32 *getColorElementRef(const wchar_t *type, const wchar_t **grp = NULL);
+	ARGB32 *getColorElementRef(const wchar_t *type, const wchar_t **grp = nullptr);
 	SkinItem *getColorAncestor(SkinItem *item);
-	ARGB32 getColorElement(const wchar_t *type, const wchar_t **grp = NULL);
+	ARGB32 getColorElement(const wchar_t *type, const wchar_t **grp = nullptr);
 
 	/* Cursors */
-	void AddCursor(const wchar_t *id, const wchar_t *bitmapid, int x, int y, const wchar_t *path = NULL, ifc_xmlreaderparams *params = NULL);
+	void AddCursor(const wchar_t *id, const wchar_t *bitmapid, int x, int y, const wchar_t *path = nullptr, ifc_xmlreaderparams *params = nullptr);
 	int getCursorElement(const wchar_t *id);
 	OSCURSOR getCursor(const wchar_t *id);
 	SkinItem *getCursorAncestor(SkinItem *item);
 	const wchar_t *getSkinCursorBitmapId(const wchar_t *cursor);
 
 	/* Bitmaps */
-	void AddBitmap(const wchar_t *id, const wchar_t *filename, const wchar_t *path, int x, int y, int w, int h, ifc_xmlreaderparams *params = NULL, const wchar_t *colorgroup = NULL);
+	void AddBitmap(const wchar_t *id, const wchar_t *filename, const wchar_t *path, int x, int y, int w, int h, ifc_xmlreaderparams *params = nullptr, const wchar_t *colorgroup = nullptr);
 	int getBitmapElement(const wchar_t *type);
 	SkinItem *getBitmapAncestor(SkinItem *item);
 	int getNumBitmapElement();

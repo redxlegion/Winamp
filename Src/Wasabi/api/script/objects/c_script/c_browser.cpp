@@ -12,17 +12,17 @@ C_Browser::C_Browser(ScriptObject *object) : C_GuiObject(object) {
 
 C_Browser::C_Browser() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_Browser::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, browserGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -45,7 +45,7 @@ C_Browser::~C_Browser() {
 }
 
 ScriptObject *C_Browser::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_BROWSER_PARENT::getScriptObject();
 }
 
@@ -59,27 +59,27 @@ void C_Browser::navigateUrl(const wchar_t *url)
 
 void C_Browser::back() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), back_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), back_id, nullptr);
 }
 
 void C_Browser::forward() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), forward_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), forward_id, nullptr);
 }
 
 void C_Browser::stop() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), stop_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), stop_id, nullptr);
 }
 
 void C_Browser::refresh() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), refresh_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), refresh_id, nullptr);
 }
 
 void C_Browser::home() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), home_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), home_id, nullptr);
 }
 
 void C_Browser::setTargetName(const wchar_t *targetname) {

@@ -33,7 +33,7 @@ class SourceCodeLine : public Dispatchable {
 };
 
 inline const wchar_t *SourceCodeLine::getLine() {
-  return _call(SOURCECODELINE_GETLINE, (const wchar_t*)NULL);
+  return _call(SOURCECODELINE_GETLINE, (const wchar_t*)nullptr);
 }
 
 inline void SourceCodeLine::setLine(const wchar_t *line) {

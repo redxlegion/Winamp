@@ -7,23 +7,23 @@
 
 C_GuiObject::C_GuiObject(ScriptObject *object) : C_RootObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_GuiObject::C_GuiObject() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_GuiObject::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, guiObjectGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -114,27 +114,26 @@ void C_GuiObject::C_hook(ScriptObject *object) {
   inited = 1;
 }
 
-C_GuiObject::~C_GuiObject() {
-}
+C_GuiObject::~C_GuiObject() = default;
 
 ScriptObject *C_GuiObject::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_GUIOBJECT_PARENT::getScriptObject();
 }
 
 void C_GuiObject::show() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), show_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), show_id, nullptr);
 }
 
 void C_GuiObject::hide() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), hide_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), hide_id, nullptr);
 }
 
 int C_GuiObject::isVisible() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isvisible_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isvisible_id, nullptr));
 }
 
 void C_GuiObject::onSetVisible(int onoff) {
@@ -153,7 +152,7 @@ void C_GuiObject::setAlpha(int alpha) {
 
 int C_GuiObject::getAlpha() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getalpha_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getalpha_id, nullptr));
 }
 
 void C_GuiObject::onLeftButtonUp(int x, int y) {
@@ -214,12 +213,12 @@ void C_GuiObject::onMouseMove(int x, int y) {
 
 void C_GuiObject::onEnterArea() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onenterarea_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onenterarea_id, nullptr);
 }
 
 void C_GuiObject::onLeaveArea() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onleavearea_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onleavearea_id, nullptr);
 }
 
 void C_GuiObject::setEnabled(int onoff) {
@@ -231,7 +230,7 @@ void C_GuiObject::setEnabled(int onoff) {
 
 int C_GuiObject::getEnabled() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getenabled_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getenabled_id, nullptr));
 }
 
 void C_GuiObject::onEnable(int onoff) {
@@ -271,22 +270,22 @@ int C_GuiObject::isMouseOver(int x, int y) {
 
 int C_GuiObject::getLeft() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getleft_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getleft_id, nullptr));
 }
 
 int C_GuiObject::getTop() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettop_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettop_id, nullptr));
 }
 
 int C_GuiObject::getWidth() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getwidth_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getwidth_id, nullptr));
 }
 
 int C_GuiObject::getHeight() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getheight_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getheight_id, nullptr));
 }
 
 void C_GuiObject::setTargetX(int x) {
@@ -333,17 +332,17 @@ void C_GuiObject::setTargetSpeed(float insecond) {
 
 void C_GuiObject::gotoTarget() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), gototarget_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), gototarget_id, nullptr);
 }
 
 void C_GuiObject::onTargetReached() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ontargetreached_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ontargetreached_id, nullptr);
 }
 
 void C_GuiObject::cancelTarget() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), canceltarget_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), canceltarget_id, nullptr);
 }
 
 void C_GuiObject::reverseTarget(int reverse) {
@@ -355,12 +354,12 @@ void C_GuiObject::reverseTarget(int reverse) {
 
 void C_GuiObject::onStartup() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onstartup_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onstartup_id, nullptr);
 }
 
 int C_GuiObject::isGoingToTarget() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isgoingtotarget_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isgoingtotarget_id, nullptr));
 }
 
 void C_GuiObject::setXmlParam(const wchar_t *param, const wchar_t *value) 
@@ -389,12 +388,12 @@ void C_GuiObject::init(ScriptObject *parent) {
 
 void C_GuiObject::bringToFront() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), bringtofront_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), bringtofront_id, nullptr);
 }
 
 void C_GuiObject::bringToBack() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), bringtoback_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), bringtoback_id, nullptr);
 }
 
 void C_GuiObject::bringAbove(ScriptObject *guiobj) {
@@ -413,67 +412,67 @@ void C_GuiObject::bringBelow(ScriptObject *guiobj) {
 
 int C_GuiObject::getGuiX() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguix_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguix_id, nullptr));
 }
 
 int C_GuiObject::getGuiY() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguiy_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguiy_id, nullptr));
 }
 
 int C_GuiObject::getGuiW() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguiw_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguiw_id, nullptr));
 }
 
 int C_GuiObject::getGuiH() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguih_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguih_id, nullptr));
 }
 
 int C_GuiObject::getGuiRelatX() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguirelatx_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguirelatx_id, nullptr));
 }
 
 int C_GuiObject::getGuiRelatY() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguirelaty_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguirelaty_id, nullptr));
 }
 
 int C_GuiObject::getGuiRelatW() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguirelatw_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguirelatw_id, nullptr));
 }
 
 int C_GuiObject::getGuiRelatH() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguirelath_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getguirelath_id, nullptr));
 }
 
 int C_GuiObject::isActive() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isactive_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isactive_id, nullptr));
 }
 
 ScriptObject *C_GuiObject::getParent() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getparent_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getparent_id, nullptr));
 }
 
 ScriptObject *C_GuiObject::getParentLayout() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getparentlayout_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getparentlayout_id, nullptr));
 }
 
 ScriptObject *C_GuiObject::getTopParent() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettopparent_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettopparent_id, nullptr));
 }
 
 int C_GuiObject::runModal() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), runmodal_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), runmodal_id, nullptr));
 }
 
 void C_GuiObject::endModal(int retcode) {
@@ -502,7 +501,7 @@ ScriptObject *C_GuiObject::findObjectXY(int x, int y) {
 const wchar_t *C_GuiObject::getName() 
 {
   ASSERT(inited);
-	return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getname_id, NULL));
+	return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getname_id, nullptr));
 }
 
 int C_GuiObject::clientToScreenX(int x) {
@@ -563,17 +562,17 @@ int C_GuiObject::screenToClientH(int h) {
 
 int C_GuiObject::getAutoWidth() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getautowidth_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getautowidth_id, nullptr));
 }
 
 int C_GuiObject::getAutoHeight() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getautoheight_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getautoheight_id, nullptr));
 }
 
 void C_GuiObject::setFocus() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), setfocus_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), setfocus_id, nullptr);
 }
 
 void C_GuiObject::onChar(const wchar_t *c) 
@@ -593,7 +592,7 @@ void C_GuiObject::onAccelerator(const wchar_t *accel) {
 
 int C_GuiObject::isMouseOverRect() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), ismouseoverrect_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), ismouseoverrect_id, nullptr));
 }
 
 ScriptObject *C_GuiObject::getInterface(const wchar_t *interface_guid) 
@@ -620,12 +619,12 @@ void C_GuiObject::onKeyUp(int vk_code) {
 
 void C_GuiObject::onGetFocus() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ongetfocus_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ongetfocus_id, nullptr);
 }
 
 void C_GuiObject::onKillFocus() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onkillfocus_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onkillfocus_id, nullptr);
 }
 
 int C_GuiObject::sendAction(const wchar_t *action, const wchar_t *param, int x, int y, intptr_t p1, intptr_t p2) {

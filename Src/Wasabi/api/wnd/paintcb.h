@@ -21,11 +21,11 @@ class PaintCallbackInfo : public Dispatchable {
 };
 
 inline Canvas *PaintCallbackInfo::getCanvas() {
-  return _call(PAINTCBINFO_GETCANVAS, (Canvas *)NULL);
+  return _call(PAINTCBINFO_GETCANVAS, (Canvas *)nullptr);
 }
 
 inline api_region *PaintCallbackInfo::getRegion() {
-  return _call(PAINTCBINFO_GETREGION, (api_region *)NULL);
+  return _call(PAINTCBINFO_GETREGION, (api_region *)nullptr);
 }
 
 class PaintCallbackInfoI : public PaintCallbackInfo {
@@ -47,7 +47,7 @@ class PaintCallbackInfoI : public PaintCallbackInfo {
 
 class PaintCallback : DependentViewerTPtr<ifc_window> {
 public:
-  PaintCallback() { wnd = NULL; };
+  PaintCallback() { wnd = nullptr; };
   PaintCallback(ifc_window *w);
   virtual ~PaintCallback();
 

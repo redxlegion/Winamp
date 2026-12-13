@@ -7,7 +7,7 @@
 #include <api/script/script.h>
 #include <api/script/scriptobj.h>
 
-api_maki *makiApi = NULL;
+api_maki *makiApi = nullptr;
 
 api_makiI::api_makiI() {
   VCPU::scriptManager = new ScriptObjectManager();
@@ -15,7 +15,7 @@ api_makiI::api_makiI() {
 
 api_makiI::~api_makiI() {
   delete VCPU::scriptManager;
-  VCPU::scriptManager = NULL;
+  VCPU::scriptManager = nullptr;
   VCPU::shutdown();
   ObjectTable::unloadExternalClasses();
 }
@@ -167,7 +167,7 @@ scriptVar api_makiI::maki_updateDlf(maki_cmd *cmd, int *dlfid, int *linkcount) {
 
 ScriptObject *api_makiI::maki_instantiate(GUID classguid) {
   int classid = ObjectTable::getClassFromGuid(classguid);
-  if (classid == -1) return NULL;
+  if (classid == -1) return nullptr;
   return ObjectTable::instantiate(classid);
 }
 
@@ -177,7 +177,7 @@ void api_makiI::maki_destroy(ScriptObject *o) {
 
 void *api_makiI::maki_encapsulate(GUID classguid, ScriptObject *o) {
   int classid = ObjectTable::getClassFromGuid(classguid);
-  if (classid == -1) return NULL;
+  if (classid == -1) return nullptr;
   return ObjectTable::encapsulate(classid, o);
 }
 

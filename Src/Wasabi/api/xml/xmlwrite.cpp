@@ -35,10 +35,10 @@ XMLWrite::XMLWrite(FILE *file, const wchar_t *doctype, const wchar_t *dtddoctype
 void XMLWrite::Init(FILE *file, const wchar_t *doctype, const wchar_t *dtddoctype)
 {
 	fp = file;
-	ASSERT(fp != NULL);   // sheet, need exceptions here
+	ASSERT(fp != nullptr);   // sheet, need exceptions here
 		indenter.setValue(L"");
 	utf8fprintf(fp, L"<?xml version=\"1.0\" encoding='UTF-8' standalone=\"yes\"?>\n");
-	if (dtddoctype != NULL)
+	if (dtddoctype != nullptr)
 		utf8fprintf(fp, L"<!DOCTYPE %s>\n", dtddoctype);
 	pushCategory(doctype, 1, 0);
 }
@@ -73,7 +73,7 @@ void XMLWrite::pushCategoryAttrib(const wchar_t *title, int nodata)
 {
 	utf8fprintf(fp, L"%s<%s", indenter.getValue(), title);
 	indenter+=L"  ";
-	titles.push(nodata ? NULL : WCSDUP(title));
+	titles.push(nodata ? nullptr : WCSDUP(title));
 }
 
 void XMLWrite::writeCategoryAttrib(const wchar_t *title, const int val)
@@ -92,7 +92,7 @@ void XMLWrite::writeCategoryAttrib(const wchar_t *title, const wchar_t *str)
 
 void XMLWrite::closeCategoryAttrib(int wantcr)
 {
-	if (titles.top() == NULL)
+	if (titles.top() == nullptr)
 		utf8fprintf(fp, L" /");
 	utf8fprintf(fp, L">%s", wantcr ? L"\n" : L"");
 }
@@ -136,7 +136,7 @@ int XMLWrite::popCategory(int wantcr, int wantindent)
 	wchar_t *title;
 	int r = titles.pop(&title);
 	if (!r) return 0;
-	if (title != NULL)
+	if (title != nullptr)
 	{
 		if (wantindent)
 			utf8fprintf(fp, L"%s</%s>%s", indenter.getValue(), title, wantcr ? L"\n" : L"");
@@ -232,7 +232,7 @@ int XMLWrite::efprintf(FILE *fp, const wchar_t *format, ...)
 		default:
 			//        if (xmltypecheck[c] != 0)
 			{
-				// TODO: benski> optimize by scanning for the next character to be escaped (or NULL)
+				// TODO: benski> optimize by scanning for the next character to be escaped (or nullptr)
 				size_t numChars=1;
 				while (1)
 				{

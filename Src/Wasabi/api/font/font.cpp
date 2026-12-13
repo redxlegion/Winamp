@@ -54,7 +54,7 @@ void Font::dispatchTextOut(ifc_canvas *c, int style, int x, int y, int w, int h,
 
   svc_font *f = requestSkinFont(c->getTextFont(), &size);
 
-  ASSERT(f != NULL);
+  ASSERT(f != nullptr);
 
   // After we get the font we want, check to see if it is bitmap.
   // If bitmap fonts are disallowed, use the truetype override font.
@@ -62,7 +62,7 @@ void Font::dispatchTextOut(ifc_canvas *c, int style, int x, int y, int w, int h,
 	{
     int gotdefault=0;
     svc_font *ttFont = requestSkinFont(getTrueTypeOverride(), &size, &gotdefault);
-    if (ttFont != NULL) 
+    if (ttFont != nullptr) 
 		{
       if (!gotdefault) 
         isoverride = 1;
@@ -121,13 +121,13 @@ int Font::dispatchGetInfo(ifc_canvas *c, const wchar_t *font, int infoid, const 
 {
   int isoverride = 0;
   if (WASABI_API_APP->main_isShuttingDown()) return 0;
-  // mig: Let's not crash if we want to see how big a NULL pointer is.
-  if (txt == NULL) {
+  // mig: Let's not crash if we want to see how big a nullptr pointer is.
+  if (txt == nullptr) {
     if ( infoid == WA_FONT_GETINFO_WIDTHHEIGHT ) {
-      if (w != NULL) {
+      if (w != nullptr) {
         *w = 0;
       }
-      if (h != NULL) {
+      if (h != nullptr) {
         *h = 0;
       }
     }
@@ -137,7 +137,7 @@ int Font::dispatchGetInfo(ifc_canvas *c, const wchar_t *font, int infoid, const 
   int size = c->getTextSize();
 
   svc_font *f = requestSkinFont(font, &size);
-  ASSERT(f != NULL);
+  ASSERT(f != nullptr);
 
   // After we get the font we want, check to see if it is bitmap.
   // If bitmap fonts are disallowed, use the truetype override font.
@@ -145,7 +145,7 @@ int Font::dispatchGetInfo(ifc_canvas *c, const wchar_t *font, int infoid, const 
 	{
     int gotdefault = 0;
     svc_font *ttFont = requestSkinFont(getTrueTypeOverride(), &size, &gotdefault);
-    if (ttFont != NULL) 
+    if (ttFont != nullptr) 
 		{
       if (!gotdefault) 
         isoverride = 1;
@@ -312,7 +312,7 @@ svc_font *Font::requestSkinFont(const wchar_t *id, int *size, int *gotdefault)
   if (gotdefault) *gotdefault = 0;
   int oldsize = size ? *size : -1;
   const wchar_t *mapped_id = getFontMapping(id, size);
-  if (mapped_id != NULL) 
+  if (mapped_id != nullptr) 
 		id = mapped_id;
 
   // First try to get a font by that id
@@ -355,7 +355,7 @@ svc_font *Font::requestSkinFont(const wchar_t *id, int *size, int *gotdefault)
     StringW file;
 		file.own(fp);
 //  FREE(fp); // benski> no need because we now own it
-		file.AppendPath(StringPrintfW(L"%s%s", id, WCSCASESTR(id, L".ttf") == NULL ? L".ttf":L""));
+		file.AppendPath(StringPrintfW(L"%s%s", id, WCSCASESTR(id, L".ttf") == nullptr ? L".ttf":L""));
 
     if (!WACCESS(file, 0)) 
 		{
@@ -373,7 +373,7 @@ svc_font *Font::requestSkinFont(const wchar_t *id, int *size, int *gotdefault)
       } else {
         DebugStringW(L"font.cpp ====== FONT FOR ID=%s NOT FOUND.  CANNOT OPEN WIN FONT FILE:\n%s\n", id, file.getValue());
         delete f;
-        f = NULL;
+        f = nullptr;
       }
       return f;
     }
@@ -416,17 +416,17 @@ svc_font *Font::requestSkinFont(const wchar_t *id, int *size, int *gotdefault)
     } else {
       DebugStringW(L"font.cpp ====== FONT FOR ID=%s NOT FOUND.  CANNOT OPEN FONT FILE:\n%s\n", id, defaultFont);
       delete f;
-      f = NULL;
+      f = nullptr;
     }
   } else {
     DebugString("font.cpp ====== CAN'T GET NEW FONT FILE.\n");
     delete f;
-    f = NULL;
+    f = nullptr;
   }
 
 
 #ifdef _WIN32
-  if (f == NULL) {
+  if (f == nullptr) {
     // not found :((((( grab the default font data and use this, whatever it is
     f = newTrueTypeFont();
     if (f) 
@@ -435,10 +435,10 @@ svc_font *Font::requestSkinFont(const wchar_t *id, int *size, int *gotdefault)
       HDC dc2 = CreateCompatibleDC(dc);
       SelectObject(dc2, GetStockObject(DEFAULT_GUI_FONT));
       
-      int datalen = GetFontData(dc2, 0, 0, NULL, 0);
+      int datalen = GetFontData(dc2, 0, 0, nullptr, 0);
       if (datalen > 0) {
         void *mem = WASABI_API_MEMMGR->sysMalloc(datalen+1); // freed by the service !!
-        ASSERT(mem != NULL);
+        ASSERT(mem != nullptr);
         GetFontData(dc2, 0, 0, mem, datalen);
         
         f->setFontFace(id);
@@ -451,14 +451,14 @@ svc_font *Font::requestSkinFont(const wchar_t *id, int *size, int *gotdefault)
         return f;
       }
       delete f;
-      f = NULL;
+      f = nullptr;
     }
   }
 #else
 #warning port me
 #endif
 
-  if (f == NULL) {
+  if (f == nullptr) {
     // ok, NOW I'm getting pissed
     wchar_t fp[WA_MAX_PATH] = {0};
     Wasabi::Std::getFontPath(WA_MAX_PATH, fp);
@@ -469,7 +469,7 @@ svc_font *Font::requestSkinFont(const wchar_t *id, int *size, int *gotdefault)
 #endif
   }
 
-  //if (f == NULL) DebugString("font.cpp ====== FALLBACK FOR FONT %s CANNOT BE FOUND IN OUR LISTS.\n",f->getFontId());
+  //if (f == nullptr) DebugString("font.cpp ====== FALLBACK FOR FONT %s CANNOT BE FOUND IN OUR LISTS.\n",f->getFontId());
   
   return f;
 }
@@ -503,8 +503,8 @@ svc_font *Font::newTrueTypeFont()
   CfgItem *options = WASABI_API_CONFIG->config_getCfgItemByGuid(options_guid);
 #endif*/
 
-  svc_font *retval = NULL;
-  const wchar_t *name = NULL;
+  svc_font *retval = nullptr;
+  const wchar_t *name = nullptr;
 
 #ifdef WASABI_COMPILE_CONFIG
   //const wchar_t *attr = L"Font Renderer";
@@ -531,7 +531,7 @@ svc_font *Font::newTrueTypeFont()
   if (!retval) 
 	{
     retval = FontSvcEnum().getFirst();
-    if (retval != NULL) 
+    if (retval != nullptr) 
 			name = retval->getFontSvcName();
   }
 
@@ -620,8 +620,8 @@ const wchar_t *Font::getFontMapping(const wchar_t *id, int *size)
       v = WASABI_API_CONFIG->getIntPrivate(tmp, -1);
     }
     mapping = t;
-    if (mapping.isempty()) return NULL;
-    if (size != NULL) 
+    if (mapping.isempty()) return nullptr;
+    if (size != nullptr) 
 		{
       if (v != -1) 
 			{
@@ -631,7 +631,7 @@ const wchar_t *Font::getFontMapping(const wchar_t *id, int *size)
     }
     return mapping;
   }
-  return NULL;
+  return nullptr;
 }
 
 StringW Font::mapping;

@@ -9,7 +9,7 @@ DebugSymbols::DebugSymbols(int _vcpuid) : disasm(_vcpuid)
 {
   gotsymbols = 0;
   SystemObject *so = SOM::getSystemObjectByScriptId(_vcpuid);
-  if (so != NULL)
+  if (so != nullptr)
 		binaryfilename = so->getFilename();
 
   VCPUcodeBlock *cb = VCPU::getCodeBlockEntry(_vcpuid);
@@ -36,11 +36,11 @@ DebugSymbols::DebugSymbols(int _vcpuid) : disasm(_vcpuid)
       l->setSourceFile(files[*(int *)p]->getValue()); p += 4;
       l->setSourceFileLine(*(int *)p); p += 4;
       SourceCodeLineI *last = lines.getLast();
-      if (last != NULL) last->setLength(l->getPointer()-last->getPointer());
+      if (last != nullptr) last->setLength(l->getPointer()-last->getPointer());
       lines.addItem(l);
     }
     SourceCodeLineI *last = lines.getLast();
-    if (last != NULL) last->setLength(cb->size - last->getPointer());
+    if (last != nullptr) last->setLength(cb->size - last->getPointer());
   }
 }
 

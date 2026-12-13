@@ -80,8 +80,8 @@ public:
   void setText(const wchar_t *txt);
   static void setText(ifc_window *cb , const wchar_t *txt); // set this text for this compbuck's rootwnd
 
-  static void registerText(Text *t, const wchar_t *id=NULL); // id=NULL => register for all compbucks in this group
-  static void unRegisterText(Text *t, const wchar_t *id=NULL); // id=NULL => unregister for all compbucks in this group
+  static void registerText(Text *t, const wchar_t *id=nullptr); // id=nullptr => register for all compbucks in this group
+  static void unRegisterText(Text *t, const wchar_t *id=nullptr); // id=nullptr => unregister for all compbucks in this group
 
   static ComponentBucket2 *getComponentBucket(const wchar_t *cb);
 

@@ -25,7 +25,7 @@ public:
     @param name Name of the configuration attribute.
     @param default_val Default value.
   */
-  _bool(const wchar_t *name=NULL, int default_val=0) : Attribute(name) {
+  _bool(const wchar_t *name=nullptr, int default_val=0) : Attribute(name) {
     setValueAsInt(!!default_val, true);
   }
 

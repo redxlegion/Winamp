@@ -211,7 +211,7 @@ public:
 
 	static void setInitialFocus();
 
-	static GuiObject *newDynamicGroup(const wchar_t *groupid, int grouptype=GROUP_GROUP, SkinItem *item=NULL, int specific_scriptid=-1, int scripts_enabled=1);
+	static GuiObject *newDynamicGroup(const wchar_t *groupid, int grouptype=GROUP_GROUP, SkinItem *item=nullptr, int specific_scriptid=-1, int scripts_enabled=1);
 	static void parseGroup(SkinItem *groupitem, PtrList<ifc_xmlreaderparams> *ancestor_param_list, int params_only=0, int content_flags=GROUP_INHERIT_ALL);
 	static void loadScriptXml(const wchar_t *filename, int scriptid);
 
@@ -230,7 +230,7 @@ public:
 #ifdef WASABI_COMPILE_WNDMGR
 	static int loadContainers(const wchar_t *skin); // todo: change name
 	static void startupContainers(int scriptid=-1); // todo: change name
-	static Container *loadContainerForWindowHolder(const wchar_t *groupid=NULL, GUID g=INVALID_GUID, int initit=1, int transcient=0, const wchar_t *containerid=NULL/*any*/, int container_flag=0/*dontcare*/);
+	static Container *loadContainerForWindowHolder(const wchar_t *groupid=nullptr, GUID g=INVALID_GUID, int initit=1, int transcient=0, const wchar_t *containerid=nullptr/*any*/, int container_flag=0/*dontcare*/);
 	static Container *newDynamicContainer(const wchar_t *containerid, int transcient=0);
 	static Container *getContainer(const wchar_t *name);
 	static Layout *getLayout(const wchar_t *container_layout_pair);
@@ -263,7 +263,7 @@ public:
 	static void initXmlObject(XmlObject *x, ifc_xmlreaderparams *params, int no_id=0);
 	static void initLayout(Layout *l, Container *c);
 
-	static int getAction(const wchar_t *action, const wchar_t **name=NULL);
+	static int getAction(const wchar_t *action, const wchar_t **name=nullptr);
 	static int getDisplay(const wchar_t *display);
 	static int getAlign(const wchar_t *align);
 	static int getOrientation(const wchar_t *orient);
@@ -271,7 +271,7 @@ public:
 	static int parseResize(const wchar_t *r);
 	static int parseRegionOp(const wchar_t *r);
 	static int parseGroupInheritance(const wchar_t *str);
-	static ARGB32 parseColor(const wchar_t *color, int *error=NULL); // 1 for bitmap colors please
+	static ARGB32 parseColor(const wchar_t *color, int *error=nullptr); // 1 for bitmap colors please
 	static ARGB32 parseColorAlpha(const wchar_t *color); // 1 for bitmap colors please
 	static const wchar_t *getXmlRootPath();
 	static void pushParserState();
@@ -282,9 +282,9 @@ public:
 #endif
 	static const wchar_t *getCurrentGroupId();
 	static void destroyGuiObject(GuiObject *o);
-	static void fillGroup(Group *group, const wchar_t *groupid, SkinItem *specific_item=NULL, int params_only=0, int no_params=0, int scripts_enabled=1);
+	static void fillGroup(Group *group, const wchar_t *groupid, SkinItem *specific_item=nullptr, int params_only=0, int no_params=0, int scripts_enabled=1);
 
-	static int getSkinRect(RECT *r, ifc_window *exclude=NULL);
+	static int getSkinRect(RECT *r, ifc_window *exclude=nullptr);
 	static void centerSkin();
 	static void focusFirst();
 

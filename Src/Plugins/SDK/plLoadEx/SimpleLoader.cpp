@@ -1,8 +1,16 @@
 #include "SimpleLoader.h"
 #include <stdio.h>
+#include <wchar.h>
+#include <stdlib.h>
+#include <bfc/string/utf8.h>
 int SimpleLoader::Load(const wchar_t *filename, ifc_playlistloadercallback *playlist)
 {
-	FILE *simpleFile = _wfopen(filename, L"rt");
+	/* macOS has no wide character version of fopen(), the path is
+	   transcoded instead */
+	char *utf8filename = WCHAR_to_UTF8(filename);
+	FILE *simpleFile = utf8filename ? fopen(utf8filename, "rt") : NULL;
+	if (utf8filename)
+		free(utf8filename);
 	if (simpleFile)
 	{
 		wchar_t nextFile[1024];

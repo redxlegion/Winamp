@@ -3,7 +3,7 @@
 
 class FontSvcEnum : public SvcEnumT<svc_font> {
 public:
-  FontSvcEnum(const wchar_t *_svc_name = NULL) : svc_name(_svc_name) {}
+  FontSvcEnum(const wchar_t *_svc_name = nullptr) : svc_name(_svc_name) {}
 protected:
   virtual int testService(svc_font *svc) 
 	{

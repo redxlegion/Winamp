@@ -4,8 +4,8 @@
 #include <api/skin/xmlobject.h>
 
 ComboBox::ComboBox() {
-  keys_edit = NULL;
-  lastlist = NULL;
+  keys_edit = nullptr;
+  lastlist = nullptr;
   disable_getselection = 0;
   savedidle = 0;
   savedautoenter = 0;
@@ -23,7 +23,7 @@ void ComboBox::abstract_onNewContent() {
 void ComboBox::trapControls() {
   delete keys_edit;
 
-  keys_edit = NULL;
+  keys_edit = nullptr;
 
   if (wantTrapEdit()) {
     GuiObject *editGuiObj = getGuiObject()->guiobject_findObject(combobox_getEditId());
@@ -33,13 +33,13 @@ void ComboBox::trapControls() {
 
 void ComboBox::updateTextInControl(const wchar_t *txt) 
 {
-  if (txt == NULL) return;
+  if (txt == nullptr) return;
   if (WCSCASEEQLSAFE(getText(), txt)) return;
   GuiObject *content = getContent();
-  if (content != NULL) {
+  if (content != nullptr) {
     if (wantTrapEdit()) {
       GuiObject *text = content->guiobject_findObject(combobox_getEditId());
-      if (text != NULL) {
+      if (text != nullptr) {
         C_Edit t(*text);
         t.setText(txt);
         curtxt = txt;
@@ -52,10 +52,10 @@ void ComboBox::dropdownlist_onCloseList() {
   COMBOBOX_PARENT::dropdownlist_onCloseList();
   if (wantTrapEdit()) {
     GuiObject *o = embeddedxui_getEmbeddedObject();
-    if (o != NULL) {
+    if (o != nullptr) {
       o->guiobject_getRootWnd()->setFocus();
       GuiObject *edit = o->guiobject_findObjectByInterface(editGuid);
-      if (edit != NULL) {
+      if (edit != nullptr) {
         C_Edit e(*edit);
         e.setAutoEnter(savedautoenter);
         e.setIdleEnabled(savedidle);
@@ -71,10 +71,10 @@ void ComboBox::dropdownlist_onOpenList() {
   COMBOBOX_PARENT::dropdownlist_onOpenList();
   if (wantTrapEdit()) {
     GuiObject *o = embeddedxui_getEmbeddedObject();
-    if (o != NULL) {
+    if (o != nullptr) {
       o->guiobject_getRootWnd()->setFocus();
       GuiObject *edit = o->guiobject_findObjectByInterface(editGuid);
-      if (edit != NULL) {
+      if (edit != nullptr) {
         C_Edit e(*edit);
         savedidle = e.getIdleEnabled();
         savedautoenter = e.getAutoEnter();
@@ -97,12 +97,12 @@ const wchar_t *ComboBox::getText(int fromcontrol)
   if (!fromcontrol) 
 		return curtxt;
 
-  const wchar_t *c = NULL;
+  const wchar_t *c = nullptr;
   GuiObject *content = getContent();
-  if (content != NULL) {
+  if (content != nullptr) {
     if (wantTrapEdit()) {
       GuiObject *text = content->guiobject_findObject(combobox_getEditId());
-      if (text != NULL) {
+      if (text != nullptr) {
         C_Edit t(*text);
         c = t.getText();
       }
@@ -131,10 +131,10 @@ void ComboBox::onSelect(int id, int hover) {
 
 void ComboBox::enter() {
   GuiObject *content = getContent();
-  if (content != NULL) {
+  if (content != nullptr) {
     if (wantTrapEdit()) {
       GuiObject *text = content->guiobject_findObject(combobox_getEditId());
-      if (text != NULL) {
+      if (text != nullptr) {
         C_Edit t(*text);
         t.enter();
       }
@@ -144,10 +144,10 @@ void ComboBox::enter() {
 
 void ComboBox::selectEditor() {
   GuiObject *content = getContent();
-  if (content != NULL) {
+  if (content != nullptr) {
     if (wantTrapEdit()) {
       GuiObject *text = content->guiobject_findObject(combobox_getEditId());
-      if (text != NULL) {
+      if (text != nullptr) {
         C_Edit t(*text);
         t.selectAll();
       }
@@ -223,43 +223,43 @@ void ComboBox::onEditChar(int c) {
 
 
 void ComboBox::listUp() {
-  if (lastlist != NULL && isListOpen()) {
+  if (lastlist != nullptr && isListOpen()) {
     sendAction(lastlist->guiobject_getRootWnd(), L"up");
   }
 }
 
 void ComboBox::listDown() {
-  if (lastlist != NULL && isListOpen()) {
+  if (lastlist != nullptr && isListOpen()) {
     sendAction(lastlist->guiobject_getRootWnd(), L"down");
   }
 }
 
 void ComboBox::listHome() {
-  if (lastlist != NULL && isListOpen()) {
+  if (lastlist != nullptr && isListOpen()) {
     sendAction(lastlist->guiobject_getRootWnd(), L"home");
   }
 }
 
 void ComboBox::listEnd() {
-  if (lastlist != NULL && isListOpen()) {
+  if (lastlist != nullptr && isListOpen()) {
     sendAction(lastlist->guiobject_getRootWnd(), L"end");
   }
 }
 
 void ComboBox::listPageUp() {
-  if (lastlist != NULL && isListOpen()) {
+  if (lastlist != nullptr && isListOpen()) {
     sendAction(lastlist->guiobject_getRootWnd(), L"pageup");
   }
 }
 
 void ComboBox::listPageDown() {
-  if (lastlist != NULL && isListOpen()) {
+  if (lastlist != nullptr && isListOpen()) {
     sendAction(lastlist->guiobject_getRootWnd(), L"pagedown");
   }
 }
 
 void ComboBox::listSelect() {
-  if (lastlist != NULL && isListOpen()) {
+  if (lastlist != nullptr && isListOpen()) {
     sendAction(lastlist->guiobject_getRootWnd(), L"select_current");
   }
 }

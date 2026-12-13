@@ -50,7 +50,7 @@ protected:
 
 inline FOURCC waServiceFactory::getServiceType()
 {
-    FOURCC __retval = _call( WASERVICEFACTORY_GETSERVICETYPE, (FOURCC)NULL );
+    FOURCC __retval = _call( WASERVICEFACTORY_GETSERVICETYPE, (FOURCC)0);
     return __retval;
 }
 
@@ -74,12 +74,12 @@ inline const wchar_t *waServiceFactory::getTestString()
 
 inline void *waServiceFactory::getInterface( int global_lock )
 {
-    void *__retval = _call( WASERVICEFACTORY_GETINTERFACE, (void *)NULL, global_lock );
+    void *__retval = _call( WASERVICEFACTORY_GETINTERFACE, (void *)nullptr, global_lock );
 
 #if 0 // unused in Winamp 5
     // -- generated code - edit in waservicefactoryi.h
     // support old code that always locks even when global_lock==FALSE
-    if ( !global_lock && __retval != NULL && !supportNonLockingGetInterface() )
+    if ( !global_lock && __retval != nullptr && !supportNonLockingGetInterface() )
         WASABI_API_SVC->service_unlock( __retval );
 #endif
     return __retval;

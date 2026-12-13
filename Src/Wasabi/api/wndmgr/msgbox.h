@@ -27,7 +27,7 @@ typedef struct {
 class MsgBox {
   public:
     
-    MsgBox(const wchar_t *text, const wchar_t *title=L"Alert", int flags=MSGBOX_OK, const wchar_t *notanymore=NULL);
+    MsgBox(const wchar_t *text, const wchar_t *title=L"Alert", int flags=MSGBOX_OK, const wchar_t *notanymore=nullptr);
     virtual ~MsgBox();
     virtual int run();
 

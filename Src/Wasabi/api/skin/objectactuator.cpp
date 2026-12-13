@@ -80,13 +80,13 @@ void ObjectActuator::performActions()
   if (!groupid.isempty()) 
 	{
     GuiObject *o = getGuiObject()->guiobject_findObject(groupid);
-    if (o != NULL) {
+    if (o != nullptr) {
       group = o->guiobject_getRootWnd();
     }
   }
 
   GuiObject *go = static_cast<GuiObject *>(group->getInterface(guiObjectGuid));
-  if (go == NULL) {
+  if (go == nullptr) {
     DebugStringW(L"%s:group:%s\n", getActuatorTag(), groupid.getValue());
     return;
   }
@@ -94,7 +94,7 @@ void ObjectActuator::performActions()
   ParamParser pp(objectsid);
   for (int i=0;i<pp.getNumItems();i++) {
     GuiObject *target = go->guiobject_findObject(pp.enumItem(i));
-    if (target != NULL)
+    if (target != nullptr)
       actuator_onPerform(target);
     else
       DebugStringW(L"%s:%s/%s\n", getActuatorTag(), groupid.getValue(), objectsid.getValue());

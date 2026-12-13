@@ -475,9 +475,6 @@ extern HINSTANCE language_pack_instance;
 	extern int disable_skin_cursors;
 	LRESULT sendMlIpc(int msg, WPARAM param);
 	extern HWND hExternalVisWindow;
-	int CALLBACK WINAPI BrowseCallbackProc( HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData);
-	int CALLBACK WINAPI BrowseCallbackProc_Download(HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData);
-	BOOL CALLBACK browseEnumProc(HWND hwnd, LPARAM lParam);
 	int Main_OnClose(HWND hwnd);
 #define DIALOG_PARENT(w) (g_dialog_box_parent?g_dialog_box_parent:w)
 	int CreateMainWindow();

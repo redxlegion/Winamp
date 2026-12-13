@@ -3,14 +3,18 @@
 
 #include <api/service/api_service.h>
 extern api_service *serviceManager;
+#ifndef WASABI_API_SVC
 #define WASABI_API_SVC serviceManager
+#endif
 
 #include <api/application/api_application.h>
 #define WASABI_API_APP applicationApi
 
 #include "../Agave/Config/api_config.h"
 extern api_config *config;
+#ifndef AGAVE_API_CONFIG
 #define AGAVE_API_CONFIG config
+#endif
 
 #include <api/memmgr/api_memmgr.h>
 extern api_memmgr *memmgr;

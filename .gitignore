@@ -1,90 +1,198 @@
-ObjectCode/
-**/ObjectCode/
-bin/
-gen/
-obj/
-.settings/
-notes
-*.orig
-*.bak
-**/*.user
-**/*.suo
-**/*.ncb
-**/*.aps
-**/Release/
+# The tree of this project holds three kinds of things: the sources of the
+# player, the sources of the libraries that it is built with (they are kept
+# in the tree, so the build needs no network), and the things that a build
+# or a tool makes.  Only the first kind belongs in the repository, and what
+# follows keeps the other two out of it.
+
+
+# ---------------------------------------------------------------------------
+# the trees that the build makes
+# ---------------------------------------------------------------------------
+
+# the tree that cmake and ninja work in
+/build/
+/build-*/
+/cmake-build-*/
+/Build/
+
+
+# ---------------------------------------------------------------------------
+# the dependencies that are fetched instead of being kept in the tree
+# ---------------------------------------------------------------------------
+
+# the packages of c and c++ that are built from their sources
+/vcpkg/
+/vcpkg_installed/
+/Src/external_dependencies/vcpkg/
+
+# the browser that the plugins of the desktop are made with
+/Src/external_dependencies/CEF/
+/Src/external_dependencies/CEF.0/
+/Src/external_dependencies/CEF3/
+
+# the packs that are unpacked into the tree by the scripts of the build
+*.stamp
+
+
+# ---------------------------------------------------------------------------
+# the results of the tests
+# ---------------------------------------------------------------------------
+
+/Testing/
+CTestCostData.txt
+LastTest.log
+
+
+# ---------------------------------------------------------------------------
+# the packages that are given away
+# ---------------------------------------------------------------------------
+
+# they are made in the tree of the build, and sometimes they are put beside
+# the sources to be sent to someone
+/*.dmg
+/*.zip
+/*.pkg
+
+
+# ---------------------------------------------------------------------------
+# the pieces that a build leaves in the tree of the sources
+# ---------------------------------------------------------------------------
+
+# the objects and the libraries of a build that is made in the tree
+*.obj
+*.pdb
+*.ilk
+*.exp
+
+# the applications and the bundles of a build that is made for macOS
+*.app/
+*.dSYM/
+*.framework/
+
+# the pieces of the build of the plugins of the desktop
+**/out/
+**/x86*Debug*/
+**/x64*Debug*/
+**/x86*Release*/
+**/x64*Release*/
+[Rr]elease/
 **/Debug/
 **/Release IPP/
-burnlib/lib/
-Elevator/ReleasePS/
-flac/obj/
-freetype/objs/
-in_mod/lib/temp/
-in_mod/mikamp/Release/
-in_vorbis/Win32/
-libmp4v2/libmp4v2___Win32_Release/
-libogg/win32/Release/
-libogg/win32/Static_Release/
-libsndfile/Profiling/
-libtheora/win32/VS2008/libtheora/Win32/
-libvorbis/win32/Win32/
-nde/Lib/
-out_ds/wa2_release/
-out_wave/out_wave_release
-winampAll/lib/
-winampAll/Win32/
-.DS_Store
-nsutil/nsutil.lib
-nsutil/nsutil.exp
-resources/WaSDP/*.exe
-in_mod/lib/
-mp3/utillib/lib/
-mp3/mathlib/lib/
-*.user
-[Rr]elease/
-/Elevator/DebugPS
-/Elevator/IFileTypeRegistrar.h
-/Elevator/IFileTypeRegistrar_i.c
-/Elevator/IFileTypeRegistrar_p.c
-/f263/Release.w5s
-/f263/Debug.w5s
-/libmp4v2/libmp4v2___Win32_Debug_Winamp
-/libogg/win32/Static_Debug
 Release_x86_Dll/
-**/*/x86*Debug*/
-**/*/x64*Debug*/
-**/*/x86*Release*/
-**/*/x64*Release*/
-**/.vs/
-**/out/
-external_dependencies/libFLAC/src/libFLAC/ia32/cpu_asm.obj
-external_dependencies/libFLAC/src/libFLAC/ia32/fixed_asm.obj
-external_dependencies/libFLAC/src/libFLAC/ia32/lpc_asm.obj
-/Elevator/IFileTypeRegistrar_32.h
 
-external_dependencies/vcpkg/
-/vcpkg_installed
-/external_dependencies/x86-windows-static
-*.stamp
-/Build/Winamp_x86_Debug
-/Build/Winamp_x86_Release
-/Src/external_dependencies/vcpkg
+
+# ---------------------------------------------------------------------------
+# the tools of the build of the player of windows
+# ---------------------------------------------------------------------------
+
+# the folders that visual studio makes
+**/.vs/
+**/DebugPS/
+**/ReleasePS/
+
+# the files that visual studio makes of the types of com
+/Src/Elevator/IFileTypeRegistrar.h
 /Src/Elevator/IFileTypeRegistrar_32.h
 /Src/Elevator/IFileTypeRegistrar_64.h
 /Src/Elevator/IFileTypeRegistrar_i.c
 /Src/Elevator/IFileTypeRegistrar_p.c
-/Src/Elevator/IFileTypeRegistrar_32.h
-/Src/Elevator/IFileTypeRegistrar_i.c
-/Src/Elevator/IFileTypeRegistrar_p.c
-/Src/Plugins/DSP/sc_serv3/messagefile.rc
-/UpgradeLog.htm
-/Qt/Qt6.3.1/windows
+/Elevator/IFileTypeRegistrar.h
+/Elevator/IFileTypeRegistrar_32.h
+/Elevator/IFileTypeRegistrar_i.c
+/Elevator/IFileTypeRegistrar_p.c
 
-/vcpkg
-/Src/Plugins/Library/ml_fanzone.0
+# the folders of the old build of the player
 /Build/platforms
-/Qt/DLL_5.12_x86/Debug_Commercial
-/Qt/DLL_5.12_x86/Release_Commercial
-/Src/Plugins/Library/ml_fanzone - Copy
-/Src/external_dependencies/CEF
-/Src/external_dependencies/CEF.0
-/Src/external_dependencies/CEF3
+/Build/Winamp_x86_Debug
+/Build/Winamp_x86_Release
+/winampAll/lib/
+/winampAll/Win32/
+/f263/Release.w5s
+/f263/Debug.w5s
+/Elevator/DebugPS
+
+
+# ---------------------------------------------------------------------------
+# the libraries of the old build of the player
+# ---------------------------------------------------------------------------
+
+burnlib/lib/
+flac/obj/
+freetype/objs/
+in_mod/lib/
+in_mod/lib/temp/
+in_mod/mikamp/Release/
+in_mod/mikamp/Debug/
+in_vorbis/Win32/
+libmp4v2/libmp4v2___Win32_Release/
+libmp4v2/libmp4v2___Win32_Debug_Winamp/
+libogg/win32/Release/
+libogg/win32/Static_Release/
+libogg/win32/Static_Debug/
+libsndfile/Profiling/
+libtheora/win32/VS2008/libtheora/Win32/
+libvorbis/win32/Win32/
+mp3/utillib/lib/
+mp3/mathlib/lib/
+nsutil/nsutil.lib
+nsutil/nsutil.exp
+out_ds/wa2_release/
+out_wave/out_wave_release
+nde/Lib/
+src/external_dependencies/libFLAC/src/libFLAC/ia32/cpu_asm.obj
+src/external_dependencies/libFLAC/src/libFLAC/ia32/fixed_asm.obj
+src/external_dependencies/libFLAC/src/libFLAC/ia32/lpc_asm.obj
+external_dependencies/libFLAC/src/libFLAC/ia32/cpu_asm.obj
+external_dependencies/libFLAC/src/libFLAC/ia32/fixed_asm.obj
+external_dependencies/libFLAC/src/libFLAC/ia32/lpc_asm.obj
+
+
+# ---------------------------------------------------------------------------
+# the things that the tools of the build leave behind
+# ---------------------------------------------------------------------------
+
+# the notes of the editors
+**/*.user
+**/*.suo
+**/*.ncb
+**/*.aps
+*.orig
+*.bak
+*.rej
+*~
+*.swp
+
+# the states of the tools that read the code
+.cache/
+compile_commands.json
+
+# the things that python leaves behind
+__pycache__/
+*.py[cod]
+
+
+# ---------------------------------------------------------------------------
+# the things of the system that macOS leaves behind
+# ---------------------------------------------------------------------------
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# the papers of the windows of the player
+**/Desktop.ini
+Thumbs.db
+
+
+# ---------------------------------------------------------------------------
+# the papers that are of the use of one person only
+# ---------------------------------------------------------------------------
+
+# the reports of the crashes that are given to be looked at
+error.txt
+*.dmp
+*.crash

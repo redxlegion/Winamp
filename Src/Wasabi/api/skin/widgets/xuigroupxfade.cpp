@@ -24,7 +24,7 @@ XMLParamPair GroupXFade::params[] = {
   {GROUPXFADE_SETSPEED, L"SPEED"},
 	};
 GroupXFade::GroupXFade() {
-  child[0] = child[1] = NULL;
+  child[0] = child[1] = nullptr;
   curchild = 0;
   myxuihandle = newXuiHandle();
 	CreateXMLParameters(myxuihandle);
@@ -96,7 +96,7 @@ void GroupXFade::setNewGroup(const wchar_t *grp) {
   if (child[nextchild]) {
     ifc_window *w = child[nextchild]->guiobject_getRootWnd();
     WASABI_API_SKIN->group_destroy(w);
-    child[nextchild] = NULL;
+    child[nextchild] = nullptr;
   }
   if (grp && *grp) {
     ifc_window *w = WASABI_API_SKIN->group_create(grp);

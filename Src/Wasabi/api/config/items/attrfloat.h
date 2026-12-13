@@ -14,7 +14,7 @@ public:
     @param name Name of the configuration attribute.
     @param default_val Default value.
   */
-  _float(const wchar_t *name=NULL, double default_val=0.f) : Attribute(name) {
+  _float(const wchar_t *name=nullptr, double default_val=0.f) : Attribute(name) {
     setValueAsDouble(default_val, true);
   }
   

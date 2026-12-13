@@ -313,7 +313,7 @@ int TextBase::onLeftButtonDblClk(int x, int y)
 				int _x = x;
 				int _y = y;
 				clientToScreen(&_x, &_y);
-				act->onAction(dblClickAction, getDblClickParam(), _x, _y, NULL, 0, this);
+				act->onAction(dblClickAction, getDblClickParam(), _x, _y, nullptr, 0, this);
 				SvcEnum::release(act);
 			}
 #ifdef WASABI_COMPILE_WNDMGR
@@ -337,7 +337,7 @@ int TextBase::onRightButtonDown(int x, int y)
 			int _x = x;
 			int _y = y;
 			clientToScreen(&_x, &_y);
-			act->onAction(rClickAction, getRClickParam(), _x, _y, NULL, 0, this);
+			act->onAction(rClickAction, getRClickParam(), _x, _y, nullptr, 0, this);
 			SvcEnum::release(act);
 		}
 	}

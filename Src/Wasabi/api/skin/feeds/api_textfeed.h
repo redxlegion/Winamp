@@ -49,17 +49,17 @@ inline int svc_textFeed::hasFeed(const wchar_t *name)
 
 inline const wchar_t *svc_textFeed::getFeedText(const wchar_t *name)
 {
-	return _call(SVCTEXTFEED_GETFEEDTEXT, (const wchar_t *)NULL, name);
+	return _call(SVCTEXTFEED_GETFEEDTEXT, (const wchar_t *)nullptr, name);
 }
 
 inline const wchar_t *svc_textFeed::getFeedDescription(const wchar_t *name)
 {
-	return _call(SVCTEXTFEED_GETFEEDDESC, (const wchar_t *)NULL, name);
+	return _call(SVCTEXTFEED_GETFEEDDESC, (const wchar_t *)nullptr, name);
 }
 
 inline ifc_dependent *svc_textFeed::getDependencyPtr()
 {
-	return _call(SVCTEXTFEED_GETDEPENDENCYPTR, (ifc_dependent*)NULL);
+	return _call(SVCTEXTFEED_GETDEPENDENCYPTR, (ifc_dependent*)nullptr);
 }
 
 

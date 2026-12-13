@@ -171,7 +171,7 @@ inline void api_maki::maki_pushAny(scriptVar v) {
 }
 
 inline void *api_maki::maki_popObject() {
-  void *__retval = _call(API_MAKI_MAKI_POPOBJECT, (void *)NULL);
+  void *__retval = _call(API_MAKI_MAKI_POPOBJECT, (void *)nullptr);
   return __retval;
 }
 
@@ -267,7 +267,7 @@ inline const wchar_t *api_maki::maki_getScriptString(scriptVar v) {
 }
 
 inline ScriptObject *api_maki::maki_getScriptObject(scriptVar v) {
-  ScriptObject *__retval = _call(API_MAKI_MAKI_GETSCRIPTOBJECT, (ScriptObject *)NULL, v);
+  ScriptObject *__retval = _call(API_MAKI_MAKI_GETSCRIPTOBJECT, (ScriptObject *)nullptr, v);
   return __retval;
 }
 
@@ -278,7 +278,7 @@ inline scriptVar api_maki::maki_updateDlf(maki_cmd *cmd, int *dlfid, int *linkco
 }
 
 inline ScriptObject *api_maki::maki_instantiate(GUID classguid) {
-  ScriptObject *__retval = _call(API_MAKI_MAKI_INSTANTIATE, (ScriptObject *)NULL, classguid);
+  ScriptObject *__retval = _call(API_MAKI_MAKI_INSTANTIATE, (ScriptObject *)nullptr, classguid);
   return __retval;
 }
 
@@ -287,7 +287,7 @@ inline void api_maki::maki_destroy(ScriptObject *o) {
 }
 
 inline void *api_maki::maki_encapsulate(GUID classguid, ScriptObject *o) {
-  void *__retval = _call(API_MAKI_MAKI_ENCAPSULATE, (void *)NULL, classguid, o);
+  void *__retval = _call(API_MAKI_MAKI_ENCAPSULATE, (void *)nullptr, classguid, o);
   return __retval;
 }
 
@@ -296,7 +296,7 @@ inline void api_maki::maki_deencapsulate(GUID classguid, void *o) {
 }
 
 inline ScriptObjectController *api_maki::maki_getController(GUID scriptclass) {
-  ScriptObjectController *__retval = _call(API_MAKI_MAKI_GETCONTROLLER, (ScriptObjectController *)NULL, scriptclass);
+  ScriptObjectController *__retval = _call(API_MAKI_MAKI_GETCONTROLLER, (ScriptObjectController *)nullptr, scriptclass);
   return __retval;
 }
 
@@ -314,13 +314,13 @@ inline void api_maki::maki_setObjectAtom(const wchar_t *atomname, ScriptObject *
 }
 
 inline ScriptObject *api_maki::maki_getObjectAtom(const wchar_t *atomname) {
-  ScriptObject *__retval = _call(API_MAKI_MAKI_GETOBJECTATOM, (ScriptObject *)NULL, atomname);
+  ScriptObject *__retval = _call(API_MAKI_MAKI_GETOBJECTATOM, (ScriptObject *)nullptr, atomname);
   return __retval;
 }
 
 #ifdef WASABI_COMPILE_WND
 inline ScriptObject *api_maki::maki_findObject(const wchar_t *name) {
-  ScriptObject *__retval = _call(API_MAKI_MAKI_FINDOBJECT, (ScriptObject *)NULL, name);
+  ScriptObject *__retval = _call(API_MAKI_MAKI_FINDOBJECT, (ScriptObject *)nullptr, name);
   return __retval;
 }
 

@@ -8,8 +8,8 @@
 class XMLWrite
 {
 public:
-	XMLWrite(const wchar_t *filename, const wchar_t *doctype, const wchar_t *dtddoctype = NULL, int no_hi_chars_conversion = 0);
-	XMLWrite(FILE *file, const wchar_t *doctype, const wchar_t *dtddoctype = NULL, int no_hi_chars_conversion = 0);
+	XMLWrite(const wchar_t *filename, const wchar_t *doctype, const wchar_t *dtddoctype = nullptr, int no_hi_chars_conversion = 0);
+	XMLWrite(FILE *file, const wchar_t *doctype, const wchar_t *dtddoctype = nullptr, int no_hi_chars_conversion = 0);
 	~XMLWrite();
 
 	void Init(FILE *file, const wchar_t *doctype, const wchar_t *dtddoctype);

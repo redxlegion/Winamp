@@ -43,9 +43,9 @@ int AppCmdsI::appcmds_getNumCmds()
 const wchar_t *AppCmdsI::appcmds_enumCmd(int n, int *side, int *id)
 {
 	CmdRec *cr = cmds[n];
-	if (cr == NULL) return NULL;
-	if (side != NULL) *side = cr->side;
-	if (id != NULL) *id = cr->id;
+	if (cr == nullptr) return nullptr;
+	if (side != nullptr) *side = cr->side;
+	if (id != nullptr) *id = cr->id;
 	return cr->cmdname;
 }
 

@@ -11,7 +11,7 @@ public:
   static FOURCC getServiceType() { return WaSvc::XMLPROVIDER; }
 
   int testDesc(const wchar_t *desc);
-  const wchar_t *getXmlData(const wchar_t *desc, const wchar_t *incpath, skin_xmlreaderparams *params=NULL);
+  const wchar_t *getXmlData(const wchar_t *desc, const wchar_t *incpath, skin_xmlreaderparams *params=nullptr);
 
   enum {
     TESTDESC=10,
@@ -31,7 +31,7 @@ inline const wchar_t *svc_xmlProvider::getXmlData(const wchar_t *desc, const wch
 class NOVTABLE svc_xmlProviderI : public svc_xmlProvider {
 public:
   virtual int testDesc(const wchar_t *desc)=0;
-  virtual const wchar_t *getXmlData(const wchar_t *desc, const wchar_t *incpath, skin_xmlreaderparams *params=NULL)=0;
+  virtual const wchar_t *getXmlData(const wchar_t *desc, const wchar_t *incpath, skin_xmlreaderparams *params=nullptr)=0;
 
 protected:
   RECVS_DISPATCH;

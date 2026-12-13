@@ -67,9 +67,9 @@ class NOVTABLE svc_windowCreateI : public svc_windowCreate
 public:
 	virtual ~svc_windowCreateI() { }
 	virtual int testGuid(GUID g) { return 0; }
-	virtual ifc_window *createWindowByGuid(GUID g, ifc_window *parent) { return NULL; }
+	virtual ifc_window *createWindowByGuid(GUID g, ifc_window *parent) { return nullptr; }
 	virtual int testType(const wchar_t *windowtype) { return 0; }
-	virtual ifc_window *createWindowOfType(const wchar_t *windowtype, ifc_window *parent, int n) { return NULL; }
+	virtual ifc_window *createWindowOfType(const wchar_t *windowtype, ifc_window *parent, int n) { return nullptr; }
 	virtual int destroyWindow(ifc_window *w) = 0;
 
 	virtual int refcount() { return -1; }	// FUCKO: make pure abstract

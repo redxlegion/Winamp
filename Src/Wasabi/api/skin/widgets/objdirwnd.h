@@ -15,7 +15,7 @@ public:
 
 class ObjItem : public BaseObjItem {
 public:
-  ObjItem(ObjectHandle _handle, const wchar_t *label=NULL) : hittable(TRUE), handle(_handle), BaseObjItem(OBJTYPE_OBJ, label) {}
+  ObjItem(ObjectHandle _handle, const wchar_t *label=nullptr) : hittable(TRUE), handle(_handle), BaseObjItem(OBJTYPE_OBJ, label) {}
   
   ObjectHandle getObjectHandle() const { return handle; }
 

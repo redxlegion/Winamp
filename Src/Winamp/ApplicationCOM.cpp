@@ -6,6 +6,7 @@
  ** Created:
  **/
 #include "main.h"
+#include <wchar.h>
 #include "ApplicationCOM.h"
 #include "../nu/AutoWide.h"
 #include "../nu/AutoChar.h"
@@ -127,7 +128,7 @@ void GetCountry(wchar_t *language, size_t size)
 	// language packs aren't country-specific enough to use them for country info, yet
 	int err = GetLocaleInfoW(LOCALE_USER_DEFAULT, LOCALE_SISO3166CTRYNAME , language, (int)size);
 	if (err == 0) // win95 doesn't support this flag, so we'll check for an error
-		lstrcpynW(language, L"US", (int)size); // and default to english
+		wcsncpy_s(language, (int)size, L"US", _TRUNCATE); // and default to english
 }
 
 void CALLBACK OpenURLAPC(ULONG_PTR param)

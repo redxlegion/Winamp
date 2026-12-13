@@ -105,7 +105,7 @@ int MakiDisassembler::findLine(int pointer) {
 void MakiDisassembler::disassemble() {
   int size;
   const char *codeblock = VCPU::getCodeBlock(vcpuid, &size);
-  if (codeblock != NULL) {
+  if (codeblock != nullptr) {
 
     const char *p = codeblock;
 
@@ -146,7 +146,7 @@ void MakiDisassembler::disassemble() {
           int i = VCPU::dlfBase(vcpuid)+id;
           if (i != -1) {
             VCPUdlfEntry *e = VCPU::DLFentryTable.enumItem(i);
-            if (e != NULL) {
+            if (e != nullptr) {
               if (np != -1) inst += StringPrintfW(L"(%d)", np);
               inst += L" ";
               inst += e->functionName;
@@ -161,7 +161,7 @@ void MakiDisassembler::disassemble() {
           int i = VCPU::dlfBase(vcpuid)+id;
           if (i != -1) {
             VCPUdlfEntry *e = VCPU::DLFentryTable.enumItem(i);
-            if (e != NULL) {
+            if (e != nullptr) {
               inst += StringPrintfW(L"(%d) ", np);
               inst += e->functionName;
             }

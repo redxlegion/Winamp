@@ -11,7 +11,7 @@ BlankWnd::BlankWnd(RGB32 _color) : color(_color)
 int BlankWnd::onPaint(Canvas *canvas)
 {
 	PaintCanvas pc;
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (!pc.beginPaint(this)) return 0;
 		canvas = &pc;

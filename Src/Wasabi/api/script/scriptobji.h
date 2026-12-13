@@ -92,10 +92,10 @@ private:
 
 
 public:
-  ScriptObjectI(const wchar_t *class_name = NULL, ScriptObjectController *object_controller = NULL);
+  ScriptObjectI(const wchar_t *class_name = nullptr, ScriptObjectController *object_controller = nullptr);
   virtual ~ScriptObjectI();
 
-  DISPATCH(50) virtual void *vcpu_getInterface(GUID g, int *interfacetype = NULL);
+  DISPATCH(50) virtual void *vcpu_getInterface(GUID g, int *interfacetype = nullptr);
   DISPATCH(60) virtual void *vcpu_getInterfaceObject(GUID g, ScriptObject **o);
   DISPATCH(100) int vcpu_getAssignedVariable(int start, int scriptid, int functionId, int *next, int *globalevententry, int *inheritedevent);
   DISPATCH(200) void vcpu_removeAssignedVariable(int var, int id);

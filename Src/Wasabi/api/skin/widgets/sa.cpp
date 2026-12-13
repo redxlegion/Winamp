@@ -619,7 +619,7 @@ void SAWnd::getQuickPaintSize(int *w, int *h) {
 }
 
 void SAWnd::getQuickPaintSource(RECT *r) {
-	ASSERT(r != NULL);
+	ASSERT(r != nullptr);
 	r->left = 0;
 	r->top = 0;
 	r->right = 72;
@@ -660,18 +660,18 @@ const wchar_t *VisScriptController::getAncestorClassName() {
 
 ScriptObject *VisScriptController::instantiate() {
 	SAWnd *sa = new SAWnd;
-	ASSERT(sa != NULL);
+	ASSERT(sa != nullptr);
 	return sa->getScriptObject();
 }
 
 void VisScriptController::destroy(ScriptObject *o) {
 	SAWnd *sa = static_cast<SAWnd *>(o->vcpu_getInterface(visGuid));
-	ASSERT(sa != NULL);
+	ASSERT(sa != nullptr);
 	delete sa;
 }
 
 void *VisScriptController::encapsulate(ScriptObject *o) {
-	return NULL; // no encapsulation for vis yet
+	return nullptr; // no encapsulation for vis yet
 }
 
 void VisScriptController::deencapsulate(void *o) {

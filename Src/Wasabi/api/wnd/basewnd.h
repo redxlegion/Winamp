@@ -93,12 +93,12 @@ class RootWndFinder : public FindObjectCallbackI {
 
     virtual int findobjectcb_matchObject(ifc_window *w) {
       if (!findobject_id.isempty()) {
-        if (w != NULL) {
+        if (w != nullptr) {
           const wchar_t *id = w->getId();
           return WCSCASEEQLSAFE(id, findobject_id);
         }
       } else if (findobject_guid != INVALID_GUID) {
-        return (w->getInterface(findobject_guid) != NULL);
+        return (w->getInterface(findobject_guid) != nullptr);
       }
       return 0;
     }
@@ -119,24 +119,24 @@ typedef struct {
 
 class WndWatcher: public DependentViewerI {
   public:
-    WndWatcher(BaseWnd *b) : watched(NULL), dep(NULL), watcher(b) { ASSERT(watcher != NULL); }
-    WndWatcher() : watched(NULL), dep(NULL), watcher(NULL) { }
+    WndWatcher(BaseWnd *b) : watched(nullptr), dep(nullptr), watcher(b) { ASSERT(watcher != nullptr); }
+    WndWatcher() : watched(nullptr), dep(nullptr), watcher(nullptr) { }
     virtual ~WndWatcher() {}
 
     virtual void setWatcher(BaseWnd *w) { 
-      if (watcher != NULL)
-        watchWindow(NULL);
+      if (watcher != nullptr)
+        watchWindow(nullptr);
       watcher = w; 
     }
 
     virtual void watchWindow(ifc_window *w) { 
-      ASSERT(watcher != NULL);
-      if (dep != NULL) {
+      ASSERT(watcher != nullptr);
+      if (dep != nullptr) {
         viewer_delViewItem(dep);
-        dep = NULL;
-        watched = NULL;
+        dep = nullptr;
+        watched = nullptr;
       }
-      if (w != NULL) {
+      if (w != nullptr) {
         watched = w; 
         dep = w->getDependencyPtr(); 
         viewer_addViewItem(dep);
@@ -310,7 +310,7 @@ public:
   RECT windowRect();	// helper
   virtual void getPosition(POINT *pt); // window coord relative to os window (instead of rootparent)
 
-  virtual void *getInterface(GUID interface_guid) { return NULL; }
+  virtual void *getInterface(GUID interface_guid) { return nullptr; }
   virtual void *dependent_getInterface(const GUID *classguid);
 
   virtual void clientToScreen(int *x, int *y);		// convenience fn
@@ -343,10 +343,8 @@ protected:
 
 public:
   // override for custom processing (NONPORTABLE!)
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__APPLE__)
   virtual LRESULT wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
-#elif defined(__APPLE__)
-  virtual OSStatus eventHandler(EventHandlerCallRef	inHandlerCallRef, EventRef inEvent, void *inUserData);
 #endif
   virtual void performBatchProcesses(); // this is called after wndProc is called (under win32) to recompute batch operations such as calculating window regions, cascaderepainting, etc. this prevents N children from independently calling repaintTree for the whole gui on overlaping zones of the framebuffer. under OSes other than win32, this should be called after you've executed all your window events for this poll, try not to use it, or use a dirty bit to cut down on your job
   virtual const wchar_t *getRootWndName();
@@ -428,8 +426,11 @@ public:
   // children should not call this directly if they don't have to; use
   // notifyParent on yourself instead
   // message ids should be put in notifmsg.h to avoid conflicts
-  virtual int childNotify(ifc_window *child, int msg,
-                          int param1=0, int param2=0);
+#if defined (_WIN64)
+  virtual int childNotify(ifc_window* child, int msg, int p1, int p2);
+#else
+  virtual int childNotify(ifc_window *child, int msg, intptr_t p1, intptr_t p2);
+#endif
 
 
   // don't try to override these
@@ -498,7 +499,7 @@ public:
   virtual ifc_window *enumVirtualChild(int _enum);
   virtual int getNumVirtuals();
 
-  virtual int handleVirtualChildMsg(UINT uMsg,int x, int y, void *p=NULL, void *d=NULL);
+  virtual int handleVirtualChildMsg(UINT uMsg,int x, int y, void *p=nullptr, void *d=nullptr);
   virtual void setVirtualChildCapture(ifc_window *child);
   virtual ifc_window *getVirtualChildCapture();
 
@@ -522,7 +523,7 @@ public:
   virtual int handleDesktopAlpha() { return isVirtual(); }
   virtual int getPaintingAlpha();           // this one is a hint for painting, it returns either activealpha or inactivealpha
   virtual void setAlpha(int activealpha, int inactivealpha=-1); // -1 means same as activealpha
-  virtual void getAlpha(int *activealpha=NULL, int *inactivealpha=NULL);
+  virtual void getAlpha(int *activealpha=nullptr, int *inactivealpha=nullptr);
   virtual int getFlag(int flag);
   virtual int triggerEvent(int event, intptr_t p1, intptr_t p2);
 
@@ -589,7 +590,7 @@ public:
 
   // must be called from dragDrop();			(receiver)
   virtual const wchar_t *dragGetSuggestedDropTitle(void);
-  virtual int dragCheckData(const wchar_t *type, int *nitems=NULL);
+  virtual int dragCheckData(const wchar_t *type, int *nitems=nullptr);
   virtual void *dragGetData(int slot, int itemnum);
   virtual int dragCheckOption(int option) { return 0; }
 
@@ -609,7 +610,7 @@ public:
   virtual ifc_window *findWindow(const wchar_t *id);
   virtual ifc_window *findWindowByInterface(GUID interface_guid);
   virtual ifc_window *findWindowByCallback(FindObjectCallback *cb);
-  virtual ifc_window *findWindowChain(FindObjectCallback *cb, ifc_window *wcaller=NULL);
+  virtual ifc_window *findWindowChain(FindObjectCallback *cb, ifc_window *wcaller=nullptr);
 
 private:
   void addDroppedFile(const wchar_t *filename, PtrList<FilenamePS> *plist); // recursive
@@ -627,9 +628,9 @@ public:
   virtual void setRatioLinked(int l);
   virtual int handleRatio();
   int renderRatioActive();
-  void multRatio(int *x, int *y=NULL);
+  void multRatio(int *x, int *y=nullptr);
   void multRatio(RECT *r);
-  void divRatio(int *x, int *y=NULL);
+  void divRatio(int *x, int *y=nullptr);
   void divRatio(RECT *r);
   virtual int isClickThrough();
   virtual void setClickThrough(int ct);
@@ -698,8 +699,8 @@ public:
   virtual void removeMinMaxEnforcer(ifc_window *w);
   virtual ifc_window *enumMinMaxEnforcer(int n);
   virtual int getNumMinMaxEnforcers();
-  virtual int onAction(const wchar_t *action, const wchar_t *param=NULL, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL);
-  virtual int sendAction(ifc_window *target, const wchar_t *action, const wchar_t *param=NULL, int x=0, int y=0, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0);
+  virtual int onAction(const wchar_t *action, const wchar_t *param=nullptr, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr);
+  virtual int sendAction(ifc_window *target, const wchar_t *action, const wchar_t *param=nullptr, int x=0, int y=0, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0);
 
   virtual void setRenderBaseTexture(int r);
   virtual int getRenderBaseTexture();
@@ -734,7 +735,7 @@ public:
 #endif
 
   virtual void pushWindowRect();
-  virtual int popWindowRect(RECT *rc=NULL, int applyhow=PWR_DIMENTIONS|PWR_POSITION);
+  virtual int popWindowRect(RECT *rc=nullptr, int applyhow=PWR_DIMENTIONS|PWR_POSITION);
 
   virtual void maximize(int axis=MAXIMIZE_WIDTH|MAXIMIZE_HEIGHT);
   virtual void restore(int what=RESTORE_X|RESTORE_Y|RESTORE_WIDTH|RESTORE_HEIGHT);
@@ -936,7 +937,7 @@ private:
 
 #ifdef WIN32
 __inline HINSTANCE HINSTANCEfromHWND(HWND wnd) {
-  if (wnd == NULL) return NULL;
+  if (wnd == nullptr) return nullptr;
   return (HINSTANCE)(LONG_PTR)GetWindowLongPtrW(wnd, GWLP_HINSTANCE);
 }
 #endif

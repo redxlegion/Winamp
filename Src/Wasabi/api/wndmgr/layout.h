@@ -69,7 +69,7 @@ public:
 #ifdef _WIN32
   virtual LRESULT wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 #else
-  virtual OSStatus eventHandler(EventHandlerCallRef	inHandlerCallRef, EventRef inEvent, void *inUserData);
+  virtual bool eventHandler(void *inUserData);
 #endif
 
 //	int onPaint(Canvas *canvas);
@@ -218,7 +218,7 @@ public:
   void loadSavedState();
   virtual void updateOnTop();
   
-  virtual int runAction(int actionid, const wchar_t *param=NULL);
+  virtual int runAction(int actionid, const wchar_t *param=nullptr);
 
   virtual void getSnapAdjust(RECT *r);
 

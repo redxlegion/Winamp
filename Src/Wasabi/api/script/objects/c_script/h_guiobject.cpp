@@ -4,27 +4,27 @@
 
 #include <api/script/objcontroller.h>
 #include "h_guiobject.h"
-#include "../nu/AUtoChar.h"
+#include <nu/AutoChar.h>
 
 H_GuiObject::H_GuiObject(ScriptObject *o) : H_RootObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_GuiObject::H_GuiObject() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_GuiObject::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, guiObjectGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &guiObjectGuid);
 
@@ -62,7 +62,7 @@ H_GuiObject::~H_GuiObject() {
 }
 
 ScriptObject *H_GuiObject::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_GUIOBJECT_PARENT::getHookedObject();
 }
 

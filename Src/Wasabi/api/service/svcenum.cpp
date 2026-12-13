@@ -9,15 +9,15 @@
 #include <api/service/waservicefactory.h>
 #include <bfc/bfc_assert.h>
 
-SvcEnum::SvcEnum() : type(WaSvc::NONE), factory(NULL) {
+SvcEnum::SvcEnum() : type(WaSvc::NONE), factory(nullptr) {
   reset();
 }
 
 void *SvcEnum::_getNext(int global_lock) {
-	if (WASABI_API_SVC == NULL) return NULL;
+	if (WASABI_API_SVC == nullptr) return nullptr;
 	for (;;) {
 		factory = WASABI_API_SVC->service_enumService(type, pos++);
-		if (factory == NULL) return NULL;
+		if (factory == nullptr) return nullptr;
 		void *s = factory->getInterface(FALSE);// get but don't lock
 		if (s)
 		{
@@ -33,7 +33,7 @@ void *SvcEnum::_getNext(int global_lock) {
 
 void SvcEnum::reset() {
 	pos = 0;
-	factory = NULL;
+	factory = nullptr;
 }
 
 int SvcEnum::release(void *ptr) {

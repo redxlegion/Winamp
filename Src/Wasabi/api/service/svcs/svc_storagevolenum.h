@@ -18,9 +18,9 @@ enum StorageVolumeTypes {
 
 class NOVTABLE StorageVolume : public Dispatchable {
 public:
-  const char *getVolumeName() { return _call(GETVOLUMENAME, (const char *) NULL); }
-  const char *getMountPath() { return _call(GETMOUNTPATH, (const char *) NULL); }
-  const char *getLabel() { return _call(GETLABEL, (const char *) NULL);  }
+  const char *getVolumeName() { return _call(GETVOLUMENAME, (const char *) nullptr); }
+  const char *getMountPath() { return _call(GETMOUNTPATH, (const char *) nullptr); }
+  const char *getLabel() { return _call(GETLABEL, (const char *) nullptr);  }
 
   int getType() { return _call(GETTYPE, 0);  }
 
@@ -71,7 +71,7 @@ public:
   static FOURCC getServiceType() { return WaSvc::STORAGEVOLENUM; }
 
   int getNumVolumes() { return _call(GETNUMVOLUMES, (int) 0); }
-  StorageVolume *enumVolume(int which) { return _call(ENUMVOLUME, (StorageVolume *)NULL);  }
+  StorageVolume *enumVolume(int which) { return _call(ENUMVOLUME, (StorageVolume *)nullptr);  }
 
   enum {
     GETNUMVOLUMES = 10,

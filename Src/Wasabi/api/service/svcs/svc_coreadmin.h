@@ -12,7 +12,7 @@ public:
   static FOURCC getServiceType() { return WaSvc::COREADMIN; }
 
   // create a new playback core
-  CoreToken createCore(const char *name=NULL) { return _call(CREATECORE,0,name); }
+  CoreToken createCore(const char *name=nullptr) { return _call(CREATECORE,0,name); }
 
   // (CoreToken)0 is the maincore 
   // "main" is the maincore
@@ -28,13 +28,13 @@ public:
   const char *getSupportedExtensions() { return _call(GETSUPPORTEDEXTENSIONS,(const char *)0); } 
   // including names
   const char *getExtSupportedExtensions() { return _call(GETEXTSUPPORTEDEXTENSIONS,(const char *)0); } 
-  void registerExtension(const char *extensions, const char *extension_name, const char *family=NULL) { _voidcall(REGISTEREXTENSION,extensions,extension_name,family); } 
+  void registerExtension(const char *extensions, const char *extension_name, const char *family=nullptr) { _voidcall(REGISTEREXTENSION,extensions,extension_name,family); } 
   const char *getExtensionFamily(const char *extension) {
     return _call(GETEXTENSIONFAMILY, (const char *)0, extension);
   }
   void unregisterExtension(const char *extensions) { _voidcall(UNREGISTEREXTENSION,extensions); } 
 
-  int setNextFile(CoreToken core, const char *playstring, const char *destination=NULL) { return _call(SETNEXTFILE,0,core,playstring,destination); } 
+  int setNextFile(CoreToken core, const char *playstring, const char *destination=nullptr) { return _call(SETNEXTFILE,0,core,playstring,destination); } 
   // returns -1 if paused, 0 if stopped and 1 if playing
   int getStatus(CoreToken core) { return _call(GETSTATUS,0,core); } 
   const char *getCurrent(CoreToken core) { return _call(GETCURRENT,(const char *)0,core); } 
@@ -69,7 +69,7 @@ public:
   
   int registerSequencer(CoreToken core, ItemSequencer *seq) { return _call(REGISTERSEQUENCER,0,core,seq); } 
   int deregisterSequencer(CoreToken core, ItemSequencer *seq) { return _call(DEREGISTERSEQUENCER,0,core,seq); } 
-  ItemSequencer *getSequencer(CoreToken core) { return _call(GETSEQUENCER, (ItemSequencer*)NULL,core); } 
+  ItemSequencer *getSequencer(CoreToken core) { return _call(GETSEQUENCER, (ItemSequencer*)nullptr,core); } 
   // see buttons.h
   void userButton(CoreToken core, int button) { _voidcall(USERBUTTON,core,button); } 
 
@@ -95,7 +95,7 @@ public:
   void rebuildConvertersChain(CoreToken core) { _voidcall(REBUILDCONVERTERSCHAIN,core); }
 
   int sendConvertersMsg(CoreToken core, const char *msg, const char *value) { return _call(SENDCONVERTERSMSG,0,core,msg,value); }
-  const char *getTitle(CoreToken core) { return _call(GETTITLE,(const char *)NULL, core); }
+  const char *getTitle(CoreToken core) { return _call(GETTITLE,(const char *)nullptr, core); }
 
   enum {
     CREATECORE=10,
@@ -164,7 +164,7 @@ public:
 
 class NOVTABLE svc_coreAdminI : public svc_coreAdmin {
 public:
-  virtual CoreToken createCore(const char *name=NULL)=0;
+  virtual CoreToken createCore(const char *name=nullptr)=0;
   virtual CoreToken nameToToken(const char *name)=0;
   virtual int freeCoreByToken(CoreToken core)=0;
   virtual int freeCoreByName(const char *name)=0;
@@ -173,7 +173,7 @@ public:
 
   virtual const char *getSupportedExtensions()=0;
   virtual const char *getExtSupportedExtensions()=0;
-  virtual void registerExtension(const char *extensions, const char *extension_name, const char *family=NULL)=0;
+  virtual void registerExtension(const char *extensions, const char *extension_name, const char *family=nullptr)=0;
   virtual const char *getExtensionFamily(const char *extension)=0;
   virtual void unregisterExtension(const char *extensions)=0;
 

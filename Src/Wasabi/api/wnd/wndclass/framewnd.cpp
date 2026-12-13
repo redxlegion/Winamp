@@ -11,14 +11,14 @@
 
 FrameWnd::FrameWnd()
 {
-//  sizer = NULL;
+//  sizer = nullptr;
 	SNAP=1;
 	snapoffsety=0;
 	snapoffsetx=0;
 	nchild = 0;
 	for (int i = 0; i < MAXCHILD; i++) {
-		children[i] = NULL;
-		rwchildren[i] = NULL;
+		children[i] = nullptr;
+		rwchildren[i] = nullptr;
 		hidey[i] = 0;
 		windowshaded[i] = 0;
 	}
@@ -65,7 +65,7 @@ void FrameWnd::Set_v_grabber(const wchar_t *new_v_grabber)
 
 FrameWnd::~FrameWnd() {
 #ifdef WASABI_COMPILE_CONFIG
-	if (getId() != NULL) {
+	if (getId() != nullptr) {
 		StringPrintfW buf(L"FrameWnd/ws,%s", getId());
 		WASABI_API_CONFIG->setIntPrivate(buf, windowshaded[0]);
 	}
@@ -89,7 +89,7 @@ int FrameWnd::onInit() {
 
   // make children create their windows
   for (i = 0; i < MAXCHILD; i++) {
-    if (rwchildren[i] != NULL) {
+    if (rwchildren[i] != nullptr) {
       if (rwchildren[i]->init(this) != 0) {
         rwchildren[i]->setParent(this);
         nchild++;
@@ -104,9 +104,9 @@ int FrameWnd::onInit() {
   }
 
 #ifdef WASABI_COMPILE_CONFIG
-  if (getId() != NULL) {
+  if (getId() != nullptr) {
     StringPrintfW buf(L"FrameWnd/ws,%s", getId());
-    int ws = WASABI_API_CONFIG->getIntPrivate(buf, /*rwchildren[0] && rwchildren[0]->childNotify(NULL, CHILD_WINDOWSHADE_CAPABLE)*/ 0);
+    int ws = WASABI_API_CONFIG->getIntPrivate(buf, /*rwchildren[0] && rwchildren[0]->childNotify(nullptr, CHILD_WINDOWSHADE_CAPABLE)*/ 0);
     if (ws) {
       windowshade(0, !ws);
       windowshade(0, ws);
@@ -133,8 +133,8 @@ int FrameWnd::setChildren(BaseWnd *newchild1, BaseWnd *newchild2) {
   return _setChildren(newchild1, newchild2, newchild1, newchild2);
 }
 
-int FrameWnd::setChildrenRootWnd(ifc_window *child1, ifc_window *child2/* =NULL */) {
-  return _setChildren(child1, child2, NULL, NULL);
+int FrameWnd::setChildrenRootWnd(ifc_window *child1, ifc_window *child2/* =nullptr */) {
+  return _setChildren(child1, child2, nullptr, nullptr);
 }
 
 int FrameWnd::_setChildren(ifc_window *child1, ifc_window *child2, BaseWnd *child1b, BaseWnd *child2b) {
@@ -145,8 +145,8 @@ int FrameWnd::_setChildren(ifc_window *child1, ifc_window *child2, BaseWnd *chil
   rwchildren[0] = child1;
   rwchildren[1] = child2;
   nchild = 0;
-  if (rwchildren[0] != NULL) nchild++;
-  if (rwchildren[1] != NULL) nchild++;
+  if (rwchildren[0] != nullptr) nchild++;
+  if (rwchildren[1] != nullptr) nchild++;
 
   ASSERTPR(nchild >= 1, "framewnd must have one or more children");
 
@@ -158,12 +158,12 @@ int FrameWnd::_setChildren(ifc_window *child1, ifc_window *child2, BaseWnd *chil
 }
 
 ifc_window *FrameWnd::enumChild(int which) {
-  if (which < 0 || which >= MAXCHILD) return NULL;
+  if (which < 0 || which >= MAXCHILD) return nullptr;
   return rwchildren[which];
 }
 
 int FrameWnd::childNotify(ifc_window *which, int msg, intptr_t param1, intptr_t param2) {
-//  ASSERT(which == rwchildren[0] || which == rwchildren[1] || which == NULL);
+//  ASSERT(which == rwchildren[0] || which == rwchildren[1] || which == nullptr);
   switch (msg) {
     case ChildNotify::FRAMEWND_SETTITLEWIDTH:
       if (pullbarpos == param1) return 0;
@@ -214,10 +214,10 @@ int FrameWnd::childNotify(ifc_window *which, int msg, intptr_t param1, intptr_t 
 /*int FrameWnd::forceFocus() {
   if (!canShowFocus()) return 0;	// we aren't showing a label
   int v = 0;
-  if (nchild > 0 && rwchildren[0] != NULL) {
+  if (nchild > 0 && rwchildren[0] != nullptr) {
     if (!rwchildren[0]->canShowFocus()) v |= rwchildren[0]->gotFocus();
   }
-  if (nchild > 1 && rwchildren[1] != NULL) {
+  if (nchild > 1 && rwchildren[1] != nullptr) {
     if (!rwchildren[1]->canShowFocus()) v |= rwchildren[1]->gotFocus();
   }
   return v;
@@ -276,7 +276,7 @@ int FrameWnd::setDividerPosNoCfg(int from, int pos) {
 
 int FrameWnd::setDividerPos(int from, int pos) {
 #ifdef WASABI_COMPILE_CONFIG
-  if (getId() != NULL) {
+  if (getId() != nullptr) {
     StringPrintfW buf(L"FrameWnd/%s,p", getId());
     pos = WASABI_API_CONFIG->getIntPrivate(buf, pos);
     if (pos <= 0) pos = 0;
@@ -287,8 +287,8 @@ int FrameWnd::setDividerPos(int from, int pos) {
 }
 
 void FrameWnd::getDividerPos(int *from, int *pos) {
-  if (from != NULL) *from = divideside;
-  if (pos != NULL) *pos = pullbarpos;
+  if (from != nullptr) *from = divideside;
+  if (pos != nullptr) *pos = pullbarpos;
 }
 
 int FrameWnd::setResizeable(int is) {
@@ -322,25 +322,25 @@ FrameWndSlideMode FrameWnd::getSlideMode() {
 
 int FrameWnd::dragEnter(ifc_window *sourceWnd) {
   ifc_window *ch = getWindowShadedChild();
-  if (ch == NULL) return FRAMEWND_PARENT::dragEnter(sourceWnd);
+  if (ch == nullptr) return FRAMEWND_PARENT::dragEnter(sourceWnd);
   return ch->getDragInterface()->dragEnter(sourceWnd);
 }
 
 int FrameWnd::dragOver(int x, int y, ifc_window *sourceWnd) {
   ifc_window *ch = getWindowShadedChild();
-  if (ch == NULL) return FRAMEWND_PARENT::dragOver(x, y, sourceWnd);
+  if (ch == nullptr) return FRAMEWND_PARENT::dragOver(x, y, sourceWnd);
   return ch->getDragInterface()->dragOver(-1, -1, sourceWnd);
 }
 
 int FrameWnd::dragLeave(ifc_window *sourceWnd) {
   ifc_window *ch = getWindowShadedChild();
-  if (ch == NULL) return FRAMEWND_PARENT::dragLeave(sourceWnd);
+  if (ch == nullptr) return FRAMEWND_PARENT::dragLeave(sourceWnd);
   return ch->getDragInterface()->dragLeave(sourceWnd);
 }
 
 int FrameWnd::dragDrop(ifc_window *sourceWnd, int x, int y) {
   ifc_window *ch = getWindowShadedChild();
-  if (ch == NULL) return FRAMEWND_PARENT::dragDrop(sourceWnd, x, y);
+  if (ch == nullptr) return FRAMEWND_PARENT::dragDrop(sourceWnd, x, y);
   return ch->getDragInterface()->dragDrop(sourceWnd, x, y);
 }
 
@@ -376,14 +376,14 @@ int FrameWnd::onResize()
   }
 
   if (nchild == 1) {
-    if (rwchildren[0] != NULL) rwchildren[0]->resize(r.left, r.top, r.right-r.left, r.bottom-r.top);
-    else if (rwchildren[1] != NULL) rwchildren[1]->resize(r.left, r.top, r.right-r.left, r.bottom-r.top);
+    if (rwchildren[0] != nullptr) rwchildren[0]->resize(r.left, r.top, r.right-r.left, r.bottom-r.top);
+    else if (rwchildren[1] != nullptr) rwchildren[1]->resize(r.left, r.top, r.right-r.left, r.bottom-r.top);
     return 1;
   }
 
 #ifdef ASSERTS_ENABLED
   for (int i = 0; i < nchild; i++) {
-    ASSERT(rwchildren[i] != NULL);
+    ASSERT(rwchildren[i] != nullptr);
   }
 #endif
 
@@ -540,7 +540,7 @@ int FrameWnd::onPaint(Canvas *canvas) {
   // if only 1 child, we don't paint anything
   if (nchild <= 1) return FRAMEWND_PARENT::onPaint(canvas);
 
-  if (canvas == NULL) {
+  if (canvas == nullptr) {
     if (!paintcanvas.beginPaint(this)) return 0;
     canvas = &paintcanvas;
   }
@@ -669,7 +669,7 @@ int FrameWnd::onMouseMove(int x, int y) {
 	{
     if (pullbarpos < realMinPixels) 
 		{
-      if (rwchildren[0] != NULL && rwchildren[0]->childNotify(NULL, ChildNotify::FRAMEWND_WINDOWSHADE_CAPABLE, 0, 0)) {
+      if (rwchildren[0] != nullptr && rwchildren[0]->childNotify(nullptr, ChildNotify::FRAMEWND_WINDOWSHADE_CAPABLE, 0, 0)) {
         pullbarpos = 0;
         windowshade(0, TRUE);
       } else {
@@ -680,7 +680,7 @@ int FrameWnd::onMouseMove(int x, int y) {
     }
   } else if (divideside == SDP_FROMRIGHT) {
     if (pullbarpos < realMinPixels) {
-      if (rwchildren[1] != NULL /* && rwchildren[1]->childNotify(NULL, CHILD_WINDOWSHADE_CAPABLE) */) {
+      if (rwchildren[1] != nullptr /* && rwchildren[1]->childNotify(nullptr, CHILD_WINDOWSHADE_CAPABLE) */) {
         pullbarpos = /*convertPropToPix(PULLBAR_FULL)-*/0;
         windowshade(1, TRUE);
       } else {
@@ -728,7 +728,7 @@ int FrameWnd::onLeftButtonUp(int x, int y) {
     endCapture();
     resizing = 0;
 #ifdef WASABI_COMPILE_CONFIG
-    if (getId() != NULL) {
+    if (getId() != nullptr) {
       StringPrintfW buf(L"FrameWnd/%s,p", getId());
       WASABI_API_CONFIG->setIntPrivate(buf, pullbarpos);
     }
@@ -741,15 +741,15 @@ int FrameWnd::onLeftButtonUp(int x, int y) {
 void FrameWnd::windowshade(int which, int shaded) {
   ASSERT(which == 0 || which == 1);
   if (!!windowshaded[which] == !!shaded) return;
-  if (rwchildren[which] == NULL) return;
-  rwchildren[which]->childNotify(NULL, ChildNotify::FRAMEWND_WINDOWSHADE_ENABLE, shaded, 0);
+  if (rwchildren[which] == nullptr) return;
+  rwchildren[which]->childNotify(nullptr, ChildNotify::FRAMEWND_WINDOWSHADE_ENABLE, shaded, 0);
   windowshaded[which] = shaded;
   rwchildren[which]->setVisible(!shaded);
 }
 
 ifc_window *FrameWnd::getWindowShadedChild() {
-  if (nchild != 2) return NULL;
-  if (!(windowshaded[0] | windowshaded[1])) return NULL;
+  if (nchild != 2) return nullptr;
+  if (!(windowshaded[0] | windowshaded[1])) return nullptr;
   return windowshaded[0] ? rwchildren[0] : rwchildren[1];
 }
 

@@ -11,6 +11,7 @@
 #include "../Plugins/General/gen_ml/ml.h"
 #include <api/service/svcs/svc_imgload.h>
 #include "JSAPI2_CallbackManager.h"
+#include "api/util/filedialog.h"
 
 #define SCRIPT_E_REPORTED 	0x80020101
 
@@ -387,19 +388,6 @@ HRESULT JSAPI2::AsyncDownloaderAPI::GetTypeInfoCount(unsigned int FAR * pctinfo)
 	return E_NOTIMPL;
 }
 
-int CALLBACK WINAPI BrowseCallbackProc_Download(HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)
-{
-	if (uMsg == BFFM_INITIALIZED)
-	{
-		SendMessageW(hwnd, BFFM_SETSELECTIONW, 1, (LPARAM)lpData);
-
-		// this is not nice but it fixes the selection not working correctly on all OSes
-		EnumChildWindows(hwnd, browseEnumProc, 0);
-	}
-	if (uMsg == WM_CREATE) SetWindowTextW(hwnd,getStringW(IDS_SELDOWNLOADDIR,NULL,0));
-	return 0;
-}
-
 void GetPathToStore(wchar_t path_to_store[MAX_PATH]);
 bool GetOnlineDownloadPath(const wchar_t *key, const wchar_t *svcname, wchar_t path_to_store[MAX_PATH])
 {
@@ -413,25 +401,17 @@ bool GetOnlineDownloadPath(const wchar_t *key, const wchar_t *svcname, wchar_t p
 	GetPathToStore(path_to_store);
 
 	//popup dialog to allow user select and specify online service download path
-	BROWSEINFOW bi={0};
-	wchar_t name[MAX_PATH] = {0};
 	wchar_t title[256] = {0};
-	bi.hwndOwner = g_dialog_box_parent?g_dialog_box_parent:hMainWindow;
-	bi.pszDisplayName = name;
+	wchar_t chosen[MAX_PATH] = {0};
 	StringCchPrintfW(title,256,getStringW(IDS_ONLINESERVICE_SELDOWNLOADDIR, 0, 0),svcname);
-	bi.lpszTitle = title;
-	bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-	bi.lpfn = BrowseCallbackProc_Download;
-	bi.lParam = (LPARAM)path_to_store;
-	ITEMIDLIST *idlist = SHBrowseForFolderW(&bi);
-	if (idlist)
+	if (BrowseForFolder(g_dialog_box_parent?g_dialog_box_parent:hMainWindow, title,
+	                    path_to_store, chosen, MAX_PATH))
 	{
-		SHGetPathFromIDListW(idlist, path_to_store);
-		Shell_Free(idlist);
+		StringCchCopyW(path_to_store, MAX_PATH, chosen);
 		WritePrivateProfileStringW(key,L"downloadpath",path_to_store,JSAPI2_INIFILE);
 		return true;
 	}
-	
+
 	return false;
 }
 

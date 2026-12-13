@@ -102,7 +102,7 @@ public:
   static int varBase(int scriptId);
   static int dlfBase(int scriptId);
   static int nVars(int scriptId);
-  static char *getCodeBlock(int scriptId, int *size=NULL);
+  static char *getCodeBlock(int scriptId, int *size=nullptr);
   static VCPUcodeBlock *getCodeBlockEntry(int vcpuid);
 
   static void addStatementString(wchar_t *s);

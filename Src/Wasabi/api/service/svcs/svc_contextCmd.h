@@ -58,7 +58,7 @@ int svc_contextCmd::getSubMenu(DragItem *item, const wchar_t *menu_path) {
 
 inline
 const wchar_t *svc_contextCmd::getSubMenuText(const wchar_t *menu_path) {
-  return _call(GETSUBMENUTEXT, (const wchar_t *)NULL, menu_path);
+  return _call(GETSUBMENUTEXT, (const wchar_t *)nullptr, menu_path);
 }
 
 inline const wchar_t *svc_contextCmd::getCommand(DragItem *item, int n) {
@@ -86,7 +86,7 @@ public:
   virtual int testItem(DragItem *item, const wchar_t *menu_path)=0;
 
   virtual int getSubMenu(DragItem *item, const wchar_t *menu_path) { return 0; }
-  virtual const wchar_t *getSubMenuText(const wchar_t *menu_path) { return NULL; }
+  virtual const wchar_t *getSubMenuText(const wchar_t *menu_path) { return nullptr; }
 
   virtual const wchar_t *getCommand(DragItem *item, int n)=0;
 

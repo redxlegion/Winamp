@@ -10,7 +10,7 @@ class NOVTABLE svc_imageGenerator : public Dispatchable
 public:
 	static FOURCC getServiceType() { return WaSvc::IMAGEGENERATOR; }
 	int testDesc(const wchar_t *desc);
-	ARGB32 *genImage(const wchar_t *desc, int *has_alpha, int *w, int *h, ifc_xmlreaderparams *params = NULL);
+	ARGB32 *genImage(const wchar_t *desc, int *has_alpha, int *w, int *h, ifc_xmlreaderparams *params = nullptr);
 	int outputCacheable();
 
 	enum {
@@ -40,7 +40,7 @@ class NOVTABLE svc_imageGeneratorI : public svc_imageGenerator
 {
 public:
 	virtual int testDesc(const wchar_t *desc) = 0;
-	virtual ARGB32 *genImage(const wchar_t *desc, int *has_alpha, int *w, int *h, ifc_xmlreaderparams *params = NULL) = 0;
+	virtual ARGB32 *genImage(const wchar_t *desc, int *has_alpha, int *w, int *h, ifc_xmlreaderparams *params = nullptr) = 0;
 	virtual int outputCacheable() { return 0; }
 
 protected:

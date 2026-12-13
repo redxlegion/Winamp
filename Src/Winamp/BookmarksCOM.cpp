@@ -85,8 +85,19 @@ HRESULT BookmarksCOM::Invoke(DISPID dispid, REFIID riid, LCID lcid, WORD wFlags,
 			Bookmark_WriteAsXML(tempFile, max);
 
 			HANDLE plFile = CreateFileW(tempFile, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, 0);
-			size_t flen = SetFilePointer(plFile, 0, NULL, FILE_END);
-			SetFilePointer(plFile, 0, NULL, FILE_BEGIN);
+			/*
+			  The length of the file is asked and the place of it is put
+			  at its beginning.  The old way of moving the place of a
+			  file has been taken away, for it cannot go past the two
+			  gigabytes of a file.
+			*/
+			LARGE_INTEGER length;
+			LARGE_INTEGER place;
+			length.QuadPart = 0;
+			SetFilePointerEx(plFile, length, &place, FILE_END);
+			size_t flen = (size_t)place.QuadPart;
+			length.QuadPart = 0;
+			SetFilePointerEx(plFile, length, NULL, FILE_BEGIN);
 
 			SAFEARRAY *bufferArray=SafeArrayCreateVector(VT_UI1, 0, (ULONG)flen);
 			void *data = 0;

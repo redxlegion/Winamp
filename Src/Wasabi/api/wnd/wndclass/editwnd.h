@@ -10,7 +10,7 @@
 #define EDITWND_PARENT GuiObjectWnd
 class EditWnd : public EDITWND_PARENT {
 public:
-  EditWnd(wchar_t *buffer=NULL, int buflen=0);
+  EditWnd(wchar_t *buffer=nullptr, int buflen=0);
   virtual ~EditWnd();
 
   virtual int onInit();

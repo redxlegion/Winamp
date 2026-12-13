@@ -40,7 +40,7 @@ public:
   int setInfos(MediaInfo *infos) { return _call(SETINFOS,0,infos); }
 
   // returns the id of the xml group the media info editor will use for displaying/editing infos
-  const char *getInfosXmlGroup() { return _call(GETINFOSXMLGROUP,(const char *)NULL); }
+  const char *getInfosXmlGroup() { return _call(GETINFOSXMLGROUP,(const char *)nullptr); }
 
   // process current file data
   // returns 1 if ok, 0 when file/stream has ended
@@ -132,7 +132,7 @@ public:
 
   virtual int setInfos(MediaInfo *infos) { return 0; }
 
-  virtual const char *getInfosXmlGroup() { return (const char *)NULL; }
+  virtual const char *getInfosXmlGroup() { return (const char *)nullptr; }
 
 	virtual int processData(MediaInfo *infos, ChunkList *chunk_list, bool *killswitch)=0;
 

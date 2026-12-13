@@ -9,8 +9,8 @@
 class NOVTABLE svc_skinFilter : public Dispatchable {
 public:
   static FOURCC getServiceType() { return WaSvc::SKINFILTER; }
-  int filterBitmap(uint8_t *bits, int w, int h, int bpp, const wchar_t *element_id, const wchar_t *forcegroup=NULL);
-  ARGB32 filterColor(ARGB32 color, const wchar_t *element_id, const wchar_t *forcegroup=NULL);
+  int filterBitmap(uint8_t *bits, int w, int h, int bpp, const wchar_t *element_id, const wchar_t *forcegroup=nullptr);
+  ARGB32 filterColor(ARGB32 color, const wchar_t *element_id, const wchar_t *forcegroup=nullptr);
                                                                                       
   enum {
     FILTERBITMAP=100,
@@ -30,8 +30,8 @@ inline ARGB32 svc_skinFilter::filterColor(ARGB32 color, const wchar_t *element_i
 class NOVTABLE svc_skinFilterI : public svc_skinFilter 
 {
 public:
-  virtual int filterBitmap(uint8_t *bits, int w, int h, int bpp, const wchar_t *element_id, const wchar_t *forcegroup=NULL)=0;
-  virtual ARGB32 filterColor(ARGB32 color, const wchar_t *element_id, const wchar_t *forcegroup=NULL)
+  virtual int filterBitmap(uint8_t *bits, int w, int h, int bpp, const wchar_t *element_id, const wchar_t *forcegroup=nullptr)=0;
+  virtual ARGB32 filterColor(ARGB32 color, const wchar_t *element_id, const wchar_t *forcegroup=nullptr)
 	{
     // easy cheesy helper
     filterBitmap((uint8_t *)&color, 1, 1, 32, element_id, forcegroup);

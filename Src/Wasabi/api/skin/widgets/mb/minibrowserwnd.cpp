@@ -5,7 +5,7 @@
 #include <api/service/svc_enum.h>
 
 MiniBrowserWnd::MiniBrowserWnd(GUID mb_provider) {
-  mb = NULL;
+  mb = nullptr;
   mbsvc = MiniBrowserSvcEnum(mb_provider).getFirst();
 }
 
@@ -44,7 +44,7 @@ void MiniBrowserWnd::onSetVisible(int i) {
   } else {
     if (mb) {
       mbsvc->destroyMiniBrowser(mb);
-      mb = NULL;
+      mb = nullptr;
     }
   }
   if (mb && mb->minibrowser_getRootWnd()) {
@@ -109,12 +109,12 @@ void MiniBrowserWnd::setTargetName(const wchar_t *name) {
 
 const wchar_t *MiniBrowserWnd::getTargetName() {
   if (mb) return mb->minibrowser_getTargetName();
-  return NULL;
+  return nullptr;
 }
 
 const wchar_t *MiniBrowserWnd::getCurrentUrl() {
   if (mb) return mb->minibrowser_getCurrentUrl();
-  return NULL;
+  return nullptr;
 }
 
 int MiniBrowserWnd::onBeforeNavigate(const wchar_t *url, int flags, const wchar_t *frame) {

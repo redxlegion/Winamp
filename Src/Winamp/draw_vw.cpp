@@ -6,6 +6,7 @@
  ** Created:
  **/
 #include "Main.h"
+#include <wchar.h>
 #include "draw.h"
 #include "resource.h"
 #include "WADrawDC.h"
@@ -166,7 +167,7 @@ void draw_vw_info(wchar_t *t, int erase)
 	{
 		WADrawDC hdcout(hVideoWindow);
 		if (!t) t=draw_vw_info_lastb;
-		else lstrcpynW(draw_vw_info_lastb,t,sizeof(draw_vw_info_lastb));
+		else wcsncpy_s(draw_vw_info_lastb, sizeof(draw_vw_info_lastb), t, _TRUNCATE);
 
 		if (erase)
 		{

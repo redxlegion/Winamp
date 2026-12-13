@@ -36,7 +36,7 @@ protected:
     @ret 
     @param 
   */
-  ItemListColumn(const wchar_t *name=NULL) : ListColumn(name) {}
+  ItemListColumn(const wchar_t *name=nullptr) : ListColumn(name) {}
 public:
   
   /**
@@ -227,8 +227,8 @@ protected:
   virtual int onContextMenu(int x, int y);
 
   // return optional DragItemI for context menu (will be deleted for you)
-  virtual DragItemI *itemlistwnd_getDragItem(int x, int y) { return NULL; }
-  virtual DragItemI *itemlistwnd_getSecondDragItem(int n) { return NULL; }
+  virtual DragItemI *itemlistwnd_getDragItem(int x, int y) { return nullptr; }
+  virtual DragItemI *itemlistwnd_getSecondDragItem(int n) { return nullptr; }
   virtual void itemlistwnd_addCustomContextMenuCommands(ContextMenu *cm) { }
   virtual void itemlistwnd_contextMenuResult(int res) { }
 
@@ -319,7 +319,7 @@ public:
     @ret 
     @param 
   */
-  ItemListColumn_Callback(ItemListWnd *_parent, LPARAM _lparam, const wchar_t *name=NULL);
+  ItemListColumn_Callback(ItemListWnd *_parent, LPARAM _lparam, const wchar_t *name=nullptr);
 
   
   /**
@@ -357,7 +357,7 @@ public:
     @ret 
     @param 
   */
-  ItemListColumn_MetaTag(const wchar_t *tag, int center=0, const wchar_t *label=NULL);
+  ItemListColumn_MetaTag(const wchar_t *tag, int center=0, const wchar_t *label=nullptr);
   
   /**
     Method

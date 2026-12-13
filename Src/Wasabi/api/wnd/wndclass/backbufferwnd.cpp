@@ -9,7 +9,7 @@ BackBufferWnd::BackBufferWnd() {
   backbuffer = 0;
   canvas_w = -1;
   canvas_h = -1;
-  back_buffer = NULL;
+  back_buffer = nullptr;
 }               
 
 // -----------------------------------------------------------------------
@@ -52,7 +52,7 @@ int BackBufferWnd::onPaint(Canvas *canvas) {
 #warning port me
 #endif
     canvas->blit(r.left, r.top, back_buffer, 0, 0, w, h);
-    back_buffer->selectClipRgn(NULL);
+    back_buffer->selectClipRgn(nullptr);
   }
 
   return 1;
@@ -65,7 +65,7 @@ int BackBufferWnd::onSiblingInvalidateRgn(api_region *r, ifc_window *who, int wh
   getClientRect(&rr);
 
   api_region *_r = getRegion();
-  RegionI *__r=NULL;
+  RegionI *__r=nullptr;
 
   if (!_r) {
     __r = new RegionI();

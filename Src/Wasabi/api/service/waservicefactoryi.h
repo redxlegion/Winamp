@@ -34,7 +34,7 @@ protected:
 /*[dispatchable.getInterface.postcall]
   // -- generated code - edit in waservicefactoryi.h
   // support old code that always locks even when global_lock==FALSE
-  if (!global_lock && __retval != NULL && !supportNonLockingGetInterface())
+  if (!global_lock && __retval != nullptr && !supportNonLockingGetInterface())
     WASABI_API_SVC->service_unlock(__retval);
 */
   DISPATCH(300) virtual void *getInterface(int global_lock = TRUE) { return svc_getInterface(global_lock); }

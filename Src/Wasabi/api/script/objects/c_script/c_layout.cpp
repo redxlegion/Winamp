@@ -7,23 +7,23 @@
 
 C_Layout::C_Layout(ScriptObject *object) : C_Group(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_Layout::C_Layout() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_Layout::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, layoutGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -57,22 +57,21 @@ void C_Layout::C_hook(ScriptObject *object) {
   inited = 1;
 }
 
-C_Layout::~C_Layout() {
-}
+C_Layout::~C_Layout() = default;
 
 ScriptObject *C_Layout::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_LAYOUT_PARENT::getScriptObject();
 }
 
 void C_Layout::onDock() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ondock_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ondock_id, nullptr);
 }
 
 void C_Layout::onUndock() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onundock_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onundock_id, nullptr);
 }
 
 void C_Layout::onScale(double newscalevalue) {
@@ -84,7 +83,7 @@ void C_Layout::onScale(double newscalevalue) {
 
 double C_Layout::getScale() {
   ASSERT(inited);
-  return GET_SCRIPT_DOUBLE(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getscale_id, NULL));
+  return GET_SCRIPT_DOUBLE(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getscale_id, nullptr));
 }
 
 void C_Layout::setScale(double scalevalue) {
@@ -103,27 +102,27 @@ void C_Layout::setDesktopAlpha(int onoff) {
 
 int C_Layout::getDesktopAlpha() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getdesktopalpha_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getdesktopalpha_id, nullptr));
 }
 
 ScriptObject *C_Layout::getContainer() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcontainer_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getcontainer_id, nullptr));
 }
 
 void C_Layout::center() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), center_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), center_id, nullptr);
 }
 
 void C_Layout::onMove() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onmove_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onmove_id, nullptr);
 }
 
 void C_Layout::onEndMove() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onendmove_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onendmove_id, nullptr);
 }
 
 void C_Layout::onUserResize(int x, int y, int w, int h) {
@@ -148,22 +147,22 @@ void C_Layout::snapAdjust(int left, int top, int right, int bottom) {
 
 int C_Layout::getSnapAdjustTop() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsnapadjusttop_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsnapadjusttop_id, nullptr));
 }
 
 int C_Layout::getSnapAdjustRight() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsnapadjustright_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsnapadjustright_id, nullptr));
 }
 
 int C_Layout::getSnapAdjustLeft() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsnapadjustleft_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsnapadjustleft_id, nullptr));
 }
 
 int C_Layout::getSnapAdjustBottom() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsnapadjustbottom_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsnapadjustbottom_id, nullptr));
 }
 
 void C_Layout::setRedrawOnResize(int wantredrawonresize) {
@@ -175,37 +174,37 @@ void C_Layout::setRedrawOnResize(int wantredrawonresize) {
 
 void C_Layout::beforeRedock() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), beforeredock_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), beforeredock_id, nullptr);
 }
 
 void C_Layout::redock() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), redock_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), redock_id, nullptr);
 }
 
 int C_Layout::isTransparencySafe() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), istransparencysafe_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), istransparencysafe_id, nullptr));
 }
 
 int C_Layout::isLayoutAnimationSafe() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), islayoutanimationsafe_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), islayoutanimationsafe_id, nullptr));
 }
 
 void C_Layout::onMouseEnterLayout() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onmouseenterlayout_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onmouseenterlayout_id, nullptr);
 }
 
 void C_Layout::onMouseLeaveLayout() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onmouseleavelayout_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onmouseleavelayout_id, nullptr);
 }
 
 void C_Layout::onSnapAdjustChanged() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onsnapadjustchanged_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onsnapadjustchanged_id, nullptr);
 }
 
 int C_Layout::loaded=0;

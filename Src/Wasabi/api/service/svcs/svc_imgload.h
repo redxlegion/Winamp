@@ -29,10 +29,10 @@ public:
   int getDimensions(const void *data, int datalen, int *w, int *h);
 
   // converts the data into pixels + premultiply, use api->sysFree to deallocate
-  ARGB32 *loadImage(const void *data, int datalen, int *w, int *h, ifc_xmlreaderparams *params=NULL);\
+  ARGB32 *loadImage(const void *data, int datalen, int *w, int *h, ifc_xmlreaderparams *params=nullptr);\
   
   // converts the data into pixels, use api->sysFree to deallocate
-  ARGB32 *loadImageData(const void *data, int datalen, int *w, int *h, ifc_xmlreaderparams *params=NULL);
+  ARGB32 *loadImageData(const void *data, int datalen, int *w, int *h, ifc_xmlreaderparams *params=nullptr);
 
   enum {
     ISMINE=50,
@@ -86,10 +86,10 @@ public:
   // just gets the width and height from the data, if possible
   virtual int getDimensions(const void *data, int datalen, int *w, int *h) { return 0; }
   // converts the data into pixels + premultiply, use api->sysFree to deallocate
-  virtual ARGB32 *loadImage(const void *data, int datalen, int *w, int *h, ifc_xmlreaderparams *params=NULL)=0;
+  virtual ARGB32 *loadImage(const void *data, int datalen, int *w, int *h, ifc_xmlreaderparams *params=nullptr)=0;
 #if 0
   // converts the data into pixels, use api->sysFree to deallocate
-  virtual ARGB32 *loadImageData(const void *data, int datalen, int *w, int *h, ifc_xmlreaderparams *params=NULL)=0;
+  virtual ARGB32 *loadImageData(const void *data, int datalen, int *w, int *h, ifc_xmlreaderparams *params=nullptr)=0;
 #endif
 
 protected:

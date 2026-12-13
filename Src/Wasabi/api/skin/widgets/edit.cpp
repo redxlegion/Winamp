@@ -45,20 +45,20 @@ const wchar_t *EditScriptController::getAncestorClassName()
 ScriptObject *EditScriptController::instantiate()
 {
 	Edit *e = new Edit;
-	ASSERT(e != NULL);
+	ASSERT(e != nullptr);
 	return e->getScriptObject();
 }
 
 void EditScriptController::destroy(ScriptObject *o)
 {
 	Edit *e = static_cast<Edit *>(o->vcpu_getInterface(editGuid));
-	ASSERT(e != NULL);
+	ASSERT(e != nullptr);
 	delete e;
 }
 
 void *EditScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL; // no encapsulation for edit yet
+	return nullptr; // no encapsulation for edit yet
 }
 
 void EditScriptController::deencapsulate(void *o)

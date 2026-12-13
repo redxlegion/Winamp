@@ -1,0 +1,109 @@
+/*
+  The files of a skin.
+
+  The skin of the player is a directory with the bitmaps of the windows
+  and the texts that go with them.  The functions here read them, the
+  same way the client of windows does.
+*/
+
+#ifndef NULLSOFT_WINAMP_SKIN_FILES_H
+#define NULLSOFT_WINAMP_SKIN_FILES_H
+
+#include <stddef.h>
+
+#include <string>
+#include <vector>
+
+#include "../platform/mac/win_gdi.h"
+
+/*
+  Joins the directory and the name of a file of the skin.  The path of
+  the skin comes as wide characters, the files are read as bytes.
+*/
+void SkinPath(char *out, size_t size, const wchar_t *directory, const char *name);
+
+/*
+  Loads a bitmap of the skin.  The name of the file is tried as it is and
+  in small letters, because the skins of the windows use both.  The skin
+  that is built into the player is used when the directory does not hold
+  one.
+*/
+SkinBitmapHandle LoadSkinBitmap(const wchar_t *directory, const wchar_t *builtinDirectory,
+                                const char *name);
+
+/*
+  The point of the spline that goes through the keys, the same way the
+  client of windows finds it.  The keys are the values between them, and
+  the frame is the place of the point in the spline.
+*/
+void SkinSplinePoint(const float *keys, int numKeys, float frame, float *out);
+
+/*
+  Reads the colours and the font of the songs of the playlist out of the
+  pledit.txt of the skin.  The colours that are not in the file keep the
+  value that they have.
+*/
+void LoadPlaylistStyle(const wchar_t *directory, const wchar_t *builtinDirectory,
+                       SkinColor *normal, SkinColor *current, SkinColor *background,
+                       SkinColor *selected, wchar_t *font, int fontSize);
+
+/*
+  The number of the colours of the visualiser of the skin.
+*/
+#define SKIN_VIS_COLORS 24
+
+/*
+  Reads the colours of the visualiser out of the viscolor.txt of the
+  skin.  The colours that are not in the file keep the value that they
+  have, so the colours of the client of windows are the ones that are
+  used when the skin does not have a file of its own.
+*/
+void LoadVisColors(const wchar_t *directory, const wchar_t *builtinDirectory,
+                   SkinColor *colors);
+
+/*
+  The information of a skin that is installed, the same way the client of
+  windows keeps it.
+*/
+struct SkinInfo
+{
+  /* the name of the skin */
+  std::string name;
+
+  /* the one who made the skin */
+  std::string author;
+
+  /* the version of the skin */
+  std::string version;
+
+  /* what is written about the skin */
+  std::string comment;
+
+  /* the directory the skin is in */
+  std::wstring directory;
+};
+
+/*
+  The skins that are in a directory are looked for, the same way the
+  client of windows looks for them: every directory that has the bitmap
+  of the window of the player in it is a skin.  The list is put in order
+  by the name of the skins.
+*/
+std::vector<SkinInfo> SkinList(const wchar_t *directory);
+
+/*
+  The information of a skin is read out of the file of it, the same way
+  the client of windows reads it.  The name of the skin is the name of
+  the directory when the file is not there.
+*/
+SkinInfo SkinReadInfo(const wchar_t *directory, const std::string &name);
+
+/*
+  A skin of the directory is taken at random, the same way the client of
+  windows takes one when the switch of the random skin is on.  The
+  directory of the skin is put into the name, and nothing is put there
+  when there is no skin to take.
+*/
+std::wstring SkinRandom(const wchar_t *directory);
+
+#endif

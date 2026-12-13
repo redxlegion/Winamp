@@ -73,7 +73,7 @@ enum {
 class NOVTABLE WaComponent : public Dispatchable {
 public:
   // provide your component name & other info here
-  const wchar_t *getName() { return _call(GETNAME, (wchar_t *)NULL); }
+  const wchar_t *getName() { return _call(GETNAME, (wchar_t *)nullptr); }
   GUID getGUID() { return _call(GETGUID, INVALID_GUID); }
 
 #ifdef WASABINOMAINAPI
@@ -86,7 +86,7 @@ public:
   void onCreate() { _voidcall(ONCREATE); }
   void onDestroy() { _voidcall(ONDESTROY); }
 //DEPRECATED: will go away
-  api_window *createWindow(int n, api_window *parentWnd) { return _call(CREATEWINDOW, (api_window*)NULL, n, parentWnd); }
+  api_window *createWindow(int n, api_window *parentWnd) { return _call(CREATEWINDOW, (api_window*)nullptr, n, parentWnd); }
 
   int onNotify(int cmd, int param1=0, int param2=0, int param3=0, int param4=0){
     return _call(ONNOTIFY, 0, cmd, param1, param2, param3, param4);
@@ -98,7 +98,7 @@ public:
 
   // gets the CfgItem * from WAComponentClient
   CfgItem *getCfgInterface(int n) {
-    return _call(GETCFGINTERFACE, (CfgItem*)NULL, n);
+    return _call(GETCFGINTERFACE, (CfgItem*)nullptr, n);
   }
 
   // saves the OSMODULEHANDLE of your WAC for you
@@ -113,7 +113,7 @@ public:
     _voidcall(SETPATH, path);
   }
   const wchar_t *getComponentPath() {
-    return _call(GETPATH, (const wchar_t *)NULL);
+    return _call(GETPATH, (const wchar_t *)nullptr);
   }
 
   enum {
@@ -179,7 +179,7 @@ class waServiceFactoryI;
 class NOVTABLE WAComponentClient : public WaComponentI, public CfgItemI 
 {
 protected:
-  WAComponentClient(const wchar_t *name=NULL);
+  WAComponentClient(const wchar_t *name=nullptr);
 public:
   virtual ~WAComponentClient() {}
 
@@ -201,7 +201,7 @@ public:
   virtual void onDestroy() {}	// destroy everything here, not in ~
 //DEPRECATED: will go away
 // this is moving to svc_wndcreate
-  virtual api_window *createWindow(int n, api_window *parentWnd) { return NULL; }
+  virtual api_window *createWindow(int n, api_window *parentWnd) { return nullptr; }
 
   // OVERRIDE ME for various events
   virtual int onNotify(int cmd, int param1, int param2, int param3, int param4) { return 0; }
@@ -226,11 +226,11 @@ public:
   void registerSkinFile(const wchar_t *filename, int relative=RSF_RELATIVETOWAC);
 
 	/* benski> cut 	
-  void registerAutoPopup(GUID guid, const wchar_t *description, const wchar_t *prefered_container=NULL, int container_required=FALSE);
-  void registerAutoPopup(const wchar_t *groupid, const wchar_t *description, const wchar_t *container_layout=NULL, int container_required=FALSE);
+  void registerAutoPopup(GUID guid, const wchar_t *description, const wchar_t *prefered_container=nullptr, int container_required=FALSE);
+  void registerAutoPopup(const wchar_t *groupid, const wchar_t *description, const wchar_t *container_layout=nullptr, int container_required=FALSE);
   void registerCfgItem(CfgItemI *cfgitem, int autodelete=FALSE);
-  void registerExtension(const wchar_t *extension, const wchar_t *description, const wchar_t *family=NULL);
-  void registerCallback(SysCallback *_callback, void *_param = NULL);
+  void registerExtension(const wchar_t *extension, const wchar_t *description, const wchar_t *family=nullptr);
+  void registerCallback(SysCallback *_callback, void *_param = nullptr);
   void registerPrefGroup(const wchar_t *groupname, const wchar_t *dest, GUID pref_guid, GUID pref_guid_parent=INVALID_GUID);*/
   // or register your own resource types here
   void registerResource(LoadableResource *res);

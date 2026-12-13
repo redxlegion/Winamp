@@ -29,7 +29,7 @@ protected:
 
 inline
 const char *svc_evaluator::getEvalType() {
-  return _call(GETEVALTYPE, (const char *)NULL);
+  return _call(GETEVALTYPE, (const char *)nullptr);
 }
 
 inline
@@ -39,7 +39,7 @@ int svc_evaluator::setEvalString(const char *string, int length, BOOL isBinary){
 
 inline
 const char *svc_evaluator::evaluate(int *length, BOOL *isBinary) {
-  return _call(EVALUATE, (const char *)NULL, length, isBinary);
+  return _call(EVALUATE, (const char *)nullptr, length, isBinary);
 }
 
 // implementor derives from this one

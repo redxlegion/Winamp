@@ -50,14 +50,14 @@ int TextFeed::sendFeed(const wchar_t *feedid, const wchar_t *text)
 const wchar_t *TextFeed::getFeedText(const wchar_t *name)
 {
 	//const Pair<StringW, StringW> *ft = feeds.getItemRef(StringW(name));
-	//if (ft == NULL) 
-	//	return NULL;
+	//if (ft == nullptr) 
+	//	return nullptr;
 	//ft->a.getValue();
 
 	auto it = feeds.find(name);
 	if (it == feeds.end())
 	{
-		return NULL;
+		return nullptr;
 	}
 	auto& ft = it->second;
 	return ft.first.c_str();
@@ -66,13 +66,13 @@ const wchar_t *TextFeed::getFeedText(const wchar_t *name)
 const wchar_t *TextFeed::getFeedDescription(const wchar_t *name)
 {
 	//const Pair<StringW, StringW> *ft = feeds.getItemRef(StringW(name));
-	//if (ft == NULL) return NULL;
+	//if (ft == nullptr) return nullptr;
 	//return ft->b.getValue();
 
 	auto it = feeds.find(name);
 	if (it == feeds.end())
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	auto& ft = it->second;
@@ -112,5 +112,5 @@ void TextFeed::dependent_onRegViewer(api_dependentviewer *viewer, int add)
 void *TextFeed::dependent_getInterface(const GUID *classguid)
 {
 	HANDLEGETINTERFACE(svc_textFeed);
-	return NULL;
+	return nullptr;
 }

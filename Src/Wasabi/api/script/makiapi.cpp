@@ -8,7 +8,7 @@
 #include "../../studio/script/script.h"
 #include "../../common/script/scriptobj.h"
 
-api_maki *makiApi = NULL;
+api_maki *makiApi = nullptr;
 
 ScriptApi::ScriptApi() {
   ObjectTable::loadExternalClasses();
@@ -17,7 +17,7 @@ ScriptApi::ScriptApi() {
 
 ScriptApi::~ScriptApi() {
   delete VCPU::scriptManager;
-  VCPU::scriptManager = NULL;
+  VCPU::scriptManager = nullptr;
   VCPU::shutdown();
   ObjectTable::unloadExternalClasses();
 }
@@ -113,7 +113,7 @@ scriptVar ScriptApi::maki_triggerEvent(ScriptObject *o, int dlfid, int np, int s
 
 ScriptObject *ScriptApi::maki_instantiate(GUID classguid) {
   int classid = ObjectTable::getClassFromGuid(classguid);
-  if (classid == -1) return NULL;
+  if (classid == -1) return nullptr;
   return ObjectTable::instantiate(classid);
 }
 
@@ -123,7 +123,7 @@ void ScriptApi::maki_destroy(ScriptObject *o) {
 
 void *ScriptApi::maki_encapsulate(GUID classguid, ScriptObject *o) {
   int classid = ObjectTable::getClassFromGuid(classguid);
-  if (classid == -1) return NULL;
+  if (classid == -1) return nullptr;
   return ObjectTable::encapsulate(classid, o);
 }
 

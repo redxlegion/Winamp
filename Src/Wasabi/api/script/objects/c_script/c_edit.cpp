@@ -7,23 +7,23 @@
 
 C_Edit::C_Edit(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_Edit::C_Edit() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_Edit::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, editGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -44,32 +44,31 @@ void C_Edit::C_hook(ScriptObject *object) {
   inited = 1;
 }
 
-C_Edit::~C_Edit() {
-}
+C_Edit::~C_Edit() = default;
 
 ScriptObject *C_Edit::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_EDIT_PARENT::getScriptObject();
 }
 
 void C_Edit::onEnter() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onenter_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onenter_id, nullptr);
 }
 
 void C_Edit::onAbort() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onabort_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onabort_id, nullptr);
 }
 
 void C_Edit::onIdleEditUpdate() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onidleeditupdate_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onidleeditupdate_id, nullptr);
 }
 
 void C_Edit::onEditUpdate() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), oneditupdate_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), oneditupdate_id, nullptr);
 }
 
 void C_Edit::setText(const wchar_t *txt) 
@@ -89,23 +88,23 @@ void C_Edit::setAutoEnter(int onoff) {
 
 int C_Edit::getAutoEnter() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getautoenter_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getautoenter_id, nullptr));
 }
 
 const wchar_t *C_Edit::getText() 
 {
   ASSERT(inited);
-  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettext_id, NULL));
+  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettext_id, nullptr));
 }
 
 void C_Edit::selectAll() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), selectall_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), selectall_id, nullptr);
 }
 
 void C_Edit::enter() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), enter_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), enter_id, nullptr);
 }
 
 void C_Edit::setIdleEnabled(int onoff) {
@@ -117,7 +116,7 @@ void C_Edit::setIdleEnabled(int onoff) {
 
 int C_Edit::getIdleEnabled() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getidleenabled_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getidleenabled_id, nullptr));
 }
 
 int C_Edit::loaded=0;

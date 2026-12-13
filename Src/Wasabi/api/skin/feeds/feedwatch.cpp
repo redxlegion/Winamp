@@ -19,7 +19,7 @@ int FeedWatcher::FWDV::viewer_onEvent(ifc_dependent *item, const GUID *classguid
 }
 
 FeedWatcher::FeedWatcher() :
-  registered_syscb(0), textfeed(NULL), fwdv(this)
+  registered_syscb(0), textfeed(nullptr), fwdv(this)
 {
 }
 
@@ -41,7 +41,7 @@ int FeedWatcher::setFeed(const wchar_t *feedid)
   feed_id = feedid;
   if (!feed_id.isempty()) textfeed = TextFeedEnum(feed_id).getFirst();
 
-  if (textfeed != NULL) {
+  if (textfeed != nullptr) {
     fwdv.viewer_addViewItem(textfeed->getDependencyPtr());
     feedwatcher_onSetFeed(textfeed);
 //CUT    if (first_cb) feedwatcher_onFeedChange(textfeed->getFeedText(feed_id));
@@ -55,7 +55,7 @@ void FeedWatcher::releaseFeed() {
     fwdv.viewer_delViewItem(textfeed->getDependencyPtr());
     feed_id = L"";
     SvcEnum::release(textfeed);
-    textfeed = NULL;
+    textfeed = nullptr;
   }                   
 }
 
@@ -64,7 +64,7 @@ const wchar_t *FeedWatcher::getFeedId() {
 }
 
 int FeedWatcher::fwdv_onItemDeleted(ifc_dependent *item) {
-  textfeed = NULL;
+  textfeed = nullptr;
   // send text change msg? dunno for sure
   return 1;
 }
@@ -82,7 +82,7 @@ int FeedWatcher::fwdv_onEvent(ifc_dependent *item, int event, intptr_t param2, v
 void FeedWatcher::svccb_onSvcRegister(FOURCC type, waServiceFactory *svc) {
   // brand new feed and we don't have one, try to register it
 //CUT __asm int 3;
-  if (type == WaSvc::TEXTFEED && textfeed == NULL) {
+  if (type == WaSvc::TEXTFEED && textfeed == nullptr) {
     if (!feed_id.isempty()) {
       setFeed(feed_id);
     }

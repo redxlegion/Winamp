@@ -27,30 +27,30 @@ void *ScriptObjectI::vcpu_getInterface(GUID g, int *interfacetype)
 	if (g == scriptObjectGuid) return this;
 	InterfaceEntry *entry = 0;
 	int n=0;
-	while (entry = interfaceslist.enumItem(n++))
+	while ( (entry = interfaceslist.enumItem(n++)) != nullptr)
 	{
 		if (entry->getGuid() == g)
 		{
-		if (interfacetype != NULL)
+		if (interfacetype != nullptr)
 			*interfacetype = entry->getType();
 		return entry->getInterface();
 		}
 	}
 
-	if (ingetinterface) return NULL;
+	if (ingetinterface) return nullptr;
 	ingetinterface = 1;
 
-	void *i = NULL;
+	void *i = nullptr;
 	ScriptObjectController *c = controller;
-	//CUT: ScriptObject *no = NULL;
-	while (i == NULL && c != NULL)
+	//CUT: ScriptObject *no = nullptr;
+	while (i == nullptr && c != nullptr)
 	{
 		i = c->cast(this, g);
-		if (i != NULL) break;
+		if (i != nullptr) break;
 		c = c->getAncestorController();
 	}
 
-	if (interfacetype != NULL)
+	if (interfacetype != nullptr)
 		*interfacetype = INTERFACE_SCRIPTOBJECT;
 	ingetinterface = 0;
 	return i;
@@ -61,26 +61,26 @@ void *ScriptObjectI::vcpu_getInterfaceObject(GUID g, ScriptObject **o)
 	if (g == scriptObjectGuid) return this;
 	InterfaceEntry *entry = 0;
 	int n=0;
-	while (entry = interfaceslist.enumItem(n++))
+	while ( (entry = interfaceslist.enumItem(n++)) != nullptr)
 	{
 		if (entry && entry->getGuid() == g)
 		{
-			*o = NULL;
+			*o = nullptr;
 			return entry->getInterface();
 		}
 	}
-	if (ingetinterface) return NULL;
+	if (ingetinterface) return nullptr;
 	ingetinterface = 1;
 
-	void *i = NULL;
+	void *i = nullptr;
 	ScriptObjectController *c = controller;
-	//CUT: ScriptObject *no = NULL;
-	while (i == NULL && c != NULL)
+	//CUT: ScriptObject *no = nullptr;
+	while (i == nullptr && c != nullptr)
 	{
 		i = c->cast(this, g);
-		if (i != NULL)
+		if (i != nullptr)
 		{
-			if (o != NULL)
+			if (o != nullptr)
 				*o = (ScriptObject *)i;
 			break;
 		}

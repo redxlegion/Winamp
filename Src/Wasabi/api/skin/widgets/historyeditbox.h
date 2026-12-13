@@ -32,7 +32,7 @@ class HistoryEditBox : public HISTORYEDITBOX_PARENT {
     virtual int onInit();
     virtual void addHistory(const wchar_t *txt);
 
-    virtual int onAction(const wchar_t *action, const wchar_t *param=NULL, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=NULL, size_t datalen=0, ifc_window *source=NULL);
+    virtual int onAction(const wchar_t *action, const wchar_t *param=nullptr, int x=-1, int y=-1, intptr_t p1=0, intptr_t p2=0, void *data=nullptr, size_t datalen=0, ifc_window *source=nullptr);
 
     void history_back();
     void history_forward();

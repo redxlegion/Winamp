@@ -16,7 +16,7 @@
 #define ALPHAMGR_UPDATEALPHA   200
 
 AlphaMgr::AlphaMgr() {
-	overlayout = NULL;
+	overlayout = nullptr;
 	timerclient_setTimer(ALPHAMGR_HOVERCHECK, 200);
 	alllinked = 0;
 	autoopacify = 0;
@@ -125,7 +125,7 @@ void AlphaMgr::setGlobalAlpha(int a) {
 int AlphaMgr::getCurve(AlphaMgrEntry *e) {
   int n;
   int status = e ? e->getStatus() : getBigStatus();
-  if (e == NULL) {
+  if (e == nullptr) {
     n = MulDiv(Wasabi::Std::getTickCount()-getBigEnterLeaveTime(),256,status == STATUS_IN_FADINGON ? fadein_ms : fadeout_ms);
     if (n > 255) n = 255; if (n < 0) n = 0;
   } else {
@@ -139,8 +139,8 @@ int AlphaMgr::getCurve(AlphaMgrEntry *e) {
 // returns the value of the transparency if no override applies, you still need to check overrides (see updatetransparency)
 int AlphaMgr::getTransparency(Layout *l) {
   if (getAutoOpacify()) 
-    l = NULL;
-  if (l == NULL) {
+    l = nullptr;
+  if (l == nullptr) {
     if (getBigStatus() == STATUS_UNKNOWN) { 
       setBigStatus(STATUS_OUT_OFF); 
       Layout *main = SkinParser::getMainLayout();
@@ -150,7 +150,7 @@ int AlphaMgr::getTransparency(Layout *l) {
         big_curtransparency = 255;
     }
   }
-  AlphaMgrEntry *e = NULL;
+  AlphaMgrEntry *e = nullptr;
   if (l) e = layouts.findItem((const wchar_t *)l);
   int s = e ? e->getStatus() : getBigStatus();
   if (e && s == STATUS_UNKNOWN) {
@@ -162,7 +162,7 @@ int AlphaMgr::getTransparency(Layout *l) {
     case STATUS_OUT_OFF: return e ? getAlpha(e) : getGlobalAlpha();
     case STATUS_IN_ON: return 255;
     case STATUS_OUT_FADINGOUT: {
-      int n = e ? getCurve(e) : getCurve(NULL);
+      int n = e ? getCurve(e) : getCurve(nullptr);
   	  float sintrans = (float)(sin(((float)n/255)*PI-PI/2)/2+0.5);
       int na;
       if (e)
@@ -172,7 +172,7 @@ int AlphaMgr::getTransparency(Layout *l) {
       return na;
     }
     case STATUS_IN_FADINGON: {
-      int n = e ? getCurve(e) : getCurve(NULL);
+      int n = e ? getCurve(e) : getCurve(nullptr);
   	  float sintrans = (float)(sin(((float)n/255)*PI-PI/2)/2+0.5);
       int na;
       if (e)
@@ -247,7 +247,7 @@ void AlphaMgr::initStatus(AlphaMgrEntry *l, int applytransparency) {
 
 int AlphaMgr::isPointInLayout(Layout *l, int x, int y, api_region **rgn) 
 {
-  api_region *rg = NULL;
+  api_region *rg = nullptr;
   if (!l) return 0;
   if (!l->isVisible()) return 0;
   RECT r,r2;
@@ -292,7 +292,7 @@ int AlphaMgr::isMouseInLayout(Layout *l) {
     return isFocusInLayout(l);
   } else {
     int x, y;
-    api_region *r = NULL;
+    api_region *r = nullptr;
     Wasabi::Std::getMousePos(&x, &y);
     isin = isPointInLayout(l, x, y, &r);
     int ext = getExtendAutoOpacity();
@@ -375,7 +375,7 @@ void AlphaMgr::updateInList(AlphaMgrEntry *e, int isin) {
           break;
         }
         case STATUS_IN_FADINGON: 
-          doEndCheck(NULL);
+          doEndCheck(nullptr);
           break;
       }
     } else {
@@ -383,14 +383,14 @@ void AlphaMgr::updateInList(AlphaMgrEntry *e, int isin) {
       switch (getBigStatus()) {
         case STATUS_IN_FADINGON: 
         case STATUS_IN_ON: {
-          setBigStartAlpha(getTransparency(NULL));
+          setBigStartAlpha(getTransparency(nullptr));
           onBigEnterLeave();
           setBigStatus(STATUS_OUT_FADINGOUT);
           checkTimer();
           break;
         }
         case STATUS_OUT_FADINGOUT:
-          doEndCheck(NULL);
+          doEndCheck(nullptr);
           break;
       }
     }
@@ -614,13 +614,13 @@ int AlphaMgr::getBigCurTransparency() {
   switch (getBigStatus()) {
     case STATUS_IN_FADINGON:
     case STATUS_OUT_FADINGOUT:
-      return getTransparency(NULL);
+      return getTransparency(nullptr);
     case STATUS_IN_ON:
       return 255;
     case STATUS_IN_OFF:
     case STATUS_OUT_OFF:
       return getGlobalAlpha();
-    default: return getTransparency(NULL);
+    default: return getTransparency(nullptr);
   }
 }
 

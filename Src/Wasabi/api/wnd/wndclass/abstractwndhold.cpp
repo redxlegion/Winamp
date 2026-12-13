@@ -13,13 +13,13 @@
 
 #define CB_ABSTRACTLOAD 0x1125
 
-AbstractWndHolder::AbstractWndHolder(const wchar_t *grpid, int autoresize) : ServiceWndHolder(NULL, NULL) 
+AbstractWndHolder::AbstractWndHolder(const wchar_t *grpid, int autoresize) : ServiceWndHolder(nullptr, nullptr) 
 {
   scripts_enabled = 1;
   groupid = grpid;
-  group_item = NULL;
+  group_item = nullptr;
   guid = INVALID_GUID;
-  group = NULL;
+  group = nullptr;
   cbreg = 0;
   inselfresize = 0;
   autoresizefromcontent = autoresize;
@@ -27,10 +27,10 @@ AbstractWndHolder::AbstractWndHolder(const wchar_t *grpid, int autoresize) : Ser
   need_deferred_load = 0;
 }
 
-AbstractWndHolder::AbstractWndHolder(SkinItem *groupitem, int autoresize) : ServiceWndHolder(NULL, NULL) {
+AbstractWndHolder::AbstractWndHolder(SkinItem *groupitem, int autoresize) : ServiceWndHolder(nullptr, nullptr) {
   group_item = groupitem;
   guid = INVALID_GUID;
-  group = NULL;
+  group = nullptr;
   cbreg = 0;
   inselfresize = 0;
   autoresizefromcontent = autoresize;
@@ -38,11 +38,11 @@ AbstractWndHolder::AbstractWndHolder(SkinItem *groupitem, int autoresize) : Serv
   need_deferred_load = 0;
 }
 
-AbstractWndHolder::AbstractWndHolder(GUID g, int autoresize) : ServiceWndHolder(NULL, NULL) {
+AbstractWndHolder::AbstractWndHolder(GUID g, int autoresize) : ServiceWndHolder(nullptr, nullptr) {
   guid = g;
-  group = NULL;
+  group = nullptr;
   cbreg = 0;
-  group_item = NULL;
+  group_item = nullptr;
   inselfresize = 0;
   autoresizefromcontent = autoresize;
   allow_deferred_content = 0;
@@ -54,7 +54,7 @@ AbstractWndHolder::~AbstractWndHolder() {
 #ifdef WASABI_COMPILE_SKIN
     WASABI_API_SKIN->group_destroy(group);
 #endif
-    group = NULL;
+    group = nullptr;
   }
   if (cbreg) WASABI_API_SYSCB->syscb_deregisterCallback(this);
 }
@@ -66,7 +66,7 @@ int AbstractWndHolder::onInit() {
 }
 
 ifc_window *AbstractWndHolder::rootwndholder_getRootWnd() {
-  if (group != NULL) return group;
+  if (group != nullptr) return group;
   return ABSTRACTWNDHOLDER_PARENT::rootwndholder_getRootWnd();
 }
 
@@ -80,18 +80,18 @@ void AbstractWndHolder::abstract_setContentBySkinItem(SkinItem *item, int autore
 }
 
 void AbstractWndHolder::abstract_setContent(GUID g, int autoresize) {
-  setBothContent(NULL, g, autoresize);
+  setBothContent(nullptr, g, autoresize);
 }
 
 void AbstractWndHolder::setBothContent(const wchar_t *group_id, GUID g, int autoresize) 
 {
-  group_item = NULL;
+  group_item = nullptr;
   if (autoresize != -1)
     autoresizefromcontent = autoresize;
   if (WCSCASEEQLSAFE(groupid, group_id) || (guid != INVALID_GUID && guid == g)) return;
   GUID _g = nsGUID::fromCharW(group_id);
   if (g == INVALID_GUID && _g != INVALID_GUID) {
-    groupid = NULL;
+    groupid = nullptr;
     guid = _g;
   } else {
     groupid = group_id;
@@ -132,7 +132,7 @@ void AbstractWndHolder::createChild() {
 
 void AbstractWndHolder::destroyContent() 
 {
-  if (group != NULL) {
+  if (group != nullptr) {
 #ifdef WASABI_COMPILE_SKIN
     WASABI_API_SKIN->group_destroy(group);
 #endif
@@ -140,9 +140,9 @@ void AbstractWndHolder::destroyContent()
       WASABI_API_SYSCB->syscb_deregisterCallback(this);
       cbreg=0;
     }
-    ABSTRACTWNDHOLDER_PARENT::setChild(NULL, NULL);
+    ABSTRACTWNDHOLDER_PARENT::setChild(nullptr, nullptr);
   }
-  group = NULL;
+  group = nullptr;
 }
 
 int AbstractWndHolder::onDeferredCallback(intptr_t p1, intptr_t p2) 
@@ -159,7 +159,7 @@ int AbstractWndHolder::onDeferredCallback(intptr_t p1, intptr_t p2)
 void AbstractWndHolder::doLoadContent() {
   int didsomething = 0;
   need_deferred_load = 0;
-  if (group_item != NULL) {
+  if (group_item != nullptr) {
 #ifdef WASABI_COMPILE_SKIN
     group = WASABI_API_SKIN->group_createBySkinItem(group_item, scripts_enabled);
 #endif
@@ -203,7 +203,7 @@ void AbstractWndHolder::abstract_onNewContent()
 {
   if (isPostOnInit()) {
     ifc_window *w = getDesktopParent();
-    if (w != NULL) {
+    if (w != nullptr) {
       if (w->enumMinMaxEnforcer(0)) {
         w->signalMinMaxEnforcerChanged();
       }
@@ -214,7 +214,7 @@ void AbstractWndHolder::abstract_onNewContent()
 GuiObject *AbstractWndHolder::abstract_findObject(const wchar_t *object_id) 
 {
   ifc_window *w = rootwndholder_getRootWnd();
-  if (w == NULL) return NULL;
+  if (w == nullptr) return nullptr;
   GuiObject *o = static_cast<GuiObject *>(w->getInterface(guiObjectGuid));
   return o->guiobject_findObject(object_id);
 }
@@ -222,29 +222,29 @@ GuiObject *AbstractWndHolder::abstract_findObject(const wchar_t *object_id)
 ScriptObject *AbstractWndHolder::abstract_findScriptObject(const wchar_t *object_id) 
 {
   ifc_window *w = rootwndholder_getRootWnd();
-  if (w == NULL) return NULL;
+  if (w == nullptr) return nullptr;
   GuiObject *o = static_cast<GuiObject *>(w->getInterface(guiObjectGuid));
   GuiObject *fo = o->guiobject_findObject(object_id);
-  if (fo != NULL) return fo->guiobject_getScriptObject();
-  return NULL;
+  if (fo != nullptr) return fo->guiobject_getScriptObject();
+  return nullptr;
 }
 
 
 GuiObject *AbstractWndHolder::abstract_getContent() {
   ifc_window *w = rootwndholder_getRootWnd();
-  if (w == NULL) return NULL;
+  if (w == nullptr) return nullptr;
   return static_cast<GuiObject *>(w->getInterface(guiObjectGuid));
 }
 
 ScriptObject *AbstractWndHolder::abstract_getContentScriptObject() {
   ifc_window *w = rootwndholder_getRootWnd();
-  if (w == NULL) return NULL;
+  if (w == nullptr) return nullptr;
   return static_cast<ScriptObject *>(w->getInterface(scriptObjectGuid));
 }
 
 int AbstractWndHolder::onResize() {
   int rt = ABSTRACTWNDHOLDER_PARENT::onResize();
-  if (group != NULL && abstract_wantAutoResizeFromContent()) {
+  if (group != nullptr && abstract_wantAutoResizeFromContent()) {
     if (inselfresize) return rt;
     inselfresize=1;
     int w = group->getPreferences(SUGGESTED_W);
@@ -276,7 +276,7 @@ void AbstractWndHolder::abstract_setScriptsEnabled(int en)
 {
   if (scripts_enabled == en) return;
   scripts_enabled = en;
-  if (group != NULL) {
+  if (group != nullptr) {
     destroyContent();
     doLoadContent();
   }

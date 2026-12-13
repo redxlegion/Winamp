@@ -64,14 +64,14 @@ int TabSheetBar::getHeight() {
 
 int TabSheetBar::onResize() {
   int rt = TABSHEETBAR_PARENT::onResize();
-  GroupTabButton *selected=NULL;
+  GroupTabButton *selected=nullptr;
   foreach(btns) 
     if (btns.getfor()->getStatus() == STATUS_ON) {
       selected = btns.getfor();
       break;
     }
   endfor;
-  if (selected == NULL) selected = btns.getFirst();
+  if (selected == nullptr) selected = btns.getFirst();
 
   RECT r;
   getClientRect(&r);
@@ -103,7 +103,7 @@ int TabSheetBar::onResize() {
   dr.bottom = r.top + getHeight();
   bottombar.resize(&dr);
 
-  if (selected != NULL)
+  if (selected != nullptr)
     selected->bringToFront();
 
   return rt;
@@ -111,14 +111,14 @@ int TabSheetBar::onResize() {
 
 int TabSheetBar::childNotify(ifc_window *child, int msg, intptr_t param1/* =0 */, intptr_t param2/* =0 */) {
   if (msg == ChildNotify::GROUPCLICKTGBUTTON_CLICKED && btns.haveItem(static_cast<GroupTabButton *>(child))) {
-    GroupToggleButton *but = NULL;
+    GroupToggleButton *but = nullptr;
     foreach(btns)
       if (btns.getfor() != child) 
         btns.getfor()->setStatus(STATUS_OFF);
       else
         but = btns.getfor();
     endfor;
-    if (but != NULL)
+    if (but != nullptr)
       but->setStatus(STATUS_ON);
     else
       (static_cast<GroupToggleButton *>(child))->setStatus(STATUS_ON);

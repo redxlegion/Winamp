@@ -129,7 +129,7 @@ public:
   virtual void setInactiveBitmap(const wchar_t *name);
   virtual void onCancelCapture();
 
-  virtual int applyResizeRestrictions(int way, int *side=NULL);
+  virtual int applyResizeRestrictions(int way, int *side=nullptr);
   
 	virtual bool layer_isInvalid();
   //FG> fx

@@ -10,7 +10,7 @@ class ifc_window;
 
 class SaveFileWnd : public Modal {
 public:
-  SaveFileWnd(const char *ident=NULL);
+  SaveFileWnd(const char *ident=nullptr);
 /**
   Sets the initial directory for the picker. If force is FALSE, this directory
   will only be used if no previous directory has been saved for the indent.

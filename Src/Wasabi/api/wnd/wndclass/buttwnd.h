@@ -48,7 +48,7 @@ public:
     @see ~ButtonWnd()
     @param button_text The button's caption.
   */
-  ButtonWnd(const wchar_t *button_text=NULL);
+  ButtonWnd(const wchar_t *button_text=nullptr);
   
   /**
     Deletes components of ButtonWnd.
@@ -78,7 +78,7 @@ public:
     @param _activated Bitmap for activated state.
     @param colorgroup The colorgroup for the bitmaps (gammagroup).
   */
-  int setBitmaps(const wchar_t *normal, const wchar_t *pushed=NULL, const wchar_t *hilited=NULL, const wchar_t *activated=NULL);
+  int setBitmaps(const wchar_t *normal, const wchar_t *pushed=nullptr, const wchar_t *hilited=nullptr, const wchar_t *activated=nullptr);
 
   SkinBitmap *getNormalBitmap();
   
@@ -95,7 +95,7 @@ public:
     @param _activated Bitmap for activated state.
     @param colorgroup The colorgroup for the bitmaps (gammagroup).
   */
-  int setBitmaps(OSMODULEHANDLE hInst, int normal, int pushed, int hilited, int activated, const wchar_t *colorgroup=NULL);
+  int setBitmaps(OSMODULEHANDLE hInst, int normal, int pushed, int hilited, int activated, const wchar_t *colorgroup=nullptr);
   
   /**
     Set the right bitmap to be used.
@@ -469,7 +469,7 @@ public:
   
   /**
     Get the border style of the button (if there is one).
-    If no border is drawn, this method always returns NULL.
+    If no border is drawn, this method always returns nullptr.
     
     @see setBorderStyle()
     @ret The border style.
@@ -504,7 +504,7 @@ public:
   void setColors(const wchar_t *text=L"studio.button.text", const wchar_t *hilite=L"studio.button.hiliteText", const wchar_t *dimmed=L"studio.button.dimmedText");
   
   /**
-    Deletes the regions and resets them to NULL.
+    Deletes the regions and resets them to nullptr.
 
     @see reloadResources()
   */
@@ -563,7 +563,7 @@ public:
   virtual void setTextHoverColor(const wchar_t *text);
   virtual void setTextDimmedColor(const wchar_t *text);
 
-  virtual void checkState(POINT *pt=NULL);
+  virtual void checkState(POINT *pt=nullptr);
   virtual void onCancelCapture();
 
 private:

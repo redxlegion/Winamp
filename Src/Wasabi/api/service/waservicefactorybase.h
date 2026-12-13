@@ -21,8 +21,8 @@ public:
   virtual void *svc_getInterface(int global_lock)=0;
   virtual int svc_releaseInterface(void *ptr)=0;
 
-  virtual CfgItem *svc_getCfgInterface() { return NULL; }
-  virtual const wchar_t *svc_getTestString() { return NULL; }
+  virtual CfgItem *svc_getCfgInterface() { return nullptr; }
+  virtual const wchar_t *svc_getTestString() { return nullptr; }
 
   virtual int svc_notify(int msg, int param1 = 0, int param2 = 0) { return 0; }
 

@@ -5,7 +5,7 @@ class ComponentAPI;
 class WaComponent;
 
 namespace PAPI {
-  ComponentAPI *createAPI(WaComponent *, GUID owner, GUID*config=NULL);
+  ComponentAPI *createAPI(WaComponent *, GUID owner, GUID*config=nullptr);
   void destroyAPI(ComponentAPI *);
 };
 

@@ -62,7 +62,7 @@ extern _int cfg_uioptions_linkedalpha;
 extern _bool cfg_options_appbarondrag;
 #endif
 
-AlphaMgr *alphaMgr = NULL;
+AlphaMgr *alphaMgr = nullptr;
 XMLParamPair Layout::params[] =
     {
         {LAYOUT_SETALPHA, L"ALPHA"},
@@ -111,23 +111,23 @@ Layout::Layout()
 	m_allowsavedock = 0;
 #endif
 	size_w = 0; size_h = 0;
-	reg = NULL;
+	reg = nullptr;
 	//subregionlayers = new PtrList<Layer>;
 	setStartHidden(TRUE);
 	moving = 0;
 	setVirtual(0);
 	indesktop = 0;
-	p_container = NULL;
+	p_container = nullptr;
 	alpha = 255;
-	linkedheight = NULL;
-	linkedwidth = NULL;
+	linkedheight = nullptr;
+	linkedwidth = nullptr;
 	inlinkwidth = 0;
 	inlinkheight = 0;
 	wantactiv = 1;
 	wantdesktopalpha = 0;
 	alllayouts.addItem(this);
 	galphadisabled = 0;
-	lockedto = NULL;
+	lockedto = nullptr;
 	osframe = 0;
 	scalelocked = 0;
 	initontop = 0;
@@ -346,7 +346,7 @@ int Layout::isOffscreen(ifc_window *w)
 		isontop |= cfg_options_alwaysontop.getValueAsInt();
 #endif
 	}
-	Wasabi::Std::getViewport(&r, NULL, &wr, NULL, isontop);
+	Wasabi::Std::getViewport(&r, nullptr, &wr, nullptr, isontop);
 	if (wr.right < r.left + 10 ||
 	        wr.bottom < r.top + 10 ||
 	        wr.left > r.right - 10 ||
@@ -373,7 +373,7 @@ void Layout::offscreenCheck()
 		{
 			ifc_window *w = windowTracker->enumDocked(i);
 			Layout *l = static_cast<Layout*>(w->getInterface(layoutGuid));
-			if (l != NULL)
+			if (l != nullptr)
 			{
 				if (l->getParentContainer() && l->getParentContainer()->isMainContainer())
 				{
@@ -775,7 +775,7 @@ void Layout::resize(int x, int y, int w, int h, int wantcb)
 	inresize = 1;
 	LAYOUT_PARENT::resize(x, y, w, h, wantcb);
 	if (!lockedto)
-		getGuiObject()->guiobject_setGuiPosition(&x, &y, &w, &h, NULL, NULL, NULL, NULL);
+		getGuiObject()->guiobject_setGuiPosition(&x, &y, &w, &h, nullptr, nullptr, nullptr, nullptr);
 	inresize = 0;
 }
 
@@ -784,7 +784,7 @@ void Layout::move(int x, int y)
 	//DebugStringW( L"Layout::move( x = %d, y = %d )\n", x, y );
 
 	LAYOUT_PARENT::move(x, y);
-	getGuiObject()->guiobject_setGuiPosition(&x, &y, NULL, NULL, NULL, NULL, NULL, NULL);
+	getGuiObject()->guiobject_setGuiPosition(&x, &y, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 }
 
 #define DC_CHECKLASTRESIZE 0x109
@@ -805,7 +805,7 @@ int Layout::onResize()
 		{
 			inlinkwidth = 1;
 			RECT cr;
-			Layout *l = getParentContainer() ? getParentContainer()->getLayout(linkedwidth) : NULL;
+			Layout *l = getParentContainer() ? getParentContainer()->getLayout(linkedwidth) : nullptr;
 			if (l)
 			{
 				int _unlinked = l->isUnlinked();
@@ -827,7 +827,7 @@ int Layout::onResize()
 		{
 			inlinkheight = 1;
 			RECT cr;
-			Layout *l = getParentContainer() ? getParentContainer()->getLayout(linkedheight) : NULL;
+			Layout *l = getParentContainer() ? getParentContainer()->getLayout(linkedheight) : nullptr;
 			if (l)
 			{
 				int _unlinked = l->isUnlinked();
@@ -856,7 +856,7 @@ int Layout::onDeferredCallback(intptr_t p1, intptr_t p2)
 	    RECT vr;
 	    RECT r;
 	    RECT wr;
-	    Std::getViewport(&vr, NULL, NULL, gethWnd(), 1);
+	    Std::getViewport(&vr, nullptr, nullptr, gethWnd(), 1);
 	    if (renderRatioActive())
 	      divRatio(&vr);
 	    getClientRect(&r);
@@ -893,15 +893,15 @@ void Layout::updateLockedLayouts()
 			l->setRenderRatio(getRenderRatio());
 
 		int x, y, w, h;
-		l->getGuiObject()->guiobject_getGuiPosition(&x, &y, &w, &h, NULL, NULL, NULL, NULL);
+		l->getGuiObject()->guiobject_getGuiPosition(&x, &y, &w, &h, nullptr, nullptr, nullptr, nullptr);
 		RECT r;
 		l->getClientRect(&r);
 		if (w == AUTOWH) w = r.right - r.left;
 		if (h == AUTOWH) h = r.bottom - r.top;
 		POINT pt;
 		l->getPosition(&pt);
-		if (x == AUTOWH) x = pt.x; else clientToScreen(&x, NULL);
-		if (y == AUTOWH) y = pt.y; else clientToScreen(NULL, &y);
+		if (x == AUTOWH) x = pt.x; else clientToScreen(&x, nullptr);
+		if (y == AUTOWH) y = pt.y; else clientToScreen(nullptr, &y);
 		RECT cr;
 		l->getWindowRect(&cr);
 		if (cr.left != x || cr.top != y || cr.right != cr.left + w || cr.bottom != cr.top + h)
@@ -949,16 +949,16 @@ LRESULT Layout::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		case 0x0319:
 			{	// hehe --BU
 				if (lParam & 0x20000)
-					FireAction(L"NEXT", NULL, 0, 0, NULL, 0, NULL, FALSE);
+					FireAction(L"NEXT", nullptr, 0, 0, nullptr, 0, nullptr, FALSE);
 				else
-					FireAction(L"PREV", NULL, 0, 0, NULL, 0, NULL, FALSE);
+					FireAction(L"PREV", nullptr, 0, 0, nullptr, 0, nullptr, FALSE);
 			}
 			break;
 #endif 
 			/*
 			      WIP: This won't work anymore.  What should we do about it? -- mig
 			 
-			        childNotify(NULL, CHILD_NOTIFY_LEFTPUSH, ACTION_NEXT);
+			        childNotify(nullptr, CHILD_NOTIFY_LEFTPUSH, ACTION_NEXT);
 			        break;
 			*/
 		}
@@ -966,11 +966,10 @@ LRESULT Layout::wndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 	return LAYOUT_PARENT::wndProc(hWnd, uMsg, wParam, lParam);
 }
 #else
-OSStatus Layout::eventHandler(EventHandlerCallRef	inHandlerCallRef, EventRef inEvent, void *inUserData)
+bool Layout::eventHandler(void *inUserData)
 {
-  return LAYOUT_PARENT::eventHandler(inHandlerCallRef, inEvent, inUserData);
+  return LAYOUT_PARENT::eventHandler(inUserData);
 }
-#warning port me
 #endif
 
 /*int Layout::onRightButtonDown(int x, int y) {
@@ -981,8 +980,8 @@ OSStatus Layout::eventHandler(EventHandlerCallRef	inHandlerCallRef, EventRef inE
 
 ifc_window *Layout::getCustomOwner()
 {
-	if (noparent) return NULL;
-	if (owner.isempty()) return NULL;
+	if (noparent) return nullptr;
+	if (owner.isempty()) return nullptr;
 	return SkinParser::getLayout(owner);
 }
 
@@ -1018,7 +1017,7 @@ int Layout::isLocked()
 
 void Layout::lockTo(Layout *t)
 {
-	if (t == NULL) return ;
+	if (t == nullptr) return ;
 	if (lockedto) lockedto->removeLockedLayout(this);
 	lockedto = t;
 	t->addLockedLayout(this);
@@ -1034,7 +1033,7 @@ int Layout::reinit(OSMODULEHANDLE inst, OSWINDOWHANDLE parent, int nochild)
 	StringW osname = getOSWndName();
 	ASSERTPR(!indesktop, "in desktop reinit failed");
 	if (noparent)
-		parent = NULL;
+		parent = nullptr;
 	int r = LAYOUT_PARENT::reinit(inst, parent, nochild);
 	setOSWndName(osname);
 	return r;
@@ -1042,7 +1041,7 @@ int Layout::reinit(OSMODULEHANDLE inst, OSWINDOWHANDLE parent, int nochild)
 
 int Layout::init(OSMODULEHANDLE inst, OSWINDOWHANDLE parent, int nochild)
 {
-	if (noparent) parent = NULL;
+	if (noparent) parent = nullptr;
 	if (!indesktop) return LAYOUT_PARENT::init(inst, parent, nochild);
 
 #ifdef _WIN32
@@ -1085,15 +1084,15 @@ int Layout::init(OSMODULEHANDLE inst, OSWINDOWHANDLE parent, int nochild)
 #ifdef WIN32
 void Layout::getExplorerWindows(OSWINDOWHANDLE *parent, OSWINDOWHANDLE *listview, OSWINDOWHANDLE *webserver)
 {
-	*parent = NULL;
-	*listview = NULL;
-	*webserver = NULL;
+	*parent = nullptr;
+	*listview = nullptr;
+	*webserver = nullptr;
 
 	char classname[256] = "";
 	HWND w;
 
 	// find explorer window. todo: litestep support ?
-	*parent = FindWindowA(NULL, "Program Manager");
+	*parent = FindWindowA(nullptr, "Program Manager");
 	if (!*parent) return ;
 
 	// find its first child for parenting
@@ -1120,10 +1119,10 @@ int Layout::onInit()
 	LAYOUT_PARENT::onInit();
 
 	Container *c = getParentContainer();
-	if (c != NULL)
+	if (c != nullptr)
 	{
 		const wchar_t *s = c->getName();
-		if (s != NULL)
+		if (s != nullptr)
 		{
 			setOSWndName(s);
 		}
@@ -1146,7 +1145,7 @@ int Layout::onInit()
 		//RECT r = {0, 0, getBaseTexture()->getWidth(), getBaseTexture()->getHeight()};
 		delete reg;
 #ifdef _WIN32
-		reg = new RegionI(getBaseTexture(), NULL, 0, 0, 0, 0, 0, 0, getDesktopAlpha() ? 1 : 255);
+		reg = new RegionI(getBaseTexture(), nullptr, 0, 0, 0, 0, 0, 0, getDesktopAlpha() ? 1 : 255);
 		setRegion(reg);
 #else
 #warning port me
@@ -1246,7 +1245,7 @@ void Layout::loadSavedState()
 	/*if (ABS(sm - Canvas::getSystemFontScale()) > 0.001)
 	  from_scratch = 1;*/
 
-	if (Group::getBaseTexture() && alphabackground.getBitmap() != NULL)
+	if (Group::getBaseTexture() && alphabackground.getBitmap() != nullptr)
 	{
 		if (Group::getBaseTexture()->getWidth() != alphabackground.getWidth() || Group::getBaseTexture()->getHeight() != alphabackground.getHeight())
 		{
@@ -1273,11 +1272,11 @@ void Layout::loadSavedState()
 		else
 		{
 			int _x, _y;
-			getGuiObject()->guiobject_getGuiPosition(&_x, &_y, NULL, NULL, NULL, NULL, NULL, NULL);
+			getGuiObject()->guiobject_getGuiPosition(&_x, &_y, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 			if (_x != AUTOWH && _x != NOCHANGE) x = _x;
 			if (_y != AUTOWH && _y != NOCHANGE) y = _y;
 		}
-		getGuiObject()->guiobject_getGuiPosition(NULL, NULL, &w, &h, NULL, NULL, NULL, NULL);
+		getGuiObject()->guiobject_getGuiPosition(nullptr, nullptr, &w, &h, nullptr, nullptr, nullptr, nullptr);
 		if (w == AUTOWH || h == AUTOWH)
 		{
 			w = getPreferences(SUGGESTED_W);
@@ -1436,7 +1435,7 @@ void Layout::loadSavedState()
 void Layout::setBaseTexture(const wchar_t *b, int regis)
 {
 	LAYOUT_PARENT::setBaseTexture(b, 0); // 0, not regis!
-	if (!getDesktopAlpha() || ((wantDesktopAlpha()) && alphabackground.getBitmap() == NULL))
+	if (!getDesktopAlpha() || ((wantDesktopAlpha()) && alphabackground.getBitmap() == nullptr))
 	{
 		if (regis) WASABI_API_WND->skin_unregisterBaseTextureWindow(this);
 		if (getBaseTexture())
@@ -1444,7 +1443,7 @@ void Layout::setBaseTexture(const wchar_t *b, int regis)
 			//RECT r = {0, 0, getBaseTexture()->getWidth(), getBaseTexture()->getHeight()};
 			delete reg;
 #ifdef _WIN32
-			reg = new RegionI(getBaseTexture(), NULL, 0, 0, 0, 0, 0, 0, getDesktopAlpha() ? 1 : 255);
+			reg = new RegionI(getBaseTexture(), nullptr, 0, 0, 0, 0, 0, 0, getDesktopAlpha() ? 1 : 255);
 			setRegion(reg);
 #else
 #warning port me
@@ -1459,7 +1458,7 @@ void Layout::setWantDesktopAlpha(int want)
 {
 	if (want && !Wasabi::Std::Wnd::isDesktopAlphaAvailable())
 	{
-		//    WASABI_API_WNDMGR->messageBox("Desktop Alpha Blending is only available for Win2000/WinXP and above", "Sorry", MSGBOX_OK, NULL, NULL);
+		//    WASABI_API_WNDMGR->messageBox("Desktop Alpha Blending is only available for Win2000/WinXP and above", "Sorry", MSGBOX_OK, nullptr, nullptr);
 		return ;
 	}
 	wantdesktopalpha = want;
@@ -1527,7 +1526,7 @@ void Layout::desktopAlpha_autoTurnOn()
 		//RECT r = {0, 0, getBaseTexture()->getWidth(), getBaseTexture()->getHeight()};
 		delete reg;
 #ifdef _WIN32
-		reg = new RegionI(getBaseTexture(), NULL, 0, 0, 0, 0, 0, 0, 1);
+		reg = new RegionI(getBaseTexture(), nullptr, 0, 0, 0, 0, 0, 0, 1);
 		setRegion(reg);
 #else
 #warning port me
@@ -1551,12 +1550,12 @@ void Layout::desktopAlpha_autoTurnOff()
 	{
 		//RECT r = {0, 0, getBaseTexture()->getWidth(), getBaseTexture()->getHeight()};
 		delete reg;
-		reg = new RegionI(getBaseTexture(), NULL, 0, 0, 0, 0, 0, 0, 255);
+		reg = new RegionI(getBaseTexture(), nullptr, 0, 0, 0, 0, 0, 0, 255);
 		setRegion(reg);
 	}
 
 	WASABI_API_WND->skin_registerBaseTextureWindow(this, getBackgroundStr());
-	SetWindowRedraw(gethWnd(), TRUE);//LockWindowUpdate(NULL);
+	SetWindowRedraw(gethWnd(), TRUE);//LockWindowUpdate(nullptr);
 
 	invalidate();
 #else
@@ -1613,7 +1612,7 @@ PtrList<Layout> Layout::alllayouts;
 int Layout::onPaint(Canvas *canvas)
 {
 	PaintCanvas paintcanvas;
-	if (canvas == NULL)
+	if (canvas == nullptr)
 	{
 		if (!paintcanvas.beginPaint(this)) return 0;
 		canvas = &paintcanvas;
@@ -1697,7 +1696,7 @@ int Layout::childNotify(ifc_window *child, int msg, intptr_t param1, intptr_t pa
 		loadSavedState();
 		return 0;
 	}
-	if (child != NULL)
+	if (child != nullptr)
 	{
 		int objId = child->getNotifyId();
 		if (msg == ChildNotify::BUTTON_LEFTPUSH)
@@ -1865,7 +1864,7 @@ void Layout::setAlphaBackground(const wchar_t *b)
 /*void Layout::setWindowRegion(api_region *reg) {
   LAYOUT_PARENT::setWindowRegion(reg);
   if (getDesktopAlpha()) {
-    SetWindowRgn(gethWnd(), NULL, FALSE);
+    SetWindowRgn(gethWnd(), nullptr, FALSE);
     return;
   }
   if (!isInited()) return;
@@ -1876,7 +1875,7 @@ void Layout::setAlphaBackground(const wchar_t *b)
     SetWindowRgn(gethWnd(), clone->makeWindowRegion(), TRUE); 
     _r->disposeClone(clone);
   } else {
-    SetWindowRgn(gethWnd(), _r ? _r->makeWindowRegion() : NULL, TRUE); 
+    SetWindowRgn(gethWnd(), _r ? _r->makeWindowRegion() : nullptr, TRUE); 
   }
 }*/
 
@@ -2038,7 +2037,7 @@ void Layout::updateTransparency()
 void Layout::activateChildren(int act) {
   for (int i=0;i<gui_objects.getNumItems();i++) {
     GuiObject *o = gui_objects.enumItem(i);
-    BaseWnd *b = NULL;
+    BaseWnd *b = nullptr;
     if (o) 
       b = o->getBaseWnd();
     else
@@ -2057,7 +2056,7 @@ void Layout::center()
 	RECT r;
 	getNonClientRect(&r);
 	RECT vw;
-	Wasabi::Std::getViewport(&vw, NULL, NULL, gethWnd());
+	Wasabi::Std::getViewport(&vw, nullptr, nullptr, gethWnd());
 	int x = ((vw.right - vw.left) - (r.right - r.left)) / 2;
 	int y = ((vw.bottom - vw.top) - (r.bottom - r.top)) / 2;
 	move(x, y);
@@ -2328,7 +2327,7 @@ void LayoutScriptController::destroy(ScriptObject *o)
 
 void *LayoutScriptController::encapsulate(ScriptObject *o)
 {
-	return NULL;
+	return nullptr;
 }
 
 void LayoutScriptController::deencapsulate(void *o)
@@ -2433,9 +2432,9 @@ scriptVar Layout::script_vcpu_getContainer(SCRIPT_FUNCTION_PARAMS, ScriptObject 
 	if (l)
 	{
 		Container *c = l->getParentContainer();
-		return MAKE_SCRIPT_OBJECT(c ? c->getScriptObject() : NULL);
+		return MAKE_SCRIPT_OBJECT(c ? c->getScriptObject() : nullptr);
 	}
-	return MAKE_SCRIPT_OBJECT(NULL);
+	return MAKE_SCRIPT_OBJECT(nullptr);
 }
 
 scriptVar Layout::script_vcpu_center(SCRIPT_FUNCTION_PARAMS, ScriptObject *o)

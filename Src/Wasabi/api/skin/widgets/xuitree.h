@@ -83,7 +83,7 @@ protected:
     void expandRoot(int val);
 
     void fillFromParams();
-    void fillFromHPNode(HPNode *node, TreeItem *parent = NULL);
+    void fillFromHPNode(HPNode *node, TreeItem *parent = nullptr);
 
     int selectEntry(const wchar_t *e, int cb=1);
     void selectEntries(const wchar_t *multientry, int cb=1);
@@ -202,7 +202,7 @@ class ScriptTreeXuiSvc : public XuiObjectSvc<ScriptTree, ScriptTreeXuiObjectStr,
 
 class ScriptTreeItem : public SCRIPTTREEITEM_SCRIPTPARENT {
 public:
-  ScriptTreeItem(TreeItem *_item = NULL, ScriptTree *_tree = NULL);
+  ScriptTreeItem(TreeItem *_item = nullptr, ScriptTree *_tree = nullptr);
   virtual ~ScriptTreeItem();
 
   TreeItem *getItem() {return item;}
@@ -245,7 +245,7 @@ public:
 private:
   ScriptTreeItem *bindScriptTreeItem(TreeItem *item) {
     if (tree) return tree->bindScriptTreeItem(item);
-    return NULL;
+    return nullptr;
   }
   
   TreeItem *item;

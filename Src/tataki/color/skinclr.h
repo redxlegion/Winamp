@@ -8,7 +8,7 @@
 class TATAKIAPI SkinColor : public FilteredColor 
 {
 public:
-  explicit SkinColor(const wchar_t *name=NULL, const wchar_t *colorgroup=NULL);
+  explicit SkinColor(const wchar_t *name=nullptr, const wchar_t *colorgroup=nullptr) noexcept;
 	~SkinColor();
   virtual void setColor(ARGB32 c);
 

@@ -31,12 +31,11 @@ END_DISPATCH;
 ScriptObjectControllerI::ScriptObjectControllerI() {
   my_class_id = -1;
   my_ancestor_class_id = -1; 
-  rootController = NULL;
+  rootController = nullptr;
   incast = 0;
 }
 
-ScriptObjectControllerI::~ScriptObjectControllerI() {
-}
+ScriptObjectControllerI::~ScriptObjectControllerI() = default;
 
 int ScriptObjectControllerI::processHooks(ScriptObject *o, int dlfid, scriptVar **table, int nparams) {
   //CUT: int n=-1;
@@ -53,17 +52,17 @@ int ScriptObjectControllerI::processHooks(ScriptObject *o, int dlfid, scriptVar 
 }
 
 ScriptObject *ScriptObjectControllerI::cast(ScriptObject *o, GUID g) {
-  if (incast) return NULL;
+  if (incast) return nullptr;
   incast = 1;
-  ASSERT(o != NULL);
-  ScriptObject *obj = NULL;
+  ASSERT(o != nullptr);
+  ScriptObject *obj = nullptr;
   void *i = o->vcpu_getInterfaceObject(g, &obj);
   incast = 0;
-  if (i != NULL) {
-    if (obj != NULL) return obj;
+  if (i != nullptr) {
+    if (obj != nullptr) return obj;
     return o;
   }
-  return NULL;
+  return nullptr;
 }
 
 void ScriptObjectControllerI::addClassHook(ScriptHook *h) {
@@ -150,7 +149,7 @@ scriptVar MAKE_SCRIPT_STRING(const wchar_t *s)
 
 void *GET_SCRIPT_OBJECT_AS(scriptVar v, GUID g) {
   ScriptObject *o = GET_SCRIPT_OBJECT(v);
-  if (!o) return NULL;
+  if (!o) return nullptr;
   return o->vcpu_getInterface(g);
 }
 

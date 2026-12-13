@@ -34,7 +34,7 @@ resizeClass::resizeClass(ifc_window *wnd, int minx, int miny, int maxx, int maxy
 		ASSERTPR(_r, "cannot create resizer wndclass");
 	}
 
-	hWnd = CreateWindowExW(0, tag, L"", 0, 0, 0, 1, 1, NULL, NULL, hInstance, NULL);
+	hWnd = CreateWindowExW(0, tag, L"", 0, 0, 0, 1, 1, nullptr, nullptr, hInstance, nullptr);
 
 	ASSERT(hWnd);
 
@@ -62,12 +62,12 @@ resizeClass::resizeClass(ifc_window *wnd, int minx, int miny, int maxx, int maxy
 		if (sugWinHeight != -1) sugWinHeight -= snapAdjust.bottom + snapAdjust.top;
 	}
 
-	dc = NULL;
+	dc = nullptr;
 #ifdef WIN32
-	oldB = NULL;
-	brush = NULL;
-	oldP = NULL;
-	pen = NULL;
+	oldB = nullptr;
+	brush = nullptr;
+	oldP = nullptr;
+	pen = nullptr;
 #endif
 }
 
@@ -83,7 +83,7 @@ resizeClass::~resizeClass()
 		SetROP2(dc, mix);
 		DeleteObject(pen);
 		DeleteObject(brush);
-		ReleaseDC(NULL, dc);
+		ReleaseDC(nullptr, dc);
 	}
 
 	if (IsWindow(hWnd))
@@ -101,7 +101,7 @@ resizeClass::~resizeClass()
 //----------------------------------------------------------------------
 BOOL CALLBACK invalidateChildren(HWND hwnd, LPARAM lParam)
 {
-	InvalidateRect(hwnd, NULL, FALSE);
+	InvalidateRect(hwnd, nullptr, FALSE);
 	return TRUE;
 }
 
@@ -109,7 +109,7 @@ BOOL CALLBACK invalidateChildren(HWND hwnd, LPARAM lParam)
 BOOL CALLBACK invalidateAll(HWND hwnd, LPARAM lParam)
 {
 	EnumChildWindows(hwnd, invalidateChildren, 0);
-	InvalidateRect(hwnd, NULL, FALSE);
+	InvalidateRect(hwnd, nullptr, FALSE);
 	return TRUE;
 }
 
@@ -156,7 +156,7 @@ int resizeClass::resizeWindow(ifc_window *wnd, int way)
 #ifdef WIN32
 	SetCapture(hWnd);
 #endif
-	SetTimer(hWnd, 1, 100, NULL); // this timer will make sure that we never get interlock
+	SetTimer(hWnd, 1, 100, nullptr); // this timer will make sure that we never get interlock
 
 	drawFrame();
 
@@ -190,7 +190,7 @@ int resizeClass::resizeWindow(ifc_window *wnd, int way)
 	else
 	{
 		curRect = originalRect;
-		// evil, but less evil than InvalidateRect(NULL, NULL, FALSE);
+		// evil, but less evil than InvalidateRect(nullptr, nullptr, FALSE);
 		EnumWindows(invalidateAll, 0);
 	}
 
@@ -214,7 +214,7 @@ void resizeClass::drawFrame(void)
 #ifdef WIN32
 	if (!dc)
 	{
-		dc = GetDC(NULL);
+		dc = GetDC(nullptr);
 		brush = CreateSolidBrush(0xFFFFFF);
 		pen = CreatePen(PS_SOLID, 0, 0xFFFFFF);
 		oldB = (HBRUSH)SelectObject(dc, brush);
@@ -238,18 +238,18 @@ void resizeClass::drawFrame(void)
 	inRect.top += 24;
 	inRect.bottom -= 10;
 
-	MoveToEx(dc, inRect.left, inRect.top, NULL);
+	MoveToEx(dc, inRect.left, inRect.top, nullptr);
 	LineTo(dc, inRect.right, inRect.top);
 	LineTo(dc, inRect.right, inRect.bottom);
 	LineTo(dc, inRect.left, inRect.bottom);
 	LineTo(dc, inRect.left, inRect.top);
-	MoveToEx(dc, outRect.left, 0, NULL);
+	MoveToEx(dc, outRect.left, 0, nullptr);
 	LineTo(dc, outRect.left, screenHeight);
-	MoveToEx(dc, outRect.right, 0, NULL);
+	MoveToEx(dc, outRect.right, 0, nullptr);
 	LineTo(dc, outRect.right, screenHeight);
-	MoveToEx(dc, 0, outRect.top, NULL);
+	MoveToEx(dc, 0, outRect.top, nullptr);
 	LineTo(dc, screenWidth, outRect.top);
-	MoveToEx(dc, 0, outRect.bottom, NULL);
+	MoveToEx(dc, 0, outRect.bottom, nullptr);
 	LineTo(dc, screenWidth, outRect.bottom);
 
 #endif

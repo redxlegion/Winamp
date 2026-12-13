@@ -18,7 +18,7 @@ public:
 
 class ExporterEnum : public SvcEnumT<svc_exporter> {
 public:
-  ExporterEnum(const char *exportid, const char *family=NULL) :
+  ExporterEnum(const char *exportid, const char *family=nullptr) :
    id(exportid), fam(family) { }
 
   virtual int testService(svc_exporter *svc) {

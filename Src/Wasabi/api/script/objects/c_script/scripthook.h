@@ -37,7 +37,7 @@ public:
 
   virtual int eventCallback(ScriptObject *object, int dlfid, scriptVar **params, int nparams)=0;
 
-  void addMonitorObject(ScriptObject *o, const GUID *hookedclass=NULL); // NULL = all classes of object o
+  void addMonitorObject(ScriptObject *o, const GUID *hookedclass=nullptr); // nullptr = all classes of object o
   void addMonitorClass(ScriptObject *o);
 
 protected:

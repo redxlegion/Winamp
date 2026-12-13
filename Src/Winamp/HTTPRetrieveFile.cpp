@@ -7,6 +7,7 @@
  **/
 
 #include "Main.h"
+#include <string.h>
 #include "api.h"
 #include "..\Components\wac_network\wac_network_http_receiver_api.h"
 
@@ -49,7 +50,7 @@ void GetMIMEType(const char *url, char *mimeType, int mimeTypeCch)
 			{
 				const char *contentType = http->getheader("Content-Type");
 				if (contentType)
-					lstrcpynA(mimeType, contentType, mimeTypeCch);
+					strncpy_s(mimeType, mimeTypeCch, contentType, _TRUNCATE);
 				else
 					mimeType[0] = 0;
 

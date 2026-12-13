@@ -7,23 +7,23 @@
 
 C_Group::C_Group(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_Group::C_Group() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_Group::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, groupGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -39,11 +39,10 @@ void C_Group::C_hook(ScriptObject *object) {
   inited = 1;
 }
 
-C_Group::~C_Group() {
-}
+C_Group::~C_Group() = default;
 
 ScriptObject *C_Group::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_GROUP_PARENT::getScriptObject();
 }
 
@@ -57,7 +56,7 @@ ScriptObject *C_Group::getObject(const wchar_t *object_id)
 
 int C_Group::getNumObjects() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumobjects_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumobjects_id, nullptr));
 }
 
 ScriptObject *C_Group::enumObject(int num) {
@@ -76,17 +75,17 @@ void C_Group::onCreateObject(ScriptObject *newobj) {
 
 int C_Group::getMousePosX() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getmouseposx_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getmouseposx_id, nullptr));
 }
 
 int C_Group::getMousePosY() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getmouseposy_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getmouseposy_id, nullptr));
 }
 
 int C_Group::isLayout() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), islayout_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), islayout_id, nullptr));
 }
 
 int C_Group::loaded=0;

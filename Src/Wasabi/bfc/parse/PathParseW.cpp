@@ -17,9 +17,9 @@ wchar_t *PathParserW::enumString(int i) {
   return strings[i];
 }
 
-wchar_t *PathParserW::enumStringSafe(int i, wchar_t *def_val) {
+wchar_t *PathParserW::enumStringSafe(int i, const wchar_t *def_val) {
   wchar_t *ret = enumString(i);
-  if (ret == NULL) ret = def_val;
+  if (ret == NULL) ret = (wchar_t *)def_val;
   return ret;
 }
 

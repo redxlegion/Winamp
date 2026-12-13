@@ -23,7 +23,7 @@ inline int PopupExitCallback::popupexitcb_onExitPopup() {
 }
 
 inline ifc_dependent *PopupExitCallback::popupexit_getDependencyPtr() {
-  return _call(POPUPEXIT_GETDEPENDENCYPTR, (ifc_dependent *)NULL);
+  return _call(POPUPEXIT_GETDEPENDENCYPTR, (ifc_dependent *)nullptr);
 }
 
 class PopupExitCallbackI : public PopupExitCallback {

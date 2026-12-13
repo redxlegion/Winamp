@@ -22,7 +22,7 @@ public:
   int setExtList(const wchar_t *ext) {
     return _call(SETEXTLIST, 0, ext);
   }
-  int runSelector(ifc_window *parWnd, int type, int allow_multiple, const wchar_t *ident=NULL, const wchar_t *default_dir=NULL) {
+  int runSelector(ifc_window *parWnd, int type, int allow_multiple, const wchar_t *ident=nullptr, const wchar_t *default_dir=nullptr) {
     return _call(RUNSELECTOR, 0, parWnd, type, allow_multiple, ident, default_dir);
   }
   int getNumFilesSelected() {
@@ -61,7 +61,7 @@ public:
   virtual const wchar_t *getPrefix()=0;
   virtual int setTitle(const wchar_t *title) { return 0; }
   virtual int setExtList(const wchar_t *ext) { return 0; }
-  virtual int runSelector(ifc_window *parWnd, int type, int allow_multiple, const wchar_t *ident=NULL, const wchar_t *default_dir=NULL)=0;
+  virtual int runSelector(ifc_window *parWnd, int type, int allow_multiple, const wchar_t *ident=nullptr, const wchar_t *default_dir=nullptr)=0;
   virtual int getNumFilesSelected()=0;
   virtual const wchar_t *enumFilename(int n)=0;
   virtual const wchar_t *getDirectory()=0;

@@ -24,11 +24,11 @@ class wndmgr_api : public Dispatchable {
     void wndTrackEndCooperative();
     int wndTrackWasCooperative();
     void wndTrackInvalidateAll();
-    int skinwnd_toggleByGuid(GUID g, const wchar_t *prefered_container =  NULL, int container_flag =  0, RECT *sourceanimrect =  NULL, int transcient =  0);
-    int skinwnd_toggleByGroupId(const wchar_t *groupid, const wchar_t *prefered_container =  NULL, int container_flag =  0, RECT *sourceanimrect =  NULL, int transcient =  0);
-    ifc_window *skinwnd_createByGuid(GUID g, const wchar_t *prefered_container =  NULL, int container_flag =  0, RECT *sourceanimrect =  NULL, int transcient =  0, int starthidden =  0, int *isnew = NULL);
-    ifc_window *skinwnd_createByGroupId(const wchar_t *groupid, const wchar_t *prefered_container =  NULL, int container_flag =  0, RECT *sourceanimrect =  NULL, int transcient =  0, int starthidden =  0, int *isnew = NULL);
-    void skinwnd_destroy(ifc_window *w, RECT *destanimrect =  NULL);
+    int skinwnd_toggleByGuid(GUID g, const wchar_t *prefered_container =  nullptr, int container_flag =  0, RECT *sourceanimrect =  nullptr, int transcient =  0);
+    int skinwnd_toggleByGroupId(const wchar_t *groupid, const wchar_t *prefered_container =  nullptr, int container_flag =  0, RECT *sourceanimrect =  nullptr, int transcient =  0);
+    ifc_window *skinwnd_createByGuid(GUID g, const wchar_t *prefered_container =  nullptr, int container_flag =  0, RECT *sourceanimrect =  nullptr, int transcient =  0, int starthidden =  0, int *isnew = nullptr);
+    ifc_window *skinwnd_createByGroupId(const wchar_t *groupid, const wchar_t *prefered_container =  nullptr, int container_flag =  0, RECT *sourceanimrect =  nullptr, int transcient =  0, int starthidden =  0, int *isnew = nullptr);
+    void skinwnd_destroy(ifc_window *w, RECT *destanimrect =  nullptr);
     int skinwnd_getNumByGuid(GUID g);
     ifc_window *skinwnd_enumByGuid(GUID g, int n);
     int skinwnd_getNumByGroupId(const wchar_t *groupid);
@@ -43,8 +43,8 @@ class wndmgr_api : public Dispatchable {
     void pushModalWnd(ifc_window *w =  MODALWND_NOWND);
     void popModalWnd(ifc_window *w =  MODALWND_NOWND);
     void drawAnimatedRects(const RECT *r1, const RECT *r2);
-    int autopopup_registerGuid(GUID g, const wchar_t *desc, const wchar_t *prefered_container =  NULL, int container_flag =  0);
-    int autopopup_registerGroupId(const wchar_t *groupid, const wchar_t *desc, const wchar_t *prefered_container =  NULL, int container_flag =  0);
+    int autopopup_registerGuid(GUID g, const wchar_t *desc, const wchar_t *prefered_container =  nullptr, int container_flag =  0);
+    int autopopup_registerGroupId(const wchar_t *groupid, const wchar_t *desc, const wchar_t *prefered_container =  nullptr, int container_flag =  0);
     void autopopup_unregister(int id);
     int autopopup_getNumGuids();
     GUID autopopup_enumGuid(int n);
@@ -138,11 +138,11 @@ inline int wndmgr_api::skinwnd_toggleByGroupId(const wchar_t *groupid, const wch
 }
 
 inline ifc_window *wndmgr_api::skinwnd_createByGuid(GUID g, const wchar_t *prefered_container, int container_flag, RECT *sourceanimrect, int transcient, int starthidden, int *isnew) {
-  return _call(WNDMGR_API_SKINWND_CREATEBYGUID, (ifc_window *)NULL, g, prefered_container, container_flag, sourceanimrect, transcient, starthidden, isnew);
+  return _call(WNDMGR_API_SKINWND_CREATEBYGUID, (ifc_window *)nullptr, g, prefered_container, container_flag, sourceanimrect, transcient, starthidden, isnew);
 }
 
 inline ifc_window *wndmgr_api::skinwnd_createByGroupId(const wchar_t *groupid, const wchar_t *prefered_container, int container_flag, RECT *sourceanimrect, int transcient, int starthidden, int *isnew) {
-  return _call(WNDMGR_API_SKINWND_CREATEBYGROUPID, (ifc_window *)NULL, groupid, prefered_container, container_flag, sourceanimrect, transcient, starthidden, isnew);
+  return _call(WNDMGR_API_SKINWND_CREATEBYGROUPID, (ifc_window *)nullptr, groupid, prefered_container, container_flag, sourceanimrect, transcient, starthidden, isnew);
 }
 
 inline void wndmgr_api::skinwnd_destroy(ifc_window *w, RECT *destanimrect) {
@@ -154,7 +154,7 @@ inline int wndmgr_api::skinwnd_getNumByGuid(GUID g) {
 }
 
 inline ifc_window *wndmgr_api::skinwnd_enumByGuid(GUID g, int n) {
-  return _call(WNDMGR_API_SKINWND_ENUMBYGUID, (ifc_window *)NULL, g, n);
+  return _call(WNDMGR_API_SKINWND_ENUMBYGUID, (ifc_window *)nullptr, g, n);
 }
 
 inline int wndmgr_api::skinwnd_getNumByGroupId(const wchar_t *groupid) {
@@ -162,7 +162,7 @@ inline int wndmgr_api::skinwnd_getNumByGroupId(const wchar_t *groupid) {
 }
 
 inline ifc_window *wndmgr_api::skinwnd_enumByGroupId(const wchar_t *groupid, int n) {
-  return _call(WNDMGR_API_SKINWND_ENUMBYGROUPID, (ifc_window *)NULL, groupid, n);
+  return _call(WNDMGR_API_SKINWND_ENUMBYGROUPID, (ifc_window *)nullptr, groupid, n);
 }
 
 inline void wndmgr_api::skinwnd_attachToSkin(ifc_window *w, int side, int size) {
@@ -170,12 +170,12 @@ inline void wndmgr_api::skinwnd_attachToSkin(ifc_window *w, int side, int size) 
 }
 /*
 inline ScriptObject *wndmgr_api::skin_getContainer(const wchar_t *container_name) {
-  return _call(WNDMGR_API_SKIN_GETCONTAINER, (ScriptObject *)NULL, container_name);
+  return _call(WNDMGR_API_SKIN_GETCONTAINER, (ScriptObject *)nullptr, container_name);
 }
 */
 /*
 inline ScriptObject *wndmgr_api::skin_getLayout(ScriptObject *container, const wchar_t *layout_name) {
-  return _call(WNDMGR_API_SKIN_GETLAYOUT, (ScriptObject *)NULL, container, layout_name);
+  return _call(WNDMGR_API_SKIN_GETLAYOUT, (ScriptObject *)nullptr, container, layout_name);
 }
 */
 inline void wndmgr_api::wndholder_register(WindowHolder *wh) {
@@ -191,7 +191,7 @@ inline int wndmgr_api::messageBox(const wchar_t *txt, const wchar_t *title, int 
 }
 
 inline ifc_window *wndmgr_api::getModalWnd() {
-  return _call(WNDMGR_API_GETMODALWND, (ifc_window *)NULL);
+  return _call(WNDMGR_API_GETMODALWND, (ifc_window *)nullptr);
 }
 
 inline void wndmgr_api::pushModalWnd(ifc_window *w) {
@@ -223,7 +223,7 @@ inline const wchar_t *wndmgr_api::varmgr_translate(const wchar_t *str) {
 }
 /*
 inline Container *wndmgr_api::newDynamicContainer(const wchar_t *containername, int transcient) {
-  return _call(WNDMGR_API_NEWDYNAMICCONTAINER, (Container *)NULL, containername, transcient);
+  return _call(WNDMGR_API_NEWDYNAMICCONTAINER, (Container *)nullptr, containername, transcient);
 }
 */
 inline int wndmgr_api::autopopup_getNumGuids() {
@@ -240,15 +240,15 @@ inline int wndmgr_api::autopopup_getNumGroups() {
 }
 
 inline const wchar_t *wndmgr_api::autopopup_enumGroup(int n) {
-  return _call(WNDMGR_API_AUTOPOPUP_ENUMGROUPS, (const wchar_t*)NULL, n);
+  return _call(WNDMGR_API_AUTOPOPUP_ENUMGROUPS, (const wchar_t*)nullptr, n);
 }
 
 inline const wchar_t *wndmgr_api::autopopup_enumGuidDescription(int n) {
-  return _call(WNDMGR_API_AUTOPOPUP_ENUMGUIDDESC, (const wchar_t *)NULL, n);
+  return _call(WNDMGR_API_AUTOPOPUP_ENUMGUIDDESC, (const wchar_t *)nullptr, n);
 }
 
 inline const wchar_t *wndmgr_api::autopopup_enumGroupDescription(int n) {
-  return _call(WNDMGR_API_AUTOPOPUP_ENUMGROUPDESC, (const wchar_t *)NULL, n);
+  return _call(WNDMGR_API_AUTOPOPUP_ENUMGROUPDESC, (const wchar_t *)nullptr, n);
 }
 
 class wndmgr_apiI : public wndmgr_api {
@@ -261,11 +261,11 @@ class wndmgr_apiI : public wndmgr_api {
     virtual void wndTrackEndCooperative()=0;
     virtual int wndTrackWasCooperative()=0;
     virtual void wndTrackInvalidateAll()=0;
-    virtual int skinwnd_toggleByGuid(GUID g, const wchar_t *prefered_container =  NULL, int container_flag =  0, RECT *sourceanimrect =  NULL, int transcient =  0)=0;
-    virtual int skinwnd_toggleByGroupId(const wchar_t *groupid, const wchar_t *prefered_container =  NULL, int container_flag =  0, RECT *sourceanimrect =  NULL, int transcient =  0)=0;
-    virtual ifc_window *skinwnd_createByGuid(GUID g, const wchar_t *prefered_container =  NULL, int container_flag =  0, RECT *sourceanimrect =  NULL, int transcient =  0, int starthidden =  0, int *isnew=NULL)=0;
-    virtual ifc_window *skinwnd_createByGroupId(const wchar_t *groupid, const wchar_t *prefered_container =  NULL, int container_flag =  0, RECT *sourceanimrect =  NULL, int transcient =  0, int starthidden =  0, int *isnew=NULL)=0;
-    virtual void skinwnd_destroy(ifc_window *w, RECT *destanimrect =  NULL)=0;
+    virtual int skinwnd_toggleByGuid(GUID g, const wchar_t *prefered_container =  nullptr, int container_flag =  0, RECT *sourceanimrect =  nullptr, int transcient =  0)=0;
+    virtual int skinwnd_toggleByGroupId(const wchar_t *groupid, const wchar_t *prefered_container =  nullptr, int container_flag =  0, RECT *sourceanimrect =  nullptr, int transcient =  0)=0;
+    virtual ifc_window *skinwnd_createByGuid(GUID g, const wchar_t *prefered_container =  nullptr, int container_flag =  0, RECT *sourceanimrect =  nullptr, int transcient =  0, int starthidden =  0, int *isnew=nullptr)=0;
+    virtual ifc_window *skinwnd_createByGroupId(const wchar_t *groupid, const wchar_t *prefered_container =  nullptr, int container_flag =  0, RECT *sourceanimrect =  nullptr, int transcient =  0, int starthidden =  0, int *isnew=nullptr)=0;
+    virtual void skinwnd_destroy(ifc_window *w, RECT *destanimrect =  nullptr)=0;
     virtual int skinwnd_getNumByGuid(GUID g)=0;
     virtual ifc_window *skinwnd_enumByGuid(GUID g, int n)=0;
     virtual int skinwnd_getNumByGroupId(const wchar_t *groupid)=0;
@@ -280,8 +280,8 @@ class wndmgr_apiI : public wndmgr_api {
     virtual void pushModalWnd(ifc_window *w =  MODALWND_NOWND)=0;
     virtual void popModalWnd(ifc_window *w =  MODALWND_NOWND)=0;
     virtual void drawAnimatedRects(const RECT *r1, const RECT *r2)=0;
-    virtual int autopopup_registerGuid(GUID g, const wchar_t *desc, const wchar_t *prefered_container =  NULL, int container_flag =  0)=0;
-    virtual int autopopup_registerGroupId(const wchar_t *groupid, const wchar_t *desc, const wchar_t *prefered_container =  NULL, int container_flag =  0)=0;
+    virtual int autopopup_registerGuid(GUID g, const wchar_t *desc, const wchar_t *prefered_container =  nullptr, int container_flag =  0)=0;
+    virtual int autopopup_registerGroupId(const wchar_t *groupid, const wchar_t *desc, const wchar_t *prefered_container =  nullptr, int container_flag =  0)=0;
     virtual void autopopup_unregister(int id)=0;
     virtual int autopopup_getNumGuids()=0;
     virtual GUID autopopup_enumGuid(int n)=0;

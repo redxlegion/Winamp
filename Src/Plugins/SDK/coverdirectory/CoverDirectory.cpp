@@ -2,8 +2,19 @@
 #include "CoverDirectory.h"
 #include <api/service/svcs/svc_imgload.h>
 #include <api/service/waservicefactory.h>
-#include <shlwapi.h>
-#include <strsafe.h>
+#include <bfc/file/readdir.h>
+#include <bfc/string/PathString.h>
+#include <bfc/string/utf8.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <wctype.h>
+
+/*
+  The Win32 path and file helpers of this plugin are replaced by the
+  portable ones of the base library: PathString joins the paths, ReadDir
+  enumerates the directory and the file contents are read through fopen()
+  with a transcoded path.
+*/
 
 static void CleanNameForPath(wchar_t *name)
 {
@@ -19,7 +30,7 @@ static void CleanNameForPath(wchar_t *name)
 		case '/':
 		case L'\\':
 		case L':':
-			*name =  L'-';
+			*name  = L'-';
 			break;
 		case L'\"': 
 			*name  = L'\'';
@@ -34,6 +45,18 @@ static void CleanNameForPath(wchar_t *name)
 	}	
 }
 
+/* the extension of a file name, without the dot */
+static const wchar_t *GetExtension(const wchar_t *filename)
+{
+	const wchar_t *dot = NULL;
+	for (const wchar_t *p = filename; *p; p++)
+	{
+		if (*p == L'.')
+			dot = p;
+	}
+	return dot;
+}
+
 /* This is just hardcoded for now - Search the albumart in a cover library dir */
 static bool BuildCoverFilename(const wchar_t *filename, const wchar_t *type, wchar_t path[MAX_PATH], wchar_t mask[MAX_PATH])
 {
@@ -46,8 +69,10 @@ static bool BuildCoverFilename(const wchar_t *filename, const wchar_t *type, wch
 	{
 		CleanNameForPath(artistname);
 		CleanNameForPath(albumname);
-		StringCchPrintf(mask, MAX_PATH, L"%s - %s.*",artistname, albumname);
-		PathCombine(path, WASABI_API_APP->path_getUserSettingsPath(), L"Cover Library");
+		swprintf(mask, MAX_PATH, L"%s - %s.*", artistname, albumname);
+		PathString combined(WASABI_API_APP->path_getUserSettingsPath(), L"Cover Library");
+		wcsncpy(path, combined.getPath(), MAX_PATH);
+		path[MAX_PATH-1] = 0;
 		return true;
 	}
 	return false;
@@ -79,28 +104,21 @@ static svc_imageLoader *FindImageLoader(const wchar_t *filespec, waServiceFactor
 
 static bool ImageExists(const wchar_t *path, const wchar_t *mask)
 {
-	wchar_t dirmask[MAX_PATH];
-	PathCombineW(dirmask, path, mask);
-	WIN32_FIND_DATAW find;
-	HANDLE hFind = FindFirstFileW(dirmask, &find);
-	if (hFind != INVALID_HANDLE_VALUE)
+	ReadDir dir(path, mask);
+	while (dir.next())
 	{
-		do
+		wchar_t fn[MAX_PATH];
+		PathString combined(path, dir.getFilename());
+		wcsncpy(fn, combined.getPath(), MAX_PATH);
+		fn[MAX_PATH-1] = 0;
+
+		waServiceFactory *factory=0;
+		svc_imageLoader *loader = FindImageLoader(fn, &factory);
+		if (loader)
 		{
-			wchar_t fn[MAX_PATH];
-			PathCombine(fn, path, mask);
-			waServiceFactory *factory=0;
-			svc_imageLoader *loader = FindImageLoader(fn, &factory);
-			if (loader)
-			{
-				factory->releaseInterface(loader);
-				FindClose(hFind);
-				return true;
-			}
-			
+			factory->releaseInterface(loader);
+			return true;
 		}
-		while (FindNextFileW(hFind, &find));
-		FindClose(hFind);
 	}
 	return false;
 }
@@ -108,7 +126,10 @@ static bool ImageExists(const wchar_t *path, const wchar_t *mask)
 static bool LoadFile(const wchar_t *filename, void **bits, size_t *len)
 {
 	*len=0;
-	FILE * f = _wfopen(filename,L"rb");
+	char *utf8filename = WCHAR_to_UTF8(filename);
+	FILE * f = utf8filename ? fopen(utf8filename, "rb") : NULL;
+	if (utf8filename)
+		free(utf8filename);
 	if (!f)
 		return false;
 	fseek(f,0,2);
@@ -128,71 +149,66 @@ static bool LoadFile(const wchar_t *filename, void **bits, size_t *len)
 
 static bool LoadImageData(const wchar_t *path, const wchar_t *mask, void **bits, size_t *len, wchar_t **mimeType)
 {
-	wchar_t dirmask[MAX_PATH];
-	PathCombineW(dirmask, path, mask);
-	WIN32_FIND_DATAW find;
-	HANDLE hFind = FindFirstFileW(dirmask, &find);
-	if (hFind != INVALID_HANDLE_VALUE)
+	ReadDir dir(path, mask);
+	while (dir.next())
 	{
-		do
-		{
-			wchar_t fn[MAX_PATH];
-			PathCombine(fn, path, find.cFileName);
-			waServiceFactory *factory=0;
-			svc_imageLoader *loader = FindImageLoader(fn, &factory);
-			if (loader)
-			{
-				factory->releaseInterface(loader);
-				if (LoadFile(fn, bits, len))
-				{
-					const wchar_t *ext = PathFindExtension(fn);
-					if (*ext)
-					{
-						ext++;
-						size_t len = wcslen(ext);
-						*mimeType = (wchar_t *)WASABI_API_MEMMGR->sysMalloc((len + 1) * sizeof(wchar_t));
-						StringCchCopy(*mimeType, len+1, ext);
-						CharLower(*mimeType);
-					}
-					else
-					{
-						*mimeType=0;
-					}
+		wchar_t fn[MAX_PATH];
+		PathString combined(path, dir.getFilename());
+		wcsncpy(fn, combined.getPath(), MAX_PATH);
+		fn[MAX_PATH-1] = 0;
 
-					FindClose(hFind);
-					return true;
+		waServiceFactory *factory=0;
+		svc_imageLoader *loader = FindImageLoader(fn, &factory);
+		if (loader)
+		{
+			factory->releaseInterface(loader);
+			if (LoadFile(fn, bits, len))
+			{
+				const wchar_t *ext = GetExtension(fn);
+				if (*ext)
+				{
+					ext++;
+					size_t extlen = wcslen(ext);
+					*mimeType = (wchar_t *)WASABI_API_MEMMGR->sysMalloc((extlen + 1) * sizeof(wchar_t));
+					wcsncpy(*mimeType, ext, extlen);
+					(*mimeType)[extlen] = 0;
+					for (wchar_t *p = *mimeType; *p; p++)
+						*p = (wchar_t)towlower(*p);
 				}
+				else
+				{
+					*mimeType=0;
+				}
+
+				return true;
 			}
-			
 		}
-		while (FindNextFileW(hFind, &find));
-		FindClose(hFind);
 	}
 	return false;
 }
 
 static bool DeleteImage(const wchar_t *path, const wchar_t *mask)
 {
-	wchar_t dirmask[MAX_PATH];
-	PathCombineW(dirmask, path, mask);
-	WIN32_FIND_DATAW find;
-	HANDLE hFind = FindFirstFileW(dirmask, &find);
-	if (hFind != INVALID_HANDLE_VALUE)
+	ReadDir dir(path, mask);
+	while (dir.next())
 	{
-		do
+		wchar_t fn[MAX_PATH];
+		PathString combined(path, dir.getFilename());
+		wcsncpy(fn, combined.getPath(), MAX_PATH);
+		fn[MAX_PATH-1] = 0;
+
+		waServiceFactory *factory=0;
+		svc_imageLoader *loader = FindImageLoader(fn, &factory);
+		if (loader)
 		{
-			wchar_t fn[MAX_PATH];
-			PathCombine(fn, path, mask);
-			waServiceFactory *factory=0;
-			svc_imageLoader *loader = FindImageLoader(fn, &factory);
-			if (loader)
+			char *utf8filename = WCHAR_to_UTF8(fn);
+			if (utf8filename)
 			{
-				DeleteFile(fn);
-				factory->releaseInterface(loader);
-			}			
-		}
-		while (FindNextFileW(hFind, &find));
-		FindClose(hFind);
+				remove(utf8filename);
+				free(utf8filename);
+			}
+			factory->releaseInterface(loader);
+		}			
 	}
 	return false;
 }
@@ -252,12 +268,25 @@ CB(SVC_ALBUMARTPROVIDER_DELETEALBUMART, DeleteAlbumArt);
 END_DISPATCH;
 #undef CBCLASS
 
-static CoverDirectory albumArtProvider;
+static CoverDirectory &albumArtProvider() { static CoverDirectory instance; return instance; }
 
 // {725084AC-DBAD-4f7b-98FA-478AE20B9517}
 static const GUID coverDirectoryGUID = 
 { 0x725084ac, 0xdbad, 0x4f7b, { 0x98, 0xfa, 0x47, 0x8a, 0xe2, 0xb, 0x95, 0x17 } };
 
+
+#define CBCLASS AlbumArtFactory
+START_DISPATCH;
+CB(WASERVICEFACTORY_GETSERVICETYPE, GetServiceType)
+CB(WASERVICEFACTORY_GETSERVICENAME, GetServiceName)
+CB(WASERVICEFACTORY_GETGUID, GetGUID)
+CB(WASERVICEFACTORY_GETINTERFACE, GetInterface)
+CB(WASERVICEFACTORY_SUPPORTNONLOCKINGGETINTERFACE, SupportNonLockingInterface)
+CB(WASERVICEFACTORY_RELEASEINTERFACE, ReleaseInterface)
+CB(WASERVICEFACTORY_GETTESTSTRING, GetTestString)
+CB(WASERVICEFACTORY_SERVICENOTIFY, ServiceNotify)
+END_DISPATCH;
+#undef CBCLASS
 
 FOURCC AlbumArtFactory::GetServiceType()
 {
@@ -276,7 +305,7 @@ GUID AlbumArtFactory::GetGUID()
 
 void *AlbumArtFactory::GetInterface(int global_lock)
 {
-	return &albumArtProvider;
+	return &albumArtProvider();
 }
 
 int AlbumArtFactory::SupportNonLockingInterface()
@@ -299,16 +328,3 @@ int AlbumArtFactory::ServiceNotify(int msg, int param1, int param2)
 {
 	return 1;
 }
-
-#define CBCLASS AlbumArtFactory
-START_DISPATCH;
-CB(WASERVICEFACTORY_GETSERVICETYPE, GetServiceType)
-CB(WASERVICEFACTORY_GETSERVICENAME, GetServiceName)
-CB(WASERVICEFACTORY_GETGUID, GetGUID)
-CB(WASERVICEFACTORY_GETINTERFACE, GetInterface)
-CB(WASERVICEFACTORY_SUPPORTNONLOCKINGGETINTERFACE, SupportNonLockingInterface)
-CB(WASERVICEFACTORY_RELEASEINTERFACE, ReleaseInterface)
-CB(WASERVICEFACTORY_GETTESTSTRING, GetTestString)
-CB(WASERVICEFACTORY_SERVICENOTIFY, ServiceNotify)
-END_DISPATCH;
-#undef CBCLASS

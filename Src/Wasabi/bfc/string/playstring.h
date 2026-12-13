@@ -22,7 +22,7 @@ public:
 protected:
   void _setValue(const wchar_t *newval, int tablenum);
 
-private:
+  // PlaystringT initialises this directly
   const wchar_t *val;
 };
 

@@ -23,7 +23,7 @@ class CacheRegionServer : public RegionServerI {
 };
 
 struct RegionCacheItem {
-  RegionCacheItem(const wchar_t *filename) : region(NULL) { }
+  RegionCacheItem(const wchar_t *filename) : region(nullptr) { }
   virtual ~RegionCacheItem() { }
 	StringW filename;
   CacheRegionServer *region;

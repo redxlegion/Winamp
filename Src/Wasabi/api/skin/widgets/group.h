@@ -107,7 +107,7 @@ public:
 
   int isDeleting() { return deleting; }
 
-  void updatePos(GuiObject *o, RECT *r=NULL);
+  void updatePos(GuiObject *o, RECT *r=nullptr);
 
 	AutoSkinBitmap *background;
 	int x, y;
@@ -171,8 +171,8 @@ public:
 
   static int isGroup(Group *o);
   const wchar_t *getBackgroundStr();
-  int getWidthBasedOn(GuiObject *o=NULL);
-  int getHeightBasedOn(GuiObject *o=NULL);
+  int getWidthBasedOn(GuiObject *o=nullptr);
+  int getHeightBasedOn(GuiObject *o=nullptr);
 
   void fixPosition();
 

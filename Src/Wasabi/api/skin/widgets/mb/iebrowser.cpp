@@ -85,7 +85,7 @@ STDAPI WriteBSTR(BSTR *pstrDest, LPCWSTR szSrc)
 
 STDAPI FreeBSTR(BSTR* pstr)
 {
-	if ( *pstr == NULL ) return S_FALSE;
+	if ( *pstr == nullptr) return S_FALSE;
 	SysFreeString( *pstr );
 	return NOERROR;
 }
@@ -99,7 +99,7 @@ HRESULT writeBString(BSTR* psz, const char *str)
 	return WriteBSTR(psz, WideStr);
 }
 
-BrowserWnd::BrowserWnd() : HTMLContainer2(NULL, NULL), processor(NULL)
+BrowserWnd::BrowserWnd() : HTMLContainer2(nullptr, nullptr), processor(nullptr)
 {
 	setVirtual(0);
 
@@ -117,7 +117,7 @@ BrowserWnd::~BrowserWnd()
 	{
 		if (WASABI_API_APP) WASABI_API_APP->app_removeMessageProcessor(processor);
 		free(processor);
-		processor = NULL;
+		processor = nullptr;
 	}
 	if (timerset1)
 	{
@@ -161,7 +161,11 @@ int BrowserWnd::initBrowserStuff()
 {
 	if (pUnk) return 1;
 	
-	if (SUCCEEDED(OleInitialize(NULL))) oleOk = TRUE;
+	/*
+	  The apartment of the objects of the browser is made with the way of
+	  the system that has taken the old one away.
+	*/
+	if (SUCCEEDED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED))) oleOk = TRUE;
 	if (!oleOk) return 1;
 
 	// {280876CF-48C0-40bc-8E86-73CE6BB462E5}
@@ -212,7 +216,7 @@ void BrowserWnd::freeBrowserStuff()
 	if (oleOk)
 	{
 		Finish();
-		OleUninitialize();
+		CoUninitialize();
 		oleOk = FALSE;
 #ifndef WASABINOMAINAPI
 		api->hint_garbageCollect();
@@ -432,7 +436,7 @@ void BrowserWnd::OnDocumentReady(IDispatch *pDispatch, VARIANT *URL)
 
 void BrowserWnd::OnNavigateError(IDispatch *pDispatch, VARIANT *URL, VARIANT *TargetFrameName, VARIANT *StatusCode, VARIANT_BOOL *Cancel)
 {
-	if (TargetFrameName->bstrVal != NULL)
+	if (TargetFrameName->bstrVal != nullptr)
 		return; //TODO: send targetframe via api to script
 	foreach(callbacks)
 	callbacks.getfor()->minibrowsercb_onNavigateError(URL->bstrVal, StatusCode->intVal);
@@ -590,7 +594,7 @@ int BrowserWnd::doSetScrollbars()
 						writeBString(&a, "hidden");
 						break;
 					default: 
-						a = NULL;
+						a = nullptr;
 						break;
 					}
 					if (a) s->put_overflow(a);

@@ -43,7 +43,7 @@ class AbstractWndHolder : public ABSTRACTWNDHOLDER_PARENT, public WndCallbackI {
       @param groupid The content group.
       @param _autoresizefromcontent 0, disable auto resize; 1, enable auto resize;
     */
-    AbstractWndHolder(const wchar_t *groupid=NULL, int _autoresizefromcontent=0);
+    AbstractWndHolder(const wchar_t *groupid=nullptr, int _autoresizefromcontent=0);
     AbstractWndHolder(SkinItem *groupitem, int _autoresizefromcontent=0);
     
     /**
@@ -142,7 +142,7 @@ class AbstractWndHolder : public ABSTRACTWNDHOLDER_PARENT, public WndCallbackI {
       the object's text id.
     
       @see abstract_findScriptObject()
-      @ret !NULL, The requested object pointer; NULL, Failed to find object.
+      @ret !nullptr, The requested object pointer; nullptr, Failed to find object.
       @param The id of the object to find.
     */
     virtual GuiObject *abstract_findObject(const wchar_t *object_id);
@@ -152,7 +152,7 @@ class AbstractWndHolder : public ABSTRACTWNDHOLDER_PARENT, public WndCallbackI {
       script object's text id.
     
       @see abstract_findObject()
-      @ret !NULL, The requested script object pointer; NULL, Failed to find the object.
+      @ret !nullptr, The requested script object pointer; nullptr, Failed to find the object.
       @param The id of the script object to find.
 			// TODO: benski> currently unused.  cut?
     */

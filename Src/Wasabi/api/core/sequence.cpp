@@ -34,7 +34,7 @@ const char *ListSequencer::getNextPlayItem() {
 
   pos = getCurrent();
 
-  if (pos < 0) return NULL;
+  if (pos < 0) return nullptr;
 
   ret = enumItem(pos);
 

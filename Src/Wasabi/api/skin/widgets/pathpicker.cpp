@@ -14,7 +14,7 @@ PathPicker::PathPicker()
 {
   abstract_setAllowDeferredContent(1);
   abstract_setContent(PATHPICKER_MAIN_GROUP);
-  clicks_button = NULL;
+  clicks_button = nullptr;
   disable_cfg_event = 0;
 }
 
@@ -53,7 +53,7 @@ void PathPicker::updatePathFromConfig() {
 
 void PathPicker::trapControls() {
   delete clicks_button;
-  clicks_button = NULL;
+  clicks_button = nullptr;
 
   GuiObject *butGuiObj = getGuiObject()->guiobject_findObject(PATHPICKER_BUTTON);
   if (butGuiObj) clicks_button = new PPClicksCallback(*butGuiObj, this);
@@ -87,7 +87,7 @@ void PathPicker::onPathChanged(const wchar_t *newpath) {
   updatePathInControl();
   if (!disable_cfg_event) {
 #ifdef WASABI_COMPILE_CONFIG
-    if (newpath == NULL)
+    if (newpath == nullptr)
       getGuiObject()->guiobject_setCfgString(L"");
     else
       getGuiObject()->guiobject_setCfgString(newpath);
@@ -97,9 +97,9 @@ void PathPicker::onPathChanged(const wchar_t *newpath) {
 
 void PathPicker::updatePathInControl() {
   GuiObject *content = getContent();
-  if (content != NULL) {
+  if (content != nullptr) {
     GuiObject *text = content->guiobject_findObject(PATHPICKER_TEXT);
-    if (text != NULL) {
+    if (text != nullptr) {
       C_Text t(*text);
       if (curpath.isempty())
         t.setText(L"");

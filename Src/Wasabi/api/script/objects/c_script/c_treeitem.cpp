@@ -7,23 +7,23 @@
 
 C_TreeItem::C_TreeItem(ScriptObject *object) : C_RootObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_TreeItem::C_TreeItem() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_TreeItem::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, treeItemGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -71,13 +71,13 @@ C_TreeItem::~C_TreeItem() {
 }
 
 ScriptObject *C_TreeItem::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_TREEITEM_PARENT::getScriptObject();
 }
 
 int C_TreeItem::getNumChildren() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumchildren_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getnumchildren_id, nullptr));
 }
 
 void C_TreeItem::setLabel(const wchar_t *label) 
@@ -91,12 +91,12 @@ void C_TreeItem::setLabel(const wchar_t *label)
 const wchar_t *C_TreeItem::getLabel() 
 {
   ASSERT(inited);
-  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getlabel_id, NULL));
+  return GET_SCRIPT_STRING(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getlabel_id, nullptr));
 }
 
 void C_TreeItem::ensureVisible() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ensurevisible_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ensurevisible_id, nullptr);
 }
 
 ScriptObject *C_TreeItem::getNthChild(int nth) {
@@ -108,7 +108,7 @@ ScriptObject *C_TreeItem::getNthChild(int nth) {
 
 ScriptObject *C_TreeItem::getChild() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getchild_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getchild_id, nullptr));
 }
 
 ScriptObject *C_TreeItem::getChildSibling(ScriptObject *_item) {
@@ -120,22 +120,22 @@ ScriptObject *C_TreeItem::getChildSibling(ScriptObject *_item) {
 
 ScriptObject *C_TreeItem::getSibling() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsibling_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getsibling_id, nullptr));
 }
 
 ScriptObject *C_TreeItem::getParent() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getparent_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), getparent_id, nullptr));
 }
 
 void C_TreeItem::editLabel() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), editlabel_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), editlabel_id, nullptr);
 }
 
 int C_TreeItem::hasSubItems() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), hassubitems_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), hassubitems_id, nullptr));
 }
 
 void C_TreeItem::setSorted(int issorted) {
@@ -154,32 +154,32 @@ void C_TreeItem::setChildTab(int haschildtab) {
 
 int C_TreeItem::isSorted() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), issorted_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), issorted_id, nullptr));
 }
 
 int C_TreeItem::isCollapsed() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), iscollapsed_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), iscollapsed_id, nullptr));
 }
 
 int C_TreeItem::isExpanded() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isexpanded_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isexpanded_id, nullptr));
 }
 
 void C_TreeItem::invalidate() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), invalidate_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), invalidate_id, nullptr);
 }
 
 int C_TreeItem::isSelected() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isselected_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), isselected_id, nullptr));
 }
 
 int C_TreeItem::isHilited() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), ishilited_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), ishilited_id, nullptr));
 }
 
 void C_TreeItem::setHilited(int ishilited) {
@@ -191,47 +191,47 @@ void C_TreeItem::setHilited(int ishilited) {
 
 int C_TreeItem::collapse() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), collapse_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), collapse_id, nullptr));
 }
 
 int C_TreeItem::expand() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), expand_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), expand_id, nullptr));
 }
 
 ScriptObject *C_TreeItem::getTree() {
   ASSERT(inited);
-  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettree_id, NULL));
+  return GET_SCRIPT_OBJECT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), gettree_id, nullptr));
 }
 
 void C_TreeItem::onTreeAdd() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ontreeadd_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ontreeadd_id, nullptr);
 }
 
 void C_TreeItem::onTreeRemove() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ontreeremove_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ontreeremove_id, nullptr);
 }
 
 void C_TreeItem::onSelect() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onselect_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onselect_id, nullptr);
 }
 
 void C_TreeItem::onDeselect() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ondeselect_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), ondeselect_id, nullptr);
 }
 
 int C_TreeItem::onLeftDoubleClick() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), onleftdoubleclick_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), onleftdoubleclick_id, nullptr));
 }
 
 int C_TreeItem::onRightDoubleClick() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), onrightdoubleclick_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), onrightdoubleclick_id, nullptr));
 }
 
 int C_TreeItem::onChar(int key) {
@@ -243,17 +243,17 @@ int C_TreeItem::onChar(int key) {
 
 void C_TreeItem::onExpand() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onexpand_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onexpand_id, nullptr);
 }
 
 void C_TreeItem::onCollapse() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), oncollapse_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), oncollapse_id, nullptr);
 }
 
 int C_TreeItem::onBeginLabelEdit() {
   ASSERT(inited);
-  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), onbeginlabeledit_id, NULL));
+  return GET_SCRIPT_INT(WASABI_API_MAKI->maki_callFunction(getScriptObject(), onbeginlabeledit_id, nullptr));
 }
 
 int C_TreeItem::onEndLabelEdit(const wchar_t *newlabel) 

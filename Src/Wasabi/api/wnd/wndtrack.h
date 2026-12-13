@@ -48,7 +48,7 @@ public:
 	bool autoDock(ifc_window *thiswnd, RECT *newPosition, RECT *oldPosition, int mask);
   static bool touches(const RECT &z, const RECT &r);
 
-  RECT findOpenRect(const RECT &prev, ifc_window *exclude=NULL);
+  RECT findOpenRect(const RECT &prev, ifc_window *exclude=nullptr);
 
   static void setDockDistance(int dd);
   static int getDockDistance();
@@ -70,8 +70,8 @@ public:
   static void beforeRedock(Layout *l, redock_struct *rs);
   static void afterRedock(Layout *l, redock_struct *rs);
   static ifc_window *getNextDesktopWindow(ifc_window *w, int next);
-  static void snapAdjustWindowRect(ifc_window *w, RECT *r, RECT *adjustvals=NULL);
-  static void unsnapAdjustWindowRect(ifc_window *w, RECT *r, RECT *adjustvals=NULL);
+  static void snapAdjustWindowRect(ifc_window *w, RECT *r, RECT *adjustvals=nullptr);
+  static void unsnapAdjustWindowRect(ifc_window *w, RECT *r, RECT *adjustvals=nullptr);
 
 private:
 	void addCooperative(ifc_window *thiswnd);

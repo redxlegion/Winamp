@@ -19,10 +19,10 @@ START_DISPATCH;
   CB(WASERVICEFACTORY_GETSERVICENAME, x_getServiceName);
   CB(WASERVICEFACTORY_GETGUID, getGuid);
   case WASERVICEFACTORY_GETINTERFACE:
-    switch (nparam) {
-      default: cb<CBCLASS>(&CBCLASS::getInterface, retval, params); break;
-      case 0: cb<CBCLASS>(&CBCLASS::_RETIRED_getInterface, retval, params); break;
-    }
+    if (nparam == 0)
+      cb<CBCLASS>(&CBCLASS::_RETIRED_getInterface, retval, params);
+    else
+      cb<CBCLASS>(&CBCLASS::getInterface, retval, params);
   break;
   CB(WASERVICEFACTORY_SUPPORTNONLOCKINGGETINTERFACE, supportNonLockingGetInterface);
   CB(WASERVICEFACTORY_RELEASEINTERFACE, releaseInterface);

@@ -9,7 +9,7 @@
 
 template <class T> class BucketItemT : public T {
   public:
-    BucketItemT(GUID g=INVALID_GUID, const wchar_t *text=NULL) : guid_target(g), target_txt(text) {
+    BucketItemT(GUID g=INVALID_GUID, const wchar_t *text=nullptr) : guid_target(g), target_txt(text) {
         setBorders(0);
         setHInstanceColorGroup(L"Thinger icons");
     }
@@ -48,7 +48,7 @@ template <class T> class BucketItemT : public T {
 
     virtual void onLeaveArea() {
       T::onLeaveArea();
-      if (!target_txt.isempty()) setBucketText(NULL);
+      if (!target_txt.isempty()) setBucketText(nullptr);
     }
 
     void setAutoOpen(GUID g) {
@@ -67,7 +67,7 @@ template <class T> class BucketItemT : public T {
 #define BUCKETITEM_PARENT ButtonWnd
 class BucketItem : public BucketItemT<BUCKETITEM_PARENT> {
   public:
-    BucketItem(GUID g=INVALID_GUID, const wchar_t *text=NULL) : BucketItemT<ButtonWnd> (g, text) {}
+    BucketItem(GUID g=INVALID_GUID, const wchar_t *text=nullptr) : BucketItemT<ButtonWnd> (g, text) {}
     virtual ~BucketItem() {}
 };
 

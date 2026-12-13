@@ -35,7 +35,7 @@ void IpcsPtr::sendWasabiCommand(int command, void *param, int paramlen) {
   cd.dwData=command;
   cd.cbData=paramlen;
   cd.lpData=param;
-  SendMessage(hwnd, WM_COPYDATA, NULL, (long)&cd);
+  SendMessage(hwnd, WM_COPYDATA, nullptr, (long)&cd);
 #else
   wa_msgbuf msg;
   msg.mtype = command;
@@ -58,8 +58,8 @@ IpcsPtr *Ipcs::getOtherWasabiInstance() {
   extern String ipcWindowClassName;
 
 #ifdef WIN32
-  HWND hwnd_instance=FindWindow(ipcWindowClassName,NULL);
-  if(!hwnd_instance) return NULL;
+  HWND hwnd_instance=FindWindow(ipcWindowClassName,nullptr);
+  if(!hwnd_instance) return nullptr;
   
   return(new IpcsPtr(hwnd_instance));
 #else
@@ -71,9 +71,9 @@ IpcsPtr *Ipcs::getOtherWasabiInstance() {
 
     LinuxAPI::setIPCId( qid );
 
-    return NULL;
+    return nullptr;
   } else if ( qid == -1 ) {
-    return NULL;
+    return nullptr;
   } else {
     return new IpcsPtr( qid );
   }

@@ -19,8 +19,8 @@ public:
   RegionI(const RECT *r);
   RegionI(int l, int t, int r, int b);
   RegionI(OSREGIONHANDLE region);
-  RegionI(SkinBitmap *bitmap, RECT *r=NULL, int xoffset=0, int yoffset=0, bool inverted=false, int dothreshold=0, __int8 threshold=0, int threversed=0, int minalpha=1); 
-  RegionI(Canvas *c, RECT *defboundbox=NULL);
+  RegionI(SkinBitmap *bitmap, RECT *r=nullptr, int xoffset=0, int yoffset=0, bool inverted=false, int dothreshold=0, __int8 threshold=0, int threversed=0, int minalpha=1); 
+  RegionI(Canvas *c, RECT *defboundbox=nullptr);
   virtual ~RegionI();
 
   api_region *clone();
@@ -37,7 +37,7 @@ public:
   void empty();
   int isEmpty();
   int equals(const api_region *r);
-  int enclosed(const api_region *r, api_region *outside=NULL);
+  int enclosed(const api_region *r, api_region *outside=nullptr);
   int intersectRgn(const api_region *r, api_region *intersection);
 	int doesIntersectRgn(const api_region *r);
   int intersectRect(const RECT *r, api_region *intersection);
@@ -98,7 +98,7 @@ class RegionServer : public Dispatchable {
 };
 
 inline void RegionServer::addRef(void *client) {
-  _voidcall(REGIONSERVER_ADDREF, (api_region *)NULL, client);
+  _voidcall(REGIONSERVER_ADDREF, (api_region *)nullptr, client);
 }
 
 inline void RegionServer::delRef(void *client) {
@@ -106,7 +106,7 @@ inline void RegionServer::delRef(void *client) {
 }
 
 inline api_region * RegionServer::getRegion() {
-  return _call(REGIONSERVER_GETREGION, (api_region *)NULL);
+  return _call(REGIONSERVER_GETREGION, (api_region *)nullptr);
 }
 
 class RegionServerI : public RegionServer {

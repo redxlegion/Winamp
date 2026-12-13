@@ -6,10 +6,10 @@
 #include <api/skin/widgets/customobject.h>
 
 TitleBox::TitleBox() {
-  titleleft = NULL;
-  titleright = NULL;
-  titlecenter = NULL;
-  content = NULL;
+  titleleft = nullptr;
+  titleright = nullptr;
+  titlecenter = nullptr;
+  content = nullptr;
   centered = 0;
 }
 
@@ -82,19 +82,19 @@ int TitleBox::onInit() {
 void TitleBox::setSubContent(int setcontent) {
   if (setcontent) {
     delete content;
-    content = NULL;
+    content = nullptr;
   }
 
   GuiObject *myself = getContent(); 
 
-  if (myself != NULL) 
+  if (myself != nullptr) 
 	{
     if (setcontent) 
 		{
       GuiObject *holder = findObject(L"titlebox.content"); // get the <CustomObject />
-      if (holder != NULL) {
+      if (holder != nullptr) {
         CustomObject *obj = static_cast<CustomObject*>(holder->guiobject_getScriptObject()->vcpu_getInterface(customObjectGuid));
-        if (obj != NULL) {
+        if (obj != nullptr) {
           content = new GuiObjectWnd();
           content->setContent(content_id);
           obj->customobject_setRootWnd(content); // and give it our content, it'll init it as needed
@@ -102,11 +102,11 @@ void TitleBox::setSubContent(int setcontent) {
       }
     }
     GuiObject *text = titlecenter->getContent()->guiobject_findObject(L"titlebox.text");
-    if (text != NULL) {
+    if (text != nullptr) {
       StringW name = getTitle();
       if (name.isempty()) {
         ifc_window *cr = content->getContentRootWnd();
-        if (cr != NULL)
+        if (cr != nullptr)
           name = cr->getRootWndName();
       }
       if (name.isempty()) 
@@ -156,7 +156,7 @@ void TitleBox::setChildGroup(const wchar_t *grp) {
 
 int TitleBox::getPreferences(int what) {
 /*  GuiObject *contentGuiObj = findObject("titlebox.content");
-  if (contentGuiObj != NULL) {
+  if (contentGuiObj != nullptr) {
     // FUCKO, this is a huge hack but I don't have time to make autowidth/heightsource be a GuiObject thing instead of a group thing right now
     int x, y, rx, ry, w, rw, h, rh;
     contentGuiObj->guiobject_getGuiPosition(&x, &y, &w, &h, &rx, &ry, &rw, &rh);

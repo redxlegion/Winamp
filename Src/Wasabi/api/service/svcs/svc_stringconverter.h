@@ -20,7 +20,7 @@ public:
   int canConvert(FOURCC encoding_type);
 
   // The return code is the number of bytes written to the output buffer, or the error.
-  // A return code of 0 is not an error, other than you passing NULL or a size 0 buffer won't do much interesting.
+  // A return code of 0 is not an error, other than you passing nullptr or a size 0 buffer won't do much interesting.
   int convertToUTF8(FOURCC encoding_type, const void *in_buffer, int size_in_bytes, char *out_buffer, int size_out_bytes);
   int preflightToUTF8(FOURCC encoding_type, const void *in_buffer, int size_in_bytes);
   int convertFromUTF8(FOURCC encoding_type, const char *in_buffer, int size_in_bytes, void *out_buffer, int size_out_bytes);

@@ -2,7 +2,7 @@
 #include "embeddedxui.h"
 
 EmbeddedXuiObject::EmbeddedXuiObject() {
-  embedded = NULL;
+  embedded = nullptr;
   myxuihandle = newXuiHandle();
   getScriptObject()->vcpu_setInterface(embeddedXuiGuid, (void *)static_cast<EmbeddedXuiObject *>(this));
   getScriptObject()->vcpu_setClassName(L"ObjectEmbedded"); // this is the script class name
@@ -18,12 +18,12 @@ void EmbeddedXuiObject::onNewContent() {
 }
 
 void EmbeddedXuiObject::embeddedxui_onNewEmbeddedContent() {
-  embedded = NULL;
+  embedded = nullptr;
   const wchar_t *id = embeddedxui_getEmbeddedObjectId();
-  if (id != NULL && *id) {
+  if (id != nullptr && *id) {
     GuiObject *myself = getGuiObject();
     embedded = myself->guiobject_findObject(id);  
-    if (embedded != NULL && embedded != myself) {
+    if (embedded != nullptr && embedded != myself) {
       foreach(paramlist)
         EmbeddedXuiObjectParam *p = paramlist.getfor();
         embedded->guiobject_setXmlParam(p->param, p->value);
@@ -47,7 +47,7 @@ int EmbeddedXuiObject::onInit()
 {
   int r = EMBEDDEDXUIOBJECT_PARENT::onInit();
   const wchar_t *id = embeddedxui_getContentId();
-  if (id != NULL && *id)
+  if (id != nullptr && *id)
     setContent(id);
   return r;
 }
@@ -63,7 +63,7 @@ int EmbeddedXuiObject::onReloadConfig() {
 #ifdef WASABI_COMPILE_CONFIG
 void EmbeddedXuiObject::syncCfgAttrib() 
 {
-  if (embedded == NULL) return;
+  if (embedded == nullptr) return;
   CfgItem *item = getGuiObject()->guiobject_getCfgItem();
   const wchar_t *attrib = getGuiObject()->guiobject_getCfgAttrib();
   if (item != embedded->guiobject_getCfgItem() ||
@@ -86,18 +86,18 @@ function_descriptor_struct EmbeddedXuiScriptController::exportedFunction[] = {
                                       
 ScriptObject *EmbeddedXuiScriptController::instantiate() {
   EmbeddedXuiObject *ex = new EmbeddedXuiObject;
-  ASSERT(ex != NULL);
+  ASSERT(ex != nullptr);
   return ex->getScriptObject();
 }
 
 void EmbeddedXuiScriptController::destroy(ScriptObject *o) {
   EmbeddedXuiObject *ex= static_cast<EmbeddedXuiObject *>(o->vcpu_getInterface(embeddedXuiGuid));
-  ASSERT(ex != NULL);
+  ASSERT(ex != nullptr);
   delete ex;
 }
 
 void *EmbeddedXuiScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for DropDownlist yet
+  return nullptr; // no encapsulation for DropDownlist yet
 }
 
 void EmbeddedXuiScriptController::deencapsulate(void *o) {
@@ -115,10 +115,10 @@ const function_descriptor_struct *EmbeddedXuiScriptController::getExportedFuncti
 scriptVar EmbeddedXuiScriptController::EmbeddedXui_getEmbeddedObject(SCRIPT_FUNCTION_PARAMS, ScriptObject *o) {
   SCRIPT_FUNCTION_INIT
   EmbeddedXuiObject *ex = static_cast<EmbeddedXuiObject*>(o->vcpu_getInterface(embeddedXuiGuid));
-  ScriptObject *_o = NULL;
+  ScriptObject *_o = nullptr;
   if (ex) {
     GuiObject *go = ex->embeddedxui_getEmbeddedObject();
-    if (go != NULL)
+    if (go != nullptr)
       _o = go->guiobject_getScriptObject();
   }
   return MAKE_SCRIPT_OBJECT(_o);
@@ -126,17 +126,17 @@ scriptVar EmbeddedXuiScriptController::EmbeddedXui_getEmbeddedObject(SCRIPT_FUNC
 
 ScriptObject *EmbeddedXuiScriptController::cast(ScriptObject *o, GUID g) {
   EmbeddedXuiObject *exo = static_cast<EmbeddedXuiObject *>(o->vcpu_getInterface(embeddedXuiGuid));
-  if (!exo) return NULL;
+  if (!exo) return nullptr;
   GuiObject *go = exo->embeddedxui_getEmbeddedObject();
-  if (go != NULL) {
+  if (go != nullptr) {
     ScriptObject *eo = go->guiobject_getScriptObject();
-    if (eo != NULL) {
+    if (eo != nullptr) {
       void *i = eo->vcpu_getInterface(g);
-      if (i != NULL)
+      if (i != nullptr)
         return eo;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 

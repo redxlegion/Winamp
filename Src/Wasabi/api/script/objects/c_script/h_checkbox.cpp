@@ -7,23 +7,23 @@
 
 H_CheckBox::H_CheckBox(ScriptObject *o) : H_GuiObject(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_CheckBox::H_CheckBox() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_CheckBox::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, checkBoxGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &checkBoxGuid);
 
@@ -41,7 +41,7 @@ H_CheckBox::~H_CheckBox() {
 }
 
 ScriptObject *H_CheckBox::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_CHECKBOX_PARENT::getHookedObject();
 }
 

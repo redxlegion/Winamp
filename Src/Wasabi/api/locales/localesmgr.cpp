@@ -148,7 +148,7 @@ void LocalesManager::load()
 	/*  const GUID options_guid =
 	{ 0x280876cf, 0x48c0, 0x40bc, { 0x8e, 0x86, 0x73, 0xce, 0x6b, 0xb4, 0x62, 0xe5 } };
 	CfgItem *item = WASABI_API_CONFIG->config_getCfgItemByGuid(options_guid);
-	if (item != NULL)
+	if (item != nullptr)
 	item->getData("Language", tmpbuf, WA_MAX_PATH-1);*/
 
 	localeName = tmpbuf;
@@ -265,8 +265,8 @@ void LocalesManager::addTranslation(const wchar_t *from, const wchar_t *to)
 
 const wchar_t *LocalesManager::lookupString(const wchar_t *from)
 {
-	if (from == NULL) 
-		return NULL;
+	if (from == nullptr) 
+		return nullptr;
 
 	if (*from == L'@')
 	{
@@ -288,10 +288,10 @@ const wchar_t *LocalesManager::lookupString(const wchar_t *from)
 const wchar_t *LocalesManager::getTranslation(const wchar_t *from)
 {
 	if (!from)
-		return NULL;
+		return nullptr;
 
 	LocTrans *t = translationsList.findItem(from);
-	if (t == NULL)
+	if (t == nullptr)
 	{
 		return from;
 	}
@@ -329,7 +329,7 @@ const wchar_t *LocalesManager::getBindFromAction(int action)
 		if (acceleratorsList[i]->getActionNum() == action && action != ACTION_NONE)
 			return acceleratorsList[i]->getRealKey();
 	}
-	return NULL;
+	return nullptr;
 }
 
 const wchar_t *LocalesManager::translateAccelerator(const wchar_t *section, const wchar_t *key)
@@ -342,7 +342,7 @@ const wchar_t *LocalesManager::translateAccelerator(const wchar_t *section, cons
 			if (!WCSICMP(acceleratorsList[i]->getKey(), key))
 				return acceleratorsList[i]->getAction();
 	}
-	return NULL;
+	return nullptr;
 }
 
 #if 0

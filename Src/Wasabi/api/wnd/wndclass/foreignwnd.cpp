@@ -41,8 +41,8 @@ ForeignWnd::ForeignWnd(OSWINDOWHANDLE wndhandle, OSMODULEHANDLE module, int subc
 	}
 	else
 	{
-		oldWindowProc = NULL;
-		wndprocentry = NULL;
+		oldWindowProc = nullptr;
+		wndprocentry = nullptr;
 	}
 }
 
@@ -52,9 +52,9 @@ ForeignWnd::~ForeignWnd()
 	{
 		foreignwndprocs.removeItem(wndprocentry);
 		delete wndprocentry;
-		wndprocentry = NULL;
+		wndprocentry = nullptr;
 		SetWindowLongPtrW(thishwnd, GWLP_WNDPROC, (LONG_PTR)oldWindowProc);
-		oldWindowProc = NULL;
+		oldWindowProc = nullptr;
 	}
 }
 

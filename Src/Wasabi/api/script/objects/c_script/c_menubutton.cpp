@@ -7,23 +7,23 @@
 
 C_MenuButton::C_MenuButton(ScriptObject *object) : C_GuiObject(object) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   C_hook(object);
 }
 
 C_MenuButton::C_MenuButton() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void C_MenuButton::C_hook(ScriptObject *object) {
   ASSERT(!inited);
   ScriptObjectController *controller = object->vcpu_getController();
   obj = controller->cast(object, menuButtonGuid);
-  if (obj != object && obj != NULL)
+  if (obj != object && obj != nullptr)
     controller = obj->vcpu_getController();
   else
-    obj = NULL;
+    obj = nullptr;
 
   int iter = WASABI_API_APP->app_getInitCount();
   if (!loaded || loaded != iter) {
@@ -41,18 +41,18 @@ C_MenuButton::~C_MenuButton() {
 }
 
 ScriptObject *C_MenuButton::getScriptObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return C_MENUBUTTON_PARENT::getScriptObject();
 }
 
 void C_MenuButton::onOpenMenu() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onopenmenu_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onopenmenu_id, nullptr);
 }
 
 void C_MenuButton::onCloseMenu() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onclosemenu_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), onclosemenu_id, nullptr);
 }
 
 void C_MenuButton::onSelectItem(const wchar_t *item) {
@@ -64,12 +64,12 @@ void C_MenuButton::onSelectItem(const wchar_t *item) {
 
 void C_MenuButton::openMenu() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), openmenu_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), openmenu_id, nullptr);
 }
 
 void C_MenuButton::closeMenu() {
   ASSERT(inited);
-  WASABI_API_MAKI->maki_callFunction(getScriptObject(), closemenu_id, NULL);
+  WASABI_API_MAKI->maki_callFunction(getScriptObject(), closemenu_id, nullptr);
 }
 
 int C_MenuButton::loaded=0;

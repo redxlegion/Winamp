@@ -6,6 +6,7 @@
  ** Created:
  **/
 #include "main.h"
+#include <wchar.h>
 #include "resource.h"
 #include "options.h"
 #include "api.h"
@@ -31,7 +32,7 @@ INT_PTR CALLBACK TitleProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 		case WM_INITDIALOG:
 			atf_changed = 0;
 			link_startsubclass(hwndDlg, IDC_TAGZ_HELP);
-			lstrcpynW(old_config_titlefmt,config_titlefmt,1024);
+			wcsncpy_s(old_config_titlefmt, 1024, config_titlefmt, _TRUNCATE);
 			old_config_useexttitles = !!config_useexttitles;
 			SetDlgItemTextW(hwndDlg,IDC_FORMAT,config_titlefmt);
 			CheckDlgButton(hwndDlg,IDC_CHECK1,!!config_useexttitles);
@@ -59,7 +60,7 @@ INT_PTR CALLBACK TitleProc(HWND hwndDlg, UINT uMsg, WPARAM wParam,LPARAM lParam)
 				case IDC_TAGZ_HELP:
 				{
 					wchar_t dirmask[MAX_PATH] = {0}, lang_code[4] = {0};
-					lstrcpynW(lang_code, langManager->GetLanguageIdentifier(LANG_LANG_CODE), 3);
+					wcsncpy_s(lang_code, 3, langManager->GetLanguageIdentifier(LANG_LANG_CODE), _TRUNCATE);
 
 					// if we're not using a language pack or it reports en-US then use the default
 					if(!config_langpack[0] || !lang_code[0] || !_wcsicmp(lang_code, L"en"))

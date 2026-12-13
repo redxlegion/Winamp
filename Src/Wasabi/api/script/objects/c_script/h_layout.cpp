@@ -7,23 +7,23 @@
 
 H_Layout::H_Layout(ScriptObject *o) : H_Group(o) {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
   H_hook(o);
 }
 
 H_Layout::H_Layout() {
   inited = 0;
-  obj = NULL;
+  obj = nullptr;
 }
 
 void H_Layout::H_hook(ScriptObject *o) {
   ASSERT(!inited);
   ScriptObjectController *controller = o->vcpu_getController();
   obj = controller->cast(o, layoutGuid);
-  if (obj != o && obj != NULL)
+  if (obj != o && obj != nullptr)
     o = obj;
   else
-    obj = NULL;
+    obj = nullptr;
 
   addMonitorObject(o, &layoutGuid);
 
@@ -49,7 +49,7 @@ H_Layout::~H_Layout() {
 }
 
 ScriptObject *H_Layout::getHookedObject() {
-  if (obj != NULL) return obj;
+  if (obj != nullptr) return obj;
   return H_LAYOUT_PARENT::getHookedObject();
 }
 

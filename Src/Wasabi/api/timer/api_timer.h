@@ -8,13 +8,11 @@
 
 class TimerClient;
 
-#ifdef _WIN32
-typedef UINT_PTR TimerToken ;
-#elif defined(__APPLE__)
-typedef EventLoopTimerRef TimerToken;
-#else
-#error port me!
-#endif
+/*
+  The timer service (see Src/timer) hands out the timer id as the token,
+  so an integer is what the token has to be able to hold.
+*/
+typedef uintptr_t TimerToken;
 
 class timer_api : public Dispatchable 
 {

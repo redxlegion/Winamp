@@ -78,12 +78,12 @@ inline int api_config::config_getNumCfgItems() {
 }
 
 inline CfgItem *api_config::config_enumCfgItem(int n) {
-  CfgItem *__retval = _call(API_CONFIG_CONFIG_ENUMCFGITEM, (CfgItem *)NULL, n);
+  CfgItem *__retval = _call(API_CONFIG_CONFIG_ENUMCFGITEM, (CfgItem *)nullptr, n);
   return __retval;
 }
 
 inline CfgItem *api_config::config_getCfgItemByGuid(GUID g) {
-  CfgItem *__retval = _call(API_CONFIG_CONFIG_GETCFGITEMBYGUID, (CfgItem *)NULL, g);
+  CfgItem *__retval = _call(API_CONFIG_CONFIG_GETCFGITEMBYGUID, (CfgItem *)nullptr, g);
   return __retval;
 }
 

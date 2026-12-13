@@ -63,12 +63,12 @@ ScriptObject *CompoObjScriptController::instantiate() {
 
 void CompoObjScriptController::destroy(ScriptObject *o) {
   ComponentObject *obj = static_cast<ComponentObject *>(o->vcpu_getInterface(componentObjectGuid));
-  ASSERT(obj != NULL);
+  ASSERT(obj != nullptr);
   delete obj;
 }
 
 void *CompoObjScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for componentobject yet
+  return nullptr; // no encapsulation for componentobject yet
 }
 
 void CompoObjScriptController::deencapsulate(void *) {
@@ -80,12 +80,12 @@ ComponentObject::ComponentObject() {
   getScriptObject()->vcpu_setClassName("Component");
   getScriptObject()->vcpu_setController(compoController);
   deleting = 0;
-  compwnd = NULL;
+  compwnd = nullptr;
   noshowcmdbar = 0;
   noshowbtnbar = 0;
   MEMCPY(&myGUID, &INVALID_GUID, sizeof(GUID));
   MEMCPY(&myCompGuid, &INVALID_GUID, sizeof(GUID));
-  my_region_clone = NULL;
+  my_region_clone = nullptr;
   ComponentManager::registerComponentObject(this);
   autoopen = 0;
   autoclose = 0;
@@ -150,9 +150,9 @@ GUID ComponentObject::getGUID(void) {
 
 void ComponentObject::script_resetRegion() {
   HWND h = ComponentManager::getComponentHWnd(myGUID);
-  if (h) SetWindowRgn(h, NULL, TRUE); 
+  if (h) SetWindowRgn(h, nullptr, TRUE); 
   delete my_region_clone;
-  my_region_clone = NULL;
+  my_region_clone = nullptr;
 }
 
 void ComponentObject::script_setRegionFromMap(SMap *map, int byte, int inv) {
@@ -209,7 +209,7 @@ void ComponentObject::deniedComponentCompWnd(CompWnd *c, GUID g) {
   CallbackManager::issueCallback(SysCallback::WINDOW, WndCallback::HIDEWINDOW, reinterpret_cast<int>((int *)&g));
 
   onReleaseComponent();
-  compwnd = NULL;
+  compwnd = nullptr;
   denyDesktopAlpha = 0;
   denyTransparency = 0;
   if (!deleting) getGuiObject()->guiobject_getParentLayout()->onGuiObjectSetVisible(getGuiObject(), 0);
@@ -233,7 +233,7 @@ void ComponentObject::grantedComponentCompWnd(CompWnd *c, GUID g) {
 
 void ComponentObject::onReleaseComponent() {
   HWND h = ComponentManager::getComponentHWnd(myGUID);
-  SetWindowRgn(h, NULL, FALSE); 
+  SetWindowRgn(h, nullptr, FALSE); 
 }
 
 void ComponentObject::onGetComponent(GUID g) {
@@ -245,7 +245,7 @@ void ComponentObject::onGetComponent(GUID g) {
       SetWindowRgn(h, clone->makeWindowRegion(), TRUE); 
       my_region_clone->disposeClone(clone);
     } else
-      SetWindowRgn(h, NULL, FALSE); 
+      SetWindowRgn(h, nullptr, FALSE); 
   } 
 }
 
@@ -265,12 +265,12 @@ void ComponentObject::onBeforeGetWac(GUID g, CompWnd *c) {
     denyTransparency = 1;
   getGuiObject()->guiobject_getParentLayout()->onGuiObjectSetVisible(getGuiObject(), 1);
   WACObject *wo = SOM::getWACObject(g);
-  script_vcpu_onGetWac(SCRIPT_CALL, getScriptObject(), MAKE_SCRIPT_OBJECT(wo ? wo->getScriptObject() : NULL));
+  script_vcpu_onGetWac(SCRIPT_CALL, getScriptObject(), MAKE_SCRIPT_OBJECT(wo ? wo->getScriptObject() : nullptr));
 }
 
 void ComponentObject::onBeforeGiveUpWac(GUID g, CompWnd *c) {
   WACObject *wo = SOM::getWACObject(g);
-  script_vcpu_onGiveUpWac(SCRIPT_CALL, getScriptObject(), MAKE_SCRIPT_OBJECT(wo ? wo->getScriptObject() : NULL));
+  script_vcpu_onGiveUpWac(SCRIPT_CALL, getScriptObject(), MAKE_SCRIPT_OBJECT(wo ? wo->getScriptObject() : nullptr));
 }
 
 int ComponentObject::getAutoClose() {
@@ -315,7 +315,7 @@ scriptVar ComponentObject::script_vcpu_getGUID(SCRIPT_FUNCTION_PARAMS, ScriptObj
 scriptVar ComponentObject::script_vcpu_getWac(SCRIPT_FUNCTION_PARAMS, ScriptObject *o) {
   SCRIPT_FUNCTION_INIT; ;
   ComponentObject *co = static_cast<ComponentObject *>(o->vcpu_getInterface(componentObjectGuid));
-  return MAKE_SCRIPT_OBJECT(co ? SOM::getWACObject(co->getGUID())->getScriptObject() : NULL);
+  return MAKE_SCRIPT_OBJECT(co ? SOM::getWACObject(co->getGUID())->getScriptObject() : nullptr);
 }
 
 scriptVar ComponentObject::script_vcpu_setRegionFromMap(SCRIPT_FUNCTION_PARAMS, ScriptObject *o, scriptVar map, scriptVar byte, scriptVar inv) {

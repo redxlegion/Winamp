@@ -188,15 +188,15 @@ public:
 		if (!WCSICMP(xmltag, XMLTAG)) return 1;
 		return 0;
 	}
-	GuiObject *instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params = NULL)
+	GuiObject *instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params = nullptr)
 	{
 		if (testTag(xmltag))
 		{
 			T * obj = new T;
-			ASSERT(obj != NULL);
+			ASSERT(obj != nullptr);
 			return obj->getGuiObject();
 		}
-		return NULL;
+		return nullptr;
 	}
 	void destroy(GuiObject *g)
 	{
@@ -216,15 +216,15 @@ public:
 		if (!WCSICMP(xmltag, T::xuiobject_getXmlTag())) return 1;
 		return 0;
 	}
-	GuiObject *instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params = NULL)
+	GuiObject *instantiate(const wchar_t *xmltag, ifc_xmlreaderparams *params = nullptr)
 	{
 		if (testTag(xmltag))
 		{
 			T * obj = new T;
-			ASSERT(obj != NULL);
+			ASSERT(obj != nullptr);
 			return obj->getGuiObject();
 		}
-		return NULL;
+		return nullptr;
 	}
 	void destroy(GuiObject *g)
 	{

@@ -34,18 +34,18 @@ ScriptObjectController *fileScriptController::getAncestorController() { return r
 
 ScriptObject *fileScriptController::instantiate() {
   SFile *xd = new SFile;
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   return xd->getScriptObject();
 }
 
 void fileScriptController::destroy(ScriptObject *o) {
   SFile *xd = static_cast<SFile *>(o->vcpu_getInterface(fileGuid));
-  ASSERT(xd != NULL);
+  ASSERT(xd != nullptr);
   delete xd;
 }
 
 void *fileScriptController::encapsulate(ScriptObject *o) {
-  return NULL; // no encapsulation for files for now
+  return nullptr; // no encapsulation for files for now
 }
 
 void fileScriptController::deencapsulate(void *o) {
@@ -69,7 +69,7 @@ SFile::SFile() {
   getScriptObject()->vcpu_setInterface(fileGuid, (void *)static_cast<SFile *>(this));
   getScriptObject()->vcpu_setClassName(L"File");
   getScriptObject()->vcpu_setController(fileController);
-  filename = NULL;
+  filename = nullptr;
 }
 
 SFile::~SFile() {

@@ -8,7 +8,7 @@ class castService {
 public:
   castService(waServiceFactory *w, int global_lock=TRUE) : was(w), gl(global_lock) { }
   operator T *() {
-    if (was == NULL) return NULL;
+    if (was == nullptr) return nullptr;
     T *ret = static_cast<T *>(was->getInterface(gl));
     return ret;
   }

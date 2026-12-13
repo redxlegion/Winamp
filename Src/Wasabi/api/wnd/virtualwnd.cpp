@@ -14,8 +14,7 @@ VirtualWnd::VirtualWnd()
 	lastratio = 1;
 }
 
-VirtualWnd::~VirtualWnd()
-{}
+VirtualWnd::~VirtualWnd() = default;
 
 int VirtualWnd::init(ifc_window *parWnd, int nochild)
 {
@@ -29,7 +28,7 @@ int VirtualWnd::init(OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int noc
 {
 	if (!bypassvirtual)
 	{
-		ASSERTPR(getParent() != NULL, "Virtual window created without specifying BaseWnd parent");
+		ASSERTPR(getParent() != nullptr, "Virtual window created without specifying BaseWnd parent");
 
 		if (getStartHidden())
 			this_visible = 0;
@@ -51,7 +50,7 @@ int VirtualWnd::init(OSMODULEHANDLE moduleHandle, OSWINDOWHANDLE parent, int noc
 
 OSWINDOWHANDLE VirtualWnd::getOsWindowHandle()
 {
-	//	ASSERTPR(getParent() != NULL, "Virtual window used as base parent !");
+	//	ASSERTPR(getParent() != nullptr, "Virtual window used as base parent !");
 	if (!bypassvirtual)
 	{
 		if (!getParent())
@@ -323,8 +322,8 @@ int VirtualWnd::endCapture()
 {
 	if (!bypassvirtual)
 	{
-		if (getRootParent() == NULL) return 0;
-		getRootParent()->setVirtualChildCapture(NULL);
+		if (getRootParent() == nullptr) return 0;
+		getRootParent()->setVirtualChildCapture(nullptr);
 		return 1;
 	}
 	else
@@ -335,7 +334,7 @@ int VirtualWnd::getCapture()
 {
 	if (!bypassvirtual)
 	{
-		if (getRootParent() == NULL) return 0;
+		if (getRootParent() == nullptr) return 0;
 		return getRootParent()->getVirtualChildCapture() == this;
 	}
 	else
@@ -419,10 +418,10 @@ int VirtualWnd::cascadeRepaintRgn(api_region *r, int pack)
 /*api_window *VirtualWnd::getWindowBehindMyself(int x, int y) {
   RECT r;
   if (!bypassvirtual) {
-    if (!getParent()) return NULL;
+    if (!getParent()) return nullptr;
     int n = getParent()->getNumVirtuals();
  
-    api_window *c = NULL;
+    api_window *c = nullptr;
  
     for (int i=n-1;i>=0;i++) {
       c = getParent()->getVirtualChild(i);
@@ -440,14 +439,14 @@ int VirtualWnd::cascadeRepaintRgn(api_region *r, int pack)
     }
     return getParent();
   } else
-   return NULL;
+   return nullptr;
 }*/
 
 ifc_window *VirtualWnd::rootWndFromPoint(POINT *pt)
 {
 	if (!bypassvirtual)
 	{
-		if (!getParent()) return NULL;
+		if (!getParent()) return nullptr;
 		return getParent()->rootWndFromPoint(pt);
 	}
 	else
@@ -513,7 +512,7 @@ int VirtualWnd::reparent(ifc_window *newparent)
 	{
 		if (getParent())
 			getParent()->unregisterRootWndChild(this);
-		parentWnd = NULL;
+		parentWnd = nullptr;
 		newparent->registerRootWndChild(this);
 		onSetParent(newparent);
 		newparent->invalidate();
@@ -538,11 +537,11 @@ ifc_window *VirtualWnd::getRootParent()
 {
 	if (!bypassvirtual)
 	{
-		if (!getParent()) return NULL;
+		if (!getParent()) return nullptr;
 		ifc_window *t = this;
 		while (t->isVirtual())
 		{
-			if (!t->getParent()) return NULL;
+			if (!t->getParent()) return nullptr;
 			t = t->getParent();
 		}
 		return t;
@@ -569,7 +568,7 @@ int VirtualWnd::onGetFocus()
 		getRootParent()->onSetRootFocus(this);
 		invalidate();
 		Accessible *a = getAccessibleObject();
-		if (a != NULL)
+		if (a != nullptr)
 			a->onGetFocus();
 	}
 	else
@@ -647,7 +646,7 @@ int VirtualWnd::onDeactivate()
 void VirtualWnd::setAllowDeactivation(int allow)
 {
 	ifc_window *w = getDesktopParent();
-	if (w != NULL && w != this)
+	if (w != nullptr && w != this)
 		w->setAllowDeactivation(allow);
 	else VIRTUALWND_PARENT::setAllowDeactivation(allow);
 }
@@ -655,7 +654,7 @@ void VirtualWnd::setAllowDeactivation(int allow)
 int VirtualWnd::allowDeactivation()
 {
 	ifc_window *w = getDesktopParent();
-	if (w != NULL && w != this)
+	if (w != nullptr && w != this)
 		return w->allowDeactivation();
 	return VIRTUALWND_PARENT::allowDeactivation();
 }
