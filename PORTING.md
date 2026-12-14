@@ -60,6 +60,8 @@ Working:
 - the skins that come as an archive (`.wsz`, `.zip` or `.wal`) are
   unpacked and read; the archive is unpacked into a folder of its own
   beside it, so that the skins of the user are not touched by it;
+- the skin that is built into the player is the first of the list of the
+  browser of the skins, and choosing it brings the player back to it;
 - the menu of the player and the menu of the application;
 - the keys of the keyboard of the player, the same as the client of
   windows has them;

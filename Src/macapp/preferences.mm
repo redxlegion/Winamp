@@ -2630,7 +2630,16 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
   if (path)
     wide = WideFromUtf8(path.fileSystemRepresentation);
 
-  skins = SkinList(wide.c_str());
+  /* the skin that is built into the player is the first of the list */
+  std::wstring builtin;
+  if (skinPlayer)
+  {
+    const wchar_t *builtinDirectory = skinPlayer->getBuiltinDirectory();
+    if (builtinDirectory)
+      builtin = builtinDirectory;
+  }
+
+  skins = SkinListWithDefault(wide.c_str(), builtin.c_str());
 
   [skinList reloadData];
 

@@ -34,6 +34,7 @@
 #include "../Winamp/apple_text.h"
 #include "../Winamp/skin/skin_menu.h"
 #include "../Winamp/skin/skin_archive.h"
+#include "../Winamp/skin/skin_files.h"
 #include "../Winamp/config/config.h"
 #include "../Winamp/config/settings.h"
 #include "../Winamp/playback/bookmarks.h"
@@ -2163,6 +2164,22 @@ static void OnPlayerAction(void *context, int action)
 }
 
 /*
+  The path of the skin that is kept in the settings.  The skin that is
+  built into the player is kept as nothing, for the player comes up with
+  it when the settings name no skin, and so it comes up with it even when
+  the app is moved.
+*/
+static std::wstring SkinToKeep(SkinWindow *window)
+{
+  if (!window)
+    return std::wstring();
+
+  std::wstring builtin = WideFromUtf8(g_builtinSkin);
+
+  return SkinForSettings(window->getSkinDirectory(), builtin.c_str());
+}
+
+/*
   Another skin is chosen, when another skin is chosen.
 */
 - (void)preferencesDidChooseSkin:(NSString *)directory
@@ -2184,15 +2201,12 @@ static void OnPlayerAction(void *context, int action)
   }
 
   /*
-    The skin that is in use is kept in the settings of the player.  A skin
-    that comes as an archive is unpacked into a directory, and it is that
-    directory which is kept.
+    The skin that is in use is kept in the settings of the player.  The
+    skin that is built into the player is kept as nothing, for the player
+    comes up with it even when the app is moved.
   */
   if (_config)
-  {
-    const wchar_t *inUse = _window->getSkinDirectory();
-    _config->setString(SETTINGS_SECTION_PLAYER, "skin", inUse ? inUse : wide.c_str());
-  }
+    _config->setString(SETTINGS_SECTION_PLAYER, "skin", SkinToKeep(_window).c_str());
 }
 
 /*
@@ -2989,7 +3003,7 @@ static bool SameSong(const std::wstring &one, const std::wstring &other)
   if (_saveSettings && _config && _window)
   {
     /* the skin that is in use is the one that is kept */
-    SaveSettings(*_config, _window, _playback, _window->getSkinDirectory());
+    SaveSettings(*_config, _window, _playback, SkinToKeep(_window).c_str());
 
     /*
       The place of the window of the video is written.
