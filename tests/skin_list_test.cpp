@@ -229,6 +229,77 @@ int main(int argc, char **argv)
     return 1;
   }
 
+  /* the skin that is built into the player is the first of the list */
+  {
+    std::wstring builtin = WideFromUtf8(place);
+
+    std::vector<SkinInfo> withDefault = SkinListWithDefault(wide.c_str(), builtin.c_str());
+
+    if (withDefault.empty() || withDefault[0].type != SKIN_TYPE_DEFAULT)
+    {
+      printf("FAIL: the skin that is built into the player is not the first of the list\n");
+      return 1;
+    }
+
+    if (withDefault[0].name != "Default")
+    {
+      printf("FAIL: the skin that is built into the player has not the name of it\n");
+      return 1;
+    }
+
+    if (withDefault[0].directory != builtin)
+    {
+      printf("FAIL: the skin that is built into the player does not have the directory of it\n");
+      return 1;
+    }
+
+    /* the skins of the directory come after it */
+    if (withDefault.size() != skins.size() + 1)
+    {
+      printf("FAIL: the list of the skins does not hold the skins of the directory\n");
+      return 1;
+    }
+
+    for (size_t i = 0; i < skins.size(); i++)
+    {
+      if (withDefault[i + 1].name != skins[i].name)
+      {
+        printf("FAIL: the skins of the directory are not in the list after the skin that is built into the player\n");
+        return 1;
+      }
+    }
+  }
+
+  /* the list holds the skin that is built into the player even when there is no skin at all */
+  {
+    std::vector<SkinInfo> empty = SkinListWithDefault(L"/there/is/no/such/place", L"/the/skin/of/the/player");
+
+    if (empty.size() != 1 || empty[0].type != SKIN_TYPE_DEFAULT)
+    {
+      printf("FAIL: the list does not hold the skin that is built into the player\n");
+      return 1;
+    }
+  }
+
+  /* the skin that is built into the player is kept in the settings as nothing */
+  if (SkinForSettings(L"/skins/Base", L"/the/skin/of/the/player").empty())
+  {
+    printf("FAIL: the skin of the user is not kept in the settings\n");
+    return 1;
+  }
+
+  if (!SkinForSettings(L"/the/skin/of/the/player", L"/the/skin/of/the/player").empty())
+  {
+    printf("FAIL: the skin that is built into the player is kept in the settings\n");
+    return 1;
+  }
+
+  if (!SkinForSettings(nullptr, L"/the/skin/of/the/player").empty())
+  {
+    printf("FAIL: there is no skin to keep in the settings\n");
+    return 1;
+  }
+
   /* the directory of the test is let go */
   RemoveTree(place);
 

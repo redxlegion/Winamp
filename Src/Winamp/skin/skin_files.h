@@ -78,7 +78,10 @@ enum SkinType
   SKIN_TYPE_DIRECTORY,
 
   /* a skin that comes as an archive: wsz, zip or wal */
-  SKIN_TYPE_ARCHIVE
+  SKIN_TYPE_ARCHIVE,
+
+  /* the skin that is built into the player */
+  SKIN_TYPE_DEFAULT
 };
 
 /*
@@ -118,6 +121,27 @@ struct SkinInfo
   name of the skins.
 */
 std::vector<SkinInfo> SkinList(const wchar_t *directory);
+
+/*
+  The row of the skin that is built into the player.  It is the first of
+  the list of the browser of the skins, for the player can always go back
+  to the skin of it.
+*/
+SkinInfo SkinDefault(const wchar_t *builtinDirectory);
+
+/*
+  The skins that the browser of the skins shows: the skin that is built
+  into the player first, and then the skins that are in the directory.
+*/
+std::vector<SkinInfo> SkinListWithDefault(const wchar_t *directory, const wchar_t *builtinDirectory);
+
+/*
+  The path of the skin that is kept in the settings.  The skin that is
+  built into the player is kept as nothing, for the player comes up with
+  it when the settings name no skin, and so it comes up with it even when
+  the app is moved.
+*/
+std::wstring SkinForSettings(const wchar_t *skinDirectory, const wchar_t *builtinDirectory);
 
 /*
   The information of a skin is read out of the file of it, the same way

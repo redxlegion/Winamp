@@ -20,6 +20,7 @@
 #include <dirent.h>
 #include <bfc/wasabi_std.h>
 #include <sys/stat.h>
+#include <wchar.h>
 
 void SkinPath(char *out, size_t size, const wchar_t *directory, const char *name)
 {
@@ -589,6 +590,55 @@ std::vector<SkinInfo> SkinList(const wchar_t *directory)
   });
 
   return skins;
+}
+
+/*
+  The row of the skin that is built into the player.  It is the first of
+  the list of the browser of the skins, for the player can always go back
+  to the skin of it.
+*/
+SkinInfo SkinDefault(const wchar_t *builtinDirectory)
+{
+  SkinInfo info;
+
+  info.name = "Default";
+  info.type = SKIN_TYPE_DEFAULT;
+  info.directory = builtinDirectory ? builtinDirectory : L"";
+
+  return info;
+}
+
+/*
+  The skins that the browser of the skins shows: the skin that is built
+  into the player first, and then the skins that are in the directory.
+*/
+std::vector<SkinInfo> SkinListWithDefault(const wchar_t *directory, const wchar_t *builtinDirectory)
+{
+  std::vector<SkinInfo> skins;
+
+  skins.push_back(SkinDefault(builtinDirectory));
+
+  std::vector<SkinInfo> found = SkinList(directory);
+  skins.insert(skins.end(), found.begin(), found.end());
+
+  return skins;
+}
+
+/*
+  The path of the skin that is kept in the settings.  The skin that is
+  built into the player is kept as nothing, for the player comes up with
+  it when the settings name no skin, and so it comes up with it even when
+  the app is moved.
+*/
+std::wstring SkinForSettings(const wchar_t *skinDirectory, const wchar_t *builtinDirectory)
+{
+  if (!skinDirectory || !skinDirectory[0])
+    return std::wstring();
+
+  if (builtinDirectory && builtinDirectory[0] && !wcscmp(skinDirectory, builtinDirectory))
+    return std::wstring();
+
+  return std::wstring(skinDirectory);
 }
 
 /*
