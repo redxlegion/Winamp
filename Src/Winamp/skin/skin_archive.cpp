@@ -61,6 +61,68 @@ bool IsArchive(const char *path)
   return !S_ISDIR(info.st_mode);
 }
 
+/*
+  The name of the archive, without the path in front of it and without
+  the extension of it.
+*/
+static bool ArchiveName(const char *archive, char *name, size_t size)
+{
+  if (!archive || !archive[0] || !name || !size)
+    return false;
+
+  /* the name of the file, without the path in front of it */
+  const char *base = strrchr(archive, '/');
+  base = base ? base + 1 : archive;
+
+  size_t at = 0;
+  for (; base[at] && at < size - 1; at++)
+    name[at] = base[at];
+  name[at] = 0;
+
+  /* the extension of the archive is not part of the name */
+  while (at > 0 && name[at - 1] != '.')
+    at--;
+  if (at > 0)
+    name[at - 1] = 0;
+
+  return name[0] != 0;
+}
+
+/*
+  The folder the archive is unpacked into.  It is a folder of its own,
+  beside the archive, so that the skins that are unpacked are not taken
+  for skins of the user, and so that the skins of the user are not
+  taken for the archive.
+*/
+std::string UnpackFolder(const char *archive)
+{
+  std::string place = archive ? archive : "";
+
+  size_t slash = place.find_last_of('/');
+  if (slash == std::string::npos)
+    place = ".";
+  else if (slash == 0)
+    place = "/";
+  else
+    place = place.substr(0, slash);
+
+  return place + "/.unpacked";
+}
+
+/*
+  The directory the archive is unpacked into.  It is the same place
+  every time, so that the skin of the archive is found again when the
+  player starts.
+*/
+std::string UnpackedPath(const char *archive)
+{
+  char name[256];
+  if (!ArchiveName(archive, name, sizeof(name)))
+    return std::string();
+
+  return UnpackFolder(archive) + "/" + name;
+}
+
 /* the end of the central directory of the archive */
 static const unsigned int END_OF_CENTRAL_DIRECTORY = 0x06054b50;
 /* the header of every file of the archive */
@@ -514,18 +576,8 @@ bool UnpackToSkinDirectory(const char *archive, const char *directory,
 {
   /* the name of the archive without the path and without the extension */
   char name[256];
-  const char *base = strrchr(archive, '/');
-  base = base ? base + 1 : archive;
-
-  size_t at = 0;
-  for (; base[at] && at < sizeof(name) - 1; at++)
-    name[at] = base[at];
-
-  /* the extension of the archive is not part of the name */
-  while (at > 0 && name[at - 1] != '.')
-    at--;
-  if (at > 0)
-    name[at - 1] = 0;
+  if (!ArchiveName(archive, name, sizeof(name)))
+    return false;
 
   snprintf(path, pathLength, "%s/%s", directory, name);
 

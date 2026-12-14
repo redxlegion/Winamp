@@ -13,10 +13,12 @@
 
 #import <AppKit/AppKit.h>
 #import <Carbon/Carbon.h>
+#import <CoreGraphics/CoreGraphics.h>
 
 #include <stdio.h>
 
 #include "../Src/macapp/mediakeys.h"
+#include "session_locked.h"
 
 static int g_failures = 0;
 
@@ -149,6 +151,20 @@ int main(void)
     The player is told of the key of the sound of the system through the
     events of the system, the same way the system tells it.
   */
+  if (SessionIsLocked())
+  {
+    printf("the session of the system is locked, so the events of it are not looked at\n");
+  }
+  else if (!CGPreflightListenEventAccess())
+  {
+    /*
+      The system does not give the events of it to a process that is not
+      trusted to listen to them, so the tap of the player is made and it
+      hears nothing at all.
+    */
+    printf("the process is not trusted to listen to the events of the system, so they are not looked at\n");
+  }
+  else
   {
     KeyTarget *target = [[KeyTarget alloc] init];
     WinampMediaKeys *keys = [[WinampMediaKeys alloc] initWithTarget:target

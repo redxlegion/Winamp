@@ -11,6 +11,8 @@
 
 #include <stddef.h>
 
+#include <string>
+
 namespace SkinArchive {
 
 /*
@@ -18,6 +20,21 @@ namespace SkinArchive {
   a zip or a wal.  The client of windows has such skins as well.
 */
 bool IsArchive(const char *path);
+
+/*
+  The folder the archive is unpacked into.  It is a folder of its own,
+  beside the archive, so that the skins that are unpacked are not taken
+  for skins of the user, and so that the skins of the user are not
+  taken for the archive.
+*/
+std::string UnpackFolder(const char *archive);
+
+/*
+  The directory the archive is unpacked into.  It is the same place
+  every time, so that the skin of the archive is found again when the
+  player starts.
+*/
+std::string UnpackedPath(const char *archive);
 
 /*
   Unpacks the archive into a directory.  The name of every file keeps the

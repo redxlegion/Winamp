@@ -145,6 +145,31 @@ static void AddEnd(FILE *archive, unsigned int directoryOffset, int count)
   PutNumber(archive, 0, 2);         /* the comment */
 }
 
+/* copies a file */
+static bool CopyFile(const char *from, const char *to)
+{
+  FILE *source = fopen(from, "rb");
+  if (!source)
+    return false;
+
+  FILE *target = fopen(to, "wb");
+  if (!target)
+  {
+    fclose(source);
+    return false;
+  }
+
+  char buffer[4096];
+  size_t got;
+  while ((got = fread(buffer, 1, sizeof(buffer), source)) > 0)
+    fwrite(buffer, 1, got, target);
+
+  fclose(source);
+  fclose(target);
+
+  return true;
+}
+
 /* reads a file and compares it with what it should be */
 static bool CheckFile(const char *directory, const char *name, const char *expected)
 {
@@ -243,5 +268,104 @@ int main(int argc, char **argv)
   }
 
   printf("ok: an archive that is not there is not unpacked\n");
+
+  /*
+    The archive is unpacked into a folder of its own, beside it, and the
+    place of it is the same every time, so that the skin of the archive
+    is found again when the player starts.
+  */
+  std::string folder = SkinArchive::UnpackFolder(archivePath);
+  std::string unpacked = SkinArchive::UnpackedPath(archivePath);
+
+  std::string beside = archivePath;
+  size_t slash = beside.find_last_of('/');
+  beside = (slash == std::string::npos) ? std::string(".") : beside.substr(0, slash);
+  beside += "/.unpacked";
+
+  if (folder != beside)
+  {
+    printf("FAIL: the archive is not unpacked beside it\n");
+    return 1;
+  }
+
+  std::string base = archivePath;
+  size_t dot = base.find_last_of('/');
+  base = (dot == std::string::npos) ? base : base.substr(dot + 1);
+  dot = base.find_last_of('.');
+  if (dot != std::string::npos && dot > 0)
+    base = base.substr(0, dot);
+
+  if (unpacked != folder + "/" + base)
+  {
+    printf("FAIL: the archive is not unpacked into the folder of it\n");
+    return 1;
+  }
+
+  /* the archive is unpacked into the folder of it */
+  char made[1024];
+  if (!SkinArchive::UnpackToSkinDirectory(archivePath, folder.c_str(), made, sizeof(made)))
+  {
+    printf("FAIL: cannot unpack the archive into the folder of it\n");
+    return 1;
+  }
+
+  if (!CheckFile(made, stored, storedText))
+  {
+    printf("FAIL: the files of the archive do not come out of the folder of it\n");
+    return 1;
+  }
+
+  /*
+    The skins of the user are not touched when the archive is unpacked,
+    for the archive is unpacked into a folder of its own.
+  */
+  {
+    static const char *bitmap = "the bitmap of the window of the player";
+
+    /* a skin of a directory */
+    char userSkin[1024];
+    snprintf(userSkin, sizeof(userSkin), "%s/winamp-skin-user", directory);
+    mkdir(userSkin, 0755);
+
+    char userFile[1024];
+    snprintf(userFile, sizeof(userFile), "%s/main.bmp", userSkin);
+
+    FILE *file = fopen(userFile, "wb");
+    if (!file)
+    {
+      printf("FAIL: cannot make the skin of the user\n");
+      return 1;
+    }
+
+    fwrite(bitmap, 1, strlen(bitmap), file);
+    fclose(file);
+
+    /* an archive with the name of the skin of the user */
+    char named[1024];
+    snprintf(named, sizeof(named), "%s/winamp-skin-user.wsz", directory);
+
+    if (!CopyFile(archivePath, named))
+    {
+      printf("FAIL: cannot make the archive with the name of the skin of the user\n");
+      return 1;
+    }
+
+    char made[1024];
+    if (!SkinArchive::UnpackToSkinDirectory(named, SkinArchive::UnpackFolder(named).c_str(),
+                                            made, sizeof(made)))
+    {
+      printf("FAIL: cannot unpack the archive with the name of the skin of the user\n");
+      return 1;
+    }
+
+    /* the skin of the user is still there */
+    if (!CheckFile(userSkin, "main.bmp", bitmap))
+    {
+      printf("FAIL: the skin of the user is taken by the archive\n");
+      return 1;
+    }
+  }
+
+  printf("ok: the archive is unpacked into a folder of its own, beside it\n");
   return 0;
 }

@@ -25,6 +25,7 @@
 
 #include "../Src/Winamp/apple_files.h"
 #include "../Src/Winamp/text.h"
+#include "session_locked.h"
 
 static int g_failures = 0;
 
@@ -70,8 +71,11 @@ static void CleanUpDirectory(const std::string &path)
 
 /* the shortcut of the finder is made with the finder, for there is no
    other way of making one */
-static bool MakeAlias(const std::string &alias, const std::string &target)
+static bool MakeAlias(const std::string &alias, const std::string &target, bool *timedOut)
 {
+  if (timedOut)
+    *timedOut = false;
+
   NSString *shortcut = [NSString stringWithUTF8String:alias.c_str()];
   NSString *targetName = [NSString stringWithUTF8String:target.c_str()];
   if (!shortcut || !targetName)
@@ -94,7 +98,20 @@ static bool MakeAlias(const std::string &alias, const std::string &target)
   if (![task launchAndReturnError:&error])
     return false;
 
-  [task waitUntilExit];
+  /*
+    The finder does not answer when the session of the system is locked,
+    so the task is given a while and then it is stopped, for the test
+    waits for nothing that will not come.
+  */
+  NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:10];
+  while ([task isRunning] && [deadline timeIntervalSinceNow] > 0)
+
+  if ([task isRunning])
+  {
+    [task terminate];
+    return false;
+  }
+
   return [task terminationStatus] == 0;
 }
 
@@ -164,25 +181,36 @@ int main(int argc, char **argv)
 
     /* a shortcut of the finder is the file that it points at */
     std::string shortcut = std::string(directory) + "/Downloads - Shortcut";
-    if (MakeAlias(shortcut, song))
+    if (SessionIsLocked())
+      printf("the session of the system is locked, so the shortcut of the finder is not looked at\n");
     {
-      std::vector<std::wstring> alias;
-      alias.push_back(WideFromUtf8(shortcut));
-
-      songs = SongsOfFiles(alias);
-      Check(songs.size() == 1, "the shortcut of the finder is one song");
-      if (songs.size() == 1)
+      bool timedOut = false;
+      if (MakeAlias(shortcut, song, &timedOut))
       {
-        /* the way of the file of the shortcut is the one that the system
-           gives, and it is not the one that was written */
-        std::wstring name = songs[0].substr(songs[0].find_last_of(L'/') + 1);
-        Check(name == L"The Song.mp3",
-              "the song of the shortcut is the file that it points at");
+        std::vector<std::wstring> alias;
+        alias.push_back(WideFromUtf8(shortcut));
+
+        songs = SongsOfFiles(alias);
+        Check(songs.size() == 1, "the shortcut of the finder is one song");
+        if (songs.size() == 1)
+        {
+          /* the way of the file of the shortcut is the one that the system
+             gives, and it is not the one that was written */
+          std::wstring name = songs[0].substr(songs[0].find_last_of(L'/') + 1);
+          Check(name == L"The Song.mp3",
+                "the song of the shortcut is the file that it points at");
+        }
       }
-    }
-    else
-    {
-      printf("the shortcut of the finder cannot be made here, so it is not looked at\n");
+      else if (timedOut)
+      {
+        printf("FAIL: the finder does not answer, so the shortcut of it cannot be made\n");
+        g_failures++;
+      }
+      else
+      {
+        printf("FAIL: the shortcut of the finder cannot be made\n");
+        g_failures++;
+      }
     }
 
     CleanUpDirectory(directory);

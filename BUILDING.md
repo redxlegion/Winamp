@@ -17,10 +17,28 @@ it that are not in the port yet.
   xcode-select --install
   ```
 
-- CMake 3.16 or later (`cmake --version`).
+- CMake 3.16 or later (`cmake --version`):
+
+  ```sh
+  brew install cmake
+  ```
+
 - Ninja (`brew install ninja`) or make.  Make is in the tools of Xcode,
   so there is nothing to install for it.
-- Python 3, for the scripts of the plugins of the ogg and of the flac.
+- Python 3, for the scripts of the tree that check the code
+  (`BuildTools/clang-tidy.py` and `BuildTools/syntax-check.py`):
+
+  ```sh
+  brew install python
+  ```
+
+- The tools of the developers of LLVM, for the check of the code with
+  clang-tidy.  The ones of Xcode are of the same kind, but are of the
+  version of the system:
+
+  ```sh
+  brew install llvm
+  ```
 
 ## The getting of the sources
 
@@ -33,8 +51,90 @@ cd winamp
 
 The libraries of the ogg and of the flac, which the plugins of them
 need, are in the tree (`Src/external_dependencies/libvorbis` and
-`Src/external_dependencies/libflac`).  The build takes them when they
-are there and leaves the plugins of them out when they are not.
+`Src/external_dependencies/libflac`), and they are a part of the
+repository, so a clone of the tree has them.  The chapter below says
+what the build needs and where it is to be had.
+
+## The dependencies of the build
+
+The build needs three kinds of things: the tools of the command line,
+the frameworks of the system and the libraries of the ogg and of the
+flac.
+
+### The frameworks of the system
+
+They are a part of macOS, so there is nothing to install for them.
+
+| Framework | What it is used for |
+|---|---|
+| AppKit | the windows of the player, the menus and the settings |
+| Foundation | the strings, the collections and the files |
+| CoreFoundation | the pieces of the system that are below Foundation |
+| CoreGraphics | the drawing of the windows |
+| CoreText | the drawing of the text |
+| ImageIO | the reading of the pictures of the skins and of the albums |
+| QuartzCore | the layers of the drawing |
+| IOKit | the parts of the system that the sound of the system is built on |
+| AudioToolbox | the reading of the sound files |
+| CoreAudio | the playing of the sound |
+| Network | the streams of the internet |
+| AVFoundation | the window of the video |
+| Carbon | the parts of the system that the client of windows uses |
+| UniformTypeIdentifiers | the kinds of the files of the system |
+
+### The libraries of the ogg and of the flac
+
+| Library | What it is for | Where it comes from |
+|---|---|---|
+| libogg 1.3.5 | the container of the ogg | <https://gitlab.xiph.org/xiph/ogg> |
+| libvorbis 1.3.7 | the sound of the ogg | <https://github.com/xiph/vorbis> |
+| libFLAC 1.4.3 | the sound of the flac | <https://gitlab.xiph.org/xiph/flac> |
+
+The sources of them are in the tree, in `Src/external_dependencies/libvorbis`
+and in `Src/external_dependencies/libflac`, and they are a part of the
+repository, so the build needs nothing from the network.
+
+Only the parts of them that the player needs are in the tree: the ogg
+itself, the decoder of the vorbis, and the decoder and the metadata of
+the flac.  The encoders are not there, for the player does not write
+songs.  The README of each folder says what is kept and what is not.
+
+If the folders are gone, they are put back out of the repository:
+
+```sh
+git checkout -- Src/external_dependencies/libvorbis Src/external_dependencies/libflac
+```
+
+They are needed by the build: without them the setting up of it stops
+with the words *add_subdirectory given source ... which is not an
+existing directory*, and the plugins of the ogg and of the flac cannot
+be made.
+
+To take them from the place they come from instead, the sources of the
+versions of the table above are fetched:
+
+```sh
+git clone --depth 1 --branch v1.3.5 https://gitlab.xiph.org/xiph/ogg /tmp/ogg
+git clone --depth 1 --branch v1.3.7 https://github.com/xiph/vorbis /tmp/vorbis
+git clone --depth 1 --branch 1.4.3 https://gitlab.xiph.org/xiph/flac /tmp/flac
+```
+
+and the files that the `CMakeLists.txt` of the folder names are put in
+it — the lists are in `Src/external_dependencies/libvorbis/CMakeLists.txt`
+and in `Src/external_dependencies/libflac/CMakeLists.txt`.  The flac
+comes as it is in the sources of the upstream.  The ogg and the vorbis
+are put in the folder `Src/external_dependencies/libvorbis` the way the
+list of it wants them: the sources of the ogg in `ogg`, the sources of
+the vorbis in `vorbis`, and the headers of them in `include/ogg` and in
+`include/vorbis`.  In the sources of the upstream the ogg is in `src/`,
+the vorbis in `lib/` and the flac in `src/libFLAC/`.
+
+### The other trees of the libraries
+
+The tree carries other libraries as well, for the client of windows:
+`cpr`, `giflib`, `libmp4v2`, `openmpt-trunk`, the Intel IPP and the
+DirectX SDK of the microsoft.  The build of macOS does not use any of
+them, so they are not needed for it.
 
 ## The build of the player
 
@@ -99,9 +199,17 @@ The tests are made with the build and are run with `ctest`:
 ctest --test-dir build --output-on-failure
 ```
 
-There are 48 of them.  The one of the windows of the player
+There are 51 of them.  The one of the windows of the player
 (`wnd_interaction`) needs a session of the system with a window in it, so
 it is left out when the tests are run without one.
+
+Two of them need the session of the system to be open: `media_keys`,
+which puts a key of the sound of the system into the system and waits
+for the player to be told of it, and `apple_files`, which asks the
+finder to make a shortcut.  A screen that is locked does not give the
+events of the system to the process of the user, and the finder does
+not answer, so those two parts are left out when the session is locked
+and the tests say so.
 
 The tests of the keys of the keyboard are worth knowing about:
 `wnd_key_focus` checks that the keys of the user only reach the window
@@ -223,8 +331,9 @@ it through the first time it is run on another mac.
 - **The bundle is not made** — the option `WINAMP_BUILD_APP` is not `ON`,
   or the tree of `Src/macapp` is not there.
 - **The plugins are not made** — the option `WINAMP_BUILD_PLUGINS` is not
-  `ON`, or the libraries of the ogg and of the flac are not in the tree.
-  The scripts of them are in `Src/external_dependencies/`.
+  `ON`.  The libraries of the ogg and of the flac are needed by the build
+  itself, so the setting up of it stops when they are not in the tree;
+  the chapter of the dependencies above says how to put them back.
 - **The build says that the frameworks are not there** — the tools of the
   command line of Xcode are not installed (`xcode-select --install`).
 - **The build says that the version of CMake is too old** — CMake 3.16 or

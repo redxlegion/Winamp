@@ -631,7 +631,6 @@ static void VersionChecked(const wchar_t *text, void *context)
 
   Bookmarks *_bookmarks;
   WinampVideoWindow *_video;
-  const wchar_t *_skinDirectory;
   bool _saveSettings;
 
   /* the options of the window of the video */
@@ -663,7 +662,6 @@ static void VersionChecked(const wchar_t *text, void *context)
 - (Bookmarks *)bookmarks;
 - (void)setBookmarks:(Bookmarks *)bookmarks;
 - (void)setMediaKeys:(WinampMediaKeys *)mediaKeys;
-- (void)setSkinDirectory:(const wchar_t *)directory;
 - (void)setSaveSettings:(bool)save;
 - (void)mediaKey:(NSNumber *)action;
 - (void)openFile:(id)sender;
@@ -835,11 +833,6 @@ static void OnPlayerAction(void *context, int action)
 - (void)setMediaKeys:(WinampMediaKeys *)mediaKeys
 {
   _mediaKeys = mediaKeys;
-}
-
-- (void)setSkinDirectory:(const wchar_t *)directory
-{
-  _skinDirectory = directory;
 }
 
 - (void)setSaveSettings:(bool)save
@@ -2180,7 +2173,15 @@ static void OnPlayerAction(void *context, int action)
   std::wstring wide = WideFromUtf8(directory.fileSystemRepresentation);
 
   if (!_window->loadSkin(wide.c_str()))
+  {
+    /* the skin cannot be loaded, and the user is told of it */
+    NSAlert *alert = [[NSAlert alloc] init];
+    [alert setMessageText:@"The skin cannot be loaded."];
+    [alert setInformativeText:directory];
+    [alert addButtonWithTitle:@"OK"];
+    [alert runModal];
     return;
+  }
 
   /*
     The skin that is in use is kept in the settings of the player.  A skin
@@ -2987,7 +2988,8 @@ static bool SameSong(const std::wstring &one, const std::wstring &other)
   /* the settings of the player are written into the file of them */
   if (_saveSettings && _config && _window)
   {
-    SaveSettings(*_config, _window, _playback, _skinDirectory);
+    /* the skin that is in use is the one that is kept */
+    SaveSettings(*_config, _window, _playback, _window->getSkinDirectory());
 
     /*
       The place of the window of the video is written.
@@ -3272,7 +3274,6 @@ int main(int argc, char **argv)
     [delegate setWindow:&window];
     [delegate setConfig:&config];
     [delegate setBookmarks:&bookmarks];
-    [delegate setSkinDirectory:options.skinDirectory];
     [delegate setSaveSettings:!options.snapshot];
     [delegate loadVideoOptions];
     [delegate loadEnqueueOnDoubleClick];

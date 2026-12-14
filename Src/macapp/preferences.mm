@@ -2712,7 +2712,14 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
 
   if (preferencesDelegate)
   {
-    NSString *directory = [NSString stringWithUTF8String:Utf8FromWide(info.directory).c_str()];
+    /*
+      The archive is taken from the file of it, and the skin of a
+      directory from the directory of it.
+    */
+    const wchar_t *path = info.type == SKIN_TYPE_ARCHIVE ? info.file.c_str()
+                                                          : info.directory.c_str();
+
+    NSString *directory = [NSString stringWithUTF8String:Utf8FromWide(path).c_str()];
     if (!directory)
       return;
 

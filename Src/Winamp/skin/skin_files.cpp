@@ -8,6 +8,8 @@
 
 #include "skin_files.h"
 
+#include "skin_archive.h"
+
 #include "../text.h"
 
 #include <stdio.h>
@@ -473,23 +475,28 @@ SkinInfo SkinReadInfo(const wchar_t *directory, const std::string &name)
 }
 
 /*
-  The extension of a file, in small letters and without the dot in front
-  of it.  The name is the one of a file of a skin.
+  Says if the directory holds the bitmap of the window of the player,
+  which is what makes a directory a skin.
 */
-static std::string SkinExtension(const std::string &name)
+bool SkinHasMainBitmap(const std::string &directory)
 {
-  size_t at = name.find_last_of('.');
-  if (at == std::string::npos || at + 1 >= name.size())
-    return std::string();
+  if (directory.empty())
+    return false;
 
-  std::string extension = name.substr(at + 1);
-  for (size_t i = 0; i < extension.size(); i++)
+  std::string path = directory;
+  if (path[path.size() - 1] == '/')
+    path = path.substr(0, path.size() - 1);
+
+  static const char *bitmaps[] = {"/main.bmp", "/MAIN.BMP", "/Main.bmp"};
+
+  struct stat info;
+  for (size_t i = 0; i < sizeof(bitmaps) / sizeof(bitmaps[0]); i++)
   {
-    if (extension[i] >= 'A' && extension[i] <= 'Z')
-      extension[i] = (char)(extension[i] - 'A' + 'a');
+    if (stat((path + bitmaps[i]).c_str(), &info) == 0 && S_ISREG(info.st_mode))
+      return true;
   }
 
-  return extension;
+  return false;
 }
 
 /*
@@ -547,34 +554,23 @@ std::vector<SkinInfo> SkinList(const wchar_t *directory)
     if (!S_ISDIR(info.st_mode))
     {
       /* the archives of the skins are skins as well */
-      std::string extension = SkinExtension(name);
-      if (extension != "wsz" && extension != "zip" && extension != "wal")
+      if (!SkinArchive::IsArchive(full.c_str()))
         continue;
 
       SkinInfo archive;
       archive.name = SkinNameWithoutExtension(name);
       archive.type = SKIN_TYPE_ARCHIVE;
-      archive.directory = WideFromUtf8(full);
-      archive.file = archive.directory;
+
+      /* the file of the archive, and the directory it is unpacked into */
+      archive.file = WideFromUtf8(full);
+      archive.directory = WideFromUtf8(SkinArchive::UnpackedPath(full.c_str()));
 
       skins.push_back(archive);
       continue;
     }
 
     /* the skin has the bitmap of the window of the player in it */
-    bool isSkin = false;
-
-    static const char *bitmaps[] = {"/main.bmp", "/MAIN.BMP", "/Main.bmp"};
-    for (size_t i = 0; i < sizeof(bitmaps) / sizeof(bitmaps[0]); i++)
-    {
-      if (stat((full + bitmaps[i]).c_str(), &info) == 0)
-      {
-        isSkin = true;
-        break;
-      }
-    }
-
-    if (!isSkin)
+    if (!SkinHasMainBitmap(full))
       continue;
 
     /* the directory of the skin */
@@ -624,7 +620,9 @@ std::wstring SkinRandom(const wchar_t *directory)
   while ((entry = readdir(place)) != NULL)
   {
     std::string name = entry->d_name;
-    if (name == "." || name == "..")
+
+    /* the things whose name begins with a dot are of no use */
+    if (name[0] == '.')
       continue;
 
     std::string full = path + name;
@@ -632,8 +630,7 @@ std::wstring SkinRandom(const wchar_t *directory)
     struct stat info;
 
     /* the archives of the skins are skins as well */
-    std::string extension = SkinExtension(name);
-    if (extension == "zip" || extension == "wsz" || extension == "wal")
+    if (SkinArchive::IsArchive(full.c_str()))
     {
       skins.push_back(full);
       continue;
@@ -643,15 +640,8 @@ std::wstring SkinRandom(const wchar_t *directory)
     if (stat(full.c_str(), &info) != 0 || !S_ISDIR(info.st_mode))
       continue;
 
-    static const char *bitmaps[] = {"/main.bmp", "/MAIN.BMP", "/Main.bmp"};
-    for (size_t i = 0; i < sizeof(bitmaps) / sizeof(bitmaps[0]); i++)
-    {
-      if (stat((full + bitmaps[i]).c_str(), &info) == 0)
-      {
-        skins.push_back(full);
-        break;
-      }
-    }
+    if (SkinHasMainBitmap(full))
+      skins.push_back(full);
   }
 
   closedir(place);

@@ -62,6 +62,12 @@ void LoadVisColors(const wchar_t *directory, const wchar_t *builtinDirectory,
                    SkinColor *colors);
 
 /*
+  Says if the directory holds the bitmap of the window of the player,
+  which is what makes a directory a skin.
+*/
+bool SkinHasMainBitmap(const std::string &directory);
+
+/*
   The kinds of skin that the browser of the skins can show.  A skin is
   either a directory of its own or a file that comes as an archive, the
   same way the client of windows has them.
@@ -93,12 +99,12 @@ struct SkinInfo
   /* what is written about the skin */
   std::string comment;
 
-  /* the directory the skin is in, or the file of it when it comes as an
-     archive */
+  /* the directory the skin is read out of: the directory of the skin,
+     or the directory the archive of the skin is unpacked into */
   std::wstring directory;
 
   /* the kind of the skin */
-  SkinType type;
+  SkinType type = SKIN_TYPE_DIRECTORY;
 
   /* the file of the skin when it comes as an archive */
   std::wstring file;

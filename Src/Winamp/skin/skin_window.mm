@@ -253,6 +253,11 @@ bool SkinWindow::create(const wchar_t *skinDirectory, const wchar_t *builtinDire
     this->skinDirectory[at] = 0;
 
     at = 0;
+    for (; skinDirectory[at] && at < sizeof(this->skinSource) / sizeof(*this->skinSource) - 1; at++)
+      this->skinSource[at] = skinDirectory[at];
+    this->skinSource[at] = 0;
+
+    at = 0;
     for (; builtinDirectory[at] && at < sizeof(this->builtinDirectory) / sizeof(this->builtinDirectory[0]) - 1; at++)
       this->builtinDirectory[at] = builtinDirectory[at];
     this->builtinDirectory[at] = 0;
@@ -316,8 +321,9 @@ bool SkinWindow::loadSkin(const wchar_t *skinDirectory)
 
   /*
     A skin that comes as an archive is unpacked into a directory of its
-    own, in the directory the archive is in, and the skin is read out of
-    that directory.  The client of windows has such skins as well.
+    own, in a folder of its own beside the archive, and the skin is read
+    out of that directory.  The client of windows has such skins as
+    well.
   */
   wchar_t unpacked[1024];
   const wchar_t *directory = skinDirectory;
@@ -326,13 +332,11 @@ bool SkinWindow::loadSkin(const wchar_t *skinDirectory)
     std::string archive = Utf8FromWide(skinDirectory);
     if (SkinArchive::IsArchive(archive.c_str()))
     {
-      /* the directory that holds the archive */
-      std::string place = archive;
-      size_t slash = place.find_last_of('/');
-      place = (slash == std::string::npos) ? std::string(".") : place.substr(0, slash);
+      /* the folder the archive is unpacked into, beside it */
+      std::string folder = SkinArchive::UnpackFolder(archive.c_str());
 
       char path[1024];
-      if (!SkinArchive::UnpackToSkinDirectory(archive.c_str(), place.c_str(), path, sizeof(path)))
+      if (!SkinArchive::UnpackToSkinDirectory(archive.c_str(), folder.c_str(), path, sizeof(path)))
         return false;
 
       std::wstring made = WideFromUtf8(path);
@@ -348,6 +352,13 @@ bool SkinWindow::loadSkin(const wchar_t *skinDirectory)
     }
   }
 
+  /*
+    The skin has the bitmap of the window of the player in it, or it is
+    not a skin, and the skin that is in use is kept as it is.
+  */
+  if (!SkinHasMainBitmap(Utf8FromWide(directory)))
+    return false;
+
   /* the skin is read out of its directory */
   if (!skin.load(directory, builtinDirectory))
     return false;
@@ -357,6 +368,13 @@ bool SkinWindow::loadSkin(const wchar_t *skinDirectory)
   for (; directory[at] && at < sizeof(this->skinDirectory) / sizeof(this->skinDirectory[0]) - 1; at++)
     this->skinDirectory[at] = directory[at];
   this->skinDirectory[at] = 0;
+
+  /* the path the skin was taken from is kept as well, so that the skin
+     that is in use is not taken again */
+  at = 0;
+  for (; skinDirectory[at] && at < sizeof(this->skinSource) / sizeof(this->skinSource[0]) - 1; at++)
+    this->skinSource[at] = skinDirectory[at];
+  this->skinSource[at] = 0;
 
   /* the cursors of the pointer of the mouse come with the skin */
   SkinCursorsLoad(this->skinDirectory, this->builtinDirectory);
@@ -452,7 +470,7 @@ void SkinWindow::randomSkinPlayed()
     return;
 
   /* the skin that is in use is not taken again */
-  if (chosen == skinDirectory)
+  if (chosen == skinDirectory || chosen == skinSource)
     return;
 
   loadSkin(chosen.c_str());

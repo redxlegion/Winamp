@@ -57,7 +57,9 @@ Working:
 - the songs play in a random order when the switch of the shuffle is on,
   the same way the client of windows plays them
   (`Playback::songEnded`);
-- the skins that come as an archive (`.wsz`) are unpacked and read;
+- the skins that come as an archive (`.wsz`, `.zip` or `.wal`) are
+  unpacked and read; the archive is unpacked into a folder of its own
+  beside it, so that the skins of the user are not touched by it;
 - the menu of the player and the menu of the application;
 - the keys of the keyboard of the player, the same as the client of
   windows has them;
