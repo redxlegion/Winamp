@@ -14,6 +14,12 @@
 namespace SkinArchive {
 
 /*
+  Says if the path is a file that comes as the archive of a skin: a wsz,
+  a zip or a wal.  The client of windows has such skins as well.
+*/
+bool IsArchive(const char *path);
+
+/*
   Unpacks the archive into a directory.  The name of every file keeps the
   directories it has in the archive.
 */

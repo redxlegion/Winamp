@@ -416,6 +416,7 @@ SkinInfo SkinReadInfo(const wchar_t *directory, const std::string &name)
 
   info.name = name;
   info.directory = directory ? directory : L"";
+  info.type = SKIN_TYPE_DIRECTORY;
 
   if (!directory || !directory[0])
     return info;
@@ -472,9 +473,43 @@ SkinInfo SkinReadInfo(const wchar_t *directory, const std::string &name)
 }
 
 /*
+  The extension of a file, in small letters and without the dot in front
+  of it.  The name is the one of a file of a skin.
+*/
+static std::string SkinExtension(const std::string &name)
+{
+  size_t at = name.find_last_of('.');
+  if (at == std::string::npos || at + 1 >= name.size())
+    return std::string();
+
+  std::string extension = name.substr(at + 1);
+  for (size_t i = 0; i < extension.size(); i++)
+  {
+    if (extension[i] >= 'A' && extension[i] <= 'Z')
+      extension[i] = (char)(extension[i] - 'A' + 'a');
+  }
+
+  return extension;
+}
+
+/*
+  The name of a file of a skin, without the extension of it.  It is the
+  name the client of windows gives to a skin.
+*/
+static std::string SkinNameWithoutExtension(const std::string &name)
+{
+  size_t at = name.find_last_of('.');
+  if (at == std::string::npos || at == 0)
+    return name;
+
+  return name.substr(0, at);
+}
+
+/*
   The skins that are in a directory are looked for, the same way the
   client of windows looks for them: every directory that has the bitmap
-  of the window of the player in it is a skin.
+  of the window of the player in it is a skin, and so is every archive
+  of a skin that is in the directory.
 */
 std::vector<SkinInfo> SkinList(const wchar_t *directory)
 {
@@ -495,7 +530,7 @@ std::vector<SkinInfo> SkinList(const wchar_t *directory)
   struct dirent *entry;
   while ((entry = readdir(place)) != NULL)
   {
-    /* the things that are not directories are of no use */
+    /* the things whose name begins with a dot are of no use */
     if (entry->d_name[0] == '.')
       continue;
 
@@ -505,12 +540,29 @@ std::vector<SkinInfo> SkinList(const wchar_t *directory)
 
     std::string full = path + name;
 
+    struct stat info;
+    if (stat(full.c_str(), &info) != 0)
+      continue;
+
+    if (!S_ISDIR(info.st_mode))
+    {
+      /* the archives of the skins are skins as well */
+      std::string extension = SkinExtension(name);
+      if (extension != "wsz" && extension != "zip" && extension != "wal")
+        continue;
+
+      SkinInfo archive;
+      archive.name = SkinNameWithoutExtension(name);
+      archive.type = SKIN_TYPE_ARCHIVE;
+      archive.directory = WideFromUtf8(full);
+      archive.file = archive.directory;
+
+      skins.push_back(archive);
+      continue;
+    }
+
     /* the skin has the bitmap of the window of the player in it */
     bool isSkin = false;
-
-    struct stat info;
-    if (stat(full.c_str(), &info) != 0 || !S_ISDIR(info.st_mode))
-      continue;
 
     static const char *bitmaps[] = {"/main.bmp", "/MAIN.BMP", "/Main.bmp"};
     for (size_t i = 0; i < sizeof(bitmaps) / sizeof(bitmaps[0]); i++)
@@ -526,7 +578,10 @@ std::vector<SkinInfo> SkinList(const wchar_t *directory)
       continue;
 
     /* the directory of the skin */
-    skins.push_back(SkinReadInfo(WideFromUtf8(full).c_str(), name));
+    SkinInfo skin = SkinReadInfo(WideFromUtf8(full).c_str(), name);
+    skin.type = SKIN_TYPE_DIRECTORY;
+
+    skins.push_back(skin);
   }
 
   closedir(place);
@@ -577,21 +632,11 @@ std::wstring SkinRandom(const wchar_t *directory)
     struct stat info;
 
     /* the archives of the skins are skins as well */
-    size_t at = name.find_last_of('.');
-    if (at != std::string::npos)
+    std::string extension = SkinExtension(name);
+    if (extension == "zip" || extension == "wsz" || extension == "wal")
     {
-      std::string extension = name.substr(at + 1);
-      for (size_t i = 0; i < extension.size(); i++)
-      {
-        if (extension[i] >= 'A' && extension[i] <= 'Z')
-          extension[i] = (char)(extension[i] - 'A' + 'a');
-      }
-
-      if (extension == "zip" || extension == "wsz" || extension == "wal")
-      {
-        skins.push_back(full);
-        continue;
-      }
+      skins.push_back(full);
+      continue;
     }
 
     /* the directories that have the bitmap of the window in them */

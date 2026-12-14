@@ -2182,9 +2182,16 @@ static void OnPlayerAction(void *context, int action)
   if (!_window->loadSkin(wide.c_str()))
     return;
 
-  /* the skin that is in use is kept in the settings of the player */
+  /*
+    The skin that is in use is kept in the settings of the player.  A skin
+    that comes as an archive is unpacked into a directory, and it is that
+    directory which is kept.
+  */
   if (_config)
-    _config->setString(SETTINGS_SECTION_PLAYER, "skin", wide.c_str());
+  {
+    const wchar_t *inUse = _window->getSkinDirectory();
+    _config->setString(SETTINGS_SECTION_PLAYER, "skin", inUse ? inUse : wide.c_str());
+  }
 }
 
 /*

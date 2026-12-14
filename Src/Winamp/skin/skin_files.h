@@ -62,6 +62,20 @@ void LoadVisColors(const wchar_t *directory, const wchar_t *builtinDirectory,
                    SkinColor *colors);
 
 /*
+  The kinds of skin that the browser of the skins can show.  A skin is
+  either a directory of its own or a file that comes as an archive, the
+  same way the client of windows has them.
+*/
+enum SkinType
+{
+  /* a skin that is unpacked in a directory */
+  SKIN_TYPE_DIRECTORY,
+
+  /* a skin that comes as an archive: wsz, zip or wal */
+  SKIN_TYPE_ARCHIVE
+};
+
+/*
   The information of a skin that is installed, the same way the client of
   windows keeps it.
 */
@@ -79,15 +93,23 @@ struct SkinInfo
   /* what is written about the skin */
   std::string comment;
 
-  /* the directory the skin is in */
+  /* the directory the skin is in, or the file of it when it comes as an
+     archive */
   std::wstring directory;
+
+  /* the kind of the skin */
+  SkinType type;
+
+  /* the file of the skin when it comes as an archive */
+  std::wstring file;
 };
 
 /*
   The skins that are in a directory are looked for, the same way the
   client of windows looks for them: every directory that has the bitmap
-  of the window of the player in it is a skin.  The list is put in order
-  by the name of the skins.
+  of the window of the player in it is a skin, and so is every archive
+  of a skin that is in the directory.  The list is put in order by the
+  name of the skins.
 */
 std::vector<SkinInfo> SkinList(const wchar_t *directory);
 

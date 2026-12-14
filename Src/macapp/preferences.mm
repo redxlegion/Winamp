@@ -148,6 +148,9 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
   NSTextView *skinInformation;
   NSString *skinsDirectory;
 
+  /* the place the skins are looked for in, shown in the page of them */
+  NSTextField *skinsDirectoryField;
+
   /* the page of the list of the songs */
   NSSlider *shuffleMorphRate;
   NSButton *sortFilesByName;
@@ -1361,6 +1364,19 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
   [installed setFrame:NSMakeRect(20, 300, 200, 18)];
   [page addSubview:installed];
 
+  /* the place the skins are looked for in */
+  NSTextField *place = [NSTextField labelWithString:@"Skins directory:"];
+  [place setFrame:NSMakeRect(300, 300, 120, 18)];
+  [page addSubview:place];
+
+  skinsDirectoryField = [[NSTextField alloc] initWithFrame:NSMakeRect(300, 282, 160, 18)];
+  [skinsDirectoryField setEditable:NO];
+  [skinsDirectoryField setBezeled:NO];
+  [skinsDirectoryField setDrawsBackground:NO];
+  [skinsDirectoryField setSelectable:YES];
+  [skinsDirectoryField setFont:[NSFont systemFontOfSize:10]];
+  [page addSubview:skinsDirectoryField];
+
   /* the list of the skins */
   NSScrollView *scroll = [[NSScrollView alloc] initWithFrame:NSMakeRect(20, 110, 260, 180)];
   [scroll setHasVerticalScroller:YES];
@@ -1371,6 +1387,7 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
   [skinList setHeaderView:nil];
   [skinList addTableColumn:[[NSTableColumn alloc] initWithIdentifier:@"name"]];
   [skinList setDataSource:self];
+  [skinList setDelegate:self];
   [skinList setTarget:self];
   [skinList setDoubleAction:@selector(chooseSkin)];
   [[[skinList tableColumns] objectAtIndex:0] setWidth:250];
@@ -2603,6 +2620,9 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
 {
   skinsDirectory = [self skinsDirectoryPath];
 
+  /* the place the skins are looked for in is shown, so that it is known */
+  [skinsDirectoryField setStringValue:skinsDirectory ? skinsDirectory : @""];
+
   skins.clear();
 
   std::wstring wide;
@@ -2679,6 +2699,17 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
 
   const SkinInfo &info = skins[(size_t)row];
 
+  /* the skin that is in use is not taken again */
+  if (skinPlayer)
+  {
+    const wchar_t *current = skinPlayer->getSkinDirectory();
+    if (current && !wcscmp(current, info.directory.c_str()))
+    {
+      [self showSkinInformation];
+      return;
+    }
+  }
+
   if (preferencesDelegate)
   {
     NSString *directory = [NSString stringWithUTF8String:Utf8FromWide(info.directory).c_str()];
@@ -2687,6 +2718,12 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
 
     [preferencesDelegate preferencesDidChooseSkin:directory];
   }
+
+  /*
+    The list is read again, for the skin that comes as an archive is
+    unpacked into a directory of its own, which is a skin of its own.
+  */
+  [self readSkins];
 
   [self showSkinInformation];
 }
@@ -2760,7 +2797,11 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
     return;
   }
 
-  [self showSkinInformation];
+  /*
+    The skin that is chosen in the list is taken at once, the same way the
+    client of windows takes it when the choice of it changes.
+  */
+  [self chooseSkin];
 }
 
 @end

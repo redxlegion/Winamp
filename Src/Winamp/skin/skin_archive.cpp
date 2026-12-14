@@ -20,6 +20,47 @@
 
 namespace SkinArchive {
 
+/*
+  Says if the path is a file that comes as the archive of a skin: a wsz,
+  a zip or a wal.  The client of windows has such skins as well.
+*/
+bool IsArchive(const char *path)
+{
+  if (!path || !path[0])
+    return false;
+
+  /* the name of the file, without the path in front of it */
+  const char *name = strrchr(path, '/');
+  name = name ? name + 1 : path;
+
+  /* the extension of it, in small letters */
+  const char *dot = strrchr(name, '.');
+  if (!dot || !dot[1])
+    return false;
+
+  char extension[8];
+  size_t at = 0;
+  for (; dot[1 + at] && at < sizeof(extension) - 1; at++)
+  {
+    char c = dot[1 + at];
+    if (c >= 'A' && c <= 'Z')
+      c = (char)(c - 'A' + 'a');
+    extension[at] = c;
+  }
+  extension[at] = 0;
+
+  if (strcmp(extension, "wsz") != 0 && strcmp(extension, "zip") != 0 &&
+      strcmp(extension, "wal") != 0)
+    return false;
+
+  /* a directory of the name of the archive is not an archive */
+  struct stat info;
+  if (stat(path, &info) != 0)
+    return false;
+
+  return !S_ISDIR(info.st_mode);
+}
+
 /* the end of the central directory of the archive */
 static const unsigned int END_OF_CENTRAL_DIRECTORY = 0x06054b50;
 /* the header of every file of the archive */

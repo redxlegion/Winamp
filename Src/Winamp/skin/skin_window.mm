@@ -29,6 +29,7 @@
 #undef ABS
 
 #include "skin.h"
+#include "skin_archive.h"
 #include "skin_artwork.h"
 #include "skin_cursor.h"
 #include "skin_menu.h"
@@ -313,14 +314,48 @@ bool SkinWindow::loadSkin(const wchar_t *skinDirectory)
   if (!skinDirectory || !skinDirectory[0])
     return false;
 
+  /*
+    A skin that comes as an archive is unpacked into a directory of its
+    own, in the directory the archive is in, and the skin is read out of
+    that directory.  The client of windows has such skins as well.
+  */
+  wchar_t unpacked[1024];
+  const wchar_t *directory = skinDirectory;
+
+  {
+    std::string archive = Utf8FromWide(skinDirectory);
+    if (SkinArchive::IsArchive(archive.c_str()))
+    {
+      /* the directory that holds the archive */
+      std::string place = archive;
+      size_t slash = place.find_last_of('/');
+      place = (slash == std::string::npos) ? std::string(".") : place.substr(0, slash);
+
+      char path[1024];
+      if (!SkinArchive::UnpackToSkinDirectory(archive.c_str(), place.c_str(), path, sizeof(path)))
+        return false;
+
+      std::wstring made = WideFromUtf8(path);
+      if (made.empty())
+        return false;
+
+      size_t at = 0;
+      for (; at < made.size() && at < sizeof(unpacked) / sizeof(unpacked[0]) - 1; at++)
+        unpacked[at] = made[at];
+      unpacked[at] = 0;
+
+      directory = unpacked;
+    }
+  }
+
   /* the skin is read out of its directory */
-  if (!skin.load(skinDirectory, builtinDirectory))
+  if (!skin.load(directory, builtinDirectory))
     return false;
 
   /* the directory of the skin is kept, for the settings of the player */
   size_t at = 0;
-  for (; skinDirectory[at] && at < sizeof(this->skinDirectory) / sizeof(this->skinDirectory[0]) - 1; at++)
-    this->skinDirectory[at] = skinDirectory[at];
+  for (; directory[at] && at < sizeof(this->skinDirectory) / sizeof(this->skinDirectory[0]) - 1; at++)
+    this->skinDirectory[at] = directory[at];
   this->skinDirectory[at] = 0;
 
   /* the cursors of the pointer of the mouse come with the skin */
@@ -330,13 +365,13 @@ bool SkinWindow::loadSkin(const wchar_t *skinDirectory)
      of the skin as well */
   if (equalizerOpen)
   {
-    equalizerWindow.reload(skinDirectory, builtinDirectory);
+    equalizerWindow.reload(directory, builtinDirectory);
     equalizerWindow.refresh();
   }
 
   if (playlistOpen)
   {
-    playlistWindow.reload(skinDirectory, builtinDirectory);
+    playlistWindow.reload(directory, builtinDirectory);
     playlistWindow.songsChanged();
   }
 

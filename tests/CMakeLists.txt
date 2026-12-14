@@ -526,6 +526,14 @@ if(APPLE)
     set_tests_properties(skin_archive PROPERTIES
         PASS_REGULAR_EXPRESSION "ok: the files of the archive come out of it")
 
+    # the browser of the skins shows the skins that are in the directory
+    add_executable(skin_list_test skin_list_test.cpp)
+    target_link_libraries(skin_list_test PRIVATE winamp_skin)
+    add_test(NAME skin_list
+        COMMAND skin_list_test ${CMAKE_CURRENT_BINARY_DIR})
+    set_tests_properties(skin_list PROPERTIES
+        PASS_REGULAR_EXPRESSION "ok: the browser of the skins shows the skins of the directory")
+
     # the shape of the window comes out of the region.txt of the skin
     add_executable(skin_region_test skin_region_test.cpp)
     target_link_libraries(skin_region_test PRIVATE winamp_skin)
