@@ -105,10 +105,16 @@ static bool MakeAlias(const std::string &alias, const std::string &target, bool 
   */
   NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:10];
   while ([task isRunning] && [deadline timeIntervalSinceNow] > 0)
+    CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.05, false);
 
   if ([task isRunning])
   {
     [task terminate];
+    [task waitUntilExit];
+
+    if (timedOut)
+      *timedOut = true;
+
     return false;
   }
 
@@ -183,6 +189,7 @@ int main(int argc, char **argv)
     std::string shortcut = std::string(directory) + "/Downloads - Shortcut";
     if (SessionIsLocked())
       printf("the session of the system is locked, so the shortcut of the finder is not looked at\n");
+    else
     {
       bool timedOut = false;
       if (MakeAlias(shortcut, song, &timedOut))
