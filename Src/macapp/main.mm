@@ -382,9 +382,19 @@ static void ParseOptions(int argc, char **argv, Options *options, const char *de
   if (!directory)
     directory = g_builtinSkin;
 
-  /* the name of the skin is in the wide form, and it is put into the
-     place of it in the settings */
+  /*
+    A skin that is not there is the skin that is built into the player,
+    for the settings can name a skin that was taken away, or the skin of
+    a version of the player that was moved.
+  */
   std::wstring wide = WideFromUtf8(directory);
+  {
+    std::wstring builtin = WideFromUtf8(g_builtinSkin);
+    const wchar_t *inUse = SkinDirectoryInUse(wide.c_str(), builtin.c_str());
+    wide = inUse ? inUse : L"";
+  }
+
+  /* the name of the skin is in the wide form, and it is put into the place of it in the settings */
   size_t at = 0;
   for (; wide[at] && at < sizeof(options->skinDirectory) / sizeof(*options->skinDirectory) - 1; at++)
     options->skinDirectory[at] = wide[at];

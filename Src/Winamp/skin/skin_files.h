@@ -130,6 +130,14 @@ std::vector<SkinInfo> SkinList(const wchar_t *directory);
 SkinInfo SkinDefault(const wchar_t *builtinDirectory);
 
 /*
+  The directory of the skin that is used.  A skin that is not there is
+  the skin that is built into the player, for the settings can name a
+  skin that was taken away, or the skin of a version of the player that
+  was moved.
+*/
+const wchar_t *SkinDirectoryInUse(const wchar_t *directory, const wchar_t *builtinDirectory);
+
+/*
   The skins that the browser of the skins shows: the skin that is built
   into the player first, and then the skins that are in the directory.
 */

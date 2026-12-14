@@ -62,10 +62,6 @@ public:
   /* the directory of the skin that the window shows */
   const wchar_t *getSkinDirectory() const { return skinDirectory; }
 
-  /* the path the skin was taken from: the file of the archive when it
-     comes as one, and the directory of the skin otherwise */
-  const wchar_t *getSkinSource() const { return skinSource; }
-
   /* the directory of the skin that is built into the player */
   const wchar_t *getBuiltinDirectory() const { return builtinDirectory; }
 

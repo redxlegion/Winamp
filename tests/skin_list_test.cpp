@@ -281,6 +281,23 @@ int main(int argc, char **argv)
     }
   }
 
+  /* a skin that is not there is the skin that is built into the player */
+  {
+    std::wstring builtin = WideFromUtf8(place);
+
+    if (wcscmp(SkinDirectoryInUse(L"/there/is/no/such/skin", builtin.c_str()), builtin.c_str()) != 0)
+    {
+      printf("FAIL: a skin that is not there is not the skin that is built into the player\n");
+      return 1;
+    }
+
+    if (wcscmp(SkinDirectoryInUse(builtin.c_str(), L"/the/skin/of/the/player"), builtin.c_str()) != 0)
+    {
+      printf("FAIL: the skin that is there is not the skin that is used\n");
+      return 1;
+    }
+  }
+
   /* the skin that is built into the player is kept in the settings as nothing */
   if (SkinForSettings(L"/skins/Base", L"/the/skin/of/the/player").empty())
   {

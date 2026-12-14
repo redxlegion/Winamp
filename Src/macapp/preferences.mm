@@ -2736,8 +2736,8 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
   }
 
   /*
-    The list is read again, for the skin that comes as an archive is
-    unpacked into a directory of its own, which is a skin of its own.
+    The list is read again, for the row of the skin that is in use is
+    chosen again in it.
   */
   [self readSkins];
 

@@ -222,6 +222,8 @@ int main(int argc, char **argv)
 
     CleanUpDirectory(directory);
 
+    printf("%s\n", g_failures ? "FAIL" : "OK");
+
     return g_failures ? 1 : 0;
   }
 }

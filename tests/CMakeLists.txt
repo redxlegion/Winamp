@@ -617,7 +617,7 @@ if(TARGET skin_render_test)
         winamp_apple_frameworks)
     add_test(NAME apple_files COMMAND apple_files_test)
     set_tests_properties(apple_files PROPERTIES
-        PASS_REGULAR_EXPRESSION "ok: the song of the test is a song"
+        PASS_REGULAR_EXPRESSION "OK"
         TIMEOUT 60)
 
     # the names of the songs with letters in them have to be written

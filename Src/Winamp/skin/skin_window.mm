@@ -241,6 +241,9 @@ SkinWindow::~SkinWindow()
 
 bool SkinWindow::create(const wchar_t *skinDirectory, const wchar_t *builtinDirectory)
 {
+  /* a skin that is not there is the skin that is built into the player */
+  skinDirectory = SkinDirectoryInUse(skinDirectory, builtinDirectory);
+
   if (!skin.load(skinDirectory, builtinDirectory))
     return false;
 
