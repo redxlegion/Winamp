@@ -103,8 +103,11 @@ if(APPLE)
 
   # the window that is on the screen has to be opaque as well
   if(TARGET winamp-mac)
+    # the skin that is built into the player is used, for the test does
+    # not depend on the skin that the user has chosen
     add_test(NAME client_snapshot
-        COMMAND winamp-mac --snapshot ${CMAKE_BINARY_DIR}/client.png)
+        COMMAND winamp-mac --snapshot ${CMAKE_BINARY_DIR}/client.png
+                ${WINAMP_SRC_DIR}/Winamp/resource)
     set_tests_properties(client_snapshot PROPERTIES
         PASS_REGULAR_EXPRESSION "snapshot: ok"
         TIMEOUT 60)
