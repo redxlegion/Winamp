@@ -178,6 +178,7 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
   NSButton *videoAutoClose;
   NSButton *videoStopClose;
   NSButton *videoUpdateSize;
+  NSButton *videoAlbumArt;
   NSButton *videoAutoFullscreen;
   NSButton *videoRemoveFullscreen;
   NSButton *videoFlip;
@@ -926,7 +927,12 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
 
   videoEnabled = [self addCheckbox:page
                               text:@"Enable video support"
-                              at:NSMakePoint(20, 252)];
+                              at:NSMakePoint(20, 276)];
+
+  videoAlbumArt = [self addCheckbox:page
+                               text:@"Show the album art of the song in the video window"
+                               at:NSMakePoint(40, 252)];
+  [videoAlbumArt setFrame:NSMakeRect(40, 252, 410, 20)];
 
   NSTextField *playbackLabel = [NSTextField labelWithString:@"Video playback:"];
   [playbackLabel setFrame:NSMakeRect(20, 224, 200, 18)];
@@ -1731,6 +1737,10 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
     [videoUpdateSize setState:skinConfig->getBool(SETTINGS_SECTION_PLAYER, "video_updsize", false) ?
      NSControlStateValueOn : NSControlStateValueOff];
 
+  if (videoAlbumArt)
+    [videoAlbumArt setState:skinConfig->getBool(SETTINGS_SECTION_PLAYER, "video_albumart", true) ?
+     NSControlStateValueOn : NSControlStateValueOff];
+
   /* the file types */
   if (enqueueOnDoubleClick)
     [enqueueOnDoubleClick setState:skinConfig->getBool(SETTINGS_SECTION_PLAYER, "enqueue_on_double_click", true) ?
@@ -2098,6 +2108,10 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
   if (videoUpdateSize)
     skinConfig->setBool(SETTINGS_SECTION_PLAYER, "video_updsize",
                     [videoUpdateSize state] == NSControlStateValueOn);
+
+  if (videoAlbumArt)
+    skinConfig->setBool(SETTINGS_SECTION_PLAYER, "video_albumart",
+                    [videoAlbumArt state] == NSControlStateValueOn);
 
   /* the file types */
   if (enqueueOnDoubleClick)
@@ -2570,7 +2584,8 @@ static NSString *const kOptionOutputPlugin = @"outputplugin";
   else if (sender == videoEnabled || sender == videoAutoOpen ||
            sender == videoAutoClose || sender == videoStopClose ||
            sender == videoUpdateSize || sender == videoAutoFullscreen ||
-           sender == videoRemoveFullscreen || sender == videoFlip)
+           sender == videoRemoveFullscreen || sender == videoFlip ||
+           sender == videoAlbumArt)
     [preferencesDelegate preferencesDidSetVideoOptions];
 }
 

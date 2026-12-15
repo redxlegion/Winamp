@@ -206,8 +206,17 @@ static bool ReadPlaylistStyle(const wchar_t *directory, const wchar_t *builtinDi
     /*
       The colours of the skin have no transparency of their own, so the
       colour that is filled in is always whole.
+
+      The colours of the file are written as they are written in the
+      screen, with the red first.  The drawing of the client of windows
+      takes them the other way about, with the red last, so the red and
+      the blue are put the other way about here.  A colour that is the
+      same in every channel is the same either way.
     */
-    *color = (SkinColor)(0xFF000000 | (number & 0xFFFFFF));
+    *color = (SkinColor)(0xFF000000 |
+                         ((number & 0xFF) << 16) |
+                         (number & 0xFF00) |
+                         ((number >> 16) & 0xFF));
     found = true;
   }
 

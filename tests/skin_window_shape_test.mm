@@ -99,6 +99,24 @@ int main(int argc, char **argv)
       return 1;
 
     printf("ok: the shape of the window of the player\n");
+
+    /*
+      A skin that has no region.txt has the whole window, so the shape of
+      the skin that was in use before has to be taken away.
+    */
+    if (!window.loadSkin(wideBuiltin))
+    {
+      printf("FAIL: cannot read the skin of the player\n");
+      return 1;
+    }
+
+    if (view.layer.mask)
+    {
+      printf("FAIL: the window of the player keeps the shape of the skin that was in use before\n");
+      return 1;
+    }
+
+    printf("ok: the window of the player has the whole of it when the skin has no region\n");
     return 0;
   }
 }

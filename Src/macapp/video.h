@@ -70,12 +70,35 @@ class Playback;
 
   /* the window has already been put in the place of it */
   BOOL _placed;
+
+  /* the size of the picture of the song, in points */
+  CGSize _pictureSize;
+
+  /* the number of the reading of the tracks of the song */
+  NSUInteger _loadGeneration;
+
+  /* the window shows the film of the song */
+  BOOL _showingFilm;
+
+  /* the window has the film of the song or the picture of its album in it */
+  BOOL _contentShown;
+
+  /* the user closed the window, so it stays closed for this song */
+  BOOL _hidden;
+
+  /* the picture of the album of the song is shown in the window */
+  BOOL _albumArt;
 }
 
 - (id)initWithPlayback:(Playback *)thePlayback;
 
-/* the picture of the song that plays is shown in the window */
-- (void)showPath:(NSString *)path;
+/*
+  The file of the song is shown in the window: the film of it, or the
+  picture of the album of it.  It says whether there was something to
+  show.  A song that is not a film and that has no picture of an album
+  in it has nothing to show.
+*/
+- (BOOL)showPath:(NSString *)path;
 
 /* the window goes away, the same way the client of windows does it */
 - (void)closeVideo;
@@ -94,6 +117,9 @@ class Playback;
 - (void)setAutoFullscreen:(BOOL)value;
 - (void)setRemoveFullscreenOnStop:(BOOL)value;
 - (void)setFlip:(BOOL)value;
+
+/* the picture of the album of the song is shown in the window */
+- (void)setAlbumArt:(BOOL)value;
 
 /* the window takes the size of the picture, the half size or the double
    size, the same way the client of windows takes them */

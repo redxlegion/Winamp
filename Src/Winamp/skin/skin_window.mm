@@ -382,18 +382,24 @@ bool SkinWindow::loadSkin(const wchar_t *skinDirectory)
   /* the cursors of the pointer of the mouse come with the skin */
   SkinCursorsLoad(this->skinDirectory, this->builtinDirectory);
 
-  /* the windows of the equalizer and of the list read their bitmaps out
-     of the skin as well */
-  if (equalizerOpen)
+  /*
+    The windows of the equalizer and of the list read their bitmaps out
+    of the skin as well.  They are read again even when they are closed,
+    for a window that is opened later is made of the skin that is in use
+    then, and not of the one that was in use before.
+  */
+  if (equalizerWindow.hwnd)
   {
     equalizerWindow.reload(directory, builtinDirectory);
-    equalizerWindow.refresh();
+    if (equalizerOpen)
+      equalizerWindow.refresh();
   }
 
-  if (playlistOpen)
+  if (playlistWindow.hwnd)
   {
     playlistWindow.reload(directory, builtinDirectory);
-    playlistWindow.songsChanged();
+    if (playlistOpen)
+      playlistWindow.songsChanged();
   }
 
   /* the shape of the window is made again */
@@ -620,6 +626,14 @@ void SkinWindow::applyRegion()
   {
     Wasabi::Std::Wnd::setWndRegion(hwnd, (OSREGIONHANDLE)path, TRUE);
     CGPathRelease(path);
+  }
+  else
+  {
+    /*
+      A skin without a region.txt has the whole window, so the shape of the
+      skin that was in use before is taken away.
+    */
+    Wasabi::Std::Wnd::setWndRegion(hwnd, nullptr, TRUE);
   }
 }
 

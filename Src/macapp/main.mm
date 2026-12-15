@@ -651,6 +651,9 @@ static void VersionChecked(const wchar_t *text, void *context)
   bool _videoStopClose;
   bool _videoUpdateSize;
 
+  /* the picture of the album of the song is shown in the window of the video */
+  bool _videoAlbumArt;
+
   /* the files that are opened with a double click are put in the list */
   bool _enqueueOnDoubleClick;
 
@@ -1029,35 +1032,22 @@ static void OnPlayerAction(void *context, int action)
     return;
   }
 
-  /* the songs that have no picture in them are not shown in the window */
-  bool isMovie = false;
-
-  NSURL *url = [NSURL fileURLWithPath:path];
-  if (url)
-  {
-    UTType *kind = nil;
-    if ([url getResourceValue:&kind forKey:NSURLContentTypeKey error:nil] && kind)
-    {
-      /* the kind of the file is a picture when it is a film */
-      UTType *film = [UTType typeWithIdentifier:@"public.movie"];
-      isMovie = film && [kind conformsToType:film];
-    }
-  }
-
-  if (!isMovie)
-  {
-    if (_video && _videoAutoClose)
-      [_video closeVideo];
-    return;
-  }
-
   if (!_video)
   {
     _video = [[WinampVideoWindow alloc] initWithPlayback:_playback];
     [self loadVideoOptions];
   }
 
-  [_video showPath:path];
+  /*
+    The window of the video shows the film of the song, or the picture of
+    the album of it.  A song that is not a film and that has no picture of
+    an album in it has nothing to show.
+  */
+  if (![_video showPath:path])
+  {
+    if (_videoAutoClose)
+      [_video closeVideo];
+  }
 }
 
 - (void)togglePlaylist:(id)sender
@@ -2425,6 +2415,7 @@ static std::wstring SkinToKeep(SkinWindow *window)
   _videoAutoClose = _config->getBool(SETTINGS_SECTION_PLAYER, "video_autoclose", true);
   _videoStopClose = _config->getBool(SETTINGS_SECTION_PLAYER, "video_stopclose", true);
   _videoUpdateSize = _config->getBool(SETTINGS_SECTION_PLAYER, "video_updsize", false);
+  _videoAlbumArt = _config->getBool(SETTINGS_SECTION_PLAYER, "video_albumart", true);
   bool videoAutoFullscreen = _config->getBool(SETTINGS_SECTION_PLAYER, "video_autofs", false);
   bool videoRemoveFullscreen = _config->getBool(SETTINGS_SECTION_PLAYER, "video_removefs", true);
   bool videoFlip = _config->getBool(SETTINGS_SECTION_PLAYER, "video_fliprgb", false);
@@ -2436,6 +2427,7 @@ static std::wstring SkinToKeep(SkinWindow *window)
   [_video setAutoClose:_videoAutoClose];
   [_video setStopOnClose:_videoStopClose];
   [_video setUpdateSize:_videoUpdateSize];
+  [_video setAlbumArt:_videoAlbumArt];
   [_video setAutoFullscreen:videoAutoFullscreen];
   [_video setRemoveFullscreenOnStop:videoRemoveFullscreen];
   [_video setFlip:videoFlip];

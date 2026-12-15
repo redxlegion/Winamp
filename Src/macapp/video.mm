@@ -12,6 +12,7 @@
 #include "video.h"
 
 #import <AVFoundation/AVFoundation.h>
+#import <UniformTypeIdentifiers/UTType.h>
 
 /*
   Foundation defines MIN/MAX/ABS as macros; the bfc headers define
@@ -24,9 +25,32 @@
 
 #include <bfc/wasabi_std_wnd.h>
 
+#include "../Winamp/playback/tag.h"
+#include "../Winamp/text.h"
+
 #include <cmath>
+#include <cstring>
 
 #include "../Winamp/playback/playback.h"
+
+/*
+  The file is a film when the kind of it is one of the system.  The songs
+  that have a picture of an album in them are not films.
+*/
+static bool IsFilm(NSString *path)
+{
+  NSURL *url = [NSURL fileURLWithPath:path];
+  if (!url)
+    return false;
+
+  UTType *kind = nil;
+  if (![url getResourceValue:&kind forKey:NSURLContentTypeKey error:nil] || !kind)
+    return false;
+
+  UTType *film = [UTType typeWithIdentifier:@"public.movie"];
+
+  return film && [kind conformsToType:film];
+}
 
 /* the height of the bar of the buttons under the picture */
 #define VIDEO_BAR_HEIGHT 26
@@ -41,10 +65,16 @@
 
   AVPlayerLayer *_layer;
 
+  /* the picture of the album of the song */
+  NSImageView *_picture;
+
   NSButton *_playButton;
   NSButton *_stopButton;
   NSSlider *_position;
   NSTextField *_timeLabel;
+
+  /* the bar of the buttons is in the window */
+  BOOL _barShown;
 }
 
 - (id)initWithPlayback:(Playback *)thePlayback layer:(AVPlayerLayer *)layer;
@@ -57,6 +87,12 @@
 
 /* the time of the song that plays */
 - (void)setTimeText:(NSString *)text;
+
+/* the picture of the album of the song is in the window */
+- (void)setPicture:(NSImage *)picture;
+
+/* the bar of the buttons is in the window, or it is not */
+- (void)setBarShown:(BOOL)shown;
 
 @end
 
@@ -71,9 +107,16 @@
 
   playback = thePlayback;
   _layer = layer;
+  _barShown = YES;
 
   [self setWantsLayer:YES];
   [[self layer] addSublayer:_layer];
+
+  /* the picture of the album of the song */
+  _picture = [[NSImageView alloc] initWithFrame:NSMakeRect(0, 0, 480, 360)];
+  [_picture setImageScaling:NSImageScaleProportionallyUpOrDown];
+  [_picture setHidden:YES];
+  [self addSubview:_picture];
 
   /* the button of the play and of the pause */
   _playButton = [[NSButton alloc] initWithFrame:NSMakeRect(8, 4, 26, 18)];
@@ -123,6 +166,14 @@
 {
   [super setFrameSize:size];
 
+  if (!_barShown)
+  {
+    /* the picture of the album of the song fills the window */
+    [_layer setFrame:CGRectZero];
+    [_picture setFrame:NSMakeRect(0, 0, size.width, size.height)];
+    return;
+  }
+
   [_layer setFrame:CGRectMake(0, VIDEO_BAR_HEIGHT, size.width, size.height - VIDEO_BAR_HEIGHT)];
 
   CGFloat bar = size.width - 170;
@@ -131,6 +182,34 @@
 
   [_position setFrame:NSMakeRect(70, 6, bar, 14)];
   [_timeLabel setFrame:NSMakeRect(70 + bar + 6, 6, size.width - (70 + bar + 6) - 8, 14)];
+}
+
+/*
+  The picture of the album of the song is in the window.
+*/
+- (void)setPicture:(NSImage *)picture
+{
+  [_picture setImage:picture];
+  [_picture setHidden:picture ? NO : YES];
+}
+
+/*
+  The bar of the buttons is in the window, or it is not.  A song that is
+  not a film has no bar, for there is nothing to play or to seek in it.
+*/
+- (void)setBarShown:(BOOL)shown
+{
+  if (_barShown == shown)
+    return;
+
+  _barShown = shown;
+
+  [_playButton setHidden:!shown];
+  [_stopButton setHidden:!shown];
+  [_position setHidden:!shown];
+  [_timeLabel setHidden:!shown];
+
+  [self setFrameSize:[self frame].size];
 }
 
 - (void)setPlaying:(BOOL)playing
@@ -244,6 +323,12 @@
   _flipped = NO;
   _savedFrame = NSZeroRect;
   _placed = NO;
+  _pictureSize = CGSizeZero;
+  _loadGeneration = 0;
+  _showingFilm = NO;
+  _contentShown = NO;
+  _hidden = NO;
+  _albumArt = YES;
 
   _layer = [AVPlayerLayer playerLayerWithPlayer:nil];
   [_layer setVideoGravity:AVLayerVideoGravityResizeAspect];
@@ -258,22 +343,89 @@
 }
 
 /*
-  The picture of the song that plays is shown in the window.
+  The file of the song is shown in the window: the film of it, or the
+  picture of the album of it.
+
+  It says whether there was something to show.  A song that is not a
+  film and that has no picture of an album in it has nothing to show.
 */
-- (void)showPath:(NSString *)path
+- (BOOL)showPath:(NSString *)path
 {
   if (!path || !path.length)
-    return;
+    return NO;
 
   /* the song that plays is the one that is shown already */
-  if (_path && [_path isEqualToString:path] && _player)
-    return;
+  if (_path && [_path isEqualToString:path])
+  {
+    /* the window stays closed when the user closed it */
+    if (!_hidden)
+      [self openWindow];
+
+    return YES;
+  }
+
+  /* what was shown before is not shown any more */
+  [self clearContent];
 
   _path = [path copy];
+  _hidden = NO;
 
+  /* the picture of the old song is of no use for the new one */
+  _pictureSize = CGSizeZero;
+
+  if (![self buildContent])
+  {
+    _path = nil;
+    return NO;
+  }
+
+  /* the window of the video opens by itself when the song plays */
+  if (_autoOpen)
+    [self openWindow];
+
+  return YES;
+}
+
+/*
+  The film of the song or the picture of the album of it is put into the
+  window.  It says whether there was something to put in it.
+*/
+- (BOOL)buildContent
+{
+  if (_contentShown)
+    return YES;
+
+  if (!_path)
+    return NO;
+
+  if (IsFilm(_path))
+  {
+    [self showFilm:_path];
+    return YES;
+  }
+
+  /* the picture of the album of the song is not wanted */
+  if (!_albumArt)
+    return NO;
+
+  return [self showPicture:_path];
+}
+
+/*
+  The film of the song is played in the window.
+*/
+- (void)showFilm:(NSString *)path
+{
   NSURL *url = [NSURL fileURLWithPath:path];
   if (!url)
     return;
+
+  _showingFilm = YES;
+  _contentShown = YES;
+
+  /* the bar of the buttons is in the window, for the film plays in it */
+  [[self pictureView] setBarShown:YES];
+  [[self pictureView] setPicture:nil];
 
   _player = [AVPlayer playerWithPlayerItem:[AVPlayerItem playerItemWithURL:url]];
 
@@ -296,28 +448,6 @@
   if (_updateSize)
     [self resizeToPicture];
 
-  /* the window of the video opens by itself when the song plays */
-  if (_autoOpen)
-  {
-    /* the place of the window of the video is the one it was */
-    if (!_placed && !NSEqualRects(_savedFrame, NSZeroRect))
-    {
-      [self setFrame:_savedFrame display:YES];
-      _placed = YES;
-    }
-
-    /*
-      The player is brought to the front first, for a window of an
-      application that is not in front does not get the keyboard.
-    */
-    Wasabi::Std::Wnd::activateApp();
-    [self makeKeyAndOrderFront:nil];
-
-    /* the window of the video takes the whole screen */
-    if (_autoFullscreen)
-      [self setFullscreen];
-  }
-
   [_player play];
 
   [self followSound];
@@ -325,56 +455,232 @@
 }
 
 /*
+  The picture of the album of the song is shown in the window.  It is
+  read out of the file of the song, the same way the client of windows
+  reads it out of the file of the song.
+*/
+- (BOOL)showPicture:(NSString *)path
+{
+  const char *bytes = [path UTF8String];
+  std::wstring wide = WideFromUtf8(bytes, bytes ? strlen(bytes) : 0);
+
+  std::string data;
+  std::string kind;
+
+  if (!TagReadPicture(wide.c_str(), &data, &kind) || data.empty())
+    return NO;
+
+  NSData *picture = [NSData dataWithBytes:data.data() length:data.size()];
+  NSImage *art = picture ? [[NSImage alloc] initWithData:picture] : nil;
+  if (!art)
+    return NO;
+
+  _showingFilm = NO;
+  _contentShown = YES;
+
+  /*
+    The bar of the buttons is not in the window, for there is nothing to
+    play or to seek in the picture of the album of the song.
+  */
+  [[self pictureView] setBarShown:NO];
+  [[self pictureView] setPicture:art];
+
+  /* the window of the video takes the size of the picture of the album */
+  _pictureSize = [art size];
+
+  if (_updateSize)
+    [self applyPictureSize:_pictureSize];
+
+  return YES;
+}
+
+/*
+  The window of the video opens in front of the player.
+*/
+- (void)openWindow
+{
+  /* the place of the window of the video is the one it was */
+  if (!_placed && !NSEqualRects(_savedFrame, NSZeroRect))
+  {
+    [self setFrame:_savedFrame display:YES];
+    _placed = YES;
+  }
+
+  /*
+    The player is brought to the front first, for a window of an
+    application that is not in front does not get the keyboard.
+  */
+  Wasabi::Std::Wnd::activateApp();
+  [self makeKeyAndOrderFront:nil];
+
+  /* the window of the video takes the whole screen */
+  if (_autoFullscreen)
+    [self setFullscreen];
+}
+
+/*
+  The window shows nothing: the film stops and the picture of the album
+  of the song is taken away.
+*/
+- (void)clearContent
+{
+  [_timer invalidate];
+  _timer = nil;
+
+  /* the readings of the tracks that are on their way are of no use */
+  ++_loadGeneration;
+
+  if (_player)
+  {
+    [_player pause];
+    [_player replaceCurrentItemWithPlayerItem:nil];
+    [_layer setPlayer:nil];
+    _player = nil;
+  }
+
+  [[NSNotificationCenter defaultCenter] removeObserver:self];
+
+  _showingFilm = NO;
+  _contentShown = NO;
+
+  [[self pictureView] setPicture:nil];
+  [[self pictureView] setBarShown:YES];
+}
+
+/*
+  The view of the picture and of the bar of the buttons.
+*/
+- (WinampVideoContentView *)pictureView
+{
+  return (WinampVideoContentView *)[self contentView];
+}
+
+/*
+  The size of the picture of the song, in points.  The turn of the
+  camera is taken into the account, so the picture is the right way up.
+*/
+static CGSize PictureSizeOfTrack(AVAssetTrack *track)
+{
+  CGSize size = CGSizeApplyAffineTransform(track.naturalSize, track.preferredTransform);
+  return CGSizeMake(fabs(size.width), fabs(size.height));
+}
+
+/*
   The window of the video takes the size of the picture of the song.
+
+  The tracks of the song are read out of it in the background, for the
+  reading of them takes a while.  The size of the window is set in the
+  main thread, for the windows of the app are made there.
 */
 - (void)resizeToPicture
 {
+  /* the size that is known is used at once, for the window does not
+     wait for the reading of the tracks */
+  if (_pictureSize.width > 0.0)
+    [self applyPictureSize:_pictureSize];
+
   AVPlayerItem *item = [_player currentItem];
   if (!item)
     return;
 
+  AVAsset *asset = [item asset];
+  if (!asset)
+    return;
+
+  /* each reading of the tracks has its own number, for the reading of
+     an old song does not change the window of a new one */
+  NSUInteger generation = ++_loadGeneration;
+
+  __weak typeof(self) weakSelf = self;
+
+  void (^found)(AVAssetTrack *) = ^(AVAssetTrack *track) {
+    if (!track)
+      return;
+
+    /* the size of the picture is read in the background too, for the
+       reading of it can take a while */
+    [track loadValuesAsynchronouslyForKeys:@[@"naturalSize", @"preferredTransform"]
+                         completionHandler:^{
+      CGSize picture = PictureSizeOfTrack(track);
+
+      dispatch_async(dispatch_get_main_queue(), ^{
+        typeof(self) strongSelf = weakSelf;
+        if (!strongSelf || strongSelf->_loadGeneration != generation)
+          return;
+
+        [strongSelf applyPictureSize:picture];
+      });
+    }];
+  };
+
   if (@available(macOS 12.0, *))
   {
-    /* the tracks of the song are read out of it in the background */
-    [item.asset loadTracksWithMediaType:AVMediaTypeVideo
-                     completionHandler:^(NSArray<AVAssetTrack *> *tracks, NSError *error) {
-      [self resizeToTrack:tracks.firstObject];
+    [asset loadTracksWithMediaType:AVMediaTypeVideo
+                 completionHandler:^(NSArray<AVAssetTrack *> *tracks, NSError *error) {
+      found(tracks.firstObject);
     }];
     return;
   }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-  NSArray<AVAssetTrack *> *tracks = [item.asset tracksWithMediaType:AVMediaTypeVideo];
-#pragma clang diagnostic pop
+  /*
+    On the systems before macOS 12 the tracks are read out of the key of
+    them, and the kind of each one of them is looked at by hand.
+  */
+  [asset loadValuesAsynchronouslyForKeys:@[@"tracks"] completionHandler:^{
+    AVAssetTrack *track = nil;
 
-  [self resizeToTrack:tracks.firstObject];
+    for (AVAssetTrack *candidate in asset.tracks)
+    {
+      if ([[candidate mediaType] isEqualToString:AVMediaTypeVideo])
+      {
+        track = candidate;
+        break;
+      }
+    }
+
+    found(track);
+  }];
 }
 
 /*
-  The window takes the size of the picture of the song.
+  The window of the video takes the size of the picture of the song, the
+  half size or the double size of it.
 */
-- (void)resizeToTrack:(AVAssetTrack *)track
+- (void)applyPictureSize:(CGSize)picture
 {
-  if (!track)
+  if (picture.width < 1.0 || picture.height < 1.0)
     return;
 
-  CGSize size = CGSizeApplyAffineTransform(track.naturalSize, track.preferredTransform);
-  size = CGSizeMake(fabs(size.width), fabs(size.height));
+  _pictureSize = picture;
 
-  if (size.width < 1 || size.height < 1)
+  NSSize wanted = NSMakeSize(picture.width, picture.height);
+
+  /* the bar of the buttons is under the picture of the film */
+  if (_showingFilm)
+    wanted.height += VIDEO_BAR_HEIGHT;
+
+  if (_halfSize)
+    wanted = NSMakeSize(wanted.width / 2.0, wanted.height / 2.0);
+  else if (_doubleSize)
+    wanted = NSMakeSize(wanted.width * 2.0, wanted.height * 2.0);
+
+  [self setContentSize:[self clampToScreen:wanted]];
+}
+
+/*
+  The window of the video takes the size that is known now: the size of
+  the picture of the film, or the size of the picture of the album of the
+  song.
+*/
+- (void)applyKnownSize
+{
+  if (_showingFilm)
+  {
+    [self resizeToPicture];
     return;
+  }
 
-  /* the window does not become bigger than the screen of the system */
-  NSSize screen = [[NSScreen mainScreen] visibleFrame].size;
-  NSSize wanted = NSMakeSize(size.width, size.height + VIDEO_BAR_HEIGHT);
-
-  if (wanted.width > screen.width)
-    wanted.width = screen.width;
-  if (wanted.height > screen.height)
-    wanted.height = screen.height;
-
-  [self setContentSize:wanted];
+  [self applyPictureSize:_pictureSize];
 }
 
 /*
@@ -447,27 +753,21 @@
 {
   _halfSize = NO;
   _doubleSize = NO;
-  [self resizeToPicture];
+  [self applyKnownSize];
 }
 
 - (void)setHalfSize
 {
   _halfSize = YES;
   _doubleSize = NO;
-  [self resizeToPicture];
-
-  NSSize size = [self contentRectForFrameRect:[self frame]].size;
-  [self setContentSize:[self clampToScreen:NSMakeSize(size.width / 2.0, size.height / 2.0)]];
+  [self applyKnownSize];
 }
 
 - (void)setDoubleSize
 {
   _halfSize = NO;
   _doubleSize = YES;
-  [self resizeToPicture];
-
-  NSSize size = [self contentRectForFrameRect:[self frame]].size;
-  [self setContentSize:[self clampToScreen:NSMakeSize(size.width * 2.0, size.height * 2.0)]];
+  [self applyKnownSize];
 }
 
 /* the window does not become bigger than the screen of the system */
@@ -486,6 +786,15 @@
 - (void)setFullscreen
 {
   [self toggleFullScreen:nil];
+}
+
+/*
+  The picture of the album of the song is shown in the window, or it is
+  not.
+*/
+- (void)setAlbumArt:(BOOL)value
+{
+  _albumArt = value;
 }
 
 /*
@@ -550,7 +859,7 @@
 
   if ([event keyCode] == 49)   /* the space key */
   {
-    WinampVideoContentView *view = (WinampVideoContentView *)[self contentView];
+    WinampVideoContentView *view = [self pictureView];
     [view playPressed:nil];
     return;
   }
@@ -629,23 +938,20 @@
 }
 
 /*
-  The window goes away.
+  The window goes away.  The song that is in it stays where it is, for
+  the window comes back with the key of the video.
 */
 - (void)closeVideo
 {
-  [_timer invalidate];
-  _timer = nil;
+  /* the film stops with the window */
+  [_player pause];
+
+  /* the window stays closed for this song */
+  _hidden = YES;
 
   /* the window of the video leaves the whole screen */
   if (_removeFullscreenOnStop && [self styleMask] & NSWindowStyleMaskFullScreen)
     [self toggleFullScreen:nil];
-
-  [_player pause];
-  [_player replaceCurrentItemWithPlayerItem:nil];
-  [_layer setPlayer:nil];
-
-  _player = nil;
-  _path = nil;
 
   [self orderOut:nil];
 }
@@ -658,22 +964,33 @@
 {
   if ([self isVisible])
   {
+    /* the song stops with the window, but only when the film is in it */
+    bool film = _showingFilm;
+
     [self closeVideo];
 
-    /* the song stops with the window.*/
-    if (playback && _stopOnClose)
+    if (film && playback && _stopOnClose)
       playback->stop();
+
+    return;
   }
-  else if (_path)
-    [self makeKeyAndOrderFront:nil];
+
+  /* the window opens with the song that plays */
+  if (!_path)
+    return;
+
+  _hidden = NO;
+  [self openWindow];
 }
 
 /*
-  The song stops when the window of the video is closed by the mouse.
+  The song stops when the window of the video is closed by the mouse.  The
+  picture of the album of the song is not the song itself, so the song
+  plays on when the window of it goes away.
 */
 - (void)windowWillClose:(NSNotification *)notification
 {
-  if (_stopOnClose && playback)
+  if (_showingFilm && _stopOnClose && playback)
     playback->stop();
 }
 
@@ -710,7 +1027,7 @@
   else if (!playing && [_player rate] != 0.0)
     [_player pause];
 
-  WinampVideoContentView *view = (WinampVideoContentView *)[self contentView];
+  WinampVideoContentView *view = [self pictureView];
   if (!view)
     return;
 

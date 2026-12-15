@@ -161,13 +161,20 @@ static bool CopyFile(const char *from, const char *to)
 
   char buffer[4096];
   size_t got;
-  while ((got = fread(buffer, 1, sizeof(buffer), source)) > 0)
-    fwrite(buffer, 1, got, target);
+  bool copied = true;
+
+  /* the file is copied until the end of it */
+  while (copied && (got = fread(buffer, 1, sizeof(buffer), source)) > 0) // NOLINT(clang-analyzer-unix.Stream)
+    copied = fwrite(buffer, 1, got, target) == got;
+
+  /* a read that fails is not the end of the file */
+  if (ferror(source))
+    copied = false;
 
   fclose(source);
   fclose(target);
 
-  return true;
+  return copied;
 }
 
 /* reads a file and compares it with what it should be */

@@ -154,6 +154,39 @@ if(APPLE)
         PASS_REGULAR_EXPRESSION "OK"
         TIMEOUT 60)
 
+    # the shape of the window of the player comes out of the region of the
+    # skin, and a skin without a region has the whole window
+    # the change of the skin gives the list of the songs the colours of the
+    # skin that is in use then
+    add_executable(skin_change_test skin_change_test.mm)
+    target_link_libraries(skin_change_test PRIVATE winamp_arc)
+    target_link_libraries(skin_change_test PRIVATE
+        winamp_skin
+        winamp_playback
+        winamp_apple_frameworks)
+    add_test(NAME skin_change
+        COMMAND skin_change_test
+                ${WINAMP_SRC_DIR}/Winamp/resource
+                ${CMAKE_CURRENT_BINARY_DIR}/skin-change-test-skin)
+    set_tests_properties(skin_change PROPERTIES
+        PASS_REGULAR_EXPRESSION "OK"
+        TIMEOUT 60)
+
+    add_executable(playlist_transport_test playlist_transport_test.mm)
+    target_link_libraries(playlist_transport_test PRIVATE winamp_arc)
+    target_link_libraries(playlist_transport_test PRIVATE
+        winamp_skin
+        winamp_playback
+        winamp_apple_frameworks)
+    add_test(NAME playlist_transport
+        COMMAND playlist_transport_test
+                ${WINAMP_SRC_DIR}/Winamp/resource
+                ${CMAKE_BINARY_DIR}/plugins
+                ${CMAKE_CURRENT_BINARY_DIR}/playlist-transport-test.wav)
+    set_tests_properties(playlist_transport PROPERTIES
+        PASS_REGULAR_EXPRESSION "OK"
+        TIMEOUT 60)
+
     # the files that are dropped on the window of the list of the songs
     # have to go into the list at the place of the drop
     add_executable(playlist_drop_test playlist_drop_test.mm)
@@ -619,6 +652,42 @@ if(TARGET skin_render_test)
     set_tests_properties(apple_files PROPERTIES
         PASS_REGULAR_EXPRESSION "OK"
         TIMEOUT 60)
+
+    # the window of the video takes the size of the picture of the song
+    if(TARGET winamp_playback)
+      add_executable(video_resize_test video_resize_test.mm
+                     ${WINAMP_SRC_DIR}/macapp/video.mm)
+      target_include_directories(video_resize_test PRIVATE
+          ${WINAMP_INCLUDE_DIRS}
+          ${WINAMP_SRC_DIR})
+      target_link_libraries(video_resize_test PRIVATE winamp_arc)
+      target_link_libraries(video_resize_test PRIVATE
+          wasabi
+          winamp_playback
+          winamp_apple_frameworks
+          "-framework AVFoundation")
+      add_test(NAME video_resize COMMAND video_resize_test)
+      set_tests_properties(video_resize PROPERTIES
+          PASS_REGULAR_EXPRESSION "OK"
+          TIMEOUT 60)
+
+      # the picture of the album of the song is shown in the window of the video
+      add_executable(video_artwork_test video_artwork_test.mm
+                     ${WINAMP_SRC_DIR}/macapp/video.mm)
+      target_include_directories(video_artwork_test PRIVATE
+          ${WINAMP_INCLUDE_DIRS}
+          ${WINAMP_SRC_DIR})
+      target_link_libraries(video_artwork_test PRIVATE winamp_arc)
+      target_link_libraries(video_artwork_test PRIVATE
+          wasabi
+          winamp_playback
+          winamp_apple_frameworks
+          "-framework AVFoundation")
+      add_test(NAME video_artwork COMMAND video_artwork_test)
+      set_tests_properties(video_artwork PROPERTIES
+          PASS_REGULAR_EXPRESSION "OK"
+          TIMEOUT 60)
+    endif()
 
     # the names of the songs with letters in them have to be written
     add_executable(unicode_text_test unicode_text_test.mm)

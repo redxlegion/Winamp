@@ -60,6 +60,17 @@
 #define PLAYLIST_BOTTOM_MIDDLE 179
 #define PLAYLIST_BOTTOM_RIGHT  126
 
+/*
+  The colours of the list of the client of windows, for a skin that has
+  no pledit.txt of its own: the text of the songs is green, the song
+  that plays is white, the background of the list is black and the song
+  that is chosen has a blue background.
+*/
+static const SkinColor kDefaultColorNormal = 0xFF00FF00;
+static const SkinColor kDefaultColorCurrent = 0xFFFFFFFF;
+static const SkinColor kDefaultColorBackground = 0xFF000000;
+static const SkinColor kDefaultColorSelected = 0xFFC60000;
+
 /* the buttons of the transport of the playlist */
 #define PLAYLIST_BUTTON_PREVIOUS 0
 #define PLAYLIST_BUTTON_PLAY     1
@@ -119,10 +130,10 @@ SkinPlaylistWindow::SkinPlaylistWindow()
     source(0),
     playlist(nullptr),
     playback(nullptr),
-    colorNormal(0xFF00FF00),
-    colorCurrent(0xFFFFFFFF),
-    colorBackground(0xFF000000),
-    colorSelected(0xFFC60000),
+    colorNormal(kDefaultColorNormal),
+    colorCurrent(kDefaultColorCurrent),
+    colorBackground(kDefaultColorBackground),
+    colorSelected(kDefaultColorSelected),
     font(0),
     fontHeight(13),
     renderer(0),
@@ -202,7 +213,18 @@ bool SkinPlaylistWindow::load(const wchar_t *directory, const wchar_t *builtinDi
 
   SkinSelectObject(source, plBitmap);
 
-  /* the colours and the font of the songs come out of the skin */
+  /*
+    The colours and the font of the songs come out of the skin.  A skin
+    that has no pledit.txt of its own has the colours of the client of
+    windows, so the colours of the skin that was in use before are put
+    back to those before they are read.
+  */
+  colorNormal = kDefaultColorNormal;
+  colorCurrent = kDefaultColorCurrent;
+  colorBackground = kDefaultColorBackground;
+  colorSelected = kDefaultColorSelected;
+  wcscpy(fontName, L"Arial");
+
   LoadPlaylistStyle(directory, builtinDirectory, &colorNormal, &colorCurrent,
                     &colorBackground, &colorSelected, fontName,
                     (int)(sizeof(fontName) / sizeof(fontName[0])));
@@ -2719,12 +2741,24 @@ void SkinPlaylistWindow::mouseEvent(int x, int y, int type, int flags)
     return;
   }
 
-  /* the buttons of the transport, at the right of the bar at the bottom */
-  if (y >= height - 16 && y <= height - 8 && x >= 131 && x < 131 + 6 * 9)
+  /*
+    The buttons of the transport, at the right of the bar at the bottom.
+    They are in the places the client of windows has them: the one of the
+    song before, the one of the play, the one of the pause, the one of the
+    stop, the one of the song after and the one of the files.  The place
+    of them is at the right of the window, so they move with it when the
+    window is made another size.
+  */
+  if (y >= height - 15 && y <= height - 8 && x >= width - 144 && x < width - 91)
   {
-    if (type == -1)
+    if (type == 1)
     {
-      int button = (x - 131) / 9;
+      int at = width - 144;
+
+      /* the buttons are not all of the same size, the way the client of windows has them */
+      int button = 5 - (x < at + 45) - (x < at + 36) - (x < at + 27) -
+                   (x < at + 17) - (x < at + 7);
+
       bool shift = (flags & MK_SHIFT) != 0;
       bool control = (flags & MK_CONTROL) != 0;
 
